@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMOI 中文译本 · 翻译计划</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 24px 80px;
+    background: #fff; color: #111;
+    font-family: "Times New Roman", SimSun, "Songti SC", serif;
+    font-size: 16px; line-height: 1.75;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .masthead { padding: 48px 0 24px; border-bottom: 1.5px solid #111; position: relative; }
+  .masthead .kicker { position: absolute; right: 0; top: 50px; font-size: 12px; letter-spacing: .12em; }
+  h1 { font-size: 30px; font-weight: normal; margin: 0 0 8px; letter-spacing: .02em; }
+  .sub { font-size: 15px; font-style: italic; margin: 0; }
+  .meta { font-size: 13px; margin-top: 14px; color: #444; }
+  h2 {
+    font-size: 20px; font-weight: normal; margin: 44px 0 14px;
+    padding-bottom: 6px; border-bottom: .5px solid #111;
+  }
+  h3 { font-size: 16px; font-weight: bold; margin: 26px 0 8px; }
+  p { margin: 10px 0; }
+  ul, ol { margin: 10px 0; padding-left: 26px; }
+  li { margin: 5px 0; }
+  a { color: #111; text-decoration: underline; text-underline-offset: 2px; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 13px; background: #f4f4f4; padding: 1px 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th, td { border-top: .5px solid #999; border-bottom: .5px solid #999; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { font-weight: bold; border-bottom: 1px solid #111; }
+  td.n, th.n { white-space: nowrap; }
+  table.cmp th:first-child { width: 15%; }
+  table.plan th:nth-child(1) { width: 11%; }
+  table.plan th:nth-child(2) { width: 45%; }
+  table.plan th:nth-child(3) { width: 12%; }
+  table.plan th:nth-child(4) { width: 8%; }
+  table.plan th:nth-child(5) { width: 24%; }
+  .note { border: .5px solid #111; padding: 12px 16px; margin: 18px 0; font-size: 14px; }
+  .note p { margin: 5px 0; }
+  .toc { border: .5px solid #999; padding: 12px 20px; margin: 24px 0; font-size: 14px; }
+  .toc ol { margin: 4px 0; }
+  .tag { font-size: 12px; border: .5px solid #666; padding: 0 5px; margin-left: 6px; white-space: nowrap; }
+  .done { font-weight: bold; }
+  footer { margin-top: 56px; padding-top: 12px; border-top: .5px solid #999; font-size: 12px; color: #555; }
+  @media print { body { padding: 0; } .masthead { padding-top: 12px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="kicker">TRANSLATION PLAN · v1</div>
+  <h1>DMOI 中文译本 · 翻译计划</h1>
+  <p class="sub">Discrete Mathematics: An Open Introduction, 4th edition — Oscar Levin</p>
+  <div class="meta">主线确认：2026-12-14　|　状态：阶段 0（前置确认）　|　维护：随进度更新本文件</div>
+</div>
+
+<div class="toc">
+  <b>目录</b>
+  <ol>
+    <li>目标与许可边界</li>
+    <li>可复用资产（现状盘点）</li>
+    <li>候选书对照与主线理由</li>
+    <li>全书分批清单（按章，带 PDF 页码）</li>
+    <li>四阶段计划与验收标准</li>
+    <li>体例与技术约定</li>
+    <li>许可红线清单</li>
+    <li>进度表与下一步决策点</li>
+  </ol>
+</div>
+
+<h2>1. 目标与许可边界</h2>
+
+<p>把 Oscar Levin 的《Discrete Mathematics: An Open Introduction》第 4 版完整译为中文，产出<b>零外部依赖的单文件 HTML</b>，题目、例题、习题、章末小结全译，公式与符号可离线阅读。译文保持章节编号、定义/事实/例的编号、习题编号与原书一致，便于逐字对照。</p>
+
+<div class="note">
+  <p><b>许可：CC BY-NC-SA 4.0（第 4 版新加 NC）。</b>官网许可页明确「You can modify the text as much as you like ... as long as you attribute ... and release your modified version under a compatible license」。</p>
+  <p>因此中文译本<b>可以合法公开、推 GitHub，不需要向作者单独申请授权</b>；条件是三条：署名原作者与原书、非商业用途、译本以兼容许可（建议同为 CC BY-NC-SA 4.0）发布。SA 不是 ND——翻译属于改编但被明确允许。</p>
+  <p><b>与 Book of Proof 的分界</b>：BoP 是 CC BY-NC-<b>ND</b> 4.0，法律代码 Section 2(a)(1)(B) 只授权「produce and reproduce, but not Share」改编材料，故只能私译、公开须书面授权。DMOI 主线不受此限。</p>
+</div>
+
+<p>官方资料：<code>discrete.openmathbooks.org/dmoi4/</code>；PDF <code>discrete.openmathbooks.org/pdfs/dmoi4.pdf</code>（549 页、254 书签），本地副本 <code>work/bop/dmoi4.pdf</code>。PreTeXt 源码在 <code>oscarlevin/discrete-book</code>（第 4 版在 <code>edition</code> 分支，<code>main</code> 仍是第 3 版），另有 <code>oscarlevin/DMOI4</code>。</p>
+
+<h2>2. 可复用资产（现状盘点）</h2>
+
+<table>
+  <tr><th>资产</th><th>位置 / 内容</th><th>本项目的用法</th></tr>
+  <tr><td>成熟构建管线</td><td><code>work/</code> 下 <code>decode.py</code>、<code>layout.py</code>、<code>tex2svg.js</code>、<code>build.py</code>、<code>parts/&lt;year&gt;/</code> 分片、语法自检、Playwright 校验</td><td>直接沿用「分片 + 拼装 + 自检 + 截图校验」的工作流；按 DMOI 的 PreTeXt 结构改写抽取脚本</td></tr>
+  <tr><td>东大试题译本</td><td><code>桌面/东京大学数学入试/</code>，1949–1962，14 年、87 份试卷、约 8600 条公式，已推私有仓 <code>dengdasam/todai-math-72years-zh</code></td><td>提供离线 SVG 公式、index / README / 记忆日志 / GitHub 推送的完整范式</td></tr>
+  <tr><td>Book of Proof 私译</td><td><code>桌面/BookOfProof中文译本/</code>，75 KB 单文件 HTML，双栏文档站主题 + <code>book.css</code> 原书版式覆盖层；本地 Git 仓 <code>e22c320</code>→<code>f8d14e4</code>，无远端</td><td>提供「黑白衬线书页感、窄版心、两栏编号习题、Unicode 数学符号直排」的 CSS 与零外链经验</td></tr>
+  <tr><td>体例参考译本</td><td>印尼语全译 <code>KokunoYumeto/discrete-mathematics-open-introduction-id</code>；俄语改写版 <code>mishamaer/dmoi3-russian-revised-transformed-version</code></td><td>对照术语处理、编号与习题呈现方式</td></tr>
+</table>
+
+<h2>3. 候选书对照与主线理由</h2>
+
+<table class="cmp">
+  <tr><th></th><th>Book of Proof</th><th>DMOI 第 4 版 <span class="tag">主线</span></th><th>APEX Calculus</th></tr>
+  <tr><th>内容</th><td>证明入门：集合、逻辑、证明技法、归纳、数论入门</td><td>逻辑与证明、图论、计数、数列＋生成函数/数论</td><td>标准微积分 I–III：极限→向量分析，第 5 版加微分方程</td></tr>
+  <tr><th>篇幅</th><td>380 页 / 14 章</td><td>549 页 / 6 个正文主章</td><td>V4 972 页 / 14 章；第 5 版 15 章</td></tr>
+  <tr><th>许可</th><td>CC BY-NC-<b>ND</b> 4.0</td><td>CC BY-NC-<b>SA</b> 4.0</td><td>CC BY-<b>NC</b> 4.0</td></tr>
+  <tr><th>能否公开</th><td>需书面授权</td><td>可，译本须兼容许可</td><td>可，FAQ 明确允许修改</td></tr>
+  <tr><th>源码</th><td>仅 PDF</td><td>PreTeXt 完整源码</td><td>LaTeX(V4)＋PreTeXt(133 个 ptx 文件)</td></tr>
+  <tr><th>图形负担</th><td>极低</td><td>低（文字＋习题为主）</td><td>高：近 500 例题、125+ 定理、pgfplots 矢量图＋Asymptote 交互 3D 图</td></tr>
+  <tr><th>中文稀缺性</th><td>高</td><td>高</td><td>中低（同济《高等数学》等供给充足）</td></tr>
+</table>
+
+<p><b>选 DMOI 的理由</b>：许可允许公开衍生、中文确实空白、PreTeXt 源码与已有 HTML 分片管线最契合、图形极少、难度仍在本科一、二年级以内。代价是 <b>SA</b>（译本必须以兼容许可发布）与 <b>NC</b>（不能有任何商业用途）。</p>
+<p><b>APEX 列为备选</b>：许可其实更自由（无 SA、作者鼓励改源码），但篇幅近两倍、几百幅矢量/3D 图在单文件 HTML 里都要单独处理，且中文微积分教材不缺。若要碰，只切 <b>Calc 1 = 第 1–6.1 章（约 300 页）</b>试水。<b>BoP 保持私译旁支</b>，等作者回信，不做公开主线。</p>
+
+<h2>4. 全书分批清单（按章，带 PDF 页码）</h2>
+
+<p>原书为探究式（inquiry-based）教材：每节含 <code>Investigate!</code> 活动、正文、Reading Questions、Practice Problems、Additional Exercises；每章有 Chapter Summary / Review。全书 750+ 习题，网上版提示与答案默认折叠、点题号展开。官网自述「Four main topics: Logic, graph theory, counting, sequences」，正对应下表第 2–5 批。</p>
+
+<table class="plan">
+  <tr><th>批次</th><th>章 / 节</th><th>PDF 页</th><th>节数</th><th>备注</th></tr>
+  <tr><td class="n">前置</td><td>致谢、前言、How to Use This Book</td><td class="n">p7–20</td><td class="n">—</td><td>含读者/教师使用说明，须先译</td></tr>
+  <tr><td class="n">第 1 批</td><td>Introduction and Preliminaries（What is Discrete Mathematics? / Discrete Structures）</td><td class="n">p21–32</td><td class="n">2</td><td>12 页，最适合做样章</td></tr>
+  <tr><td class="n">第 2 批</td><td>Logic and Proofs（Mathematical Statements / Implications / Rules of Logic / Proofs / Proofs about Discrete Structures / Summary）</td><td class="n">p33–118</td><td class="n">6</td><td>86 页；与 BoP 重叠最多，术语需统一</td></tr>
+  <tr><td class="n">第 3 批</td><td>Graph Theory（Problems and Definitions / Trees / Planar Graphs / Euler Trails and Circuits / Coloring / Relations and Graphs / Matching in Bipartite Graphs / Summary）</td><td class="n">p119–210</td><td class="n">8</td><td>92 页；图论术语量最大</td></tr>
+  <tr><td class="n">第 4 批</td><td>Counting（Pascal's Arithmetical Triangle / Combining Outcomes / Non-Disjoint Outcomes / Combinations and Permutations / Counting Multisets / Combinatorial Proofs / Applications to Probability / Advanced Counting Using PIE / Summary）</td><td class="n">p211–330</td><td class="n">9</td><td>120 页，最厚一批</td></tr>
+  <tr><td class="n">第 5 批</td><td>Sequences（Describing Sequences / Rate of Growth / Polynomial Sequences / Exponential Sequences / Proof by Induction / Strong Induction / Summary）</td><td class="n">p331–408</td><td class="n">7</td><td>78 页；归纳法与 BoP 呼应</td></tr>
+  <tr><td class="n">第 6 批</td><td>Discrete Structures Revisited（Sets / Functions）</td><td class="n">p409–440</td><td class="n">2</td><td>第 4 版新增强化章</td></tr>
+  <tr><td class="n">第 7 批</td><td>Additional Topics（Generating Functions / Introduction to Number Theory）</td><td class="n">p441–468</td><td class="n">2</td><td>选译弹性最大</td></tr>
+  <tr><td class="n">第 8 批</td><td>Appendices（Selected Hints / Selected Solutions / List of Symbols）＋ Index</td><td class="n">p469–549</td><td class="n">—</td><td>符号表须与术语表对齐；索引可后置</td></tr>
+</table>
+
+<h2>5. 四阶段计划与验收标准</h2>
+
+<h3>阶段 0 · 前置确认（当前）</h3>
+<ul>
+  <li>主线定为 DMOI；BoP 授权信按用户自己的节奏发，<b>不阻塞主线</b>。</li>
+  <li>把 SA 条款写进译本许可说明；确定译本拟用许可（建议 CC BY-NC-SA 4.0）。</li>
+  <li>核清 <code>edition</code> 分支的 PreTeXt 源码结构与官方 HTML 的可抽取性。</li>
+</ul>
+<p><b>验收</b>：源码可拉取、章节与节的文件/锚点可定位；许可说明草稿就位。</p>
+
+<h3>阶段 1 · 样章试译</h3>
+<ul>
+  <li>取第 1 批（p21–32）＋第 2 批第 1 节 Mathematical Statements（p33–49）做样章，约 30 页。</li>
+  <li>定四件事：① 术语表与符号约定；② 版式（沿用「双栏文档站＋原书风覆盖层」还是新起一套）；③ PreTeXt → <code>parts/*.html</code> 分片的抽取脚本，以及 <code>Investigate!</code>、Reading Questions、折叠提示/答案的呈现方式；④ <b>工作量实测</b>：每页耗时、公式数、每章习题量。</li>
+</ul>
+<p><b>验收</b>：产出 1 个可离线打开的样章 HTML ＋一页实测数据；0 残留 TeX、0 裸 <code>&lt;</code>、0 横向溢出、符号无缺字方框、编号连续。</p>
+
+<h3>阶段 2 · 按章批量</h3>
+<ul>
+  <li>按第 1–8 批推进，每章（或每节）一个分片；沿用 <code>build.py</code> 拼装、语法自检（裸尖括号 / <code>\left</code>-<code>\right</code> / 残留 TeX / 圈数字入式）、Playwright 溢出与缺字校验。</li>
+  <li>同步维护术语表、符号表、进度表、index、README 与记忆日志。</li>
+</ul>
+<p><b>验收</b>：每批结束时全量复跑校验；统计每批公式数与习题数；术语表与附录符号表一致。</p>
+
+<h3>阶段 3 · 发布同步</h3>
+<ul>
+  <li>先建单人私有仓，确认许可声明（署名＋非商业＋兼容许可＋「非官方译本」标注），再转公开。</li>
+  <li>同步 GitHub 与 <code>.workbuddy/memory/</code> 记忆文件。</li>
+</ul>
+<p><b>验收</b>：远端与本地一致；README 写明原书版本、许可、译者与进度；原书 PDF 不入库（<code>.gitignore</code> 排除 <code>*.pdf</code>）。</p>
+
+<h2>6. 体例与技术约定</h2>
+<ul>
+  <li><b>单文件 HTML、零外链</b>：CSS 内联，不引 CDN、不引外部字体；可直接双击打开、可进 Git。</li>
+  <li><b>数学符号</b>：优先 Unicode 直排（ℕ ℤ ℚ ℝ ∅ ∈ ∉ ⊆ ⊈ × ≤ ≥ ≠ ∞ √ 及上下标）；复杂公式沿用东大译本的离线 MathJax SVG 预渲染方案，显示公式包 <code>.mathd</code> 并允许横向滚动。</li>
+  <li><b>编号</b>：定义、事实、例、习题编号与原书一致；习题列表用 CSS counter 分段编号，续号列表须显式写 <code>style="counter-reset:q N"</code>（仅 <code>start</code> 属性不生效）。</li>
+  <li><b>图形</b>：原书图以文字描述＋页码替代，不复制受版权保护的图；如确需配图，自行绘制并注明「译者绘制」。</li>
+  <li><b>探究式结构</b>：<code>Investigate!</code> 活动、Reading Questions、Practice Problems、Additional Exercises、Chapter Summary 各用一致的行内粗体标签，不使用圆角卡片框。</li>
+  <li><b>构建</b>：<code>parts/*.html</code> 分片 → <code>build.py</code> 拼装 → <code>verify.py</code> Playwright 校验；注入 CSS 时勿在注释里写字面量 <code>&lt;/style&gt;</code>（会提前闭合样式块）。</li>
+  <li><b>术语</b>：English–Chinese 术语对照表随译随补，与第 8 批 List of Symbols 对齐；同一术语全书不换译法。</li>
+</ul>
+
+<h2>7. 许可红线清单</h2>
+<div class="note">
+  <p><b>可以做</b>：翻译、改编、公开、推 GitHub、免费分发、做个人笔记批注；条件为署名、非商业、译本用兼容许可。</p>
+  <p><b>不可以做</b>：任何商业用途（含付费讲义、带货、付费墙）、去掉原作者署名、把译本改成不兼容许可、暗示官方中文版身份。</p>
+  <p><b>需注明</b>：原书第 4 版、作者 Oscar Levin、原许可 CC BY-NC-SA 4.0、译本为「非官方译本」、译本许可条款、译稿基于哪一版（版本更新后须跟踪）。</p>
+  <p><b>BoP 旁支另守</b>：未获书面授权前，BoP 译稿只留本地、不推远端；邮件正文里的私译状态陈述必须与译稿实际存放位置严格一致，每次推送/建仓决策变化后全目录复查。</p>
+</div>
+<p>以上为许可文本解读，不是法律意见。</p>
+
+<h2>8. 进度表与下一步决策点</h2>
+<table>
+  <tr><th>阶段 / 批次</th><th>状态</th><th>产出</th></tr>
+  <tr><td>阶段 0 · 前置确认</td><td class="done">进行中</td><td>本计划文件；许可说明草稿待写</td></tr>
+  <tr><td>阶段 1 · 样章试译</td><td>待办</td><td>样章 HTML ＋工作量实测</td></tr>
+  <tr><td>第 1 批 导论与预备</td><td>待办</td><td>p21–32</td></tr>
+  <tr><td>第 2 批 逻辑与证明</td><td>待办</td><td>p33–118</td></tr>
+  <tr><td>第 3 批 图论</td><td>待办</td><td>p119–210</td></tr>
+  <tr><td>第 4 批 计数</td><td>待办</td><td>p211–330</td></tr>
+  <tr><td>第 5 批 数列</td><td>待办</td><td>p331–408</td></tr>
+  <tr><td>第 6 批 离散结构再访</td><td>待办</td><td>p409–440</td></tr>
+  <tr><td>第 7 批 附加主题</td><td>待办</td><td>p441–468</td></tr>
+  <tr><td>第 8 批 附录与索引</td><td>待办</td><td>p469–549</td></tr>
+  <tr><td>阶段 3 · 发布同步</td><td>待办</td><td>私有仓 → 公开；README、记忆日志</td></tr>
+</table>
+
+<p><b>下一步</b>：确认阶段 0 的两项未定项——译本拟用许可（建议 CC BY-NC-SA 4.0）、样章版式（建议沿用 BoP 那套黑白衬线书页风）。确认后进入阶段 1，先做样章与工作量实测，不直接铺开全本翻译。</p>
+
+<footer>
+  DMOI 中文译本 · 翻译计划 v1　|　建立 2026-12-14　|　依据：官方第 4 版 PDF（549 页、254 书签）、官网许可页、GitHub 源码仓与中文侧检索结果　|　随进度更新本文件
+</footer>
+
+</div>
+</body>
+</html>
