@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>离散数学开放导论 · 中文译本（第 0 章 导论与预备）</title>
+<!--
+  双栏文档站主题模板（2026-11-10 用户指定，后续生成 HTML 优先套用）
+  用法：复制本文件 → 改 <title>、brand、nav 章节、右侧内容 → 保持 CSS 与末尾 JS 不动。
+  组件齐全：章节锚点+滚动高亮 / 数据卡 / 条目卡 / 路径代码块 / 表格 / 折叠区 / 命令块 / 提示块 / 回到顶部。
+  若需要「勾选条目 → 批量生成含备份的命令」，参考成品 注册表失效项扫描清单.html 的 JS。
+  配色/排版不要改：冷调低饱和、全无衬线、单主色、细边框、无渐变无阴影。
+-->
+<style>
+:root{
+  --bg:#F7F9FA; --paper:#FFFFFF; --ink:#22272B; --ink2:#66727B; --ink3:#94A0A8;
+  --line:#E2E7EB; --line2:#EDF0F3; --code:#F5F7F9;
+  --accent:#3B5A6A; --accent-soft:#EAF0F3; --accent-line:#C9D6DE;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.72;-webkit-font-smoothing:antialiased}
+.layout{display:flex;align-items:flex-start;max-width:1320px;margin:0 auto;min-height:100vh}
+
+.sidebar{position:sticky;top:0;flex:0 0 238px;width:238px;height:100vh;overflow-y:auto;background:var(--paper);border-right:1px solid var(--line);padding:26px 18px 22px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:26px}
+.brand .sq{width:22px;height:22px;border-radius:5px;background:var(--accent);flex:0 0 auto}
+.brand .t{font-size:13px;font-weight:600;letter-spacing:-.01em}
+.brand .s{font-size:11px;color:var(--ink3)}
+.nav-label{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink3);margin:0 0 9px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--ink2);font-size:12.5px;padding:7px 9px;border-radius:5px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.nav a span{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.nav a:hover{background:var(--accent-soft);color:var(--accent)}
+.nav a.on{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.nav a.on span{color:var(--accent)}
+.side-rule{height:1px;background:var(--line);margin:22px 0 18px}
+.side-block{margin-bottom:20px}
+.side-block .k{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink3);margin-bottom:8px}
+.side-block .row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);padding:3px 0}
+.side-block .row b{font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.side-status{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:9px 11px;font-size:11.5px;color:var(--accent);line-height:1.6;margin-bottom:18px}
+.side-foot{margin-top:auto;font-size:11px;color:var(--ink3);line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+
+.content{flex:1;min-width:0;max-width:960px;padding:38px 40px 76px}
+.masthead{padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--accent);margin-bottom:11px}
+h1{font-family:var(--sans);font-size:29px;font-weight:600;letter-spacing:-.025em;line-height:1.3;margin:0 0 9px}
+.masthead .meta{color:var(--ink2);font-size:12.5px;margin:0}
+
+.notice{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:14px 17px;margin-bottom:24px;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.notice b{color:var(--accent);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:26px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 15px 15px}
+.stat .n{font-family:var(--sans);font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-.035em;color:var(--ink)}
+.stat .l{color:var(--ink2);font-size:11.5px;margin-top:4px}
+
+.toolbar{position:sticky;top:12px;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-bottom:26px}
+.toolbar .lead{font-size:12.5px;color:var(--ink2)}
+.toolbar .lead b{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--accent);margin:0 3px}
+.toolbar .spacer{flex:1}
+
+.sec{scroll-margin-top:76px;margin:36px 0 14px;display:flex;align-items:center;gap:11px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.sec .num{font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.08em;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sec h2{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:-.015em;margin:0}
+.tag{font-size:11px;padding:2px 9px;border:1px solid var(--line);border-radius:5px;margin-left:auto;color:var(--ink2);background:var(--paper);white-space:nowrap}
+
+.item{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 19px 17px;margin-bottom:10px;transition:background .15s,border-color .15s}
+.item.picked{background:#F8FAFB;border-color:var(--accent-line)}
+.item h3{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0 0 9px}
+.item h3 .idx{font-size:11px;font-weight:600;color:var(--ink3);margin-right:10px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.item.picked h3 .idx{color:var(--accent)}
+.note{color:var(--ink3);font-size:11.5px;font-weight:400}
+.path{display:block;font-family:var(--mono);font-size:11.5px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-radius:5px;padding:6px 10px;margin:7px 0;word-break:break-all;color:#4B555C}
+.why{color:var(--ink2);font-size:12.5px;margin:9px 0 12px}
+code{font-family:var(--mono);font-size:11.5px;background:var(--code);padding:1px 5px;border-radius:3px;color:#4B555C}
+.cmdrow{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding-top:11px;border-top:1px solid var(--line2)}
+.pick{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);cursor:pointer;user-select:none;margin-right:auto}
+.pick input{accent-color:var(--accent);width:14px;height:14px;cursor:pointer}
+button{font:inherit;font-size:11.5px;letter-spacing:.01em;padding:5px 12px;border:1px solid var(--line);background:transparent;border-radius:5px;cursor:pointer;color:var(--ink2);transition:all .15s}
+button:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{border-color:var(--accent);color:var(--accent)}
+button.primary:hover:not(:disabled){background:var(--accent);color:#fff}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--ink2);background:#F7F9FA}
+tr:last-child td{border-bottom:none}
+td b{font-weight:600;color:var(--ink)}
+
+details{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:0 18px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;font-size:13px;font-weight:500;padding:13px 0;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:17px;font-family:var(--mono);color:var(--ink3);font-size:14px}
+details[open] summary::before{content:"−"}
+details[open] summary{border-bottom:1px solid var(--line2)}
+details ul{margin:12px 0 14px;padding-left:22px;color:var(--ink2);font-size:12.5px}
+details li{margin-bottom:6px}
+
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:15px 17px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:#4B555C;margin:0 0 14px}
+.callout{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 17px;font-size:12.5px;color:var(--ink2)}
+.callout b{color:var(--accent)}
+
+.foot{margin-top:42px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink3);font-size:11.5px;line-height:1.8}
+.foot code{font-size:11px}
+
+.to-top{position:fixed;right:26px;bottom:26px;z-index:20;display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--accent);font-size:11.5px;letter-spacing:.01em;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s,border-color .15s,background .15s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{border-color:var(--accent);background:var(--accent-soft)}
+.to-top svg{width:12px;height:12px;display:block;flex:0 0 auto}
+.to-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){.to-top{right:14px;bottom:14px}}
+
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{position:static;width:100%;height:auto;flex:none;border-right:none;border-bottom:1px solid var(--line);padding:16px 18px}
+  .brand{margin-bottom:14px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px}
+  .nav a{border-left:none;border-bottom:2px solid transparent;border-radius:4px}
+  .nav a.on{border-left:none;border-bottom-color:var(--accent)}
+  .side-rule,.side-block,.side-status,.side-foot{display:none}
+  .content{padding:26px 18px 60px;max-width:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .sec{scroll-margin-top:70px}
+  h1{font-size:25px}
+}
+@media print{
+  body{background:#fff}.sidebar{display:none}.content{padding:0;max-width:none}
+  .toolbar,button,.pick{display:none!important}
+  .item,details,.stat,.table-wrap{break-inside:avoid}
+}
+
+/* ============================================================
+   DMOI 中文译本原书风覆盖层
+   目标：贴近原版 PDF（LaTeX/Computer Modern 书页）——纯黑白、衬线、
+   窄版心、行内粗体标签、两栏习题、章节首页、首字下沉、页眉页脚。
+   注入位置在模板样式块结束标签之前，故同名规则后置覆盖；模板 CSS/JS 不动。
+   ============================================================ */
+:root{
+  --bg:#FFFFFF; --paper:#FFFFFF; --ink:#111111; --ink2:#333333; --ink3:#666666;
+  --line:#999999; --line2:#CCCCCC; --code:#FFFFFF;
+  --accent:#111111; --accent-soft:#F2F2F2; --accent-line:#999999;
+  --sans:"Times New Roman","SimSun","Songti SC","Noto Serif CJK SC",Georgia,serif;
+  --serif:"Times New Roman","SimSun","Songti SC","Noto Serif CJK SC",Georgia,serif;
+  --math:"Cambria Math","STIX Two Math","Segoe UI Symbol","Times New Roman",serif;
+  --mono:"Cambria Math","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.layout{display:flex;align-items:flex-start;max-width:1120px;margin:0 auto;min-height:100vh;background:#fff}
+
+/* ---- 侧栏：素净黑白，像书前附页 ---- */
+.sidebar{position:sticky;top:0;flex:0 0 214px;width:214px;height:100vh;overflow-y:auto;background:#fff;border-right:1px solid var(--line2);padding:30px 16px 22px;display:flex;flex-direction:column;font-family:var(--serif)}
+.brand{display:block;gap:0;margin-bottom:22px}
+.brand .sq{display:none}
+.brand .t{font-size:14px;font-weight:700;letter-spacing:0}
+.brand .s{font-size:11px;color:var(--ink3);font-style:italic;margin-top:3px}
+.nav-label{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--ink3);margin:0 0 8px;text-transform:uppercase}
+.nav{display:flex;flex-direction:column;gap:0}
+.nav a{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--ink2);font-size:12.5px;padding:5px 4px;border-radius:0;border-left:2px solid transparent;transition:none}
+.nav a span{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:0}
+.nav a:hover{background:none;color:#000;text-decoration:underline}
+.nav a.on{background:none;color:#000;border-left-color:#111;font-weight:700}
+.nav a.on span{color:#111}
+.side-rule{height:1px;background:var(--line2);margin:20px 0 16px}
+.side-block{margin-bottom:18px}
+.side-block .k{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--ink3);margin-bottom:6px}
+.side-block .row{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink2);padding:2px 0}
+.side-block .row b{font-weight:700;color:#111;font-variant-numeric:tabular-nums}
+.side-status{background:none;border:0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);border-radius:0;padding:8px 0;font-size:11px;color:var(--ink2);line-height:1.65;margin-bottom:16px}
+.side-status b{color:#111}
+.side-foot{margin-top:auto;font-size:10.5px;color:var(--ink3);line-height:1.7;border-top:1px solid var(--line2);padding-top:12px;font-style:italic}
+
+/* ---- 正文区：窄版心、书页感 ---- */
+.content{flex:1;min-width:0;max-width:none;padding:36px 30px 80px;background:#fff}
+.content::before{content:"0. Introduction and Preliminaries";display:block;max-width:625px;margin:0 auto 24px;padding-bottom:6px;border-bottom:1px solid var(--line2);font-style:italic;font-size:11.5px;color:var(--ink3);letter-spacing:.02em}
+
+/* 章节首页：右上 CHAPTER 1 + 横线 + 居中章名 + 横线 */
+.masthead{padding:0;margin:0 0 26px;border-bottom:0;text-align:center}
+.masthead .eyebrow{font-size:0;letter-spacing:.2em;color:#111;margin:0 0 0;font-weight:700;text-align:right;border-bottom:1px solid #111;padding-bottom:5px}
+.masthead .eyebrow::after{content:"CHAPTER 0";font-size:15px;letter-spacing:.2em;font-weight:700}
+.masthead h1{font-family:var(--serif);font-size:25px;font-weight:700;letter-spacing:0;line-height:1.3;margin:0 0 14px;border-bottom:1px solid #111;padding:16px 0 12px}
+.masthead .meta{color:var(--ink2);font-size:12px;font-style:italic;margin:0 0 4px}
+.notice{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;margin:0 0 22px;font-size:11.5px;color:var(--ink2);line-height:1.75}
+.notice b{color:#111;font-weight:700}
+.stats{display:none}
+
+/* 小节标题（原版：左对齐粗体、无横线）；习题标题（带 style）上加横线 */
+.sec{scroll-margin-top:24px;margin:30px 0 14px;display:block;padding:0;border-bottom:0}
+.sec::after{content:"";display:block;clear:both}
+.sec .num{display:none}
+.sec h2{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:0;margin:0;display:inline}
+.tag{font-size:11px;padding:0;border:0;border-radius:0;margin:2px 0 0;color:var(--ink3);background:none;white-space:nowrap;float:right;font-style:italic;font-weight:400}
+.sec[style]{border-top:1px solid #111;padding-top:9px}
+
+/* 正文段落：首行缩进；分组标题 A./B./C./D. 不缩进 */
+.content > p{text-indent:1.6em;margin:0 0 10px}
+.content > p:has(> b:first-child){text-indent:0;font-size:14.5px;margin:14px 0 6px}
+.content > p:has(> b:first-child) b{font-weight:700}
+p.sub{font-size:12px;color:var(--ink2);font-style:italic;text-indent:0;margin:-2px 0 16px}
+#sec1 + p{text-indent:0}
+#sec1 + p::first-letter{float:left;font-family:var(--serif);font-size:48px;line-height:.86;font-weight:700;color:#111;padding:3px 7px 0 0}
+b,strong{font-weight:700}
+i,em{font-style:italic}
+
+/* 定义 / 事实 / 例：原版为行内粗体标签，无框无底色 */
+.box{background:none;border:0;border-radius:0;padding:0;margin:14px 0}
+.box .k{display:inline;font-size:inherit;font-weight:700;letter-spacing:0;color:#111;margin:0}
+.box .k::after{content:"　"}
+.box > p:first-of-type{display:inline}
+.box p{font-size:15px;color:#111}
+.box .mathd{margin:10px 0}
+.box p:last-child{margin-bottom:0}
+
+/* 数学式：居中显示式 / 行内式，用数学字体（本机字体，不外链） */
+.m{font-family:var(--math);font-size:14.5px;letter-spacing:0;color:#111;white-space:nowrap;font-style:normal}
+.mathd{text-align:center;margin:14px 0;padding:2px 0;font-size:15px;color:#111;overflow-x:auto;font-family:var(--math)}
+.mathd .m{font-size:15px}
+code{font-family:var(--math);font-size:13.5px;background:none;padding:0;border-radius:0;color:#111}
+
+/* 习题：原版为两栏、数字加句点、无分隔线；例内列表仍单栏 */
+.lst{counter-reset:q;list-style:none;padding:0;margin:0 0 12px}
+.lst li{position:relative;padding:3px 0 3px 26px;border-bottom:0;font-size:14px;color:#111;line-height:1.55;break-inside:avoid}
+.lst li::before{counter-increment:q;content:counter(q) ".";position:absolute;left:0;top:3px;font-size:13.5px;color:#111;font-variant-numeric:tabular-nums;font-family:var(--serif)}
+.lst li .m{font-size:14px}
+.content > ol.lst{columns:2;column-gap:34px;margin:0 0 16px}
+.content > ol.lst li{font-size:13.5px;padding:3px 0 3px 24px}
+
+/* 图注：居中「图 1.1. …」，无虚线框 */
+.fig{border:0;border-radius:0;padding:6px 0 10px;text-align:center;color:var(--ink2);font-size:12.5px;line-height:1.7;margin:12px 0 16px}
+.fig b{color:#111;font-weight:700;font-size:13px}
+.fig::before{content:"";display:block;width:64px;height:1px;background:var(--line2);margin:0 auto 8px}
+
+/* 表格 / 提示框：细线、无圆角无底色 */
+.table-wrap{overflow-x:auto;border:0;border-radius:0;background:none}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:0}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:12px;font-weight:700;letter-spacing:0;color:#111;background:none;border-bottom:1px solid #111}
+tr:last-child td{border-bottom:none}
+td b{font-weight:700;color:#111}
+.callout{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.callout b{color:#111}
+.alert{background:none;border:0;border-top:1px solid #111;border-bottom:1px solid #111;border-radius:0;padding:10px 0;margin-bottom:20px;font-size:13px;color:var(--ink2);line-height:1.8}
+.alert b{color:#111;font-weight:700}
+
+/* 页脚小字 */
+.foot{margin-top:40px;padding-top:10px;border-top:1px solid var(--line2);color:var(--ink3);font-size:11px;line-height:1.8;font-style:italic}
+.foot code{font-size:11px}
+.foot i{font-style:italic}
+
+/* 回顶按钮：素净 */
+.to-top{border:1px solid var(--line);border-radius:0;background:#fff;color:#111;font-family:var(--serif);font-size:11.5px}
+.to-top:hover{border-color:#111;background:#f2f2f2}
+.to-top:focus-visible{outline:2px solid #111;outline-offset:2px}
+
+/* 版心居中：用 !important 压过 `.content > p` 等更高特异性的 margin 简写 */
+.content > *{max-width:625px;margin-left:auto !important;margin-right:auto !important}
+
+/* ---- 窄屏：沿用模板的横向导航，但保持书版字体 ---- */
+@media (max-width:900px){
+  .layout{flex-direction:column;max-width:100%}
+  .sidebar{position:static;width:100%;height:auto;flex:none;border-right:none;border-bottom:1px solid var(--line2);padding:14px 16px}
+  .brand{margin-bottom:10px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:2px}
+  .nav a{border-left:none;border-bottom:2px solid transparent;border-radius:0}
+  .nav a.on{border-left:none;border-bottom-color:#111}
+  .side-rule,.side-block,.side-status,.side-foot{display:none}
+  .content{padding:24px 18px 60px;max-width:none}
+  .content::before{margin-bottom:18px}
+  .content > *{max-width:100%}
+  .content > ol.lst{columns:1}
+  .masthead h1{font-size:22px}
+  .stats{display:none}
+  .sec{scroll-margin-top:16px}
+}
+
+/* ---- 打印：隐藏侧栏，纸页化 ---- */
+@media print{
+  @page{margin:20mm 18mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.6}
+  .sidebar,.to-top,.to-top.show{display:none!important}
+  .layout{display:block;max-width:none}
+  .content{padding:0;max-width:none}
+  .content > *{max-width:none}
+  .content::before{border-bottom:1px solid #999;margin-bottom:14px}
+  .masthead h1{font-size:18pt}
+  .sec,.box,.lst li,.fig,.table-wrap{break-inside:avoid}
+  .content > ol.lst{columns:2}
+  .toolbar,button,.pick{display:none!important}
+}
+
+
+/* ============================================================
+   DMOI 专属体例（探究式教材）
+   ============================================================ */
+/* 探究活动 / Try it / By the way：细线上下框，行内粗体标签 */
+.act{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0 14px;margin:16px 0 20px}
+.act > .k{display:block;font-weight:700;font-size:14px;letter-spacing:0;margin:0 0 6px}
+.act > .k::after{content:""}
+.act p{text-indent:0;margin:6px 0;font-size:14.5px}
+.act .lead{font-size:12.5px;font-style:italic;color:var(--ink2);margin:0 0 10px}
+.act ol.lst{columns:1;counter-reset:q;margin:0}
+.act ol.lst li{padding-left:26px;font-size:14px;line-height:1.7}
+.act ol.lst li::before{content:counter(q) "."}
+.aside{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:9px 0;margin:14px 0;font-size:14px}
+.aside b{font-weight:700}
+.aside p{text-indent:0;margin:4px 0}
+/* 小节 / 子节标题 */
+.sec h2{font-size:17px}
+.subsec{font-family:var(--serif);font-size:15px;font-weight:700;margin:24px 0 8px;max-width:625px;text-indent:0}
+.subsec .n{font-variant-numeric:tabular-nums;margin-right:10px}
+/* 节目标 Objectives */
+.obj{counter-reset:q;margin:0 0 18px}
+.obj .k{font-weight:700;font-size:14.5px;text-indent:0;margin:0 0 6px}
+.obj ol.lst{columns:1}
+.obj ol.lst li{font-size:14px;line-height:1.7}
+/* 例 / 定义：行内粗体标签 */
+.box{margin:16px 0}
+.box .k::after{content:"　"}
+.box > p:first-of-type{display:inline}
+/* 阅读问题 / 习题：编号列表 */
+.qh{font-weight:700;font-size:14.5px;text-indent:0;margin:20px 0 8px}
+.ol-num{counter-reset:q;list-style:none;padding:0;margin:0 0 14px}
+.ol-num li{position:relative;padding:3px 0 3px 26px;font-size:14px;line-height:1.7}
+.ol-num li::before{counter-increment:q;content:counter(q) ".";position:absolute;left:0;top:3px;font-size:13.5px;font-variant-numeric:tabular-nums}
+/* 脚注 */
+.fn{border-top:1px solid var(--line2);margin-top:26px;padding-top:8px;font-size:12px;color:var(--ink2)}
+.fn p{text-indent:0;margin:4px 0}
+.fn .n{font-weight:700;color:#111}
+/* 图形替代：文字描述 + 页码 */
+.fig{text-align:left;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:9px 0;margin:12px 0}
+.fig::before{display:none}
+.fig b{font-size:13px}
+/* 表格：数列项表 */
+table.tbl-seq{width:auto;min-width:0;font-size:14px;margin:12px 0}
+table.tbl-seq th,table.tbl-seq td{border:1px solid var(--line2);padding:4px 14px;text-align:center;font-family:var(--math)}
+/* 术语表 */
+table.tbl-term{font-size:13.5px}
+table.tbl-term td:first-child{width:38%;font-family:var(--math);font-style:italic}
+table.tbl-term td:nth-child(2){width:30%}
+
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+<div class="brand"><div class="sq"></div><div><div class="t">离散数学开放导论</div><div class="s">中文译本 · 第 4 版</div></div></div>
+<div class="nav-label">目录</div>
+<nav class="nav">
+<a href="#sec0" class="on"><span>00</span>译本说明</a>
+<a href="#sec01"><span>0.1</span>什么是离散数学</a>
+<a href="#sec02"><span>0.2</span>离散结构</a>
+<a href="#terms"><span>附</span>术语对照表</a>
+<a href="#measure"><span>附</span>工作量实测</a>
+<a href="#license"><span>附</span>许可说明</a>
+</nav>
+<div class="side-rule"></div>
+<div class="side-block">
+<div class="k">概况</div>
+<div class="row"><span>原书</span><b>第 4 版</b></div>
+<div class="row"><span>作者</span><b>O. Levin</b></div>
+<div class="row"><span>已译页</span><b>11</b></div>
+<div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
+<div class="row"><span>状态</span><b>阶段 1</b></div>
+</div>
+<div class="side-status">阶段 1 样章：第 1 批「导论与预备」全译完成，后续按章推进。</div>
+<div class="side-foot">来源：官方第 4 版 PDF p21–31<br>非官方译本 · 零外链单文件</div>
+</aside>
+
+<main class="content">
+
+<header class="masthead">
+<h1>离散数学开放导论 · 中文译本</h1>
+<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　第 0 章 导论与预备（原书 p21–31）</p>
+</header>
+
+<div class="notice"><b>非官方中文译本。</b>本译本依据 Oscar Levin《Discrete Mathematics: An Open Introduction》第 4 版（CC BY-NC-SA 4.0）译出，非官方版本，仅供学习与非商业使用；译本以 CC BY-NC-SA 4.0 发布。详见文末「许可说明」。</div>
+
+<div class="sec" id="sec0"><span class="num">00</span><h2>译本说明</h2><span class="tag">阶段 1 样章 · 第 1 批</span></div>
+
+<p>本批为阶段 1 样章的第一部分，覆盖原书第 0 章「导论与预备」全部两节：0.1 什么是离散数学？、0.2 离散结构，对应官方第 4 版 PDF 第 21–31 页（第 32 页为空白页）。正文、探究活动、例题、阅读问题全译，章节号、子节号、例题号、题号与原书一致，便于逐字对照。</p>
+
+<p>几项体例约定：<b>Investigate!</b>（探究活动）、<b>Try it</b>（动手试一试）、<b>By the way...</b>（顺便一说）、<b>Reading Questions</b>（阅读问题）均以原书的行内粗体标签呈现；原书插图按约定以文字描述加页码替代，不复制受版权保护的图；原书网上版折叠的提示与答案不在本批范围内，后续按第 8 批统一处理。</p>
+
+<p>数学符号优先用本机字体直排（<span class="m">ℕ, ∈, ⊆, &lt;, ≥, ≠, ∞, ∅</span>），上下标用 HTML 上下标标签，斜体字母用衬线斜体；不使用外部字体、CDN 或脚本，全文为可离线双击打开的单文件 HTML。</p>
+
+<p>欢迎来到离散数学。如果这是你第一次接触这门学科，你大概会发现它和别的数学课很不一样。你甚至可能还不知道离散数学是什么！希望这段简短的介绍能让你对这门学科研究什么、接下来的学习会遇到些什么，先有个大概的印象。</p>
+
+<div class="sec" id="sec01"><span class="num">0.1</span><h2>什么是离散数学？</h2><span class="tag">原书 p21–24</span></div>
+
+<div class="aside"><b>dis·crete</b> / dɪsˈkriːt.　<i>形容词</i>：各自分离而相异的。<br>近义词：separate（分离的）－ detached（离散的）－ distinct（相异的）－ abstract（抽象的）。</div>
+
+<p>给离散数学下定义很难，因为给数学下定义本身就很难。数学是什么？是关于数的研究吗？部分算是，但你还要研究函数、直线、三角形、平行六面体、向量……也许你想说数学是让你能解决问题的一堆工具。什么样的问题？嗯，涉及数、函数、直线、三角形……的问题。不管你对数学抱有何种理解，试着把上面定义的「离散」这一概念套上去：有些数学从根本上处理的就是<b>各自分离而相异</b>的东西。</p>
+
+<p>在代数或微积分课上，你可能求过某个数集（也许它是某个函数的值域）。你会把这个集合表示成一个区间：<span class="m">[0, ∞)</span> 是 <span class="m"><i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup></span> 的值域，因为函数的输出集合是所有大于等于 0 的实数。这个数集<b>不是</b>离散的：集合里的数彼此之间几乎没什么间隔。事实上，任取集合中两个数，它们之间还有无穷多个数也属于这个集合。</p>
+
+<p>离散数学同样可以问函数的值域，但那个集合不会是区间。考虑这样一个函数：它给出正在读这段话的每个人有几个孩子。值域是什么？我猜差不多是 <span class="m">{0, 1, 2, 3, 4}</span>，也许还有 5 或 6。<sup>1</sup> 但可以肯定，正在读这段话的人没有谁有 1.32419 个孩子。这个输出集合是离散的，因为元素彼此分离。函数的输入也构成离散集，因为每个输入就是一个个具体的人。</p>
+
+<p>除了数集之外还有许多离散的数学对象，0.2 节会介绍其中一些。研究这些<b>离散结构</b>是离散数学也是本书的主要焦点。而我们想研究这些结构，是因为它们提供了一种为「现实世界」问题建模的办法。<sup>2</sup></p>
+
+<p>先感受一下这门学科：看看在离散数学里你要解决的是哪类问题。下面是几个简单的例子。</p>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p class="lead">说明：全书都会出现像这样的 Investigate! 活动。尽量回答其中的问题，好对接下来的内容先有个感觉。</p>
+<ol class="ol-num">
+<li>世界上最受欢迎的数学家为所有朋友办了一场聚会。开场时大家决定每个人都该握一次手。假设聚会上 10 个人每人都与其他每个人（显然不和自己）恰好握一次手，一共发生多少次握手？</li>
+<li>在「奥斯卡全明星吃热狗大赛」的热身赛上，Al 吃了 1 个热狗；接着 Bob 吃了 3 个，压过他；Carl 不甘示弱吃了 5 个。如此继续，每位选手都比前一位多吃 2 个热狗。第 26 位也是最后一位选手 Zeno 吃了多少个？总共吃掉多少个热狗？</li>
+<li>挖掘数周之后，你终于到达墓室。房间里除了两只大箱子空无一物。每只箱子上都刻着一段话（奇怪的是用英语写的）：<br>「这两只箱子中恰好有一只装着宝藏，另一只装满了致命的不死蝎子。」<br>「对任意一只箱子，若箱子上刻的话为真，则该箱装着宝藏。」<br>问题是，你不知道这些话是真是假。你该怎么做？</li>
+<li>很久以前，五座小镇决定修路把每一对小镇直接连起来。镇上钱多的是，路想修多长、多绕都行，但有一点极其要紧：路彼此不能相交（因为那时还没发明停车标志）。而且出于道德原因，隧道和桥都不许修。这五座镇能否做到每座镇都与其余四座各有一条路相连、却不产生任何交叉？</li>
+</ol>
+</div>
+
+<p>思考上面这些问题时，就算一时看不出答案也不必担心。我们这里更关心的是：要回答这些问题，需要掌握哪一类信息？怎样用<b>各自分离而相异</b>的对象把情境表示出来？每个问题至少先想到这一层，再往下读。</p>
+
+<p>想好了？下面是一些你也许已经想到的东西：</p>
+
+<ol class="ol-num">
+<li>聚会上的人是一个个个体，可以考虑由人组成的集合。也可以考虑由「人对」组成的集合，因为握手恰好需要两个人。于是问题其实是：用一个 10 元集合的元素能组成多少对？例如聚会上只有三个人，方便地记作 1、2、3，那么这些对就是 <span class="m">(1, 2), (1, 3), (2, 3)</span>。还是说也该把 <span class="m">(2, 1), (3, 1), (3, 2)</span> 算进去？</li>
+<li>要数出吃掉的热狗数，无论是一位选手的还是总计的，都可以用整数（whole numbers）的数列：数列的第 <span class="m"><i>n</i></span> 项可以表示第 <span class="m"><i>n</i></span> 位选手吃掉的热狗数。再考虑第二个同样由整数构成的数列，给出前 <span class="m"><i>n</i></span> 位选手合计吃掉的热狗数。于是问题的解就是第一个数列第 26 项的值。为了求出它，可以考察这两个数列的增长率，以及两个数列彼此如何关联。</li>
+<li>逻辑问题也属于离散数学的地盘：每个命题只能取真或假两个值（中间什么都没有）。要回答毒蝎箱子那类问题，必须理解命题的结构，以及命题各部分的真值如何相互作用、决定整个命题的真值。</li>
+<li>最后一个问题关乎一种叫<b>图</b>的离散结构，别和函数图像或点集图形搞混了。可以用图来表示一个集合中哪些元素（或哪些小镇）彼此相关（或有路相连）。这样一来，问题就变成：能不能画出一个有 5 个顶点（小镇）、10 条边（道路）的图，使得任意两条边都不相交？</li>
+</ol>
+
+<p>上面四个问题正好展示了本书的四大主题：<b>组合学</b>（combinatorics，研究事物如何组合，特别是如何数出这些组合的方式）、<b>数列</b>（sequences）、<b>符号逻辑</b>（symbolic logic）和<b>图论</b>（graph theory）。此外还有别的主题也被视为离散数学的一部分，包括计算机科学、抽象代数、数论、博弈论、概率论和几何学（其中有些，尤其最后两者，既有离散版本也有非离散版本）。</p>
+
+<p>说到底，弄懂离散数学是什么的最好办法就是亲手去做。我们开始吧！在着手回答更复杂（也更有趣）的问题之前，先非常简要地过一遍我们将要使用的各类离散结构。</p>
+
+<div class="qh">阅读问题</div>
+<p>本书每一节末尾都会有一小组像下面这样的阅读问题，用来帮你回顾读过的内容。特别地，最后一道阅读问题要求你自己提出一个问题。想一想自己还不知道什么，是进一步理解已知内容的绝妙办法。</p>
+<ol class="ol-num">
+<li>此刻，如果要向朋友介绍你正在上的这门课，你会怎么描述离散数学是关于什么的？写一两句话。</li>
+<li>读完本节你有什么问题？至少写一个关于本节内容、你好奇想问的问题。</li>
+</ol>
+
+<div class="fn">
+<p><span class="n">1</span> 对于住在鞋里的老妇人，还得算上更大的自然数。</p>
+<p><span class="n">2</span> 本书讨论的许多问题诚然是人为编造、明显虚构的，但希望你能看到，这些玩具问题可以推广成人们真正关心的现实问题。</p>
+</div>
+
+<div class="sec" id="sec02"><span class="num">0.2</span><h2>离散结构</h2><span class="tag">原书 p25–31 · 8 个子节</span></div>
+
+<div class="subsec"><span class="n">0.2.1</span>引言</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>一副「双六」多米诺骨牌由这样的牌组成：每张牌上有一对数，每个数都在 0 到 6 之间。一副双六骨牌有多少张牌？双九骨牌有多少张？双 <span class="m"><i>n</i></span> 骨牌呢？</p>
+</div>
+
+<div class="act">
+<div class="k">动手试一试 0.2.2</div>
+<p>花几分钟想想上面的问题，然后写 2–3 句话描述你的想法。不必给出完整解答，但应该写出你打算尝试什么、以及你认为要找到解答还需要做些什么。</p>
+</div>
+
+<p>我们采用<b>解决问题</b>的路子来学离散数学：考察大量带有离散味道的问题，思考怎样回答它们（并证明我们的答案是对的）。这不是学离散数学的唯一路子。另一种路子是研究用来解决问题的工具。假如我们是学美术的学生，可以去研究画笔、画架和颜料的成分，那当然也有意思，但我觉得亲手去画那些快乐的小树更享受。</p>
+
+<p>话说回来，了解工具确实有助于使用工具，所以本节要看一些离散数学里的基本工具。随着学习推进，我们会不断回到它们，在需要时把它们理解得更透。</p>
+
+<p>这门学科里的工具叫<b>离散结构</b>：它们是我们用来表示所解问题中各个部分的数学对象。「结构」这个词用得很贴切，因为这些「东西」有相当严格的约束，正是这些约束使它们成其为自身，就像公寓楼会与飞机库或悬索桥有不同的特征（这些是物理结构的类型，不是数学结构——说这么清楚是为了把比喻彻底讲坏）。</p>
+
+<p>离散数学里用得最多的结构是<b>集合、函数、数列、关系和图</b>。下面逐一简要预告；随着学习推进，每一种都会展开得更细。</p>
+
+<div class="subsec"><span class="n">0.2.2</span>集合</div>
+
+<p><b>集合</b>是元素的一个无序收集。这个说法相当含糊，但除非我们想花整整一本书去更精确地理解集合，它对我们已经够用了。只用集合就可以定义整个数学（连数本身都能看作集合），不过我们也不打算这么做。我们想做的是能谈论数以及其它对象的收集，并把它们收进一个叫集合的东西里。</p>
+
+<p>描述集合，就是把哪些元素是它的成员说清楚。可以用文字说明这种隶属关系（例如「设 <span class="m"><i>A</i></span> 为所有小于 10 的自然数之集」），也可以逐一列出所有元素（例如 <span class="m"><i>A</i> = {3, 5, 7}</span>），还可以使用一种叫<b>集合描述法</b>（也叫建集记号，set builder notation）的写法。例如 <span class="m"><i>A</i> = {<i>x</i> ∈ ℕ : <i>x</i> &lt; 10}</span>，读作「<span class="m"><i>A</i></span> 是满足小于 10 这一性质的自然数之集」。说得更细一点：符号 ℕ 代表自然数，它本身也是一个集合：<span class="m">ℕ = {0, 1, 2, 3, …}</span>（这展示了描述集合的又一种方式）。符号 ∈ 表示「是……的元素」；<span class="m">:</span> 读作「使得」，提示后面是集合元素必须满足的条件。</p>
+
+<div class="aside"><b>顺便一说……</b>　本书把自然数定义为从 0 开始的非负整数。并非每本书都把 0 放进这个集合，很大程度上取决于你研究数学的哪个领域。</div>
+
+<p>同一个集合既然有多种描述方式，我们就得弄清集合相同与不同究竟意味着什么。集合由它的成员决定，所以下面四种写法描述的完全是同一个集合：</p>
+
+<ol class="ol-num">
+<li><span class="m">{1, 2, 3, 4}</span>。</li>
+<li><span class="m">{1, 2, 1 + 1, 1 + 2, 2 + 2}</span>。（这个集合里有几个数？不是 5。）</li>
+<li><span class="m">{2, 4, 1, 3}</span>。（要紧的是收集里有哪些元素，而不是它们按什么顺序写下来。）</li>
+<li><span class="m">{<i>x</i> ∈ ℕ : <i>x</i> &lt; 5 且 <i>x</i> ≥ 1}</span>。</li>
+</ol>
+
+<p>集合可以做的事情很多，我们会在需要时再细看。我们会发现，由已有集合造出新集合（例如取集合的并或交）、比较集合（问一个集合是不是另一个的子集）、求集合的元素个数（称为它的<b>基数</b>），往往都很有用。有时还想把一个集合的元素与另一个集合的元素配对：这时可以用<b>函数</b>，接下来就谈它。妙的是，我们也能用集合本身来描述函数。来看看。</p>
+
+<div class="subsec"><span class="n">0.2.3</span>函数</div>
+
+<p>定义函数的一种方式是：给每个输入恰好指派一个输出的规则。输出称为输入的<b>像</b>（image）。函数还自带<b>定义域</b>（domain），即所有输入组成的集合，以及<b>陪域</b>（codomain），即所有允许的输出组成的集合。你可能还会说到函数的<b>值域</b>（range），即所有实际输出组成的集合，换句话说，就是定义域中各元素的像组成的集合。</p>
+
+<p>我们写 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 来描述一个名为 <span class="m"><i>f</i></span>、定义域为 <span class="m"><i>X</i></span>、陪域为 <span class="m"><i>Y</i></span> 的函数。但这并没有告诉我们 <span class="m"><i>f</i></span> 究竟是哪个函数。要定义一个函数，必须描述规则。规则常常用公式给出（例如 <span class="m"><i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup></span> 说的是定义域中每个元素被映到它的平方），也可以用文字（就像我们刚才描述平方函数那样），还可以用表格或图来定义。</p>
+
+<p>一条规则之所以成为函数，关键在于每个输入恰好有一个输出，也就是说规则必须是条<b>好规则</b>。给输入 7 指派什么输出？对任何特定的函数，答案只能有一个。</p>
+
+<p>既然函数把一个集合（定义域）映到另一个集合（陪域），集合与函数之间显然有联系。不过还有另一层联系值得考虑：函数的图像常被描述为一个点集。看个例子。</p>
+
+<div class="box"><div class="k">例 0.2.3</div>
+<p>考虑由 <span class="m"><i>f</i>(<i>x</i>) = 2<i>x</i></span> 定义的函数 <span class="m"><i>f</i> : {1, 2, 3} → {2, 4, 6}</span>。若要画出这个函数的图像，就画点 <span class="m">(1, 2), (2, 4), (3, 6)</span>（但不要用线把这些点连起来，因为我们学的是离散数学：定义域只有三个元素，不是它们之间无穷多个点）。</p>
+<p>于是与这个函数关联的点集是 <span class="m">{(1, 2), (2, 4), (3, 6)}</span>。事实上，这个点集恰好只与这一个函数关联。所以我们可以把这个点集就看作函数本身。</p>
+<p>当然，这里用到了一个数学对象：<b>有序对</b>。它不是集合（因为集合是无序的）。有顺序的东西该怎么谈？下一节来接这个问题。</p>
+</div>
+
+<p>用规则定义函数，还有一点要考虑。<b>闭公式</b>（closed formula）指的是每个输出都由仅依赖其输入的显式规则给出，这正是我们大多数人心中「公式」的样子。例如 <span class="m"><i>f</i>(<i>n</i>) = 3<i>n</i> + 1</span> 是闭公式，因为要求 <span class="m"><i>f</i>(5)</span>，拿输入 5 做点运算就行：乘 3 再加 1。</p>
+
+<p>公式还能是什么样？函数的<b>递归定义</b>告诉我们，给定输入的输出要依据该函数的其它输出来计算。例如可以规定 <span class="m"><i>f</i>(<i>n</i>) = 2 · <i>f</i>(<i>n</i> − 1)</span>；若再给出初始条件 <span class="m"><i>f</i>(0) = 3</span>，就能求出 <span class="m"><i>f</i>(1) = 2 · 3 = 6</span>，进而 <span class="m"><i>f</i>(2) = 2 · 6 = 12</span>，如此继续。这里 <span class="m"><i>f</i>(5)</span> 是多少？唯一的办法是先求 <span class="m"><i>f</i>(4)</span>，那又需要先求 <span class="m"><i>f</i>(3)</span>——这个我们能做，因为已经算出了 <span class="m"><i>f</i>(2)</span>。</p>
+
+<p>要找某个特定输出，递归定义可能不太好用，但针对特定应用，它往往更容易写清楚。研究数列时我们会更深入地探讨这一现象。说到数列……</p>
+
+<div class="subsec"><span class="n">0.2.4</span>数列</div>
+
+<p>有时我们关心的不只是一些数的收集，还有这些数出现的<b>顺序</b>。这种情形下不能用集合，因为集合不区分元素的顺序；于是我们改用<b>数列</b>。</p>
+
+<p>有限数列和无限数列都会遇到。有限数列可以简单到 <span class="m">(1, 2, 3)</span>：这是一个有 3 个元素、按这个特定顺序排列的数列。也可以叫它<b>有序三元组</b>，就像 <span class="m">(7, 3)</span> 叫有序对一样。一般地，若它有 <span class="m"><i>n</i></span> 个元素，可称为 <span class="m"><i>n</i></span>-<b>元组</b>（我们约定元组是有序的）。</p>
+
+<p>数列 <span class="m">(1, 2, 3)</span> 与集合 <span class="m">{1, 2, 3}</span> 的关键差别在于我们「在意」顺序：数列 <span class="m">(1, 2, 3)</span> 不同于 <span class="m">(2, 3, 1)</span>，而集合 <span class="m">{1, 2, 3}</span> 与 <span class="m">{2, 3, 1}</span> 是同一个东西。</p>
+
+<p>我们常把数列当作计数工具。例如一个很简单的计数问题是「100 辆车有多少个轮子？」与其只回答这一个问题，不如推广一下，问 <span class="m"><i>n</i></span> 辆车有多少个轮子，得到一串答案，也就是无限数列 <span class="m">(4, 8, 12, …)</span>。这些 4 的倍数出现的顺序很重要，因为数列中每个数都对应着问题的某个特定版本。</p>
+
+<p>把数的数列想成有序列表是完全可以的。我们可以简单地把各项记作</p>
+<div class="mathd"><span class="m"><i>a</i><sub>0</sub>, <i>a</i><sub>1</sub>, <i>a</i><sub>2</sub>, …</span></div>
+<p>并把整个数列记作 <span class="m">(<i>a</i><sub><i>n</i></sub>)<sub><i>n</i>≥0</sub></span> 或 <span class="m">(<i>a</i><sub><i>n</i></sub>)<sub><i>n</i>∈ℕ</sub></span>。</p>
+
+<p>若想更精确、更抽象一点，可以把数列想成函数：定义域是自然数，或某段连续的自然数（如 <span class="m">{1, 2, 3, 4}</span>），陪域是某个集合。把定义域看作数列中的<b>位置</b>，把这些输入的像看作数列中的<b>项</b>。</p>
+
+<p>例如考虑斐波那契数列 <span class="m">(<i>f</i><sub><i>n</i></sub>)<sub><i>n</i>≥1</sub></span>，开头是 <span class="m">1, 1, 2, 3, 5, 8, …</span>。数列的第 4 项是什么？可以说 <span class="m"><i>f</i><sub>4</sub> = 3</span>（这里假定第一个 1 是第 1 项，而不是第 0 项）。注意第 4 项只能有一个；对任何特定的 <span class="m"><i>n</i></span>，第 <span class="m"><i>n</i></span> 项也只能有一个。于是对任一输入（项的位置），只有一个输出（项）。写成 <span class="m"><i>f</i>(4) = 3</span> 完全合理，看上去也真像个函数，只不过我们更喜欢用下标。</p>
+
+<p>也可以用表格描述数列的各项。比如写成下面这样：</p>
+<table class="tbl-seq">
+<tr><th><span class="m"><i>n</i></span></th><td>1</td><td>2</td><td>3</td><td>4</td><td>…</td></tr>
+<tr><th><span class="m"><i>a</i><sub><i>n</i></sub></span></th><td>1</td><td>3</td><td>6</td><td>10</td><td>…</td></tr>
+</table>
+<p>这看起来和表示函数的方式一模一样，尽管这张表描述的是<b>三角形数</b>数列（后面会说明它们为什么叫这个名字）。</p>
+
+<p>既然数列是函数，描述函数的任何手法都能拿来描述数列。特别地，可以显式给出第 <span class="m"><i>n</i></span> 项的函数，为数列写出闭公式，例如</p>
+<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = <i>n</i>(<i>n</i> + 1) / 2</span></div>
+<p>也可以递归地定义数列：说明怎样由一项得到下一项。这对斐波那契数列尤其好用：</p>
+<div class="mathd"><span class="m"><i>f</i><sub><i>n</i></sub> = <i>f</i><sub><i>n</i>−1</sub> + <i>f</i><sub><i>n</i>−2</sub>;　<i>f</i><sub>1</sub> = 1, <i>f</i><sub>2</sub> = 1</span></div>
+<p>理解数列时，我们很大一部分功夫会花在把递归定义化为闭公式上。这一点，以及其它一切与数列有关的内容，将在第 4 章学习。</p>
+
+<div class="subsec"><span class="n">0.2.5</span>关系</div>
+
+<p>2 和 6 有什么关系？哦，我知道：<span class="m">2 &lt; 6</span>；6 还是 2 的倍数；这两个数也都是偶数；再补一条事实：它们不相等。这四条都是<b>关系</b>的例子：小于、倍数、同为偶数、不等于。而数对之间还有更多（无穷多）关系。</p>
+
+<p>上面的例子都是<b>二元关系</b>，因为它们关联两个元素。也可以考虑多于两个元素之间的关系。例如可以在三个数上定义「勾股三元组」关系：当且仅当它们是某个直角三角形的三边长时关系成立。于是三元组 <span class="m">(3, 4, 5)</span> 满足该关系，<span class="m">(4, 5, 6)</span> 不满足（因为 <span class="m">3<sup>2</sup> + 4<sup>2</sup> = 5<sup>2</sup></span>，但 <span class="m">4<sup>2</sup> + 5<sup>2</sup> ≠ 6<sup>2</sup></span>）。</p>
+
+<p>注意，我们可以说一对或三元组<b>满足</b>某个关系，也可以说某一对<b>属于</b>该关系。严谨而形式化地定义关系，就是把它定义为有序对（或三元组等）之集。考虑由所有满足 <span class="m"><i>a</i> &lt; <i>b</i></span> 的有序对 <span class="m">(<i>a</i>, <i>b</i>)</span> 组成的（无限）集合：这个集合的每个元素所含的数都使「小于」关系为真，而使该关系为真的每一对数也都是集合中的一个对。于是可以说，这个有序对集就是该关系。</p>
+
+<p>关系可以具有一些标准性质；判断某个特定关系是否具有给定性质，往往能帮我们更好地理解它。例如「小于」关系是<b>反自反的</b>（irreflexive），因为没有元素小于自身；它也是<b>反对称的</b>（antisymmetric），因为不存在相异的数 <span class="m"><i>a</i></span>、<span class="m"><i>b</i></span> 使 <span class="m"><i>a</i> &lt; <i>b</i></span> 且 <span class="m"><i>b</i> &lt; <i>a</i></span>；它还是<b>传递的</b>（transitive），因为若 <span class="m"><i>a</i> &lt; <i>b</i></span> 且 <span class="m"><i>b</i> &lt; <i>c</i></span>，则必有 <span class="m"><i>a</i> &lt; <i>c</i></span>。当然，这只是关系性质中的几个例子。</p>
+
+<p>为什么要在意这些性质？原来某些性质组合常常一起出现，而对于这样的性质组合，我们可以证明关于满足它们的关系的一般性结论。所以若能证明某个关系是自反的、对称的、传递的（不管这些词具体什么意思），就知道它是<b>等价关系</b>，从而知道它还有一大堆别的性质。离散数学很大一部分就是研究特定类型的关系。我最喜欢的一种，是能给出<b>图</b>的关系。</p>
+
+<div class="subsec"><span class="n">0.2.6</span>图</div>
+
+<p>考虑集合 <span class="m"><i>V</i> = {1, 2, 3, 4, 5, 6}</span>。这个集合中哪些数对相加得 7？可以有 <span class="m">{1, 6}</span>、<span class="m">{2, 5}</span> 或 <span class="m">{3, 4}</span>。我们可以把这个集合以及那些有意思的（无序）数对（即二元子集）画成一幅叫<b>图</b>的画。</p>
+
+<div class="fig"><b>图 1（原书 p30 上图，文字替代）</b><br>六个顶点标为 1、2、3、4、5、6，三条边分别连接和为 7 的三对数对：<span class="m">{1, 6}</span>、<span class="m">{2, 5}</span>、<span class="m">{3, 4}</span>。除此之外没有别的边。</div>
+
+<p>另一方面，我们也可能想考虑相加为偶数的数对，那就会得到下面这幅画。</p>
+
+<div class="fig"><b>图 2（原书 p30 下图，文字替代）</b><br>同样是六个顶点，边连接和为偶数的数对，即同奇偶的顶点对：1、3、5 两两相连构成一个三角形，2、4、6 两两相连构成另一个三角形，两个三角形之间没有边。</div>
+
+<p>我们把这类离散结构叫作<b>图</b>。图是一种关系，而且是<b>对称的</b>（若 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 相关，则 <span class="m"><i>b</i></span> 与 <span class="m"><i>a</i></span> 相关）、<b>反自反的</b>（没有元素与自身相关）的关系。</p>
+
+<p>不过我们多半还是把图想成点与线的画，或者更精确地说：一个<b>顶点</b>集加上一个<b>边</b>集，其中每条边都是顶点的二元子集。注意即便在这里，我们仍在用「集合」这种结构去定义「图」这种结构。</p>
+
+<p>图在现实应用里到处都是：一个班里有些同学彼此是朋友，那就把同学当作顶点、把友谊当作边；地理上有些国家共享边界，那就把国家当作顶点，若两国接壤就在对应两顶点之间连一条边。也许你在计划旅行，想从丹佛飞巴黎：有直飞航班，还是得在纽瓦克中转？也就是说，航班图里是有一条丹佛—巴黎的边，还是只有丹佛—纽瓦克和纽瓦克—巴黎两条边？当亚马逊司机给你家附近的 10 户送包裹时，她的 App 怎么知道按什么顺序送？图论！</p>
+
+<p>图的研究本身就是一门学科，许多数学家凭它拿到博士学位，每年写出数以百计的论文。我们将在第 2 章只触及这门迷人学科的皮毛。</p>
+
+<div class="subsec"><span class="n">0.2.7</span>还有更多结构</div>
+
+<p>结构的清单还能一直列下去，但我们到此为止。只花一点点时间看看<b>多重集</b>（multisets）：它和集合一样，只是允许有重复元素。既然这不是几何课，我们不考虑有限几何，也不考虑<b>设计</b>（designs，介于图和几何之间的东西）。离散结构在计算机科学里很有用，但我们不讲到链表或红黑树。抽象代数虽然迷人，我们也不会涉及群、环、拟阵、偏序集（POSets）、布尔代数……这些都是「在集合上定义附加运算，并研究集合与运算如何相互作用的代数结构」的例子。</p>
+
+<p>要点是：离散数学棒极了，值得你花好几辈子去研究。那还等什么？一头扎进去解几道题吧。</p>
+
+<div class="subsec"><span class="n">0.2.8</span>阅读问题</div>
+
+<ol class="ol-num">
+<li>回想本节开头的多米诺骨牌问题：我们问一副双六骨牌有多少张牌。在我们数学的意义上，它真的是一个集合吗？你会用哪种离散结构来表示每一张骨牌？</li>
+<li>「双零」骨牌集只含一张牌（两面都是 0）；「双一」骨牌集在这张之外再加 <span class="m">(1, 0)</span> 和 <span class="m">(1, 1)</span> 两张。照这样继续下去，就得到一个由骨牌集构成的数列。求这个数列接下来的三项：<span class="m">1, 3, __, __, __, …</span></li>
+<li>读完本节你有什么问题？至少写一个关于本节内容、你好奇想问的问题。</li>
+</ol>
+
+<div class="sec" id="terms"><span class="num">附</span><h2>术语对照表</h2><span class="tag">随译随补 · 与附录符号表对齐</span></div>
+
+<p>同一术语全书不换译法。下表收录本批（第 0 章）出现的全部术语，后续各批续补，并在第 8 批与 List of Symbols 对齐。</p>
+
+<div class="table-wrap">
+<table class="tbl-term">
+<tr><th>English</th><th>中文</th><th>备注</th></tr>
+<tr><td>discrete mathematics</td><td>离散数学</td><td>书名主题</td></tr>
+<tr><td>discrete structure</td><td>离散结构</td><td>本书所谓「工具」</td></tr>
+<tr><td>set</td><td>集合</td><td>元素的无序收集</td></tr>
+<tr><td>element / member</td><td>元素／成员</td><td>∈ 表示「是……的元素」</td></tr>
+<tr><td>membership</td><td>隶属关系</td><td></td></tr>
+<tr><td>set comprehension / set builder notation</td><td>集合描述法／建集记号</td><td>{x ∈ ℕ : x &lt; 10}</td></tr>
+<tr><td>natural numbers</td><td>自然数</td><td>本书约定 ℕ = {0, 1, 2, …}</td></tr>
+<tr><td>subset</td><td>子集</td><td>⊆</td></tr>
+<tr><td>union / intersection</td><td>并／交</td><td></td></tr>
+<tr><td>cardinality</td><td>基数</td><td>集合的元素个数</td></tr>
+<tr><td>function</td><td>函数</td><td></td></tr>
+<tr><td>domain</td><td>定义域</td><td>所有输入之集</td></tr>
+<tr><td>codomain</td><td>陪域</td><td>所有允许输出之集</td></tr>
+<tr><td>range</td><td>值域</td><td>所有实际输出之集</td></tr>
+<tr><td>image</td><td>像</td><td>输入对应的输出</td></tr>
+<tr><td>ordered pair</td><td>有序对</td><td></td></tr>
+<tr><td>ordered triple</td><td>有序三元组</td><td></td></tr>
+<tr><td>tuple / n-tuple</td><td>元组／n-元组</td><td>约定有序</td></tr>
+<tr><td>closed formula</td><td>闭公式</td><td>仅由输入给出输出</td></tr>
+<tr><td>recursive definition</td><td>递归定义</td><td>由其它输出给出输出</td></tr>
+<tr><td>initial condition</td><td>初始条件</td><td></td></tr>
+<tr><td>sequence</td><td>数列</td><td>本书视为函数</td></tr>
+<tr><td>term</td><td>项</td><td>a<sub>n</sub> 为第 n 项</td></tr>
+<tr><td>rate of growth</td><td>增长率</td><td></td></tr>
+<tr><td>Fibonacci sequence</td><td>斐波那契数列</td><td></td></tr>
+<tr><td>triangular numbers</td><td>三角形数</td><td>1, 3, 6, 10, …</td></tr>
+<tr><td>relation</td><td>关系</td><td>有序对（或多元组）之集</td></tr>
+<tr><td>binary relation</td><td>二元关系</td><td>关联两个元素</td></tr>
+<tr><td>reflexive / irreflexive</td><td>自反的／反自反的</td><td></td></tr>
+<tr><td>symmetric / antisymmetric</td><td>对称的／反对称的</td><td></td></tr>
+<tr><td>transitive</td><td>传递的</td><td></td></tr>
+<tr><td>equivalence relation</td><td>等价关系</td><td>自反＋对称＋传递</td></tr>
+<tr><td>Pythagorean triple</td><td>勾股三元组</td><td></td></tr>
+<tr><td>graph</td><td>图</td><td>顶点集＋边集</td></tr>
+<tr><td>vertex / vertices</td><td>顶点</td><td></td></tr>
+<tr><td>edge</td><td>边</td><td>顶点的二元子集</td></tr>
+<tr><td>multiset</td><td>多重集</td><td>允许重复元素</td></tr>
+<tr><td>combinatorics</td><td>组合学</td><td>四大主题之一</td></tr>
+<tr><td>symbolic logic</td><td>符号逻辑</td><td>四大主题之一</td></tr>
+<tr><td>graph theory</td><td>图论</td><td>四大主题之一</td></tr>
+<tr><td>number theory</td><td>数论</td><td></td></tr>
+<tr><td>game theory</td><td>博弈论</td><td></td></tr>
+<tr><td>abstract algebra</td><td>抽象代数</td><td></td></tr>
+<tr><td>probability</td><td>概率论</td><td></td></tr>
+<tr><td>finite geometries</td><td>有限几何</td><td>本书不涉及</td></tr>
+<tr><td>designs</td><td>设计</td><td>介于图与几何之间</td></tr>
+<tr><td>linked list</td><td>链表</td><td></td></tr>
+<tr><td>red-black tree</td><td>红黑树</td><td></td></tr>
+<tr><td>group / ring / matroid</td><td>群／环／拟阵</td><td></td></tr>
+<tr><td>POSet</td><td>偏序集</td><td></td></tr>
+<tr><td>Boolean algebra</td><td>布尔代数</td><td></td></tr>
+<tr><td>Investigate!</td><td>探究活动</td><td>保留原标签文字</td></tr>
+<tr><td>Try it</td><td>动手试一试</td><td>带编号的活动</td></tr>
+<tr><td>By the way...</td><td>顺便一说</td><td>旁注</td></tr>
+<tr><td>Reading Questions</td><td>阅读问题</td><td>每节末</td></tr>
+<tr><td>Practice Problems</td><td>练习题</td><td>自第 1.1 节起出现</td></tr>
+<tr><td>Additional Exercises</td><td>补充习题</td><td></td></tr>
+<tr><td>double-six domino set</td><td>双六多米诺骨牌集</td><td>0.2 节开篇活动</td></tr>
+</table>
+</div>
+
+<div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 1 验收数据 · 第 1 批</span></div>
+
+<p>本页给出第 1 批（原书 p21–31）的规模与验收数据，作为阶段 2 按章批量的估算基线。统计口径：原文取官方第 4 版 PDF 第 21–31 页 <span class="m">get_text</span> 结果；译文正文取 <span class="m">00_head</span>、<span class="m">01_s01</span>、<span class="m">02_s02a</span>、<span class="m">03_s02b</span> 四个分片，术语表、实测页、许可说明等附录页不计入。</p>
+
+<div class="table-wrap">
+<table>
+<tr><th style="width:34%">指标</th><th style="width:22%">数值</th><th>口径 / 说明</th></tr>
+<tr><td><b>原书页数</b></td><td>11 页</td><td>p21–31；p32 为空白页</td></tr>
+<tr><td><b>原文规模</b></td><td>4,678 词 / 25,721 字符</td><td>PyMuPDF 抽取文本</td></tr>
+<tr><td><b>译文正文</b></td><td>6,258 汉字</td><td>四个正文分片；全页含附录共 7,134 汉字</td></tr>
+<tr><td><b>平均每页</b></td><td>425 词 → 569 汉字</td><td>原文词数、译文汉字数各除以 11</td></tr>
+<tr><td><b>数学片段</b></td><td>95 处</td><td>正文 <span class="m">.m</span> 行内数学；显示公式 3 处</td></tr>
+<tr><td><b>探究活动</b></td><td>3 个 / 4 道题</td><td>Investigate! 2 个、Try it 1 个；0.1 活动含 4 题</td></tr>
+<tr><td><b>例题</b></td><td>1 个</td><td>例 0.2.3</td></tr>
+<tr><td><b>阅读问题</b></td><td>5 道</td><td>0.1 节 2 道、0.2 节 3 道</td></tr>
+<tr><td><b>编号列表条目</b></td><td>17 条</td><td>分析 4 ＋ 集合写法 4 ＋ 探究题 4 ＋ 阅读问题 5</td></tr>
+<tr><td><b>图</b></td><td>2 幅</td><td>均以文字描述＋页码替代，未复制原图</td></tr>
+<tr><td><b>子节 / 术语 / 脚注</b></td><td>8 / 58 / 2</td><td>0.2.1–0.2.8；术语表；0.1 节两条脚注</td></tr>
+<tr><td><b>正式习题量</b></td><td>0 道</td><td>第 0 章无 Practice Problems / Additional Exercises；自 1.1 节起出现</td></tr>
+</table>
+</div>
+
+<div class="qh">验收结果</div>
+<ol class="ol-num">
+<li><b>语法自检</b>：通过。0 残留 TeX 命令、0 残留 <span class="m">&#36;</span> 定界符、0 裸 <span class="m">&lt;</span>、主要块级标签开闭配对、0 外链。</li>
+<li><b>Playwright 1440px</b>：通过。文档 <span class="m">scrollWidth = 1440</span>，横向溢出节点 0，替换字符（缺字方框）0，符号为 Unicode 直排＋HTML 上下标。</li>
+<li><b>窄屏 880px</b>：通过。<span class="m">scrollWidth = clientWidth = 880</span>，侧栏转顶部横向导航。</li>
+<li><b>交互</b>：通过。点击 #sec02 后导航高亮落在 #sec02，回到顶部按钮正常显示。</li>
+<li><b>编号连续性</b>：通过。0.1／0.2 节号、0.2.1–0.2.8 子节号、例 0.2.3、阅读问题与各编号列表题号与原书一致。</li>
+</ol>
+
+<div class="callout"><b>耗时口径</b>：本批在单轮会话内完成，含原文抽取、术语与版式定稿、四片翻译、构建与全量校验；未逐页单独计时，故本页不虚报「每页耗时」。阶段 2 起按批记录起止时钟时间，再补每页耗时与每批习题量的对照。</div>
+
+<div class="sec" id="license"><span class="num">附</span><h2>许可说明</h2><span class="tag">阶段 0 决策落地</span></div>
+
+<div class="box"><div class="k">原书</div>
+<p>Oscar Levin, <i>Discrete Mathematics: An Open Introduction</i>, 4th edition。官网 <span class="m">discrete.openmathbooks.org/dmoi4/</span>，PDF 为官方第 4 版（549 页、254 个书签）。原书以 <b>CC BY-NC-SA 4.0</b> 许可发布：允许修改与改编（含翻译），条件为署名、非商业、改编版本以兼容许可发布。第 4 版相较第 3 版新增了 NC（非商业）条款。</p></div>
+
+<div class="box"><div class="k">译本</div>
+<p>本译本为<b>非官方中文译本</b>，译者邓达善，依据上述第 4 版译出；译本以 <b>CC BY-NC-SA 4.0</b> 发布（与原许可兼容，满足 SA 条款）。允许免费复制与分发，但须保留原作者与原书署名、不得用于任何商业用途、衍生版本须采用兼容许可；不得暗示本译本为官方中文版。本批覆盖原书 p21–31，译稿随版本更新跟踪。</p></div>
+
+<p>本批对插图的处置：按体例约定，原书图以文字描述加页码替代，不复制受版权保护的图；原书 PDF 不入仓库。原书网上版折叠的提示与答案不在本批范围内。</p>
+
+<p>阶段 0 两项待定事项，在阶段 1 样章中按建议默认值落地：译本拟用许可取 <b>CC BY-NC-SA 4.0</b>；版式沿用 Book of Proof 私译那套「双栏文档站模板＋黑白衬线书页风覆盖层」，并按 DMOI 的探究式体例补充 Investigate!、Try it、Objectives、阅读问题等元素。若需改用其它许可或版式，后续批次可整体调整。</p>
+
+<div class="callout"><b>边界</b>：以上为许可文本解读，不是法律意见。与 Book of Proof（CC BY-NC-<b>ND</b> 4.0，公开须书面授权）不同，DMOI 主线可以合法公开与推送 GitHub。</div>
+
+<div class="foot">离散数学开放导论 · 中文译本（非官方）　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　本批范围：第 0 章 导论与预备，原书 p21–31　|　单文件 HTML，零外部依赖</div>
+
+</main>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部" onclick="goTop()">
+<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M6 2L2.5 5.5M6 2L9.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>回到顶部</span>
+</button>
+
+<script>
+function goTop(){
+  window.scrollTo({top:0,behavior:'smooth'});
+  var links=document.querySelectorAll('.nav a');
+  links.forEach(function(a){a.classList.remove('on');});
+  if(links.length){links[0].classList.add('on');}
+}
+function initTop(){
+  var btn=document.getElementById('toTop');
+  function sync(){ if(window.scrollY>380){btn.classList.add('show');}else{btn.classList.remove('show');} }
+  window.addEventListener('scroll',sync,{passive:true});
+  sync();
+}
+function initNav(){
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var secs=[].slice.call(document.querySelectorAll('.sec[id]'));
+  if(!('IntersectionObserver' in window))return;
+  var ob=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);}); }
+    });
+  },{rootMargin:'-8% 0px -78% 0px',threshold:0});
+  secs.forEach(function(s){ob.observe(s);});
+}
+initNav();
+initTop();
+</script>
+</body>
+</html>
