@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>离散数学开放导论 · 中文译本（第 0 章、第 1 章与第 2 章 2.1–2.3）</title>
+<title>离散数学开放导论 · 中文译本（第 0 章、第 1 章与第 2 章 图论）</title>
 <!--
   双栏文档站主题模板（2026-11-10 用户指定，后续生成 HTML 优先套用）
   用法：复制本文件 → 改 <title>、brand、nav 章节、右侧内容 → 保持 CSS 与末尾 JS 不动。
@@ -390,6 +390,11 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 <a href="#sec21"><span>2.1</span>问题与定义</a>
 <a href="#sec22"><span>2.2</span>树</a>
 <a href="#sec23"><span>2.3</span>平面图</a>
+<a href="#sec24"><span>2.4</span>欧拉迹与回路</a>
+<a href="#sec25"><span>2.5</span>着色</a>
+<a href="#sec26"><span>2.6</span>关系与图</a>
+<a href="#sec27"><span>2.7</span>二部图匹配</a>
+<a href="#sec28"><span>2.8</span>本章小结</a>
 <a href="#terms"><span>附</span>术语对照表</a>
 <a href="#measure"><span>附</span>工作量实测</a>
 <a href="#license"><span>附</span>许可说明</a>
@@ -399,28 +404,28 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 <div class="k">概况</div>
 <div class="row"><span>原书</span><b>第 4 版</b></div>
 <div class="row"><span>作者</span><b>O. Levin</b></div>
-<div class="row"><span>已译页</span><b>139</b></div>
+<div class="row"><span>已译页</span><b>188</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
 <div class="row"><span>状态</span><b>阶段 2</b></div>
 </div>
-<div class="side-status">阶段 2 进行中：第 1 章全译，第 2 章图论的 2.1–2.3 节已全译，累计 139 页；继续推进 2.4–2.8。</div>
-<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–160<br>非官方译本 · 零外链单文件</div>
+<div class="side-status">阶段 2：第 1 章「逻辑与证明」与第 2 章「图论」已全部译完，累计 188 页；下一批进入第 3 章计数。</div>
+<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–209<br>非官方译本 · 零外链单文件</div>
 </aside>
 
 <main class="content">
 
 <header class="masthead">
 <h1>离散数学开放导论 · 中文译本</h1>
-<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　第 0 章 导论与预备（p21–31）＋ 第 1 章 1.1 数学命题（p33–49）、1.2 蕴涵（p50–63）与 1.3 逻辑规则（p64–81）、1.4 证明（p82–102）、1.5 关于离散结构的证明（p103–115）与 1.6 本章小结（p116–118）；第 2 章 2.1 问题与定义（p119–136）、2.2 树（p137–148）、2.3 平面图（p149–160）</p>
+<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　第 0 章 导论与预备（p21–31）＋ 第 1 章 1.1 数学命题（p33–49）、1.2 蕴涵（p50–63）与 1.3 逻辑规则（p64–81）、1.4 证明（p82–102）、1.5 关于离散结构的证明（p103–115）与 1.6 本章小结（p116–118）；第 2 章 2.1 问题与定义（p119–136）、2.2 树（p137–148）、2.3 平面图（p149–160）、2.4 欧拉迹与回路（p161–169）、2.5 着色（p170–182）、2.6 关系与图（p183–200）、2.7 二部图中的匹配（p201–205）与 2.8 本章小结（p206–209）</p>
 </header>
 
 <div class="notice"><b>非官方中文译本。</b>本译本依据 Oscar Levin《Discrete Mathematics: An Open Introduction》第 4 版（CC BY-NC-SA 4.0）译出，非官方版本，仅供学习与非商业使用；译本以 CC BY-NC-SA 4.0 发布。详见文末「许可说明」。</div>
 
-<div class="sec" id="sec0"><span class="num">00</span><h2>译本说明</h2><span class="tag">阶段 2 · 累计 139 页</span></div>
+<div class="sec" id="sec0"><span class="num">00</span><h2>译本说明</h2><span class="tag">阶段 2 · 累计 188 页</span></div>
 
-<p>本文件为累计成品：第 0 章「导论与预备」全部两节（0.1 什么是离散数学？、0.2 离散结构，原书 p21–31，p32 为空白页）；第 1 章「逻辑与证明」的 1.1 节「数学命题」（原书 p33–49）、1.2 节「蕴涵」（原书 p50–63）与 1.3 节「逻辑规则」（原书 p64–81）、1.4 节「证明」（原书 p82–102）、1.5 节「关于离散结构的证明」（原书 p103–115）与 1.6 节「本章小结」（原书 p116–118），至此第 1 章「逻辑与证明」全部译完；第 2 章「图论」的 2.1 节「问题与定义」（原书 p119–136）、2.2 节「树」（原书 p137–148）与 2.3 节「平面图」（原书 p149–160）。正文、探究活动、学习目标、预习活动、例题、阅读问题、练习题与补充习题全译，章节号、子节号、定义与例题号、题号与原书一致，便于逐字对照。</p>
+<p>本文件为累计成品：第 0 章「导论与预备」全部两节（0.1 什么是离散数学？、0.2 离散结构，原书 p21–31，p32 为空白页）；第 1 章「逻辑与证明」的 1.1 节「数学命题」（原书 p33–49）、1.2 节「蕴涵」（原书 p50–63）与 1.3 节「逻辑规则」（原书 p64–81）、1.4 节「证明」（原书 p82–102）、1.5 节「关于离散结构的证明」（原书 p103–115）与 1.6 节「本章小结」（原书 p116–118），至此第 1 章「逻辑与证明」全部译完；第 2 章「图论」的 2.1 节「问题与定义」（原书 p119–136）、2.2 节「树」（原书 p137–148）与 2.3 节「平面图」（原书 p149–160）；第 2 章余下 2.4 节「欧拉迹与欧拉回路」（原书 p161–169）、2.5 节「着色」（原书 p170–182）、2.6 节「关系与图」（原书 p183–200）、2.7 节「二部图中的匹配」（原书 p201–205）与 2.8 节「本章小结」（原书 p206–209）。至此第 2 章「图论」全部译完，原书 p210 为空白页。正文、探究活动、学习目标、预习活动、例题、阅读问题、练习题与补充习题全译，章节号、子节号、定义与例题号、题号与原书一致，便于逐字对照。</p>
 
-<p>几项体例约定：<b>Investigate!</b>（探究活动）、<b>Try it</b>（动手试一试）、<b>By the way...</b>（顺便一说）、<b>Reading Questions</b>（阅读问题）、<b>Practice Problems</b>（练习题）、<b>Additional Exercises</b>（补充习题）均以原书的行内粗体标签呈现；定义、注、例沿用「行内粗体标签＋正文」的书页样式，不使用卡片框。原书插图按约定以文字描述加页码替代，不复制受版权保护的图；真值表、邻接表、双行记号、词汇表按原书数据重排为可离线阅读的表格；原书网上版折叠的提示与答案不在本文件范围内，后续按第 8 批统一处理。</p>
+<p>几项体例约定：<b>Investigate!</b>（探究活动）、<b>Try it</b>（动手试一试）、<b>By the way...</b>（顺便一说）、<b>Reading Questions</b>（阅读问题）、<b>Practice Problems</b>（练习题）、<b>Additional Exercises</b>（补充习题）均以原书的行内粗体标签呈现；定义、注、例沿用「行内粗体标签＋正文」的书页样式，不使用卡片框。原书插图按约定以文字描述加页码替代，不复制受版权保护的图；真值表、邻接表、邻接矩阵、双行记号、词汇表、冲突表与配色表按原书数据重排为可离线阅读的表格，抽取中丢失列对齐的矩阵只给文字描述、不臆造数据；原书网上版折叠的提示与答案不在本文件范围内，后续按第 8 批统一处理。</p>
 
 <p>数学符号优先用本机字体直排（<span class="m">ℕ, ∈, ⊆, &lt;, ≥, ≠, ∞, ∅, ∀, ∃, ∧, ∨, →, ↔, ¬</span>），上下标用 HTML 上下标标签，斜体字母用衬线斜体；不使用外部字体、CDN 或脚本，全文为可离线双击打开的单文件 HTML。</p>
 
@@ -3722,6 +3727,952 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 <li>解释为什么不能用补充习题 2.3.7.14 那类证明，来证明下面这个图不可平面（原书 p160 的点线图，按约定以文字描述替代，不复制原图）。然后说明你又如何知道它确实不可平面。</li>
 </ol>
 
+<div class="sec" id="sec24"><span class="num">2.4</span><h2>欧拉迹与欧拉回路</h2><span class="tag">原书 p161–169</span></div>
+
+<div class="subsec"><span class="n">2.4</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>判断一个图或多重图是否有欧拉迹或欧拉回路。</li>
+<li>说明「图存在欧拉迹的必要条件」为什么是必要的。</li>
+<li>区分欧拉迹与哈密顿路径，并判断给定问题更适合用哪一个。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">2.4.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>一只蜘蛛停在一个八面体（有八个三角形面的多面体）的某个面上。它想沿着这个立体从一个面爬到另一个面，使每条棱恰好经过一次。这可能做到吗？如果可以，怎么走？</p>
+<p class="lead">原书 p161 有八面体与蜘蛛的插图，本译本按约定以文字描述替代，不复制原图。</p>
+</div>
+
+<p>如果从一个顶点出发，沿着边走到别的顶点，我们就造出了图中的一条<b>游走</b>（walk）。说精确些，图中的游走是一个顶点序列，序列中每个顶点都与它前、后的顶点相邻。若这条游走恰好把每条边走过一次，就称它为<b>欧拉迹</b>（Euler trail，也叫欧拉游走 Euler walk 或欧拉路径 Euler path）。如果此外起点与终点相同（也就是说每条边恰好走过一次后又回到出发处），这条游走就叫作<b>欧拉回路</b>（Euler circuit，也叫欧拉环游 Euler tour）。当然，若图不连通，就别指望能找到这样的迹或回路了。本节余下部分一律假定所讨论的图都是连通的。</p>
+
+<p>哥尼斯堡七桥问题其实问的就是欧拉迹是否存在。存在一条恰好经过每座桥一次的路线，当且仅当下面这个多重图有欧拉迹（原书 p161 的哥尼斯堡桥多重图，按约定以文字描述替代，不复制原图）。</p>
+
+<p>这个图足够小，我们大可以把所有不重复用边的游走逐一检查一遍，从而确信它不存在欧拉迹（更不用说欧拉回路了）。对于确实有欧拉迹的小图，找出一条通常也不难。我们的目标是找到一种快捷办法，即便图很大，也能判断它是否有欧拉迹或欧拉回路。</p>
+
+<div class="subsec"><span class="n">2.4.1</span>预习活动</div>
+
+<p>下面六个图（原书 p162，标为 <span class="m"><i>G</i><sub>1</sub></span> 至 <span class="m"><i>G</i><sub>6</sub></span> 的六幅点线图，按约定以文字描述替代，不复制原图）中，哪些有欧拉迹？哪些有欧拉回路？</p>
+
+<ol class="ol-num">
+<li>写出上面各图的度序列。度序列与欧拉迹或欧拉回路的存在性之间，可能有什么联系？</li>
+</ol>
+
+<ol class="ol-num" style="counter-reset:q 1">
+<li>写下欧拉迹或欧拉回路的一个办法，是按顺序列出各条边。每条边都是一对顶点，为了标明我们沿这条边行进的方向，可以把它写成有序对而不是集合。例如考察下面这个图：
+<div class="fig"><b>示例图</b>（原书 p163）：顶点 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i></span> 依次排成一条链，边为 <span class="m"><i>ab</i>, <i>bc</i>, <i>cd</i></span>。按约定以文字描述替代，不复制原图。</div>
+<p>可以写出两条欧拉迹：</p>
+<div class="center-quote"><span class="m">(<i>a</i>, <i>b</i>), (<i>b</i>, <i>c</i>), (<i>c</i>, <i>d</i>)</span>　或　<span class="m">(<i>d</i>, <i>c</i>), (<i>c</i>, <i>b</i>), (<i>b</i>, <i>a</i>)</span>。</div>
+<div class="opts">
+<p>(a) 为下面的图写出一条欧拉迹（原书 p163，顶点 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i></span>）。对每个顶点，写出它的度，以及它在你的边表里出现的次数。</p>
+<p>(b) 设一个图的度序列是 <span class="m">(4, 2, 2, 2, 2)</span>，且它有欧拉迹。度为 4 的那个顶点的名字，会在你的边表里出现多少次？</p>
+<p>(c) 设一个图的欧拉迹已写成边的列表。若某顶点在表里恰好出现 3 次，你能得出什么结论？选出所有可能为真的选项。</p>
+</div>
+<p class="lead">原书网上版在此处给出若干可选答案供勾选，第 4 版 PDF 未印出选项，本译本按约定保留题干并加译注，不臆造选项。</p>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">2.4.2</span>欧拉迹的条件</div>
+
+<p>要保证一个图没有欧拉回路，一个办法是给它加一根「尖刺」——一个度为 1 的顶点。</p>
+
+<div class="fig"><b>带尖刺的图</b>（原书 p163）：一个三角形，其中一个顶点 <span class="m"><i>a</i></span> 上另接出一条边通向一个度为 1 的端点。按约定以文字描述替代，不复制原图。</div>
+
+<p>顶点 <span class="m"><i>a</i></span> 的度是 1（原文如此；按图意应为尖刺端点），试着造欧拉回路，你会发现自己会卡在这个顶点上：这是个死胡同。也就是说，除非你从这里出发。可那样又没法回来，所以欧拉回路是没指望了。不过欧拉迹倒是有的：它从 <span class="m"><i>a</i></span> 出发，绕三角形一圈，最后停在度为 3 的那个顶点上。</p>
+
+<p>只要存在任何一个奇度顶点，就会碰到同样的问题。</p>
+
+<p>若你从这样的顶点出发，就不可能再回到它（在把每条边恰好走过一次之后）。用掉一条边离开起点后，这个顶点上还剩偶数条边发出：其中一半可以用来回到该顶点，另一半用来离开。于是你回来、又离开；回来、又离开。要用完所有边，唯一的办法是最后用一条边<b>离开</b>该顶点。另一方面，若有一个奇度顶点，而你不在那里开始这条迹，那么你最终会卡在那个顶点上：这条迹会成对地使用该顶点关联的边，一条进来、再一条出去。到最后这些边会用到只剩一条，而那条只能用来进来，没有边可以再离开了。</p>
+
+<p>上面这番话的意思是：若一个图有欧拉迹，且有两个奇度顶点，则欧拉迹必须从其中一个奇度顶点出发、在另一个结束。这种情形下，其余每个顶点的度都必须是偶数，因为到达这些顶点所需要的边数，与离开它们所需要的边数得一样多。那欧拉回路又怎么谈呢？图里不能有任何奇度顶点，因为欧拉迹必须在那里开始或结束，但不能两者都是。于是，一个图要有欧拉回路，所有顶点的度都得是偶数。</p>
+
+<p>反过来也成立：若一个图的所有顶点度都是偶数，则它有欧拉回路；若恰有两个奇度顶点，则它有欧拉迹。证明这一点有点棘手，但基本想法是：你永远不会卡住，因为每个顶点上每有一条「进来」的边，就有一条「出去」的边。如果你试着造欧拉迹时漏掉了一些边，总能利用先前漏掉的那些边「拼接」进一条回路。</p>
+
+<div class="box"><div class="k">欧拉迹与欧拉回路</div>
+<p>一个图有欧拉回路，<b>当且仅当</b>每个顶点的度都是偶数。</p>
+<p>一个图有欧拉迹，<b>当且仅当</b>至多有两个顶点的度是奇数。</p>
+</div>
+
+<p>哥尼斯堡七桥图的四个顶点度全为奇数，因此图中不存在欧拉迹。于是镇上的人没办法把每座桥恰好经过一次。</p>
+
+<div class="subsec"><span class="n">2.4.3</span>哈密顿路径</div>
+
+<p>假设你想用另一种方式游览哥尼斯堡：每块陆地（两座岛与两岸）恰好到访一次。这是做得到的。用图论的语言说，我们问的是：是否存在一条恰好经过每个顶点一次的路径。这样的路径叫作<b>哈密顿路径</b>（Hamilton path，或 Hamiltonian path）。我们还可以考虑<b>哈密顿圈</b>（Hamilton cycle），即起点与终点相同的哈密顿路径。</p>
+
+<div class="box"><div class="k">例 2.4.2</div>
+<p>判断下面两个图是否有哈密顿路径（原书 p165 的两幅点线图，按约定以文字描述替代，不复制原图）。</p>
+<p><b>解：</b>左边那个图有哈密顿路径（其实有很多条不同的），原书 p165 用加粗描出的路径给出一例。右边那个图没有哈密顿路径：你必须到访每一个「外围」顶点，可你一走进其中某一个，就卡住了。注意这个图也没有欧拉迹，尽管确实存在有欧拉迹却没有哈密顿路径的图。</p>
+</div>
+
+<p>看起来找哈密顿路径该更容易一些，因为图的边往往比顶点多，需要满足的条件也就更少。可到底是不是这样，没人知道。目前<b>没有</b>已知的简易判别法能判断一个图是否有哈密顿路径。图小的时候这不成问题，但随着图的规模变大，检查是否存在哈密顿路径就越来越难。事实上，就我们所知，这是一个计算机一般性地解起来过于困难的问题——它是一个 <b>NP 完全</b>（NP-complete）问题的例子。</p>
+
+<div class="subsec"><span class="n">2.4.4</span>阅读问题</div>
+
+<ol class="ol-num">
+<li>是否存在有欧拉回路却没有欧拉迹的图？解释你的答案。</li>
+<li>树能有欧拉迹吗？树能有欧拉回路吗？解释你的答案。</li>
+<li>读完本节你有什么问题？至少写一个关于本节内容、让你好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">2.4.5</span>练习题</div>
+
+<ol class="ol-num">
+<li>在下面的图中找一条欧拉迹（原书 p166，顶点 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>, <i>g</i></span> 的点线图，按约定以文字描述替代，不复制原图）。</li>
+<li>下面哪些图有欧拉回路？若有，把它找出来（原书 p166 给出 (a)–(c) 三幅点线图，顶点标签均为 <span class="m"><i>a</i></span> 至 <span class="m"><i>i</i></span>）。</li>
+<li>判断下列图哪些有欧拉回路或欧拉迹。
+<div class="opts">
+<p>1. <span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>}</span>，<span class="m"><i>E</i> = {<i>ab</i>, <i>af</i>, <i>bc</i>, <i>cd</i>, <i>ce</i>, <i>cf</i>, <i>de</i>, <i>ef</i>}</span>。</p>
+<p>2. 由如下邻接表给出的图：</p>
+</div>
+<table class="tbl-grid">
+<tr><th>顶点</th><th>相邻于</th></tr>
+<tr><td><i>u</i></td><td><i>v</i>, <i>w</i>, <i>y</i>, <i>z</i></td></tr>
+<tr><td><i>v</i></td><td><i>u</i>, <i>w</i>, <i>x</i>, <i>y</i></td></tr>
+<tr><td><i>w</i></td><td><i>u</i>, <i>v</i>, <i>x</i>, <i>z</i></td></tr>
+<tr><td><i>x</i></td><td><i>v</i>, <i>w</i>, <i>y</i>, <i>z</i></td></tr>
+<tr><td><i>y</i></td><td><i>u</i>, <i>v</i>, <i>x</i>, <i>z</i></td></tr>
+<tr><td><i>z</i></td><td><i>u</i>, <i>w</i>, <i>x</i>, <i>y</i></td></tr>
+</table>
+<p>3. 由如下邻接矩阵给出的图（原书 p166 的 6 × 6 零一矩阵，按原书数据重排为离线表格）：</p>
+<table class="tbl-grid">
+<tr><th></th><th><i>a</i></th><th><i>b</i></th><th><i>c</i></th><th><i>d</i></th><th><i>e</i></th><th><i>f</i></th></tr>
+<tr><th><i>a</i></th><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><th><i>b</i></th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><th><i>c</i></th><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><th><i>d</i></th><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><th><i>e</i></th><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><th><i>f</i></th><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+</table>
+</li>
+<li>给下面的图加一条边（连在一对原本不相邻的顶点之间），使它拥有欧拉迹，然后找出这条欧拉迹（原书 p167，顶点 <span class="m"><i>a</i></span> 至 <span class="m"><i>f</i></span> 的点线图）。</li>
+</ol>
+
+<div class="subsec"><span class="n">2.4.6</span>补充习题</div>
+
+<ol class="ol-num">
+<li>你和朋友们想开车游历美国西南部，要走过下面九个州，并遵守一条相当古怪的规矩：相邻两州之间的每条边界必须恰好穿过一次（例如科罗拉多与犹他之间的边界要恰好穿过一次）。能办到吗？若能，公路旅行从哪儿出发有没有讲究？图论里的哪个事实解决了这个问题？（原书 p167 给出西南九州的地图，按约定以文字描述替代，不复制原图。）</li>
+<li>下列图中哪些含欧拉迹？哪些含欧拉回路？
+<div class="opts">
+<p>1. <span class="m"><i>K</i><sub>4</sub></span>　　2. <span class="m"><i>K</i><sub>5</sub></span>　　3. <span class="m"><i>K</i><sub>5,7</sub></span>　　4. <span class="m"><i>K</i><sub>2,7</sub></span>　　5. <span class="m"><i>C</i><sub>7</sub></span>　　6. <span class="m"><i>P</i><sub>7</sub></span></p>
+</div>
+</li>
+<li>老鼠爱德华（Edward A. Mouse）刚盖好自己的新家，平面图如下（原书 p167 的户型图，按约定以文字描述替代，不复制原图）。
+<div class="opts">
+<p>1. 爱德华想带一位老鼠女士参观他的新窝。他们能否把每一道门恰好穿过一次？若能，参观必须从哪间房开始、在哪间房结束？说明。</p>
+<p>2. 能否把这房子每间房恰好到访一次（不要求走遍每一道门）？说明。</p>
+<p>3. 过了几个「鼠年」，爱德华决定改建，想在现有房间之间加几道新门。当然，他不能往房子外墙上开门。能否让每个房间都有奇数道门？说明。</p>
+</div>
+</li>
+<li><span class="m"><i>n</i></span> 取何值时，图 <span class="m"><i>K</i><sub><i>n</i></sub></span> 含欧拉回路？说明。</li>
+<li><span class="m"><i>m</i></span> 与 <span class="m"><i>n</i></span> 取何值时，图 <span class="m"><i>K</i><sub><i>m</i>,<i>n</i></sub></span> 含欧拉迹？含欧拉回路？说明。</li>
+<li><span class="m"><i>n</i></span> 取何值时，<span class="m"><i>K</i><sub><i>n</i></sub></span> 含哈密顿路径？含哈密顿圈？说明。</li>
+<li><span class="m"><i>m</i></span> 与 <span class="m"><i>n</i></span> 取何值时，图 <span class="m"><i>K</i><sub><i>m</i>,<i>n</i></sub></span> 含哈密顿路径？含哈密顿圈？说明。</li>
+<li>一位造桥师傅来到哥尼斯堡，想添几座桥，使得把每座桥恰好走过一次成为可能。他得建多少座桥？</li>
+<li>下面是一群学生之间朋友关系的图（每个顶点是一个学生，每条边是一段友谊，原书 p168 的点线图按约定以文字描述替代，不复制原图）。能否让这些学生围坐一张圆桌，使每个学生都坐在两个朋友之间？这个问题与「迹」有什么关系？</li>
+<li>桌上摆着 8 张多米诺骨牌，如下图所示（原书 p168 的骨牌图，按约定以文字描述替代，不复制原图）。若把它们排成一整行，使任意相邻两侧的数字相同，那么两端两个数字之和会是多少？</li>
+<li>关于「一个图是否有哈密顿路径」，我们能从顶点度上说点什么吗？
+<div class="opts">
+<p>1. 设一个图有哈密顿路径。这个图最多能有多少个度为 1 的顶点？解释你的答案为什么正确。</p>
+<p>2. 找出一个没有哈密顿路径、却没有任何度为 1 的顶点的图。解释你的例子为什么成立。</p>
+</div>
+</li>
+<li>考察下面这个图（原书 p169 的点线图，按约定以文字描述替代，不复制原图）。
+<div class="opts">
+<p>1. 找一条哈密顿路径。你的路径能延长成哈密顿圈吗？</p>
+<p>2. 这个图是二部图吗？若是，两个「部分」各有多少顶点？</p>
+<p>3. 用 (b) 的答案证明这个图没有哈密顿圈。</p>
+<p>4. 设二部图 <span class="m"><i>G</i></span> 的其中一部分比另一部分至少多两个顶点。证明 <span class="m"><i>G</i></span> 没有哈密顿路径。</p>
+</div>
+</li>
+</ol>
+
+<div class="sec" id="sec25"><span class="num">2.5</span><h2>着色</h2><span class="tag">原书 p170–182</span></div>
+
+<div class="subsec"><span class="n">2.5</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>求出一个图的色数。</li>
+<li>求出一个图的色指数。</li>
+<li>判断解决特定问题时用色数还是色指数更合适。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">2.5.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>虚构国度欧拉里亚（Euleria）的制图师已经画好了境内各个公国的边界。为了让地图好看，他们想给每个区域上色：相邻区域必须颜色不同，但相隔很远的两个区域用同一种颜色完全没问题。制图师最少能用几种颜色完成这件事？</p>
+<p class="lead">原书 p170 有欧拉里亚公国地图，本译本按约定以文字描述替代，不复制原图。</p>
+</div>
+
+<p>图论里最出名的问题，大概就是给地图上色。给定任意一幅国家、州、县之类的地图，要给地图上每个区域上色、使相邻区域颜色不同，需要多少种颜色？</p>
+
+<p>实际做地图的人通常用七种左右的颜色。一方面，他们要求水域用特定颜色；另一方面，颜色多，找出一种合格的上色方案也容易些。我们想知道的是：是否存在一套更小的色板，对<b>任意</b>地图都够用。</p>
+
+<p>这跟图论有什么关系？只要在每个区域中心放一个顶点（比如放在各州首府），再在两个州共享边界时把对应顶点连起来，就得到一个图。给地图的区域上色，就对应给这个图的顶点上色。既然相邻区域不能同色，我们的图里相邻的顶点就不能同色。</p>
+
+<p>一般地，给定任意图 <span class="m"><i>G</i></span>，给顶点上色（不出所料）就叫<b>顶点着色</b>（vertex coloring）。若这个顶点着色满足「相邻顶点颜色不同」，就称它是<b>正常的</b>（proper）。每个图都有正常的顶点着色——例如给每个顶点各涂一种不同颜色即可。但往往能做得更好。得到正常顶点着色所需的最少颜色数，称为该图的<b>色数</b>（chromatic number），记作 <span class="m">χ(<i>G</i>)</span>。</p>
+
+<p>本节的目标，是看看图着色能用来解决哪些问题，并理解图着色的一些基本性质。</p>
+
+<div class="subsec"><span class="n">2.5.1</span>预习活动</div>
+
+<p>对下面每个图（原书 p172，六个无标签点线图，按约定以文字描述替代，不复制原图）：</p>
+
+<ol class="ol-num">
+<li>用若干种颜色找出一种正常的顶点着色。也就是说，颜色数随意，但要让任意一对相邻顶点都不同色。</li>
+<li>找出正常地给顶点着色所需的最少颜色数。这就是该图的色数。想清楚你凭什么断定自己的答案是对的。</li>
+<li>能否推广？对某些特定类型的图，你能就色数得出什么结论吗？</li>
+</ol>
+
+<div class="subsec"><span class="n">2.5.2</span>给顶点着色</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>数学系打算下学期开 10 门课。有些课不能安排在同一时间（也许是同一位教授讲授，也许是毕业班必修）。各门课的冲突如下（原书 p173 的对照表，按原书数据重排为离线表格）：</p>
+<table class="tbl-grid">
+<tr><th>课程</th><th>与之冲突</th></tr>
+<tr><td><i>A</i></td><td><i>D</i>, <i>I</i></td></tr>
+<tr><td><i>B</i></td><td><i>D</i>, <i>I</i>, <i>J</i></td></tr>
+<tr><td><i>C</i></td><td><i>E</i>, <i>F</i>, <i>I</i></td></tr>
+<tr><td><i>D</i></td><td><i>A</i>, <i>B</i>, <i>F</i></td></tr>
+<tr><td><i>E</i></td><td><i>C</i>, <i>H</i>, <i>I</i></td></tr>
+<tr><td><i>F</i></td><td><i>C</i>, <i>D</i>, <i>I</i></td></tr>
+<tr><td><i>G</i></td><td><i>J</i></td></tr>
+<tr><td><i>H</i></td><td><i>E</i>, <i>I</i>, <i>J</i></td></tr>
+<tr><td><i>I</i></td><td><i>A</i>, <i>B</i>, <i>C</i>, <i>E</i>, <i>F</i>, <i>H</i></td></tr>
+<tr><td><i>J</i></td><td><i>B</i>, <i>G</i>, <i>H</i></td></tr>
+</table>
+<p>教完这些课需要多少个不同的时段（哪些课该安排在同一时段）？更要紧的是，我们怎样用图着色来回答这个问题？</p>
+</div>
+
+<p>要对色数有感觉，最好的办法就是亲自动手给一些图上色。</p>
+
+<div class="box"><div class="k">例 2.5.3</div>
+<p>求下面各图的色数（原书 p173 的三幅点线图，按约定以文字描述替代，不复制原图）。</p>
+<p><b>解：</b>左边那个图是 <span class="m"><i>K</i><sub>6</sub></span>。正常着色的唯一办法是给每个顶点各涂一种颜色（因为每个顶点都与其余所有顶点相邻），所以色数是 6。</p>
+<p>中间那个图只用 3 种颜色（红、蓝、绿）就能正常着色，例如原书 p174 给出的标号 <span class="m">R, B, G, R, G, B</span>。只用两种颜色是做不到的，因为存在三个两两相邻的顶点（即一个三角形）。所以色数是 3。</p>
+<p>右边那个图就是 <span class="m"><i>K</i><sub>2,3</sub></span>。和所有二部图一样，它的色数是 2：把上排顶点涂红、下排顶点涂蓝即可。</p>
+</div>
+
+<p>看起来色数可以要多大有多大。<span class="m"><i>K</i><sub><i>n</i></sub></span> 的色数是 <span class="m"><i>n</i></span>，这不该让人意外。那么最初那个地图上色问题怎么可能有答案呢？既然图的色数能任意大，似乎给任意地图上色所需的颜色数就没有上界了。可上界<b>确实</b>存在。</p>
+
+<p>关键观察是：对任意 <span class="m"><i>n</i></span>，确实存在色数为 <span class="m"><i>n</i></span> 的图，但只有一部分图会作为地图的表示出现。把地图转成图时，顶点之间的边对应国家之间的边界，所以你总能把顶点连起来而使边不相交。换句话说，表示地图的图全都是<b>可平面的</b>！于是问题变成：可平面图的最大色数是多少？</p>
+
+<p>答案就是图论中最著名的定理：</p>
+
+<div class="box"><div class="k">定理 2.5.4　四色定理</div>
+<p>若 <span class="m"><i>G</i></span> 是可平面图，则 <span class="m"><i>G</i></span> 的色数不超过 4。因此任意地图都能用 4 种或更少的颜色正常着色。</p>
+</div>
+
+<p>我们不会证明这个定理。真的。尽管定理陈述和理解起来都很容易，证明却不容易。事实上，目前仍没有已知的「简易」证明。现有的最好证明仍需要强大的计算机去检验一组由 633 个可约构型构成的不可避免集。思路是：每个图必定含有这些可约构型之一（这一事实同样要由计算机检验），而可约构型确实可以用 4 种或更少的颜色着色。</p>
+
+<p>制图当然不是图着色的唯一用途。很多情形里，你都想把手头的对象分组，使相关的对象不落在同一组。比如安全地存放化学品：为避免爆炸，某些化学品对不能放在同一间屋里。给一个图着色（顶点表示化学品，边表示潜在的不良相互作用），就能确定存放这些化学品所需的最少房间数。</p>
+
+<p>再举一例：</p>
+
+<div class="box"><div class="k">例 2.5.5</div>
+<p>广播电台以特定频率发射信号。可选频率数量有限，因此全国范围内许多电台使用同一频率。之所以行得通，是因为这些电台相距足够远、信号不会互相干扰；没有哪台收音机能同时收到它们。</p>
+<p>假设要在一片目前没有电台的地区新设 10 家电台。距离近到足以造成干扰的电台对记录在下表中。这些电台最少能用多少个频率？</p>
+<div class="fig"><b>电台干扰表</b>（原书 p175 的 10 × 10 零一矩阵，以 <span class="m">x</span> 标出相互干扰的电台对；PDF 文本抽取只保留了每行 <span class="m">x</span> 的个数（依次为 4, 2, 5, 4, 2, 5, 4, 2, 3, 5），未保留列对齐，故本译本不臆造具体台名，按约定以文字描述替代，不复制原表。</div>
+<p><b>解：</b>把问题表示成图：顶点是电台，两电台近到足以互相干扰时连一条边。我们要求的是这个图的色数。涂同一种颜色的顶点，代表可以使用同一频率的电台。</p>
+<p>这个图的色数是 5。原书 p175 右侧给出一种正常的 5-着色，其标注顺序与颜色如下（按原书数据重排为离线表格）：</p>
+<table class="tbl-grid">
+<tr><th>电台</th><th>KQEA</th><th>KQEC</th><th>KQEB</th><th>KQED</th><th>KQEE</th><th>KQEI</th><th>KQEJ</th><th>KQEF</th><th>KQEG</th><th>KQEH</th></tr>
+<tr><th>颜色</th><td>R</td><td>B</td><td>G</td><td>B</td><td>G</td><td>B</td><td>P</td><td>G</td><td>Y</td><td>R</td></tr>
+</table>
+<p>注意这个图含有一份完全图 <span class="m"><i>K</i><sub>5</sub></span> 的拷贝，因此少于 5 种颜色是不可能的。</p>
+</div>
+
+<p>上例色数为 5，但这并不是四色定理 2.5.4 的反例，因为表示电台的那个图不可平面。要是能有快捷办法求出（可能不可平面的）图的色数就好了。结果是：是否存在计算色数的高效算法，目前没人知道。</p>
+
+<p>虽然未必能轻松求出一个图的精确色数，我们却常常能给出色数的一个合理范围。换句话说，可以给出色数的上界与下界。</p>
+
+<p>这并不难：对每个图 <span class="m"><i>G</i></span>，其色数至少是 1，至多是 <span class="m"><i>G</i></span> 的顶点数。</p>
+
+<p>什么？你想要更好的界？那你走运了。图中的一个<b>团</b>（clique）是一组两两相邻的顶点。换句话说，大小为 <span class="m"><i>n</i></span> 的团就是一份完全图 <span class="m"><i>K</i><sub><i>n</i></sub></span> 的拷贝。我们把图的<b>团数</b>（clique number）定义为使图含大小为 <span class="m"><i>n</i></span> 的团的最大 <span class="m"><i>n</i></span>。任何大小为 <span class="m"><i>n</i></span> 的团都不可能用少于 <span class="m"><i>n</i></span> 种颜色着色，于是得到一个漂亮的下界：</p>
+
+<div class="box"><div class="k">定理 2.5.6</div>
+<p>图 <span class="m"><i>G</i></span> 的色数不小于 <span class="m"><i>G</i></span> 的团数。</p>
+</div>
+
+<p>有些时候 <span class="m"><i>G</i></span> 的色数恰好等于团数。这类图有个专门名字，叫做<b>完美图</b>（perfect）。若知道一个图是完美的，求色数就只是找最大团而已。<span class="fnmark">9</span> 不过，并非所有图都完美。</p>
+
+<p>至于上界，可以通过考察顶点的度来改进「顶点数」这个粗糙的界。设 <span class="m">Δ(<i>G</i>)</span> 为图 <span class="m"><i>G</i></span> 中顶点的最大度。对色数上界的一个合理猜测是 <span class="m">χ(<i>G</i>) ≤ Δ(<i>G</i>) + 1</span>。为什么合理？从任一顶点出发，它连同它的全部邻居总能用 <span class="m">Δ(<i>G</i>) + 1</span> 种颜色着色，因为这个集合里至多就 <span class="m">Δ(<i>G</i>) + 1</span> 个顶点。接着向外铺开！在任何时刻，取一个已着色的顶点，它的邻居有的已着色、有的没有。但无论如何，这个顶点和它的邻居全都可以涂成互不相同的颜色，因为邻居至多 <span class="m">Δ(<i>G</i>)</span> 个，再加上正在考察的这一个顶点。</p>
+
+<p>事实上，确实存在使 <span class="m">χ(<i>G</i>) = Δ(<i>G</i>) + 1</span> 成立的图。对任意 <span class="m"><i>n</i></span>，完全图 <span class="m"><i>K</i><sub><i>n</i></sub></span> 的色数是 <span class="m"><i>n</i></span>，但 <span class="m">Δ(<i>K</i><sub><i>n</i></sub>) = <i>n</i> − 1</span>（因为每个顶点都与其余每个顶点相邻）。此外，任何奇圈的色数都是 3，而圈中每个顶点的度是 2。结果表明，取到等号的只有这两类例子，这个结论称为 <b>Brooks 定理</b>。</p>
+
+<div class="fn"><p><span class="n">9</span> 有若干特殊图类可以证明是完美的。其中一类是<b>弦图</b>（chordal graph），其性质是：图中每个圈都含一条弦——连接圈上两个在圈中不相邻的顶点的边。</p></div>
+
+<div class="box"><div class="k">定理 2.5.7　Brooks 定理</div>
+<p>任意图 <span class="m"><i>G</i></span> 都满足 <span class="m">χ(<i>G</i>) ≤ Δ(<i>G</i>)</span>，除非 <span class="m"><i>G</i></span> 是完全图或奇圈；在后两种情形下 <span class="m">χ(<i>G</i>) = Δ(<i>G</i>) + 1</span>。</p>
+</div>
+
+<p>这个定理的证明复杂到我们这里不打算给出（不过习题里会请你证明一个特例）。爱冒险的读者不妨找一本图论专著，看看证明该定理的思路提示。</p>
+
+<div class="subsec"><span class="n">2.5.3</span>给边着色</div>
+
+<p>图的色数讲的是给顶点着色，但我们也可以问给边着色。和顶点着色一样，可以要求相邻的边颜色不同。这里说两条边相邻，是指它们关联于同一个顶点。正常地给图 <span class="m"><i>G</i></span> 的边着色所需的最少颜色数，称为 <span class="m"><i>G</i></span> 的<b>色指数</b>（chromatic index），记作 <span class="m">χ′(<i>G</i>)</span>。</p>
+
+<div class="box"><div class="k">例 2.5.8</div>
+<p>六位朋友决定用一个下午下国际象棋，每两人之间下一局。棋具管够，但谁也不想同时下不止一局。每局用一小时（多亏他们手边的棋钟）。这项比赛要持续多少小时？</p>
+<p><b>解：</b>用顶点表示每位棋手，两人对局时在对应顶点间连边。这里得到的是图 <span class="m"><i>K</i><sub>6</sub></span>（原书 p177 的点线图，按约定以文字描述替代，不复制原图）。</p>
+<p>我们必须给边着色，每种颜色代表一个不同的小时。由于关联于同一顶点的不同边颜色不同，不会有哪位棋手在同一时刻下两局（两条边）。所以我们需要知道 <span class="m"><i>K</i><sub>6</sub></span> 的色指数。</p>
+<p>注意 <span class="m">χ′(<i>K</i><sub>6</sub>) ≥ 5</span> 是确定的，因为存在度为 5 的顶点。结果表明 5 种颜色就够了（不妨自己去找一种这样的着色）。因此朋友们要下 5 个小时。</p>
+</div>
+
+<p>有意思的是，若上例中有一位朋友离开，剩下 5 位棋手仍需要 5 小时：<span class="m"><i>K</i><sub>5</sub></span> 的色指数也是 5。</p>
+
+<p>一般地，关于色指数能说些什么？当然有 <span class="m">χ′(<i>G</i>) ≥ Δ(<i>G</i>)</span>。但它能比这高出多少呢？只能高出一点点。</p>
+
+<div class="box"><div class="k">定理 2.5.9　Vizing 定理</div>
+<p>对任意图 <span class="m"><i>G</i></span>，色指数 <span class="m">χ′(<i>G</i>)</span> 等于 <span class="m">Δ(<i>G</i>)</span> 或 <span class="m">Δ(<i>G</i>) + 1</span>。</p>
+</div>
+
+<p>初看之下，这个定理让色指数显得没那么有意思。然而，判断一个图属于哪种情形并不总容易。满足 <span class="m">χ′(<i>G</i>) = Δ(<i>G</i>)</span> 的图称为<b>第一类</b>（class 1），其余称为<b>第二类</b>（class 2）。二部图总满足 <span class="m">χ′(<i>G</i>) = Δ(<i>G</i>)</span>，因而是第一类（这由 König 于 1916 年证明，比 Vizing 在 1964 年证明其定理早了几十年）。1965 年 Vizing 证明了所有 <span class="m">Δ(<i>G</i>) ≥ 8</span> 的可平面图都是第一类，但对 <span class="m">2 ≤ Δ(<i>G</i>) ≤ 5</span> 的可平面图并不都成立。Vizing 猜想所有 <span class="m">Δ(<i>G</i>) = 6</span> 或 <span class="m">Δ(<i>G</i>) = 7</span> 的可平面图都是第一类；<span class="m">Δ(<i>G</i>) = 7</span> 的情形由 Sanders 与 Zhao 于 2001 年证明；<span class="m">Δ(<i>G</i>) = 6</span> 的情形至今仍是开放问题。</p>
+
+<div class="aside"><b>拉姆齐理论。</b>还有一种很有意思的给边着色的思路，与我们迄今讨论的截然不同：假如把图的每条边涂成红色或蓝色，能不能避免出现（比如说）单色三角形（全红或全蓝的三角形）？对某些图，答案当然是可以。试试对 <span class="m"><i>K</i><sub>4</sub></span> 做做看。<span class="m"><i>K</i><sub>5</sub></span> 呢？<span class="m"><i>K</i><sub>6</sub></span> 呢？我们能走到多远？</div>
+
+<p>上面这个问题不太难，也是个有趣的练习。还可以用各种方式把问题推广：假如有三种颜色呢？假如要避开的是别的图呢？出人意料的是，人们对这些问题所知极少。例如，我们知道用三种颜色时要走到 <span class="m"><i>K</i><sub>17</sub></span> 才能强制出现单色三角形，但用更多颜色时到底要多大，没人知道。类似地，用两种颜色时 <span class="m"><i>K</i><sub>18</sub></span> 是能强制出现单色 <span class="m"><i>K</i><sub>4</sub></span> 拷贝的最小图，而强制出现单色 <span class="m"><i>K</i><sub>5</sub></span> 的最佳结果只是一个范围，介于 <span class="m"><i>K</i><sub>43</sub></span> 与 <span class="m"><i>K</i><sub>49</sub></span> 之间。如果你对这类问题感兴趣，图论中这个领域叫作<b>拉姆齐理论</b>（Ramsey theory），不妨去查一查。</p>
+
+<div class="subsec"><span class="n">2.5.4</span>阅读问题</div>
+
+<ol class="ol-num">
+<li>判断真假：若一个图含有度为 5 的顶点，则该图的色数至少是 5。解释。</li>
+<li>用你自己的话说明色数与色指数的区别。</li>
+<li>读完本节你有什么问题？至少写一个关于本节内容、让你好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">2.5.5</span>练习题</div>
+
+<ol class="ol-num">
+<li>下面每个问题都可以通过求某个图的色数或色指数来解决。对每题说明：要解决该问题，应当给图的顶点还是给边找一种正常着色。<b>注：</b>你多半没有足够信息真的把题解出来，这没关系，只要原则上说清这是边着色还是顶点着色的应用即可。
+<div class="opts">
+<p>1. 斯内普教授要把魔药原料放进尽可能少的柜子里，但有些原料不能放在同一个柜子中，因为它们可能发生危险的相互作用。需要多少个柜子？</p>
+<p>2. 在一场速配活动里，每人都要与另一人交谈 5 分钟再换下一位。活动必须持续多久？</p>
+<p>3. 五名学生将在招聘会上与四家公司进行实习面试。面试需要多少个时段？</p>
+<p>4. 数学系想在春假期间安排统一的、整天的期中考试，但显然同时修两门课的学生，这两门课的考试得排在不同日子（而且这是该方案唯一的问题）。考试需要多少天？</p>
+</div>
+</li>
+<li>下列各图的色数是多少？<span class="m"><i>P</i><sub>13</sub></span>、<span class="m"><i>C</i><sub>4</sub></span>、<span class="m"><i>C</i><sub>13</sub></span>、<span class="m"><i>K</i><sub>6,8</sub></span>、<span class="m"><i>K</i><sub>7</sub></span>。</li>
+<li>下列各图的色指数是多少？<span class="m"><i>P</i><sub>14</sub></span>、<span class="m"><i>C</i><sub>12</sub></span>、<span class="m"><i>C</i><sub>5</sub></span>、<span class="m"><i>K</i><sub>4,9</sub></span>、<span class="m"><i>K</i><sub>8</sub></span>。</li>
+<li>下列陈述涉及图的色数 <span class="m">χ(<i>G</i>)</span> 与色指数 <span class="m">χ′(<i>G</i>)</span>，用 <span class="m">Δ(<i>G</i>)</span> 表示 <span class="m"><i>G</i></span> 的最大度。判断各陈述的真假。
+<div class="opts">
+<p>1. 若一个图含有度为 6 的顶点，则该图的色指数至少是 6。</p>
+<p>2. <span class="m">χ′(<i>G</i>) ≥ Δ(<i>G</i>)</span>。</p>
+<p>3. 任意可平面图的色指数不超过 4。</p>
+<p>4. 对任意圈，色指数等于色数。</p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">2.5.6</span>补充习题</div>
+
+<ol class="ol-num">
+<li>正常地给 <span class="m"><i>K</i><sub>4,5</sub></span> 的顶点着色，最少需要几种颜色？也就是说，求这个图的色数。</li>
+<li>画一个色数为 6 的图（即需要 6 种颜色才能正常给顶点着色）。你的图可以是可平面的吗？解释。</li>
+<li>求下列各图的色数（原书 p180 给出若干幅点线图，按约定以文字描述替代，不复制原图）。</li>
+<li>一群 10 位朋友决定去林间小木屋（那里当然不会出任何事）。不巧的是，其中不少人过去约会过，如今还有点尴尬。为了到小木屋，他们需要分坐若干辆车，而约会过的两人不能同车。
+<div class="opts">
+<p>(a) 若所有恋爱关系都严格是异性恋，最少需要多少辆车？用一个图表示这种情形的一例。你得到的是哪一类图？</p>
+<p>(b) 由于其中不少人约会过，同性别的朋友之间也有冲突，列于下表。现在他们最少能开多少辆「无冲突」的车去小木屋？（原书 p180 的对照表，按原书数据重排为离线表格）</p>
+</div>
+<table class="tbl-grid">
+<tr><th>朋友</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th></tr>
+<tr><th>冲突</th><td>CFI</td><td>J</td><td>AEF</td><td>H</td><td>CFG</td><td>ACEGI</td><td>EFI</td><td>D</td><td>AFG</td><td>B</td></tr>
+</table>
+</li>
+<li>给一个立方体的顶点着色、使任意两个相邻顶点颜色不同，最少能用几种颜色？</li>
+<li>证明任何树的色数都是 2。回顾一下，树是连通且无圈的图。
+<div class="opts">
+<p>(a) 考察下面这棵树（原书 p180 的树图，按约定以文字描述替代，不复制原图）。若把最左边的顶点涂红，它的邻居该涂什么？邻居的邻居又该涂什么？描述一个用两种颜色给这棵树上色的步骤。</p>
+<p>(b) 若把同样的步骤用在一个圈上，你总能只用两种颜色给它着色吗？</p>
+<p>(c) 证明 (a) 中的步骤对任意树都成立。</p>
+<p>(d) 现在换一种证明，这次用归纳法证明每棵树的色数都是 2。</p>
+</div>
+</li>
+<li>下面两个问题都能用图着色解决。对每题，用一个图表示该情形，说明应当给顶点还是给边着色以及为什么，再用着色把题解出来。
+<div class="opts">
+<p>(a) 你的魁地奇联赛有 5 支队伍。下周要办一场锦标赛，每队与其余每队各赛一场。每队每天至多打一场，但一天里有充裕时间进行多场比赛。锦标赛最少可以安排在多少天内？</p>
+<p>(b) 数学俱乐部的 10 名成员要开车去邻州参加数学会议。然而其中一些学生过去约会过，如今还有点尴尬。每名学生列出自己拒绝同车的其他学生，冲突记录在下表（原书 p181，按原书数据重排为离线表格）。俱乐部最少需要多少辆车才能成行？不必担心座位不够，只要避开冲突即可。</p>
+</div>
+<table class="tbl-grid">
+<tr><th>学生</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th></tr>
+<tr><th>冲突</th><td>BEJ</td><td>ADG</td><td>HJ</td><td>BF</td><td>AI</td><td>DJ</td><td>B</td><td>CI</td><td>EHJ</td><td>ACFI</td></tr>
+</table>
+</li>
+<li>证明<b>六色定理</b>：每个可平面图的色数不超过 6。不要假定四色定理（它的证明要难得多），但可以假定「每个可平面图都含一个度至多为 5 的顶点」这一事实。</li>
+<li>并非所有图都完美。举出一个色数为 4、却不含 <span class="m"><i>K</i><sub>4</sub></span> 拷贝的图的例子。也就是说，不应存在 4 个两两相邻的顶点。</li>
+<li>求下面这个图的色数，并证明你的答案正确（原书 p181 的点线图，按约定以文字描述替代，不复制原图）。</li>
+<li>证明：任何连通图 <span class="m"><i>G</i></span>，只要含有至少一个度小于 <span class="m">Δ(<i>G</i>)</span>（<span class="m"><i>G</i></span> 中所有顶点的最大度）的顶点，其色数就不超过 <span class="m">Δ(<i>G</i>)</span>。</li>
+<li>你有一套磁性字母贴（26 个字母各一个），要把它们装进盒子里。出于显而易见的原因，你不想把两个连续的字母放进同一个盒子。最少需要多少个盒子（假设盒子能装下任意多字母）？</li>
+<li>设把一个图的每条边涂成红色或蓝色（不要求相邻边颜色不同）。图必须满足什么条件，才能保证存在某个顶点关联于三条同色的边？证明你的答案。</li>
+<li>证明：若把 <span class="m"><i>K</i><sub>6</sub></span> 的每条边涂成红色或蓝色，必定出现一个单色三角形（全红或全蓝的三角形）。</li>
+</ol>
+
+<div class="sec" id="sec26"><span class="num">2.6</span><h2>关系与图</h2><span class="tag">原书 p183–200</span></div>
+
+<div class="subsec"><span class="n">2.6</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>解释图与关系之间的联系。</li>
+<li>判断一个关系是否自反、对称或传递。</li>
+<li>用等价关系划分一个集合，并用一个划分定义等价关系。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">2.6.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>考察下面三个转盘（原书 p183 的三幅转盘图，按约定以文字描述替代，不复制原图）：转盘 <span class="m"><i>A</i></span> 上数字为 2、4、9；转盘 <span class="m"><i>B</i></span> 上为 1、6、8；转盘 <span class="m"><i>C</i></span> 上为 3、5、7。</p>
+<p>若你和一位朋友各选一个不同的转盘并转动它们，可以考虑九种可能的结果。例如 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 之间的结果是</p>
+<p><span class="m">(2, 1), (2, 6), (2, 8), (4, 1), (4, 6), (4, 8), (9, 1), (9, 6), (9, 8)</span>。</p>
+<p>这提示转盘 <span class="m"><i>A</i></span> 会在九次中赢五次。把其余转盘组合也比一比。哪个转盘最好？</p>
+</div>
+
+<p>本节要探讨图的一种推广，叫作<b>关系</b>（relation）。我们会看到关系怎样用图表示、图又怎样用来表示关系，还会考察关系可能具有的一些性质，以及怎样用这些性质把关系分成不同类型。</p>
+
+<div class="subsec"><span class="n">2.6.1</span>预习活动</div>
+
+<p>在同一个月里，有些日子比另一些更相像。例如，3 号更像 24 号，而不那么像 15 号。这到底是什么意思？我们从两个角度来体会这一点。</p>
+
+<ol class="ol-num">
+<li>若两个数（介于 1 与 31 之间）之差是 7 的倍数，就说它们<b>有关系</b>，记作 <span class="m"><i>a</i> ∼ <i>b</i></span>。例如 <span class="m">3 ∼ 24</span>，因为 <span class="m">24 − 3 = 3 · 7</span>；但 <span class="m">3 ≁ 15</span>，因为 <span class="m">15 − 3 = 12</span> 不是 7 的倍数。
+<div class="opts">
+<p>(a) 下列哪些成立？也就是说，按上面的定义，下列哪些数对有关系？</p>
+<p>□ <span class="m">4 ∼ 14</span>　□ <span class="m">7 ∼ 14</span>　□ <span class="m">10 ∼ 17</span>　□ <span class="m">17 ∼ 24</span>　□ <span class="m">10 ∼ 24</span>　□ <span class="m">20 ∼ 10</span>　□ <span class="m">31 ∼ 3</span>　□ <span class="m">25 ∼ 25</span></p>
+<p>(b) 关于此处的 <span class="m">∼</span> 关系，下列哪些陈述为真？</p>
+<p>□ 对每个数 <span class="m"><i>a</i></span> 都有 <span class="m"><i>a</i> ∼ <i>a</i></span>　□ 对任何数 <span class="m"><i>a</i></span> 都有 <span class="m"><i>a</i> ≁ <i>a</i></span>　□ 对任意 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i> ∼ <i>b</i></span> 则 <span class="m"><i>b</i> ∼ <i>a</i></span>　□ 对任意 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i> ∼ <i>b</i></span> 且 <span class="m"><i>b</i> ∼ <i>a</i></span> 则 <span class="m"><i>a</i> = <i>b</i></span>　□ 对任意 <span class="m"><i>a</i></span>、<span class="m"><i>b</i></span> 与 <span class="m"><i>c</i></span>，若 <span class="m"><i>a</i> ∼ <i>b</i></span> 且 <span class="m"><i>b</i> ∼ <i>c</i></span> 则 <span class="m"><i>a</i> ∼ <i>c</i></span></p>
+<p>(c) 用 <span class="m">[<i>a</i>]</span> 表示与 <span class="m"><i>a</i></span> 有关系的全体数之集。例如 <span class="m">[7] = {7, 14, 21, 28}</span>。求出 <span class="m">[1]</span>、<span class="m">[2]</span>、<span class="m">[3]</span>、<span class="m">[4]</span>、<span class="m">[5]</span>、<span class="m">[6]</span>。上面这些集合 <span class="m">[<i>a</i>]</span> 中，有哪个数出现在不止一个集合里吗？</p>
+</div>
+</li>
+<li>把一个 7 的倍数除以 7，会得到一个整数。把别的数除以 7，结果可以写成小数，也可以写成商和余数。例如 <span class="m">19 ÷ 7</span> 商 2 余 5，因为可以写成 <span class="m">19 = 2 · 7 + 5</span>。余数也叫<b>模数</b>（modulus）。在 python（以及许多别的语言）里，取模运算符写作 <code>%</code>。例如 <span class="m">19 % 7</span> 是 5。拿几个数试试看。
+<div class="opts">
+<p>(a) 找出 1 到 31 之间所有模 7 余 5 的数 <span class="m"><i>a</i></span>，即所有满足 <span class="m"><i>a</i> % 7 = 5</span> 的 <span class="m"><i>a</i></span>。</p>
+<p>(b) 由于取模是个函数，每个数除以 7 都恰有一个模数。这意味着模数把 1 到 31 的数<b>划分</b>开了：每个数恰好属于「具有某个特定模数」的某一个集合。模数 5 的那个集合我们已经找到。把其余集合找出来：<span class="m"><i>a</i> % 7 = 0</span>、<span class="m">= 1</span>、<span class="m">= 2</span>、<span class="m">= 3</span>、<span class="m">= 4</span>、<span class="m">= 6</span>。</p>
+<p>(c) 可以用模数在 1 到 31 的数上定义一个关系：若 <span class="m"><i>a</i> % 7 = <i>b</i> % 7</span>，就说 <span class="m"><i>a</i> ∼ <i>b</i></span>。换句话说，两个数有关系，当且仅当它们属于上面那个划分里的同一个集合。下列哪些成立？即按这个模数关系，下列哪些数对有关系？</p>
+<p>□ <span class="m">4 ∼ 14</span>　□ <span class="m">7 ∼ 14</span>　□ <span class="m">10 ∼ 17</span>　□ <span class="m">17 ∼ 24</span>　□ <span class="m">10 ∼ 24</span>　□ <span class="m">20 ∼ 10</span>　□ <span class="m">31 ∼ 3</span>　□ <span class="m">25 ∼ 25</span></p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">2.6.2</span>一般的关系</div>
+
+<p>图是表示「不同对象以某些方式相互关联」的一种手段。我们已经见过用图表示哪些人是朋友、哪些课时间冲突、哪些电台近到不能用同一频率。不过，并非所有「相互关联」的方式都能用图表示。本节要考虑更一般的概念——<b>关系</b>，并看看它们与图有什么联系。</p>
+
+<p>来看一个例子：学生与课程之间「某学生在某门课里」（在某一学期）的关系。这是两个不同集合（学生与课程）之间的关系。若用图来描绘这个关系，图会是二部的，因为两个学生之间从不相关联，两门课程之间也从不相关联。</p>
+
+<p>图其实就是一组顶点加一组边：<span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>；集合 <span class="m"><i>E</i></span> 的每个元素都是 <span class="m"><i>V</i></span> 的一个二元子集。若想突出图的二部性，可以把 <span class="m"><i>V</i></span> 拆成两个集合，写成 <span class="m"><i>G</i> = ((<i>A</i>, <i>B</i>), <i>E</i>)</span>。在这个记号下，要让图是二部的，我们希望每条边都是形如 <span class="m">(<i>a</i>, <i>b</i>)</span> 的对，其中 <span class="m"><i>a</i></span> 是 <span class="m"><i>A</i></span> 的元素、<span class="m"><i>b</i></span> 是 <span class="m"><i>B</i></span> 的元素。换句话说，每条边都是 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的<b>笛卡尔积</b>的一个元素，笛卡尔积写作</p>
+
+<div class="mathd"><span class="m"><i>A</i> × <i>B</i> = {(<i>a</i>, <i>b</i>) : <i>a</i> ∈ <i>A</i>, <i>b</i> ∈ <i>B</i>}</span></div>
+
+<p>（另一种说法是：<span class="m"><i>A</i> × <i>B</i></span> 是「由 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的元素构成的所有有序对之集」。）</p>
+
+<div class="box"><div class="k">注 2.6.2</div>
+<p>这里有一处微妙之处应当点出：我们所描述的二部图，其实带有从 <span class="m"><i>A</i></span> 指向 <span class="m"><i>B</i></span> 的<b>有向边</b>，因为我们考虑的是有序对。而我们对图的定义把边当作顶点的二元子集，子集是无序的。只要 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是不相交的集合，这里就不会有混淆；但我们会遇到 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 有公共元素、却仍要关心顺序的关系。稍后再谈。</p>
+</div>
+
+<p>这个例子恰好说明了一般的<b>二元关系</b>是什么。下面是严格定义。</p>
+
+<div class="box"><div class="k">定义 2.6.3</div>
+<p><b>二元关系</b>是一个有序对之集。若这些有序对是 <span class="m"><i>A</i> × <i>B</i></span> 的子集，就说该二元关系是集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 上的关系；若这些有序对是 <span class="m"><i>A</i> × <i>A</i></span> 的子集，就说该二元关系是集合 <span class="m"><i>A</i></span> 上的关系。</p>
+</div>
+
+<p>注意 <span class="m"><i>A</i> × <i>A</i></span> 就是两个坐标都取自 <span class="m"><i>A</i></span> 的所有有序对之集。</p>
+
+<div class="box"><div class="k">例 2.6.4</div>
+<p>设 <span class="m"><i>A</i></span> 是学生之集、<span class="m"><i>B</i></span> 是课程之集。<span class="m"><i>A</i> = {Al, Bob, Cat, Dirk, Eva}</span>，<span class="m"><i>B</i> = {Calculus, Discrete, Statistics}</span>。除 Dirk 外所有人都修微积分，Bob 与 Eva 修离散数学，Al、Cat 与 Dirk 修统计学。</p>
+<p>可以定义 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 之间「正在修读」的关系 <span class="m"><i>T</i></span>：某学生与某门课满足该关系，当且仅当该学生正在修这门课。把这个关系写成 <span class="m"><i>A</i> × <i>B</i></span> 的子集，并画出它的二部图。</p>
+<p><b>解：</b>要精确写出这个关系，只需给出有序对之集：</p>
+<div class="center-quote"><span class="m"><i>T</i> = {(Al, Calculus), (Al, Statistics), (Bob, Calculus), (Bob, Discrete),<br>(Cat, Calculus), (Cat, Statistics), (Dirk, Statistics), (Eva, Calculus), (Eva, Discrete)}</span>。</div>
+<p>可以把这个关系画成二部图（原书 p187 的二部图，上排为 Al、Bob、Cat、Dirk、Eva，下排为 Calc、Disc、Stat，按约定以文字描述替代，不复制原图）。</p>
+</div>
+
+<div class="box"><div class="k">例 2.6.5</div>
+<p>考察集合 <span class="m"><i>A</i> = {1, 2, 3, 4, 5, 6}</span> 上「是……的倍数」的关系 <span class="m"><i>M</i></span>。把它写成有序对之集。这个关系构成一个图吗？</p>
+<p><b>解：</b>先想清楚哪些元素应当有关系、哪些不应当。我们知道 6 是 2 的倍数，所以关系对 <span class="m">(6, 2)</span> 成立；但 6 不是 4 的倍数，所以 <span class="m">(6, 4)</span> 不满足该关系。更精确地说，<span class="m">(6, 2) ∈ <i>M</i></span> 而 <span class="m">(6, 4) ∉ <i>M</i></span>。</p>
+<p>把 <span class="m"><i>M</i></span> 的元素全部列出：</p>
+<div class="center-quote"><span class="m"><i>M</i> = {(1, 1), (2, 1), (2, 2), (3, 1), (3, 3), (4, 1), (4, 2), (4, 4),<br>(5, 1), (5, 5), (6, 1), (6, 2), (6, 3), (6, 6)}</span>。</div>
+<p>这个关系不是图，理由有二：第一，元素与自身有关系；第二，关系中元素的次序不对称（例如 6 与 2 有关系，但 2 与 6 没有）。</p>
+<p>不过，我们仍能画出类似图的东西来说明这个关系（原书 p188 的有向多重图，顶点 1 至 6，按约定以文字描述替代，不复制原图）：既然关系的方向要紧，就会有有向边——单这一点就构成<b>有向图</b>。又由于顶点可以有指向自身的边，这个结构要叫作<b>多重图</b>，所以该关系可以看作一个<b>有向多重图</b>。</p>
+</div>
+
+<p>集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 上的二元关系 <span class="m"><i>R</i></span> 总可以「反过来」，得到 <span class="m"><i>B</i></span> 与 <span class="m"><i>A</i></span> 上的关系。也就是说，<span class="m"><i>R</i></span> 说明 <span class="m"><i>A</i></span> 中的事物怎样与 <span class="m"><i>B</i></span> 中的事物相关联；而 <span class="m"><i>B</i></span> 中的那些事物，只是以逆（反向）的方式与 <span class="m"><i>A</i></span> 中的事物相关联。我们把这个新关系称为 <span class="m"><i>R</i></span> 的<b>逆关系</b>。</p>
+
+<div class="box"><div class="k">定义 2.6.6</div>
+<p>给定二元关系 <span class="m"><i>R</i></span>，定义 <span class="m"><i>R</i></span> 的逆 <span class="m"><i>R</i><sup>−1</sup></span> 为集合</p>
+<div class="mathd"><span class="m"><i>R</i><sup>−1</sup> = {(<i>b</i>, <i>a</i>) : (<i>a</i>, <i>b</i>) ∈ <i>R</i>}</span>。</div>
+</div>
+
+<p>例 2.6.4 中的关系 <span class="m"><i>T</i></span> 表示某学生在某门课里；逆关系 <span class="m"><i>T</i><sup>−1</sup></span> 则表示某门课里有某位学生。例如 <span class="m">(Calculus, Al)</span> 是 <span class="m"><i>T</i><sup>−1</sup></span> 的元素。从图形上看不会有任何差别，只不过我们可以把课程之集放在上面、学生放在下面。</p>
+
+<p>例 2.6.5 的关系 <span class="m"><i>M</i></span> 给出（例如）6 是 2 的倍数，因为 <span class="m">(6, 2) ∈ <i>M</i></span>。对逆关系有 <span class="m">(2, 6) ∈ <i>M</i><sup>−1</sup></span>，意思是 2 是 6 的因数。这个例子里我们把关系表示成了有向多重图；逆关系的图看上去完全一样，只是所有箭头都指向相反方向。</p>
+
+<p>另一种造出新关系的办法是把两个关系复合起来。假设除了例 2.6.4 的「正在修读」关系外，再定义一个「由……讲授」的关系，把每门课与它的教师配对。也许 X 教授教微积分。既然 Al 在修微积分、微积分由 X 教授讲授，我们就能推出：Al 在修 X 教授的一门课。</p>
+
+<div class="box"><div class="k">定义 2.6.7</div>
+<p>设 <span class="m"><i>R</i></span> 是从集合 <span class="m"><i>A</i></span> 到 <span class="m"><i>B</i></span> 的关系，<span class="m"><i>S</i></span> 是从 <span class="m"><i>B</i></span> 到 <span class="m"><i>C</i></span> 的关系。<span class="m"><i>R</i></span> 与 <span class="m"><i>S</i></span> 的<b>复合</b>是</p>
+<div class="mathd"><span class="m"><i>S</i> ∘ <i>R</i> = {(<i>a</i>, <i>c</i>) ∈ <i>A</i> × <i>C</i> : (<i>a</i>, <i>b</i>) ∈ <i>R</i> 且 (<i>b</i>, <i>c</i>) ∈ <i>S</i>，对某个 <i>b</i> ∈ <i>B</i>}</span>。</div>
+</div>
+
+<p>注意两个关系的书写次序：是 <span class="m"><i>S</i> ∘ <i>R</i></span>，不是 <span class="m"><i>R</i> ∘ <i>S</i></span>。这样做（看起来或许有点反着来）的理由，是它与函数复合的通常记号一致。事实上，函数不过是一类特殊的关系！</p>
+
+<div class="box"><div class="k">例 2.6.8</div>
+<p>写出关系 <span class="m"><i>P</i> ∘ <i>T</i></span>，其中 <span class="m"><i>T</i></span> 来自例 2.6.4，而</p>
+<div class="center-quote"><span class="m"><i>P</i> = {(Calculus, Prof X), (Discrete, Prof L), (Statistics, Prof X), (Statistics, Prof S)}</span>。</div>
+<p>注意这里说的是统计学课程由 X 教授与 S 教授合教。</p>
+<p><b>解：</b>所求关系是学生与教授之间的关系。可以从 <span class="m"><i>T</i></span> 的每个元素出发，经由 <span class="m"><i>P</i></span> 顺着课程延伸到教授。例如从 Cat 出发，注意到 <span class="m">(Cat, Calculus) ∈ <i>T</i></span>；再看微积分经由 <span class="m"><i>P</i></span> 与什么相关联：<span class="m">(Calculus, Prof X) ∈ <i>P</i></span>。于是把两者接起来，得到 <span class="m">(Cat, Prof X) ∈ <i>P</i> ∘ <i>T</i></span>。</p>
+<p>另一种做法是干脆考察哪些「学生—教授」对由一门共同的课连起来。<span class="m">(Al, Prof L)</span> 该是复合的元素吗？不该，因为没有任何一门课既被 Al 修读、又由 L 教授讲授。另一方面，可以断定 <span class="m">(Al, Prof X) ∈ <i>P</i> ∘ <i>T</i></span>，因为存在共同课程。事实上，共同课程可以是微积分，也可以是统计学（中间的共同步骤有多少都不要紧，只要至少有一个）。</p>
+<p>完整的关系是：</p>
+<div class="center-quote"><span class="m"><i>P</i> ∘ <i>T</i> = {(Al, Prof X), (Al, Prof S), (Bob, Prof X), (Bob, Prof L),<br>(Cat, Prof X), (Cat, Prof S), (Dirk, Prof X), (Dirk, Prof S),<br>(Eva, Prof X), (Eva, Prof L)}</span>。</div>
+</div>
+
+<p>把一个关系与它的逆复合时，常常会出现有意思的事。你也许在微积分或代数里见过类似的情形：<span class="m"><i>f</i>(<i>x</i>) = <i>e</i><sup><i>x</i></sup></span> 有反函数 <span class="m"><i>f</i><sup>−1</sup>(<i>x</i>) = ln(<i>x</i>)</span>，而我们知道 <span class="m"><i>f</i>(<i>f</i><sup>−1</sup>(<i>x</i>)) = <i>e</i><sup>ln(<i>x</i>)</sup> = <i>x</i></span>。但函数只是「每个输入恰有一个输出」的关系，所以与逆复合只给出恒等函数，或许并不令人意外。当输入可以有多个输出、输出也可以有多个输入时，我们就会得到更丰富的东西。</p>
+
+<div class="box"><div class="k">例 2.6.9</div>
+<p>描述关系 <span class="m"><i>T</i><sup>−1</sup> ∘ <i>T</i></span>（用我们熟悉的例 2.6.4 中的 <span class="m"><i>T</i></span>）。这告诉了我们关于学生与课程的什么信息？</p>
+<p><b>解：</b>沿着关系走，可以先说 Al 在微积分里，而微积分被 Al 修读，所以 Al 与 Al 有关系。但微积分也被 Bob 修读，于是 Al 又与 Bob 有关系。Bob 与 Al 也有关系吗？有，因为 Bob 在修微积分，而微积分被 Al 修读。</p>
+<p>这个复合告诉我们：哪些学生对至少有一门共同的课。几乎是所有学生对，只有 Dirk 与 Bob 或 Eva 没有关系，因为他们不修统计学，而那是他唯一修的课。</p>
+<p>与其把这个关系写出来（它几乎就是整个 <span class="m"><i>A</i> × <i>A</i></span>），不如给出它的图表示（原书 p190 的有向多重图，顶点 Al、Bob、Cat、Dirk、Eva，按约定以文字描述替代，不复制原图）。这里虽画成有向多重图，但双向都有的箭头意味着其实只画一个多重图就够了。</p>
+</div>
+
+<div class="subsec"><span class="n">2.6.3</span>关系的性质</div>
+
+<p>从现在起，我们只考虑单个集合上的关系（即从一个集合到它自身）。为理解这类关系，来看一个关系可能具有、也可能不具有的若干基本性质。</p>
+
+<div class="box"><div class="k">定义 2.6.10　自反、对称与传递</div>
+<p>设 <span class="m"><i>R</i></span> 是集合 <span class="m"><i>A</i></span> 上的关系。我们说：</p>
+<p>若对所有 <span class="m"><i>a</i> ∈ <i>A</i></span> 都有 <span class="m">(<i>a</i>, <i>a</i>) ∈ <i>R</i></span>，则 <span class="m"><i>R</i></span> 是<b>自反的</b>（reflexive）。</p>
+<p>若对所有 <span class="m"><i>a</i>, <i>b</i> ∈ <i>A</i></span>，由 <span class="m">(<i>a</i>, <i>b</i>) ∈ <i>R</i></span> 可得 <span class="m">(<i>b</i>, <i>a</i>) ∈ <i>R</i></span>，则 <span class="m"><i>R</i></span> 是<b>对称的</b>（symmetric）。</p>
+<p>若对所有 <span class="m"><i>a</i>, <i>b</i>, <i>c</i> ∈ <i>A</i></span>，由 <span class="m">(<i>a</i>, <i>b</i>) ∈ <i>R</i></span> 且 <span class="m">(<i>b</i>, <i>c</i>) ∈ <i>R</i></span> 可得 <span class="m">(<i>a</i>, <i>c</i>) ∈ <i>R</i></span>，则 <span class="m"><i>R</i></span> 是<b>传递的</b>（transitive）。</p>
+</div>
+
+<p>我们逐条仔细考察这些性质。往下读时，拿几个集合上关系的标准例子作参照会很有帮助。这里考虑的多数关系会用<b>中缀记号</b>书写，也就是把关系符号放在它所关联的两个对象之间。例如「小于」关系几乎总写成 <span class="m">2 &lt; 6</span>，而不写成 <span class="m">(2, 6) ∈ &lt;</span>。</p>
+
+<div class="box"><div class="k">例 2.6.11　自反的与非自反的关系</div>
+<p>关系是自反的，指每个元素都与自身有关系。下面是自反的关系：</p>
+<p>• 任意数集上的「小于等于」关系。<span class="m">3 ≤ 3</span> 成立吗？更要紧的是，是否每个数都不大于它自身？既然答案是肯定的，这个关系自反。</p>
+<p>• 「相差不超过 3」关系：两数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 满足该关系，当 <span class="m">|<i>a</i> − <i>b</i>| ≤ 3</span>。要证它自反，只需注意 <span class="m">|<i>a</i> − <i>a</i>| = 0 ≤ 3</span>。</p>
+<p>• 例 2.6.5 的「是……的倍数」关系。注意这个关系的有向多重图在每个顶点上都有环。</p>
+<p>而下面这些关系不是自反的：</p>
+<p>• 「和为零」关系：两数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 满足该关系，当 <span class="m"><i>a</i> + <i>b</i> = 0</span>。注意虽然 <span class="m">0 + 0 = 0</span>，所以 <span class="m">(0, 0)</span> 是该关系的元素，但其余每个数都不与自身有关系。</p>
+<p>• 任何由图描述的关系。记住，图不能有绕回单个顶点的边，所以图的边关系不是自反的（多重图则可以自反，也可以不自反）。</p>
+</div>
+
+<p>若没有元素与自身有关系（如图的边关系），就称该关系是<b>反自反的</b>（irreflexive）。当然，有些关系既不自反也不反自反。</p>
+
+<p>检查一个关系是否自反相对容易。另外两条性质是用蕴涵表述的，因此稍微复杂一点。</p>
+
+<div class="box"><div class="k">例 2.6.12　对称的与非对称的关系</div>
+<p>本质上，对称的关系就是「两个方向都成立」的关系。说精确些：若 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 有关系，则 <span class="m"><i>b</i></span> 也与 <span class="m"><i>a</i></span> 有关系。</p>
+<p>下列关系是对称的：</p>
+<p>• 「相差不超过 3」关系：若 <span class="m">|<i>a</i> − <i>b</i>| ≤ 3</span>，则 <span class="m">|<i>b</i> − <i>a</i>| ≤ 3</span>。</p>
+<p>• 「和为零」关系：若 <span class="m"><i>a</i> + <i>b</i> = 0</span>，则当然 <span class="m"><i>b</i> + <i>a</i> = 0</span>。</p>
+<p>• 对任意图，边关系都是对称的。当然，对有向图这通常不成立。</p>
+<p>另一方面，下列关系不是对称的：</p>
+<p>• <span class="m">≤</span> 不对称。要证一个关系不对称，只需找到某对 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，使 <span class="m"><i>a</i> ≤ <i>b</i></span> 但 <span class="m"><i>b</i> ≤ <i>a</i></span> 不成立。<span class="m">3 ≤ 4</span>，但 <span class="m">4 ≤ 3</span> 不成立。证毕。</p>
+<p>• 「是……的倍数」关系不对称。6 是 2 的倍数，但 2 不是 6 的倍数。</p>
+</div>
+
+<p>不对称的关系其实可能是<b>反对称的</b>（antisymmetric），意思是：<span class="m">(<i>a</i>, <i>b</i>)</span> 与 <span class="m">(<i>b</i>, <i>a</i>)</span> 同时属于该关系的唯一情形是 <span class="m"><i>a</i> = <i>b</i></span>。注意也存在既不对称也不反对称的关系。用逆关系的语言说：一个关系对称，当且仅当它等于自己的逆。</p>
+
+<div class="box"><div class="k">例 2.6.13　传递的与非传递的关系</div>
+<p>若 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 有关系、<span class="m"><i>b</i></span> 与 <span class="m"><i>c</i></span> 有关系，是否意味着 <span class="m"><i>a</i></span> 与 <span class="m"><i>c</i></span> 有关系？若无论 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span> 取什么这都成立，就称该关系是传递的。</p>
+<p>下面是一些传递的关系：</p>
+<p>• <span class="m">≤</span>。设 <span class="m"><i>a</i> ≤ <i>b</i></span> 且 <span class="m"><i>b</i> ≤ <i>c</i></span>，则显然 <span class="m"><i>a</i> ≤ <i>c</i></span>。</p>
+<p>• 「是……的倍数」关系。这个适合拿来写一段证明：设 <span class="m"><i>a</i></span> 是 <span class="m"><i>b</i></span> 的倍数、<span class="m"><i>b</i></span> 是 <span class="m"><i>c</i></span> 的倍数。则对某个整数 <span class="m"><i>k</i></span> 有 <span class="m"><i>a</i> = <i>bk</i></span>，对某个整数 <span class="m"><i>j</i></span> 有 <span class="m"><i>b</i> = <i>cj</i></span>。代入得 <span class="m"><i>a</i> = <i>cjk</i></span>，所以 <span class="m"><i>a</i></span> 是 <span class="m"><i>c</i></span> 的倍数。</p>
+<p>然而，下面这些关系不是传递的：</p>
+<p>• 「相差不超过 3」关系不传递。只需找到三个不满足条件的数就行。1、3、5 怎么样？1 与 3 相差不超过 3，3 与 5 相差不超过 3，但 <span class="m">|1 − 5| = 4</span>，所以关系对 <span class="m">(1, 5)</span> 不成立。</p>
+<p>• 「和为零」关系不传递。注意我们从未声称 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span> 必须是不同的数。取 <span class="m"><i>a</i> = 5</span>、<span class="m"><i>b</i> = −5</span>、<span class="m"><i>c</i> = 5</span>。则 <span class="m"><i>a</i> + <i>b</i> = 0</span> 且 <span class="m"><i>b</i> + <i>c</i> = 0</span>，故关系对 <span class="m">(<i>a</i>, <i>b</i>)</span> 与 <span class="m">(<i>b</i>, <i>c</i>)</span> 成立。但 <span class="m"><i>a</i> + <i>c</i> = 10</span>，所以关系对 <span class="m">(<i>a</i>, <i>c</i>)</span> 不成立。</p>
+</div>
+
+<p>图的边关系可能传递，也可能不传递。若一个图的边关系是传递的，这个图会是什么样子？</p>
+
+<div class="subsec"><span class="n">2.6.4</span>等价关系</div>
+
+<p>现在做一件数学里很典型的事：看看最常见的那类关系具有哪些性质，然后把同样具有这些性质的其他关系归为特定一类。</p>
+
+<p>我们最熟悉的关系是<b>相等</b>。相等关系具有哪些性质？当然，一切都等于自身，所以相等自反；若 <span class="m"><i>a</i> = <i>b</i></span> 则 <span class="m"><i>b</i> = <i>a</i></span>，所以相等对称；若 <span class="m"><i>a</i> = <i>b</i></span> 且 <span class="m"><i>b</i> = <i>c</i></span> 则 <span class="m"><i>a</i> = <i>c</i></span>，所以相等传递。</p>
+
+<p>还有哪些关系既自反、又对称、又传递？恰好就是那些行为像相等一样的关系。我们称这类关系为<b>等价关系</b>。</p>
+
+<div class="box"><div class="k">定义 2.6.14　等价关系</div>
+<p>自反、对称且传递的关系称为<b>等价关系</b>（equivalence relation）。</p>
+</div>
+
+<div class="box"><div class="k">注 2.6.15</div>
+<p>另一类仿照经典关系建立的关系类型是<b>偏序</b>（partial order）：自反、反对称且传递，就像「小于等于」那样。也许你已经注意到，子集关系 <span class="m">⊆</span> 给人的感觉很像 <span class="m">≤</span>；这是因为 <span class="m">⊆</span> 也是偏序。上面见过的「是……的倍数」关系同样是偏序。</p>
+<p>关于偏序、以及被它们所偏序的集合（称为<b>偏序集</b>或 PoSet），有不少有趣的话可说，留待以后。</p>
+</div>
+
+<p>本节迄今考虑的例子里没有一个是等价关系，但等价关系在数学中无处不在。正因太过常见，人们很容易忽略它其实还值得专门说点什么。来看几个例子。</p>
+
+<div class="box"><div class="k">例 2.6.16</div>
+<p>证明关系 <span class="m">≡<sub>2</sub></span> 是等价关系：两个整数满足该关系，当它们的差为偶数。也就是说，<span class="m"><i>a</i> ≡<sub>2</sub> <i>b</i></span> 当且仅当对某个整数 <span class="m"><i>k</i></span> 有 <span class="m"><i>b</i> − <i>a</i> = 2<i>k</i></span>。</p>
+<p><b>解：</b>只需逐一检验三项所需性质。</p>
+<p>1. <span class="m">≡<sub>2</sub></span> 自反：对任意整数 <span class="m"><i>a</i></span>，有 <span class="m"><i>a</i> − <i>a</i> = 0</span>，而 <span class="m">0 = 2<i>k</i></span>（取 <span class="m"><i>k</i> = 0</span>），所以 <span class="m"><i>a</i> ≡<sub>2</sub> <i>a</i></span>。</p>
+<p>2. <span class="m">≡<sub>2</sub></span> 对称：固定任意整数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，设 <span class="m"><i>a</i> ≡<sub>2</sub> <i>b</i></span>，即对某个整数 <span class="m"><i>k</i></span> 有 <span class="m"><i>b</i> − <i>a</i> = 2<i>k</i></span>。那 <span class="m"><i>a</i> − <i>b</i></span> 呢？有 <span class="m"><i>a</i> − <i>b</i> = 2(−<i>k</i>)</span>，而 <span class="m">−<i>k</i></span> 是整数，故 <span class="m"><i>b</i> ≡<sub>2</sub> <i>a</i></span>。</p>
+<p>3. <span class="m">≡<sub>2</sub></span> 传递：固定任意整数 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span>，设 <span class="m"><i>a</i> ≡<sub>2</sub> <i>b</i></span> 且 <span class="m"><i>b</i> ≡<sub>2</sub> <i>c</i></span>，即对某些整数 <span class="m"><i>k</i></span> 与 <span class="m"><i>j</i></span> 有 <span class="m"><i>b</i> − <i>a</i> = 2<i>k</i></span>、<span class="m"><i>c</i> − <i>b</i> = 2<i>j</i></span>。那 <span class="m"><i>c</i> − <i>a</i></span> 呢？</p>
+<div class="mathd"><span class="m"><i>c</i> − <i>a</i> = (<i>c</i> − <i>b</i>) + (<i>b</i> − <i>a</i>) = 2<i>k</i> + 2<i>j</i> = 2(<i>k</i> + <i>j</i>)</span>。</div>
+<p>由于 <span class="m"><i>k</i> + <i>j</i></span> 是整数，可见 <span class="m"><i>a</i> ≡<sub>2</sub> <i>c</i></span>，正是所需。</p>
+</div>
+
+<div class="box"><div class="k">例 2.6.17</div>
+<p>若两个图有相同的度序列，就称它们「度序列等价」。这是等价关系吗？</p>
+<p><b>解：</b>是。显然每个图与自身有相同的度序列，所以关系自反。若 <span class="m"><i>G</i><sub>1</sub></span> 与 <span class="m"><i>G</i><sub>2</sub></span> 有相同的度序列，则 <span class="m"><i>G</i><sub>2</sub></span> 与 <span class="m"><i>G</i><sub>1</sub></span> 也有相同的度序列，所以关系对称<span class="fnmark">†</span>。最后，若 <span class="m"><i>G</i><sub>1</sub></span> 与 <span class="m"><i>G</i><sub>2</sub></span> 度序列相同、<span class="m"><i>G</i><sub>2</sub></span> 又与 <span class="m"><i>G</i><sub>3</sub></span> 度序列相同，则三者度序列都相同，故 <span class="m"><i>G</i><sub>1</sub></span> 与 <span class="m"><i>G</i><sub>3</sub></span> 度序列相同（即关系传递）。</p>
+<div class="fn"><p><span class="n">†</span> 译注：原书第 4 版此处误作「所以关系传递」（the relation is transitive），按论证内容应为「对称」，本译本按正确结论译出并加注。</p></div>
+</div>
+
+<p>这个例子几乎明显得过头了。原因在于：我们说两个东西有关系，是因为它们的某个定义良好的性质相等，而相等本就满足等价关系的各项性质。接下来的目标是把这层意思说清楚，看清这恰恰就是给出等价关系的原因。</p>
+
+<div class="subsec"><span class="n">2.6.5</span>等价类与划分</div>
+
+<p>给定任意关系 <span class="m"><i>R</i></span>，都可以考察与某个特定元素有关系的那些元素之集。对「正在修读」关系，可以问 Al 在修哪些课（即与 Al 有关系的课程）；对「是……的倍数」关系，可以问 6 是哪些数的倍数。研究关系的一种办法，就是研究每个元素所对应的「与之相关的事物之集」。</p>
+
+<div class="box"><div class="k">定义 2.6.18</div>
+<p>设 <span class="m"><i>R</i></span> 是集合 <span class="m"><i>A</i></span> 上的关系，<span class="m"><i>a</i></span> 是 <span class="m"><i>A</i></span> 的元素。<span class="m"><i>a</i></span> 的<b>关系类</b>（relation class），记作 <span class="m">[<i>a</i>]</span>，是使 <span class="m">(<i>a</i>, <i>b</i>) ∈ <i>R</i></span> 的全体元素 <span class="m"><i>b</i></span> 之集（即由 <span class="m"><i>R</i></span> 与 <span class="m"><i>a</i></span> 有关系的那些 <span class="m"><i>b</i></span>）。也就是</p>
+<div class="mathd"><span class="m">[<i>a</i>] = {<i>b</i> ∈ <i>A</i> : (<i>a</i>, <i>b</i>) ∈ <i>R</i>}</span>。</div>
+<p>当 <span class="m"><i>R</i></span> 是等价关系时，把关系类叫作<b>等价类</b>（equivalence class）。</p>
+</div>
+
+<div class="box"><div class="k">例 2.6.19</div>
+<p>求集合 <span class="m"><i>A</i> = {1, 2, 3, 4, 5, 6}</span> 上「是……的倍数」关系的各个关系类。</p>
+<p><b>解：</b>每个元素都有一个关系类，所以共有六个。它们是：</p>
+<div class="center-quote"><span class="m">[1] = {1}　[2] = {1, 2}　[3] = {1, 3}<br>[4] = {1, 2, 4}　[5] = {1, 5}　[6] = {1, 2, 3, 6}</span>。</div>
+<p>例如，求 <span class="m">[4]</span> 的办法是考察所有满足该关系的对 <span class="m">(4, <i>b</i>)</span>：4 是 1、2、4 的倍数，所以这些就是 <span class="m"><i>b</i></span> 可能取的值。</p>
+<p>回头看例 2.6.5 解答中画出的这个关系的有向多重图。关系类是什么？它们无非就是每个顶点的邻居（这里「邻居」指沿箭头的正确方向所能到达者）。</p>
+</div>
+
+<div class="box"><div class="k">例 2.6.20</div>
+<p>求整数集上 <span class="m">≡<sub>2</sub></span> 关系的各个等价类。</p>
+<p><b>解：</b>糟了！我们的集合是无限的，那岂不是有无穷多个关系类？好吧，赶紧开始……</p>
+<p>哪些数与 1 有关系？记住，要找与 1 之差为 2 的倍数的整数。3 肯定算，5 也算，7 也算，还有 −1、−3，以及……所有奇数？对，因为任意两个奇数之差都是偶数。同理，任意两个偶数之差也是偶数，所以 2 的等价类会包含所有偶数。目前我们有：</p>
+<div class="center-quote"><span class="m">[1] = {… , −3, −1, 1, 3, 5, …}<br>[2] = {… , −4, −2, 2, 4, 6, …}</span>。</div>
+<p>其实我觉得已经做完了。<span class="m">[3], [4], [5]</span> 等等虽然都是完全合法的等价类，但与 3 有关系的元素，恰好就是与 1 有关系的元素，因为 <span class="m">1 ≡<sub>2</sub> 3</span>。这正是因为关系传递！若 <span class="m">3 ≡<sub>2</sub> <i>b</i></span>，就知道 <span class="m">1 ≡<sub>2</sub> <i>b</i></span>。</p>
+<p>于是恰好有两个等价类。每个整数恰好属于这两个等价类之一，而任何整数的等价类，恰好就是它所属的那一类。</p>
+</div>
+
+<p>仔细对比上面两个例子。对「是……的倍数」关系（它<b>不是</b>等价关系），有些元素属于不止一个（不同的）关系类。但对 <span class="m">≡<sub>2</sub></span>（它是等价关系），每个元素恰好属于一个等价类。这并非偶然。为说清这一点，我们定义一个新术语。</p>
+
+<div class="box"><div class="k">定义 2.6.21</div>
+<p>给定非空集合 <span class="m"><i>A</i></span>，<span class="m"><i>A</i></span> 的一个<b>划分</b>（partition）是由 <span class="m"><i>A</i></span> 的非空子集组成的集合 <span class="m"><i>P</i></span>，使得 <span class="m"><i>A</i></span> 的每个元素恰好属于 <span class="m"><i>P</i></span> 的一个元素。</p>
+</div>
+
+<p>这个定义里夹着不少符号和集合，其实并不复杂：划分就是把一个集合拆成若干互不相交、又覆盖整个集合的子集。子集互不相交，意思是没有任何元素出现在不止一个子集中；子集覆盖集合，意思是每个元素至少属于一个子集。</p>
+
+<div class="box"><div class="k">例 2.6.22</div>
+<p>给出集合 <span class="m"><i>A</i> = {1, 2, 3, 4, 5}</span> 的几种不同划分。</p>
+<p><b>解：</b>选择太多了！一种选择是 <span class="m"><i>P</i><sub>1</sub> = {{1, 2, 3}, {4, 5}}</span>，这是把 <span class="m"><i>A</i></span> 划分成两个子集。另一个划分：<span class="m"><i>P</i><sub>2</sub> = {{1}, {2}, {3}, {4}, {5}}</span>。再一个：<span class="m"><i>P</i><sub>3</sub> = {{1, 3, 5}, {2, 4}}</span>，恰好是按奇数与偶数划分。还有<b>平凡划分</b>：<span class="m"><i>P</i><sub>4</sub> = {{1, 2, 3, 4, 5}}</span>。注意：那是集合 <span class="m"><i>P</i><sub>4</sub></span> 里面的<b>一个</b>集合。</p>
+</div>
+
+<p>把划分的元素想成子集有时有点绕，因为划分本身是集合，而「集合的集合」说起来费劲。我们有时把划分称作一个<b>族</b>（collection），把划分的每个元素称作<b>部分</b>（part）或<b>块</b>（block）。</p>
+
+<p>现在讲核心想法：对任何等价关系，其等价类构成一个划分；对任何划分，都可以定义「在同一个子集中」的关系，而它必是等价关系。我们已经看到 <span class="m">≡<sub>2</sub></span> 的等价类构成一个划分。下面走另一个方向。</p>
+
+<div class="box"><div class="k">例 2.6.23</div>
+<p>由划分 <span class="m"><i>P</i> = {{1, 4}, {2, 3, 5}}</span> 在集合 <span class="m"><i>A</i> = {1, 2, 3, 4, 5}</span> 上定义一个等价关系 <span class="m">∼</span>。</p>
+<p><b>解：</b>规定 <span class="m"><i>A</i></span> 的两个元素等价，当它们属于 <span class="m"><i>P</i></span> 的同一个元素。即 <span class="m">1 ∼ 4</span> 且 <span class="m">4 ∼ 1</span>，以及 <span class="m">2 ∼ 3, 2 ∼ 5, 3 ∼ 5, 3 ∼ 2, 5 ∼ 2, 5 ∼ 3</span>。等等，还有 <span class="m">1 ∼ 1, 2 ∼ 2</span> 等等，因为每个数与自身都在同一个子集里。</p>
+<p>一眼就能看出这个关系自反、对称且传递，所以它是等价关系。</p>
+</div>
+
+<div class="box"><div class="k">定理 2.6.24</div>
+<p>给定集合 <span class="m"><i>A</i></span> 上的任意等价关系 <span class="m"><i>R</i></span>，其等价类构成 <span class="m"><i>A</i></span> 的一个划分。</p>
+<p>给定集合 <span class="m"><i>A</i></span> 的任意划分 <span class="m"><i>P</i> = {<i>B</i><sub>1</sub>, <i>B</i><sub>2</sub>, …}</span>，由「<span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 属于 <span class="m"><i>P</i></span> 的同一个块时 <span class="m"><i>a</i> ≡<sub><i>P</i></sub> <i>b</i></span>」所定义的关系 <span class="m">≡<sub><i>P</i></sub></span> 是等价关系。</p>
+<p>更进一步：由划分所成等价关系的等价类，恰好就是原来的划分；而由其等价类的划分所构造出的等价关系，恰好就是原来的等价关系。</p>
+</div>
+
+<div class="subsec"><span class="n">2.6.6</span>阅读问题</div>
+
+<ol class="ol-num">
+<li>考察整数上的关系 <span class="m"><i>R</i></span>：<span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 满足该关系，当且仅当 <span class="m"><i>b</i> − <i>a</i> ≥ 4</span>。例如 <span class="m">(2, 7) ∈ <i>R</i></span> 而 <span class="m">(8, 6) ∉ <i>R</i></span>。<span class="m"><i>R</i></span> 具有下列哪些关系性质？
+<div class="opts">
+<p>A. <span class="m"><i>R</i></span> 自反。　B. <span class="m"><i>R</i></span> 反自反。　C. <span class="m"><i>R</i></span> 对称。　D. <span class="m"><i>R</i></span> 反对称。　E. <span class="m"><i>R</i></span> 传递。</p>
+</div>
+</li>
+<li>并非所有图都有传递的边关系。但有没有一些图有？若有，给出一个例子并解释它为什么传递；若没有，解释为什么。</li>
+<li>读完本节你有什么问题？至少提一个关于本节内容、让你好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">2.6.7</span>练习题</div>
+
+<ol class="ol-num">
+<li>下列整数上的关系中，哪些是自反的？
+<div class="opts">
+<p>1. <span class="m"><i>x</i> ∼ <i>y</i></span> 当且仅当 <span class="m"><i>x</i> + <i>y</i></span> 为奇数。　2. 当且仅当 <span class="m"><i>x</i> + <i>y</i></span> 为正。　3. 当且仅当 <span class="m"><i>xy</i> ≥ 0</span>。　4. 当且仅当 <span class="m"><i>xy</i></span> 为正。　5. 当且仅当 <span class="m"><i>y</i> − <i>x</i></span> 是 10 的倍数。</p>
+</div>
+</li>
+<li>下列整数上的关系中，哪些是对称的？（五条关系同上题。）</li>
+<li>下列整数上的关系中，哪些是传递的？（五条关系同上题。）</li>
+<li>在 <span class="m">{1, 2, 3, 4}</span> 上定义关系 <span class="m"><i>R</i><sub>1</sub>, … , <i>R</i><sub>6</sub></span>：
+<div class="opts">
+<p>1. <span class="m"><i>R</i><sub>1</sub> = {(2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (3, 4)}</span></p>
+<p>2. <span class="m"><i>R</i><sub>2</sub> = {(1, 1), (1, 2), (2, 1), (2, 2), (3, 3), (4, 4)}</span></p>
+<p>3. <span class="m"><i>R</i><sub>3</sub> = {(2, 4), (4, 2)}</span></p>
+<p>4. <span class="m"><i>R</i><sub>4</sub> = {(1, 2), (2, 3), (3, 4)}</span></p>
+<p>5. <span class="m"><i>R</i><sub>5</sub> = {(1, 1), (2, 2), (3, 3), (4, 4)}</span></p>
+<p>6. <span class="m"><i>R</i><sub>6</sub> = {(1, 3), (1, 4), (2, 3), (2, 4), (3, 1), (3, 4)}</span></p>
+</div>
+<p>对每个关系，判断它是否自反、反自反、对称、反对称、传递。</p>
+</li>
+<li>对「所有人之集」上的下列关系，判断它是否自反、反自反、对称、反对称、传递：
+<div class="opts">
+<p>1. <span class="m"><i>a</i> ∼ <i>b</i></span> 当且仅当 <span class="m"><i>a</i></span> 比 <span class="m"><i>b</i></span> 年长。　2. 当且仅当 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 有共同的祖父母。　3. 当且仅当 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 名字相同。　4. 当且仅当 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 同一天出生。</p>
+</div>
+</li>
+<li>对所有整数之集上的下列关系，判断它是否自反、反自反、对称、反对称、传递：
+<div class="opts">
+<p>1. <span class="m"><i>x</i> ∼ <i>y</i></span> 当且仅当 <span class="m"><i>x</i> + <i>y</i> = 0</span>。　2. 当且仅当 <span class="m"><i>x</i> − <i>y</i></span> 是整数。　3. 当且仅当 <span class="m"><i>x</i> = 2<i>y</i></span>。　4. 当且仅当 <span class="m"><i>xy</i> &gt; 1</span>。</p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">2.6.8</span>补充习题</div>
+
+<ol class="ol-num">
+<li>考察集合 <span class="m">{1, 2, … , 8}</span> 上的关系 <span class="m">&gt;</span>。
+<div class="opts">
+<p>(a) 画出关系 <span class="m">&gt;</span> 的有向图。</p>
+<p>(b) 画出逆关系 <span class="m">&gt;<sup>−1</sup></span> 的有向图。</p>
+<p>(c) <span class="m">&gt;</span> 的逆关系与关系 <span class="m">≤</span> 相同吗？解释。</p>
+</div>
+</li>
+<li>判断真假：对集合 <span class="m"><i>A</i></span> 上的任意关系 <span class="m"><i>R</i></span>，<span class="m"><i>R</i><sup>−1</sup></span> 对称当且仅当 <span class="m"><i>R</i></span> 对称。说明你的答案。</li>
+<li>判断真假：对集合 <span class="m"><i>A</i></span> 上的任意关系 <span class="m"><i>R</i></span>，<span class="m"><i>R</i></span> 与其逆的复合 <span class="m"><i>R</i> ∘ <i>R</i><sup>−1</sup></span> 总是自反的。说明你的答案。</li>
+<li>若可能，找出集合 <span class="m">{1, 2, 3, 4}</span> 上一个自反、对称但不传递的关系的例子。若存在，画出该关系的有向多重图并列出定义它的有序对。解释你的答案。</li>
+<li>若可能，找出集合 <span class="m">{1, 2, 3, 4}</span> 上一个自反、传递但不对称的关系的例子。若存在，画出该关系的有向多重图并列出定义它的有序对。解释你的答案。</li>
+<li>若可能，找出集合 <span class="m">{1, 2, 3, 4}</span> 上一个对称、传递但不自反的关系的例子。若存在，画出该关系的有向多重图并列出定义它的有序对。解释你的答案。</li>
+<li>下面这段论证要证明「任何对称且传递的关系必自反」，它错在哪里？
+<div class="aside"><p>设 <span class="m"><i>R</i></span> 是集合 <span class="m"><i>A</i></span> 上对称且传递的关系。由于 <span class="m"><i>R</i></span> 对称，若 <span class="m"><i>aRb</i></span>，则 <span class="m"><i>bRa</i></span> 成立。由于 <span class="m"><i>R</i></span> 传递，若 <span class="m"><i>aRb</i></span> 且 <span class="m"><i>bRa</i></span>，则 <span class="m"><i>aRb</i></span> 成立。既然这对所有元素 <span class="m"><i>a</i></span> 都成立，就有 <span class="m"><i>aRa</i></span> 对 <span class="m"><i>A</i></span> 中所有 <span class="m"><i>a</i></span> 成立，故 <span class="m"><i>R</i></span> 自反。</p></div>
+</li>
+<li>设 <span class="m"><i>R</i></span> 是集合 <span class="m"><i>A</i> = {1, 2, … , 6}</span> 上的等价关系。<span class="m"><i>R</i></span> 的有向多重图可能长什么样？至少给出两个不同的 <span class="m"><i>R</i></span> 及其图来说明你的答案。</li>
+<li>考察集合 <span class="m"><i>A</i> = {1, 2, 3, 4, 5}</span> 上由 <span class="m"><i>R</i> = {(1, 2), (2, 3), (3, 4), (4, 5), (5, 1), (2, 1), (3, 1), (4, 1), (5, 1)}</span> 定义的关系。<span class="m"><i>R</i></span> 是等价关系吗？说明你的答案。无论答案如何，各关系类 <span class="m">[<i>a</i>]</span>（<span class="m"><i>a</i> ∈ <i>A</i></span>）长什么样？你能仅凭这些信息判断 <span class="m"><i>R</i></span> 是否等价关系吗？</li>
+<li>考察一个学生之集上描述友谊的「独行侠」关系：它只在学生与其自身之间成立（即没有任何人除自己以外还与别人是朋友）。这是等价关系吗？说明你的答案。若是，等价类长什么样？</li>
+</ol>
+
+<div class="sec" id="sec27"><span class="num">2.7</span><h2>二部图中的匹配</h2><span class="tag">原书 p201–205</span></div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>给定二部图，<b>匹配</b>（matching）是边的一个子集，使得每个顶点恰好属于其中一条边。本次活动的目标，是找出「二部图何时有匹配」的若干判别准则。</p>
+<p>下面这个图含匹配吗？若有，找出一个（原书 p201 的二部图，按约定以文字描述替代，不复制原图）。</p>
+<p>并非所有二部图都有匹配。尽可能多地画出<b>本质上不同</b>的、没有匹配的二部图的例子。你的目标是找出「图存在完美匹配」的所有可能障碍。</p>
+<p>写下图有匹配的<b>必要条件</b>（即填空：若图有匹配，则　　　　）。然后问自己这些条件是否充分（若　　　　，是否就真的有匹配？）。</p>
+<p class="lead">原书 p201 的填空为网上版交互控件，PDF 未印出待填文字，本译本按约定保留空格并加译注。</p>
+</div>
+
+<p>我们再用一个图论问题的例子作结，以展示这门学科的多样与广博。</p>
+
+<p>设有一个二部图 <span class="m"><i>G</i></span>。它由两个顶点集 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 以及若干条把 <span class="m"><i>A</i></span> 中某些顶点连到 <span class="m"><i>B</i></span> 中某些顶点的边组成（当然，同在 <span class="m"><i>A</i></span> 内或同在 <span class="m"><i>B</i></span> 内的两个顶点之间没有边）。<span class="m"><i>A</i></span> 的一个<b>匹配</b>是边的一个子集，使得 <span class="m"><i>A</i></span> 的每个顶点恰好属于该子集中的一条边，且 <span class="m"><i>B</i></span> 中没有顶点属于该子集中不止一条边。实践中我们假定 <span class="m">|<i>A</i>| = |<i>B</i>|</span>（两集合顶点数相同），于是这就等于说图中每个顶点恰好属于匹配中的一条边。<span class="fnmark">10</span></p>
+
+<p>给点背景或许更好懂。把 <span class="m"><i>A</i></span> 中的顶点想成班上的学生，<span class="m"><i>B</i></span> 中的顶点想成报告题目。若学生 <span class="m"><i>a</i> ∈ <i>A</i></span> 愿意讲题目 <span class="m"><i>b</i> ∈ <i>B</i></span>，就在两者之间连一条边。当然，有些学生会想讲不止一个题目，于是他们的顶点度大于 1。作为老师，你想给每位学生分配一个各不相同的题目。因此你要找的是 <span class="m"><i>A</i></span> 的一个匹配：选出边的一个子集，使每位学生恰好配到一个题目，且没有题目配给两位学生。<span class="fnmark">11</span></p>
+
+<div class="fn"><p><span class="n">10</span> 我们这里称为「匹配」的东西，有时叫作<b>完美匹配</b>（perfect matching）或<b>完全匹配</b>（complete matching）。这是因为考察不完美的匹配也很有意思，我们称那些为<b>部分匹配</b>（partial matching）。</p></div>
+
+<div class="fn"><p><span class="n">11</span> 匹配的标准例子过去是「婚姻问题」：<span class="m"><i>A</i></span> 由镇上的男子组成，<span class="m"><i>B</i></span> 由女子组成，一条边表示双方都认可的婚事。于是匹配表示镇上长者把全镇人配对成婚、且不允许重婚的一种方式。出于政治正确的考虑，我们选用了一个更合时宜的背景。<span class="fnmark">†</span></p><p><span class="n">†</span> 译注：原书第 4 版此脚注跨 p201–p202 两页排版，本译本已合并为一条完整脚注。</p></div>
+
+<p>问题是：二部图何时含有 <span class="m"><i>A</i></span> 的匹配？为着手回答，先考虑有哪些情况会阻止图含有匹配。这未必能直接告诉我们「有匹配」的条件，但至少是个开始。</p>
+
+<p><span class="m"><i>G</i></span> 没有匹配的一种情形，是 <span class="m"><i>A</i></span> 中存在不与 <span class="m"><i>B</i></span> 中任何顶点相邻的顶点（即度为 0）。还有呢？假如两位学生都喜欢同一个题目、且都不喜欢别的呢？那么把这个题目分给第一位学生之后，第二位学生就没有可喜欢的题目了，这很像第二位学生度为 0 的情形。又假如三位学生合起来只喜欢两个题目呢？同样，给一位学生分掉一个题目后，就化归为前面「两位学生只喜欢一个题目」的情形。可以照这样不断加入更多学生。</p>
+
+<p>讲到这里应当清楚了：若存在一组 <span class="m"><i>n</i></span> 位学生，他们合起来喜欢的题目不超过 <span class="m"><i>n</i> − 1</span> 个，则匹配不可能存在。这对任意 <span class="m"><i>n</i></span> 的取值、任意一组 <span class="m"><i>n</i></span> 位学生都成立。</p>
+
+<p>把它说得更「图论」一些：设 <span class="m"><i>S</i> ⊆ <i>A</i></span> 是一个顶点之集。定义 <span class="m"><i>N</i>(<i>S</i>)</span> 为 <span class="m"><i>S</i></span> 中各顶点的全体邻居之集。也就是说，<span class="m"><i>N</i>(<i>S</i>)</span> 包含所有与 <span class="m"><i>S</i></span> 中至少一个顶点相邻的顶点（都在 <span class="m"><i>B</i></span> 里）。（在「学生／题目」图中，<span class="m"><i>N</i>(<i>S</i>)</span> 就是 <span class="m"><i>S</i></span> 中学生所喜欢的题目之集。）上面的讨论可总结如下：</p>
+
+<div class="box"><div class="k">匹配条件</div>
+<p>若二部图 <span class="m"><i>G</i> = {<i>A</i>, <i>B</i>}</span> 有 <span class="m"><i>A</i></span> 的匹配，则对所有 <span class="m"><i>S</i> ⊆ <i>A</i></span> 都有</p>
+<div class="mathd"><span class="m">|<i>N</i>(<i>S</i>)| ≥ |<i>S</i>|</span>。</div>
+</div>
+
+<p>反过来成立吗？设 <span class="m"><i>G</i></span> 对所有 <span class="m"><i>S</i> ⊆ <i>A</i></span> 都满足匹配条件 <span class="m">|<i>N</i>(<i>S</i>)| ≥ |<i>S</i>|</span>（每个顶点集的邻居数至少和该集合的顶点数一样多）。这是否意味着存在匹配？出人意料，答案是肯定的。那个显然的必要条件同时也是充分的。<span class="fnmark">12</span> 这是 Philip Hall 于 1935 年首次证明的定理。<span class="fnmark">13</span></p>
+
+<div class="box"><div class="k">定理 2.7.2　Hall 婚姻定理</div>
+<p>设 <span class="m"><i>G</i></span> 是顶点集为 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的二部图。则 <span class="m"><i>G</i></span> 有 <span class="m"><i>A</i></span> 的匹配，当且仅当对所有 <span class="m"><i>S</i> ⊆ <i>A</i></span> 都有</p>
+<div class="mathd"><span class="m">|<i>N</i>(<i>S</i>)| ≥ |<i>S</i>|</span>。</div>
+</div>
+
+<p>这个定理有相当多种不同的证明——随便上网搜一下就能找到入手处。</p>
+
+<div class="fn"><p><span class="n">12</span> 这在图论里时有发生：只要能避开那些显然的反例，往往就能得到你想要的结果。</p></div>
+
+<div class="fn"><p><span class="n">13</span> 该定理还有一个无限版本，由 Marshal Hall, Jr. 证明。不过名字相同只是巧合，两位 Hall 并无亲属关系。</p></div>
+
+<p>除了用于婚姻与学生报告题目之外，匹配的应用遍地都是。最后举这样一个例子。</p>
+
+<div class="box"><div class="k">例 2.7.3</div>
+<p>把 52 张普通扑克牌发成 13 堆、每堆 4 张。证明：总可以从每堆各选一张，恰好凑齐 13 种牌面值 A、2、3、…、10、J、Q、K 各一张。</p>
+<p><b>解：</b>直接做很难，但可以借助匹配条件。构造一个图 <span class="m"><i>G</i></span>：集合 <span class="m"><i>A</i></span> 中有 13 个顶点，各代表 13 种牌面值之一；集合 <span class="m"><i>B</i></span> 中也有 13 个顶点，各代表 13 堆之一。若面值为 <span class="m"><i>a</i> ∈ <i>A</i></span> 的某张牌在堆 <span class="m"><i>b</i> ∈ <i>B</i></span> 里，就在两者之间连边。注意我们要找的正是 <span class="m"><i>A</i></span> 的一个匹配：每种面值都要在各堆中恰好被找到一次。</p>
+<p>只要匹配条件成立，就有匹配。给定任意一组牌面值（一个集合 <span class="m"><i>S</i> ⊆ <i>A</i></span>），必须证明 <span class="m">|<i>N</i>(<i>S</i>)| ≥ |<i>S</i>|</span>。也就是说，含有这些面值的堆数，至少不少于不同面值的个数。</p>
+<p>可万一不是呢？设 <span class="m">|<i>S</i>| = <i>k</i></span>。若 <span class="m">|<i>N</i>(<i>S</i>)| &lt; <i>k</i></span>，则这些堆里总共不到 <span class="m">4<i>k</i></span> 张不同的牌（因为每堆 4 张）。但具有这 <span class="m"><i>k</i></span> 种不同面值的牌共有 <span class="m">4<i>k</i></span> 张，所以其中至少有一张必在别的堆里，矛盾。于是匹配条件成立，从而存在匹配，正是所需。</p>
+</div>
+
+<div class="subsec"><span class="n">2.7</span>习题</div>
+
+<ol class="ol-num">
+<li>找出下面各二部图的一个匹配，或解释为什么不存在匹配（原书 p203 的两幅二部图，按约定以文字描述替代，不复制原图）。</li>
+<li>没有匹配的二部图仍可能有<b>部分匹配</b>。这里指边的一个集合，其中没有顶点属于不止一条边（但可以不属于任何边）。每个（至少有一条边的）二部图都有部分匹配，于是可以在图中寻找<b>最大的</b>部分匹配。</li>
+</ol>
+
+<p>你那位「朋友」声称她已经为下面这个图找到了最大的部分匹配（她的匹配用粗线标出，原书 p204 的二部图，按约定以文字描述替代，不复制原图）。她解释说：不能再添任何边了，因为所有未被她的部分匹配用上的边都连着已匹配的顶点。她说得对吗？</p>
+
+<ol class="ol-num" style="counter-reset:q 2">
+<li>判断一个部分匹配是否<b>极大</b>的一种办法，是构造一条<b>交错路</b>（alternating path）。它是由相邻边构成的序列，在「属于匹配的边」与「不属于匹配的边」之间交替（同一条边不得使用两次）。若一条交错路以不属于匹配的边开始、并以不属于匹配的边结束，就称它为<b>增广路</b>（augmenting path）。
+<div class="opts">
+<p>1. 为你朋友那个图的部分匹配找出尽可能长的交错路。它是增广路吗？这会怎样帮你找到更大的匹配？</p>
+<p>2. 为下面这个部分匹配找出尽可能长的交错路（原书 p204 的二部图，按约定以文字描述替代，不复制原图）。存在增广路吗？这个部分匹配是该图中最大的吗？</p>
+</div>
+</li>
+<li>维斯特洛最富有的两大家族决定以联姻结盟。第一家
+有 10 个儿子，第二家有 10 个女儿，两家孩子的年龄一一对应。为免失礼，两家坚持每个孩子必须与同岁、或比自己小一岁、或比自己大一岁的人成婚。事实上，表示「双方认可的婚事」的图长这个样子（原书 p204 的二部图，按约定以文字描述替代，不复制原图）。</li>
+</ol>
+
+<p>问题是：能把全部 20 个孩子都配成婚的、不同的可接受联姻方案有多少种？</p>
+
+<div class="opts">
+<p>1. 若坚持恰有 6 个男孩娶的女孩不与自己同岁，有多少种联姻方案？</p>
+<p>2. 能否把上一问的答案推广，从而得出联姻方案的总数？</p>
+<p>3. 你怎么知道自己是对的？换一种方式数数试试。看看规模更小的家庭，得出一个数列。</p>
+<p>4. 能给出一个符合这个问题的递推关系吗？</p>
+</div>
+
+<ol class="ol-num" style="counter-reset:q 4">
+<li>若顶点集 <span class="m"><i>A</i> ⊆ <i>V</i></span> 使图的每条边都关联于覆盖中的某个顶点，就称 <span class="m"><i>A</i></span> 是<b>点覆盖</b>（vertex cover）（即点覆盖盖住了边）。由于 <span class="m"><i>V</i></span> 本身就是一个点覆盖，每个图都有点覆盖。有意思的问题是找<b>最小点覆盖</b>，即用尽可能少的顶点。
+<div class="opts">
+<p>1. 设你已经有了图的一个匹配。怎样用它得到一个最小点覆盖？你的办法总有效吗？</p>
+<p>2. 设你已经有了图的一个最小点覆盖。怎样用它得到一个部分匹配？你的办法总有效吗？</p>
+<p>3. 图中最小点覆盖的大小与最大部分匹配的大小之间有什么关系？</p>
+</div>
+</li>
+<li>匹配的许多应用里用二部图是合适的。不过你也许会想：有没有办法在一般图中找匹配？
+<div class="opts">
+<p>1. <span class="m"><i>n</i></span> 取何值时完全图 <span class="m"><i>K</i><sub><i>n</i></sub></span> 有匹配？</p>
+<p>2. 证明：若一个图有匹配，则 <span class="m">|<i>V</i>|</span> 为偶数。</p>
+<p>3. 反过来成立吗？也就是说，所有 <span class="m">|<i>V</i>|</span> 为偶数的图都有匹配吗？</p>
+<p>4. 若还要求匹配条件呢？证明或否证：一个有偶数个顶点的图，若对所有 <span class="m"><i>S</i> ⊆ <i>V</i></span> 都满足 <span class="m">|<i>N</i>(<i>S</i>)| ≥ |<i>S</i>|</span>，则它有匹配。</p>
+</div>
+</li>
+</ol>
+
+<div class="sec" id="sec28"><span class="num">2.8</span><h2>本章小结</h2><span class="tag">原书 p206–210</span></div>
+
+<p>希望本章已让你对图论课题的丰富多样、以及这些研究为何有趣有了些感觉。值得考察的有意思的领域还有很多，而且这份清单一直在变长：图论是数学研究中一个活跃的领域。</p>
+
+<p>图论之所以如此丰厚，一个原因是它处理的是一个极为根本的概念：任意一对对象，要么有关系，要么没有关系。「对象」是什么、「有关系」是什么意思，随情境而变，这就使图论在科学及数学其他领域里有大量应用。对象可以是国家，两国若共享边界就有关系；对象可以是陆地，两块陆地之间若有桥就有关系；对象可以是网站，两个网站之间若有从一个指向另一个的链接就有关系。或者我们可以完全抽象：对象是顶点，两顶点之间若有边就有关系。</p>
+
+<p>我们对图提出什么问题取决于应用，但往往会引向更深刻、更一般、更抽象、本身就值得研究的问题。下面是本章考虑过的几类问题的简要回顾：</p>
+
+<ol class="ol-num">
+<li>能否把图画在平面上而边不相交？若能，这样的画法把平面分成多少个区域？</li>
+<li>能否用很少几种颜色给图的顶点着色，使有关系的顶点颜色不同？需要多少种颜色？</li>
+<li>能否不抬笔就把图的每条边恰好描过一次？图还可能有哪些别的「路径」？</li>
+<li>能否找到具有特定性质的子图？例如，一个（二部）图何时含有一个「每个顶点只与另一个顶点有关系」的子图？</li>
+</ol>
+
+<p>不出所料，这些问题彼此常常相关。例如，图可平面时其色数不可能大于 4；图是否有欧拉迹，取决于每个顶点与多少个顶点相邻（以及这些数是否总为偶数）；就连二部图中匹配的存在性，也可以用路径来证明。</p>
+
+<div class="subsec"><span class="n">2.8</span>章末复习</div>
+
+<ol class="ol-num">
+<li>下面哪些（如果有的话）图是相同的？哪些不同？解释（原书 p206 的若干幅点线图，按约定以文字描述替代，不复制原图）。</li>
+<li>上题各图中哪些含欧拉迹或欧拉回路？哪些图是可平面的？</li>
+<li>画一个有欧拉回路但不可平面的图。</li>
+<li>画一个既没有欧拉迹、又不可平面的图。</li>
+<li>考察图 <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>，其中 <span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>, <i>g</i>}</span>，<span class="m"><i>E</i> = {<i>ab</i>, <i>ac</i>, <i>af</i>, <i>bg</i>, <i>cd</i>, <i>ce</i>}</span>（这里用的是边的简写：例如 <span class="m"><i>ab</i></span> 其实表示 <span class="m">{<i>a</i>, <i>b</i>}</span>）。
+<div class="opts">
+<p>1. <span class="m"><i>G</i></span> 与 <span class="m"><i>G</i>′ = (<i>V</i>′, <i>E</i>′)</span> 同构吗？其中 <span class="m"><i>V</i>′ = {<i>t</i>, <i>u</i>, <i>v</i>, <i>w</i>, <i>x</i>, <i>y</i>, <i>z</i>}</span>，<span class="m"><i>E</i>′ = {<i>tz</i>, <i>uv</i>, <i>uy</i>, <i>uz</i>, <i>vw</i>, <i>vx</i>}</span>。若同构，给出该同构；若不同构，说明你怎么知道。</p>
+<p>2. 找出一个有 7 个顶点、6 条边且与 <span class="m"><i>G</i></span> <b>不</b>同构的图 <span class="m"><i>G</i>′′</span>，或解释为什么做不到。</p>
+<p>3. 写出 <span class="m"><i>G</i></span> 的度序列，即把各顶点的度按递减顺序写出。</p>
+<p>4. 找出一个与 <span class="m"><i>G</i></span> 度序列相同、连通、却与 <span class="m"><i>G</i></span> 不同构的图 <span class="m"><i>G</i>′′′</span>，或解释为什么做不到。</p>
+<p>5. <span class="m"><i>G</i></span> 是哪一类图？它是完全图吗？二部图？树？圈？路径？轮图？</p>
+<p>6. <span class="m"><i>G</i></span> 可平面吗？</p>
+<p>7. <span class="m"><i>G</i></span> 的色数是多少？解释。</p>
+<p>8. <span class="m"><i>G</i></span> 有欧拉迹或欧拉回路吗？解释。</p>
+</div>
+</li>
+<li>若一个图有 10 个顶点、10 条边且含欧拉回路，它一定可平面吗？它会有多少个面？</li>
+<li>设 <span class="m"><i>G</i></span> 是有 <span class="m"><i>n</i></span> 个顶点、每个顶点度都为 5 的图。
+<div class="opts">
+<p>1. <span class="m"><i>n</i></span> 取哪些值时这说得通？</p>
+<p>2. <span class="m"><i>n</i></span> 取哪些值时该图有欧拉迹？</p>
+<p>3. 使该图可能可平面的最小 <span class="m"><i>n</i></span> 是多少？（有点难）</p>
+</div>
+</li>
+<li>在一场学校舞会上，6 个女孩与 4 个男孩轮流（结对）共舞。
+<div class="opts">
+<p>1. 若每个女孩都与每个男孩跳一次，共有多少对舞伴跳了舞？</p>
+<p>2. 若每个人都与其余每个人跳一次（不分性别），共有多少对舞伴跳了舞？</p>
+<p>3. 说明可以用哪些图来表示这些情形。</p>
+</div>
+</li>
+<li>在 <span class="m"><i>n</i></span> 个人构成的一群里，能否让每个人都与群里奇数个人是朋友？若能，关于 <span class="m"><i>n</i></span> 你能说些什么？</li>
+<li>你的朋友向你挑战：造一个由 9 个三角形和 6 个五边形组成的凸多面体。
+<div class="opts">
+<p>1. 只用这些形状能造出这样的多面体吗？解释。</p>
+<p>2. 你决定再加上一个七边形（七边多边形）。你新的凸多面体有多少个顶点？</p>
+<p>3. 假定你成功造出了这个新的 16 面多面体，能否让每个顶点都是同样数目的面的交点？能否让每个顶点交于 3 个面或 4 个面？若能，两类顶点各有多少个？</p>
+</div>
+</li>
+<li>是否存在一个凸多面体，正常给它的顶点着色需要 5 种颜色？解释。</li>
+</ol>
+
+<ol class="ol-num" style="counter-reset:q 11">
+<li>图 <span class="m"><i>K</i><sub><i>n</i>,<i>n</i></sub></span> 有多少条边？<span class="m"><i>n</i></span> 取何值时该图含欧拉回路？<span class="m"><i>n</i></span> 取何值时该图可平面？</li>
+<li>图 <span class="m"><i>G</i></span> 有 6 个顶点，度分别为 <span class="m">1, 2, 2, 3, 3, 5</span>。<span class="m"><i>G</i></span> 有多少条边？若 <span class="m"><i>G</i></span> 可平面，它有多少个面？<span class="m"><i>G</i></span> 有欧拉迹吗？</li>
+<li>正常给 <span class="m"><i>K</i><sub>7</sub></span> 的顶点着色最少需要几种颜色？根据你的答案，能对 <span class="m"><i>K</i><sub>7</sub></span> 是否可平面说点什么吗？</li>
+<li>正常给 <span class="m"><i>K</i><sub>3,4</sub></span> 的顶点着色最少需要几种颜色？根据你的答案，能对 <span class="m"><i>K</i><sub>3,4</sub></span> 是否可平面说点什么吗？</li>
+<li>证明 <span class="m"><i>K</i><sub>3,4</sub></span> 不可平面。请用欧拉公式，而不只是援引「<span class="m"><i>K</i><sub>3,3</sub></span> 不可平面」这一事实。</li>
+<li><b>十二面体</b>是由 12 个正五边形构成的正凸多面体。
+<div class="opts">
+<p>1. 设用三种颜色之一给每个五边形上色。证明必有两个相邻的五边形颜色相同。</p>
+<p>2. 若用四种颜色呢？</p>
+<p>3. 若不给十二面体、而给立方体的面上色呢？</p>
+</div>
+</li>
+<li>判断下列陈述的真假，并证明你的答案。
+<div class="opts">
+<p>1. 若两个图 <span class="m"><i>G</i><sub>1</sub></span> 与 <span class="m"><i>G</i><sub>2</sub></span> 色数相同，则它们同构。</p>
+<p>2. 若两个图 <span class="m"><i>G</i><sub>1</sub></span> 与 <span class="m"><i>G</i><sub>2</sub></span> 顶点数相同、边数相同且色数相同，则它们同构。</p>
+<p>3. 若两个图同构，则它们色数相同。</p>
+</div>
+</li>
+<li>若一个有 7 个顶点的可平面图 <span class="m"><i>G</i></span> 把平面分成 8 个区域，<span class="m"><i>G</i></span> 必须有多少条边？</li>
+<li>考察下面这个图（原书 p209 的点线图，按约定以文字描述替代，不复制原图）：
+<div class="opts">
+<p>1. 该图有欧拉迹或欧拉回路吗？解释。</p>
+<p>2. 该图可平面吗？解释。</p>
+<p>3. 该图是二部图吗？完全图？完全二部图？</p>
+<p>4. 该图的色数是多少？</p>
+</div>
+</li>
+<li>对下面每一条，说明陈述是真还是假。解释真陈述为什么真，并给假陈述举出反例。
+<div class="opts">
+<p>1. 每个二部图都可平面。</p>
+<p>2. 每个二部图的色数都是 2。</p>
+<p>3. 每个二部图都有欧拉迹。</p>
+<p>4. 二部图每个顶点的度都是偶数。</p>
+<p>5. 一个图是二部图，当且仅当所有顶点的度之和为偶数。</p>
+</div>
+</li>
+<li>考察陈述「若一个图可平面，则它有欧拉迹」。
+<div class="opts">
+<p>1. 写出该陈述的逆命题。</p>
+<p>2. 写出该陈述的逆否命题。</p>
+<p>3. 写出该陈述的否定。</p>
+<p>4. 逆否命题可能为假吗？若它为假，这告诉你什么？</p>
+<p>5. 原陈述是真还是假？证明你的答案。</p>
+<p>6. 逆命题是真还是假？证明你的答案。</p>
+</div>
+</li>
+<li>设 <span class="m"><i>G</i></span> 是有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边的连通图。用数学归纳法证明：若 <span class="m"><i>G</i></span> 恰好含一个圈（此外还有别的边与顶点），则 <span class="m"><i>v</i> = <i>e</i></span>。</li>
+</ol>
+
+<p class="lead">注：这题要你证明可平面图欧拉公式的一个特例，所以证明中不要使用该公式。</p>
+
 <div class="sec" id="terms"><span class="num">附</span><h2>术语对照表</h2><span class="tag">随译随补 · 与附录符号表对齐</span></div>
 
 <p>同一术语全书不换译法。下表收录本批（第 0 章）出现的全部术语，后续各批续补，并在第 8 批与 List of Symbols 对齐。</p>
@@ -3907,12 +4858,52 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 <tr><td>truncated icosahedron</td><td>截角二十面体</td><td>12 个正五边形＋20 个正六边形，传统足球图案</td></tr>
 <tr><td>Petersen graph</td><td>彼得森图</td><td>补充习题 2.3.7.11</td></tr>
 <tr><td>connected component</td><td>连通分量</td><td>练习题 2.3.6.5、补充习题 2.3.7.10</td></tr>
+<tr><td>walk</td><td>游走</td><td>顶点序列，相邻项在图中有边相连</td></tr>
+<tr><td>Euler trail / Euler walk / Euler path</td><td>欧拉迹／欧拉游走／欧拉路径</td><td>每条边恰好走过一次的游走，2.4.1</td></tr>
+<tr><td>Euler circuit / Euler tour</td><td>欧拉回路／欧拉环游</td><td>起终点相同的欧拉迹</td></tr>
+<tr><td>spike</td><td>尖刺</td><td>度为 1 的顶点，2.4.2</td></tr>
+<tr><td>Hamilton path / Hamilton cycle</td><td>哈密顿路径／哈密顿圈</td><td>恰好经过每个顶点一次的路径／圈</td></tr>
+<tr><td>NP-complete</td><td>NP 完全</td><td>判断哈密顿路径属此类问题</td></tr>
+<tr><td>vertex coloring / proper</td><td>顶点着色／正常的</td><td>相邻顶点颜色不同，2.5.1</td></tr>
+<tr><td>chromatic number</td><td>色数</td><td><span class="m">χ(<i>G</i>)</span>，正常顶点着色的最少颜色数</td></tr>
+<tr><td>Four Color Theorem</td><td>四色定理</td><td>定理 2.5.4：可平面图色数 ≤ 4</td></tr>
+<tr><td>reducible configuration</td><td>可约构型</td><td>四色定理证明中的 633 个构型</td></tr>
+<tr><td>clique / clique number</td><td>团／团数</td><td>两两相邻的顶点集；定理 2.5.6 给下界</td></tr>
+<tr><td>perfect graph</td><td>完美图</td><td>色数等于团数的图</td></tr>
+<tr><td>chordal graph / chord</td><td>弦图／弦</td><td>每个圈都含弦；脚注 9</td></tr>
+<tr><td>Δ(G)</td><td>最大度</td><td>Brooks 定理与 Vizing 定理中的记号</td></tr>
+<tr><td>Brooks' Theorem</td><td>Brooks 定理</td><td>定理 2.5.7：<span class="m">χ(<i>G</i>) ≤ Δ(<i>G</i>)</span> 除完全图与奇圈</td></tr>
+<tr><td>chromatic index</td><td>色指数</td><td><span class="m">χ′(<i>G</i>)</span>，正常边着色的最少颜色数</td></tr>
+<tr><td>Vizing's Theorem</td><td>Vizing 定理</td><td>定理 2.5.9：<span class="m">χ′(<i>G</i>)</span> 为 Δ 或 Δ+1</td></tr>
+<tr><td>class 1 / class 2</td><td>第一类／第二类</td><td>按色指数是否等于 Δ 分类</td></tr>
+<tr><td>Ramsey theory</td><td>拉姆齐理论</td><td>给边染两色、强制出现单色子图</td></tr>
+<tr><td>binary relation</td><td>二元关系</td><td>有序对之集，定义 2.6.3</td></tr>
+<tr><td>Cartesian product</td><td>笛卡尔积</td><td><span class="m"><i>A</i> × <i>B</i></span>，有序对之集</td></tr>
+<tr><td>directed multigraph / loop</td><td>有向多重图／环</td><td>关系可用有向多重图表示</td></tr>
+<tr><td>inverse relation</td><td>逆关系</td><td><span class="m"><i>R</i><sup>−1</sup></span>，定义 2.6.6</td></tr>
+<tr><td>composition of relations</td><td>关系的复合</td><td><span class="m"><i>S</i> ∘ <i>R</i></span>，定义 2.6.7</td></tr>
+<tr><td>infix notation</td><td>中缀记号</td><td>把关系符号写在两个对象之间</td></tr>
+<tr><td>reflexive / irreflexive</td><td>自反的／反自反的</td><td>定义 2.6.10 与 2.6.3 节</td></tr>
+<tr><td>symmetric / antisymmetric</td><td>对称的／反对称的</td><td>定义 2.6.10 与 2.6.3 节</td></tr>
+<tr><td>transitive</td><td>传递的</td><td>定义 2.6.10</td></tr>
+<tr><td>equivalence relation</td><td>等价关系</td><td>自反、对称且传递，定义 2.6.14</td></tr>
+<tr><td>partial order / PoSet</td><td>偏序／偏序集</td><td>自反、反对称、传递；注 2.6.15</td></tr>
+<tr><td>relation class / equivalence class</td><td>关系类／等价类</td><td><span class="m">[<i>a</i>]</span>，定义 2.6.18</td></tr>
+<tr><td>partition / part / block</td><td>划分／部分／块</td><td>定义 2.6.21；定理 2.6.24 联系等价类</td></tr>
+<tr><td>trivial partition</td><td>平凡划分</td><td>整个集合作为唯一一块</td></tr>
+<tr><td>matching / perfect matching</td><td>匹配／完美匹配</td><td>边的子集，每顶点恰属一条边；脚注 10</td></tr>
+<tr><td>partial matching / maximal</td><td>部分匹配／极大的</td><td>无顶点属于不止一条边</td></tr>
+<tr><td>alternating path / augmenting path</td><td>交错路／增广路</td><td>习题 2.7.3</td></tr>
+<tr><td>vertex cover</td><td>点覆盖</td><td>每条边都关联于覆盖中的顶点，习题 2.7.5</td></tr>
+<tr><td>neighborhood N(S)</td><td>邻集 <span class="m"><i>N</i>(<i>S</i>)</span></td><td><span class="m"><i>S</i></span> 中各顶点的全体邻居</td></tr>
+<tr><td>Matching Condition</td><td>匹配条件</td><td><span class="m">|<i>N</i>(<i>S</i>)| ≥ |<i>S</i>|</span> 对所有 <span class="m"><i>S</i> ⊆ <i>A</i></span></td></tr>
+<tr><td>Hall's Marriage Theorem</td><td>Hall 婚姻定理</td><td>定理 2.7.2：匹配条件充要</td></tr>
 </table>
 </div>
 
-<div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 2 验收数据 · 九批累计</span></div>
+<div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 2 验收数据 · 十四批累计</span></div>
 
-<p>本页给出九批的规模与验收数据，作为后续批次的估算基线。前六批为第 0 章与第 1 章（原书 p21–31、p33–49、p50–63、p64–81、p82–102、p103–118）；本批三节为第 2 章「图论」的 2.1、2.2、2.3 节（p119–136、p137–148、p149–160）。统计口径：原文取官方第 4 版 PDF 相应页的 <span class="m">get_text</span> 结果；译文正文取 <span class="m">00_head</span> 至 <span class="m">04zz19_additional23</span> 共 69 个分片，术语表、实测页、许可说明等附录页不计入。</p>
+<p>本页给出十四批的规模与验收数据，作为后续批次的估算基线。前六批为第 0 章与第 1 章（原书 p21–31、p33–49、p50–63、p64–81、p82–102、p103–118）；第 3 批前八批为第 2 章「图论」2.1–2.3 节（p119–160），本批五节为 2.4–2.8（p161–209，p210 为空白页）。统计口径：原文取官方第 4 版 PDF 相应页的 <span class="m">get_text</span> 结果；译文正文取 <span class="m">00_head</span> 至 <span class="m">04zz39_ch2review</span> 共 89 个分片，术语表、实测页、许可说明等附录页不计入。</p>
 
 <div class="table-wrap">
 <table>
@@ -3933,37 +4924,54 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 </table>
 </div>
 
-<div class="qh">本批三节（第 3 批图论 2.1–2.3）</div>
+<div class="qh">本批五节（第 3 批图论 2.4–2.8，p161–209）</div>
 
 <div class="table-wrap">
 <table>
-<tr><th style="width:22%">指标</th><th>2.1 问题与定义</th><th>2.2 树</th><th>2.3 平面图</th><th>本批合计 / 累计</th></tr>
-<tr><td><b>原书页数</b></td><td>18 页</td><td>12 页</td><td>12 页</td><td><b>42 页</b>；累计 <b>139 页</b></td></tr>
-<tr><td><b>原文规模</b></td><td>5,925 词</td><td>4,781 词</td><td>3,758 词</td><td><b>14,254 词</b>；累计 <b>49,318 词</b></td></tr>
-<tr><td><b>译文正文</b></td><td>6,505 汉字</td><td>5,659 汉字</td><td>4,532 汉字</td><td><b>16,696 汉字</b>；累计 <b>59,077 汉字</b></td></tr>
-<tr><td><b>平均每页</b></td><td>329 词 → 361 汉字</td><td>398 词 → 472 汉字</td><td>313 词 → 378 汉字</td><td><b>339 词 → 397 汉字</b>；九批累计 <b>355 词 → 425 汉字</b></td></tr>
-<tr><td><b>数学片段</b></td><td>288 处</td><td>216 处</td><td>158 处</td><td><b>662 处</b>行内 <span class="m">.m</span>；累计 <b>2,405 处</b>，显示公式本批 13 处（累计 36 处）</td></tr>
-<tr><td><b>定义 / 定理 / 例 / 注</b></td><td>11 个</td><td>11 个</td><td>5 个</td><td><b>27 个</b>；累计 <b>120 个</b></td></tr>
-<tr><td><b>阅读问题</b></td><td>3 道</td><td>3 道</td><td>3 道</td><td><b>9 道</b>；累计 <b>30 道</b></td></tr>
-<tr><td><b>练习 / 补充习题</b></td><td>5 ＋ 16 道</td><td>5 ＋ 16 道</td><td>5 ＋ 15 道</td><td><b>62 道</b>大题；累计 <b>157 道</b>（另含 Chapter Review 11 道）</td></tr>
-<tr><td><b>预习活动题</b></td><td>5 道</td><td>4 道</td><td>4 道</td><td><b>13 道</b>；累计 <b>31 道</b></td></tr>
-<tr><td><b>表格 / 图</b></td><td>4 表、5 幅</td><td>0 表、3 幅</td><td>0 表、6 幅</td><td><b>4 表、14 幅</b>；图均以文字描述＋页码替代</td></tr>
-<tr><td><b>新增术语 / 脚注</b></td><td colspan="3">图论术语量全书最大：新增 39 条（术语表达 <b>178 条</b>），本批脚注 9 条（累计 17 条）；■ 证明结束符本批 7 处</td><td>分片 19 个（69 个）</td></tr>
+<tr><th style="width:17%">指标</th><th>2.4 欧拉迹</th><th>2.5 着色</th><th>2.6 关系与图</th><th>2.7 匹配</th><th>2.8 小结</th><th>本批合计</th></tr>
+<tr><td><b>原书页数</b></td><td>9 页</td><td>13 页</td><td>18 页</td><td>5 页</td><td>4 页</td><td><b>49 页</b></td></tr>
+<tr><td><b>原文规模</b></td><td>2,300 词</td><td>3,933 词</td><td>5,955 词</td><td>1,880 词</td><td>1,467 词</td><td><b>15,535 词</b></td></tr>
+<tr><td><b>译文正文</b></td><td>3,188 汉字</td><td>4,925 汉字</td><td>6,368 汉字</td><td>2,564 汉字</td><td>1,817 汉字</td><td><b>18,862 汉字</b></td></tr>
+<tr><td><b>平均每页</b></td><td>256 词 → 354 汉字</td><td>303 词 → 379 汉字</td><td>331 词 → 354 汉字</td><td>376 词 → 513 汉字</td><td>367 词 → 454 汉字</td><td><b>317 词 → 385 汉字</b></td></tr>
+<tr><td><b>数学片段</b></td><td>36 处</td><td>91 处</td><td>437 处</td><td>70 处</td><td>51 处</td><td><b>685 处</b>行内 <span class="m">.m</span>；显示公式 7 处</td></tr>
+<tr><td><b>定义 / 定理 / 例 / 注</b></td><td>2 个</td><td>7 个</td><td>23 个</td><td>3 个</td><td>0 个</td><td><b>35 个</b>；2.6 节占 23 个，为本批最密</td></tr>
+<tr><td><b>阅读问题</b></td><td>3 道</td><td>3 道</td><td>3 道</td><td>0 道</td><td>0 道</td><td><b>9 道</b></td></tr>
+<tr><td><b>练习 / 补充习题</b></td><td>4 ＋ 12 道</td><td>4 ＋ 14 道</td><td>6 ＋ 10 道</td><td>6 道习题</td><td>23 道复习题</td><td><b>88 道</b>大题</td></tr>
+<tr><td><b>预习活动题</b></td><td>2 道</td><td>3 道</td><td>2 道</td><td>0 道</td><td>0 道</td><td><b>7 道</b></td></tr>
+<tr><td><b>表格 / 脚注</b></td><td>2 表、0 注</td><td>3 表、1 注</td><td>0 表、1 注</td><td>0 表、4 注</td><td>0 表、0 注</td><td><b>6 表、6 注</b></td></tr>
+<tr><td><b>分片数</b></td><td>5 个</td><td>5 个</td><td>6 个</td><td>2 个</td><td>2 个</td><td><b>20 个</b>（累计 89 个）</td></tr>
 </table>
 </div>
 
-<p>第 1、2 批汉字数按更新后的译本说明页重算（6,450／7,043），差别仅来自说明页文本扩充，不影响原书正文的翻译量。第 4 批（1.3 节）数学片段密度最高（262 处／18 页），因为本节大量使用符号陈述与真值表；第 6 批（1.5＋1.6）绝对量达 556 处，主因是集合、函数、像与原像的符号化陈述密集，以及 Chapter Review 中大量需直排的逻辑公式。本批三节平均每页汉字（397）低于第 1 章基线（437），符合图论符号密集、图形多的预期；其中 2.3 节显示公式最多（11 处），来自欧拉公式与正多面体分类的推导。图论术语一致性是本批重点：全批统一采用「可平面的／生成树／导出子图／围长／面」等译名，并与 2.1.2 节「图论定义一览」及术语对照表互相核对。</p>
+<div class="qh">累计与口径</div>
+
+<div class="table-wrap">
+<table>
+<tr><th style="width:20%">指标</th><th style="width:26%">本批（2.4–2.8）</th><th style="width:26%">十四批累计</th><th>口径说明</th></tr>
+<tr><td><b>原书页数</b></td><td>49 页</td><td><b>188 页</b></td><td>p21–31、p33–209；p32、p210 为空白页，不计入</td></tr>
+<tr><td><b>原文规模</b></td><td>15,535 词</td><td><b>64,853 词</b></td><td>官方 PDF 相应页 <span class="m">get_text</span> 结果的词数</td></tr>
+<tr><td><b>译文正文</b></td><td>18,862 汉字</td><td><b>77,939 汉字</b></td><td>各分片汉字数，附录页不计入</td></tr>
+<tr><td><b>平均每页</b></td><td>317 词 → 385 汉字</td><td><b>345 词 → 415 汉字</b></td><td>本批含大量习题与表格，故汉字/页低于第 1 章基线</td></tr>
+<tr><td><b>数学片段</b></td><td>685 处</td><td><b>3,090 处</b></td><td>行内 <span class="m">.m</span>；显示公式累计 43 处</td></tr>
+<tr><td><b>定义 / 定理 / 例 / 注</b></td><td>35 个</td><td><b>155 个</b></td><td>含定理 2.5.4 四色定理、2.5.7 Brooks、2.5.9 Vizing、2.6.24、2.7.2 Hall</td></tr>
+<tr><td><b>大题总数</b></td><td>88 道</td><td><b>245 道</b></td><td>另含第 1 章 Chapter Review 11 道；第 2 章 23 道已计入本批 88 道</td></tr>
+<tr><td><b>术语 / 脚注</b></td><td>新增 40 条、6 注</td><td><b>218 条</b>术语、<b>23 条</b>脚注</td><td>本批新增欧拉迹、色数、色指数、二元关系、等价类、匹配等术语</td></tr>
+<tr><td><b>表格 / 分片</b></td><td>6 表、20 分片</td><td><b>32 表、89 分片</b></td><td>本批含课程冲突表、配色表、两张冲突表与邻接矩阵</td></tr>
+</table>
+</div>
+
+<p>第 1、2 批汉字数按更新后的译本说明页重算（6,450／7,043），差别仅来自说明页文本扩充，不影响原书正文的翻译量。本批 2.6 节数学片段密度最高（437 处／18 页），因为二元关系、逆与复合、等价类全用有序对与集合记号书写；2.7 节每页汉字最高（513 汉字／页），源于 Hall 定理与例 2.7.3 的连续论证文字。本批平均每页汉字 385，低于第 1 章基线 437，符合图论后段「定理密集、表格与习题多、图形以文字替代」的预期。术语一致性继续按 2.1.2 节「图论定义一览」与术语对照表双向核对，本批统一「色数／色指数／团数／完美图／等价类／划分／部分匹配／增广路／点覆盖」等译名。</p>
 
 <div class="qh">验收结果</div>
 <ol class="ol-num">
 <li><b>语法自检</b>：通过。0 残留 TeX 命令、0 残留 <span class="m">&#36;</span> 定界符、0 裸 <span class="m">&lt;</span>、主要块级标签开闭配对、0 外链。</li>
-<li><b>Playwright 1440px</b>：通过。文档无横向溢出，替换字符（缺字方框）0；邻接表、双行记号、词汇表与长逻辑公式均在版心内。</li>
+<li><b>Playwright 1440px</b>：通过。文档无横向溢出，替换字符（缺字方框）0；课程冲突表、配色表、两张冲突表、邻接矩阵与长有序对公式均在版心内。</li>
 <li><b>窄屏 880px</b>：通过。侧栏转顶部横向导航，无横向滚动。</li>
-<li><b>交互</b>：通过。点击 #sec21 / #sec23 后导航高亮正确，回到顶部按钮正常显示。</li>
-<li><b>编号连续性</b>：通过。2.1.1–2.1.5、2.2.1–2.2.7、2.3.1–2.3.7 子节号；定义 2.1.2／2.1.5／2.1.7／2.2.2／2.2.7、引理 2.1.9、命题 2.1.12／2.2.3／2.2.5／2.2.6、推论 2.2.4、定理 2.2.8／2.3.3／2.3.4／2.3.7、例 2.1.3–2.1.11／2.2.9–2.2.11／2.3.6 均与原书一致；续号列表显式设置起始值，填空占位保留并加译注。</li>
+<li><b>交互</b>：通过。点击 #sec24 / #sec28 后导航高亮正确，回到顶部按钮正常显示。</li>
+<li><b>编号连续性</b>：通过。2.4.1–2.4.6、2.5.1–2.5.6、2.6.1–2.6.8、2.7、2.8 子节号；定义 2.6.3／2.6.6／2.6.7／2.6.10／2.6.14／2.6.18／2.6.21、注 2.6.2／2.6.15、定理 2.5.4／2.5.6／2.5.7／2.5.9／2.6.24／2.7.2、例 2.4.2／2.5.3／2.5.5／2.5.8／2.6.4–2.6.23／2.7.3 均与原书一致；跨分片续号列表显式设置起始值，交互填空占位保留并加译注，原书跨页脚注 11 已合并。</li>
 </ol>
 
-<div class="callout"><b>耗时口径</b>：九批均在单轮会话内完成，含原文抽取、术语与版式定稿、分片翻译、构建与全量校验；未逐页单独计时，故本页不虚报「每页耗时」。阶段 2 其余批次继续按批记录规模与习题量。</div>
+<div class="callout"><b>耗时口径</b>：十四批均在单轮会话内完成，含原文抽取、术语与版式定稿、分片翻译、构建与全量校验；未逐页单独计时，故本页不虚报「每页耗时」。阶段 2 其余批次继续按批记录规模与习题量。</div>
 
 <div class="sec" id="license"><span class="num">附</span><h2>许可说明</h2><span class="tag">阶段 0 决策落地</span></div>
 
@@ -3971,7 +4979,7 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 <p>Oscar Levin, <i>Discrete Mathematics: An Open Introduction</i>, 4th edition。官网 <span class="m">discrete.openmathbooks.org/dmoi4/</span>，PDF 为官方第 4 版（549 页、254 个书签）。原书以 <b>CC BY-NC-SA 4.0</b> 许可发布：允许修改与改编（含翻译），条件为署名、非商业、改编版本以兼容许可发布。第 4 版相较第 3 版新增了 NC（非商业）条款。</p></div>
 
 <div class="box"><div class="k">译本</div>
-<p>本译本为<b>非官方中文译本</b>，译者邓达善，依据上述第 4 版译出；译本以 <b>CC BY-NC-SA 4.0</b> 发布（与原许可兼容，满足 SA 条款）。允许免费复制与分发，但须保留原作者与原书署名、不得用于任何商业用途、衍生版本须采用兼容许可；不得暗示本译本为官方中文版。本文件覆盖原书 p21–31、p33–118（第 1 章全部）与 p119–160（第 2 章 2.1–2.3 节），译稿随版本更新跟踪。</p></div>
+<p>本译本为<b>非官方中文译本</b>，译者邓达善，依据上述第 4 版译出；译本以 <b>CC BY-NC-SA 4.0</b> 发布（与原许可兼容，满足 SA 条款）。允许免费复制与分发，但须保留原作者与原书署名、不得用于任何商业用途、衍生版本须采用兼容许可；不得暗示本译本为官方中文版。本文件覆盖原书 p21–31、p33–118（第 1 章全部）与 p119–209（第 2 章全部，p210 为空白页），译稿随版本更新跟踪。</p></div>
 
 <p>本批对插图的处置：按体例约定，原书图以文字描述加页码替代，不复制受版权保护的图；原书 PDF 不入仓库。原书网上版折叠的提示与答案不在本文件范围内。</p>
 
@@ -3979,7 +4987,7 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 
 <div class="callout"><b>边界</b>：以上为许可文本解读，不是法律意见。与 Book of Proof（CC BY-NC-<b>ND</b> 4.0，公开须书面授权）不同，DMOI 主线可以合法公开与推送 GitHub。</div>
 
-<div class="foot">离散数学开放导论 · 中文译本（非官方）　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　本文件范围：第 0 章 导论与预备（p21–31）＋ 1.1 数学命题（p33–49）＋ 1.2 蕴涵（p50–63）＋ 1.3 逻辑规则（p64–81）＋ 1.4 证明（p82–102）＋ 1.5 离散结构证明（p103–115）＋ 1.6 本章小结（p116–118）＋ 2.1 问题与定义（p119–136）＋ 2.2 树（p137–148）＋ 2.3 平面图（p149–160）　|　单文件 HTML，零外部依赖</div>
+<div class="foot">离散数学开放导论 · 中文译本（非官方）　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　本文件范围：第 0 章 导论与预备（p21–31）＋ 1.1 数学命题（p33–49）＋ 1.2 蕴涵（p50–63）＋ 1.3 逻辑规则（p64–81）＋ 1.4 证明（p82–102）＋ 1.5 离散结构证明（p103–115）＋ 1.6 本章小结（p116–118）＋ 2.1 问题与定义（p119–136）＋ 2.2 树（p137–148）＋ 2.3 平面图（p149–160）＋ 2.4 欧拉迹与回路（p161–169）＋ 2.5 着色（p170–182）＋ 2.6 关系与图（p183–200）＋ 2.7 二部图匹配（p201–205）＋ 2.8 本章小结（p206–209）　|　单文件 HTML，零外部依赖</div>
 
 </main>
 </div>
