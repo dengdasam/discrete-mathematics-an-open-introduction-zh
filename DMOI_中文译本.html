@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>离散数学开放导论 · 中文译本（第 0 章 与 1.1 节）</title>
+<title>离散数学开放导论 · 中文译本（第 0 章、1.1 与 1.2 节）</title>
 <!--
   双栏文档站主题模板（2026-11-10 用户指定，后续生成 HTML 优先套用）
   用法：复制本文件 → 改 <title>、brand、nav 章节、右侧内容 → 保持 CSS 与末尾 JS 不动。
@@ -373,6 +373,7 @@ table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
 <a href="#sec01"><span>0.1</span>什么是离散数学</a>
 <a href="#sec02"><span>0.2</span>离散结构</a>
 <a href="#sec11"><span>1.1</span>数学命题</a>
+<a href="#sec12"><span>1.2</span>蕴涵</a>
 <a href="#terms"><span>附</span>术语对照表</a>
 <a href="#measure"><span>附</span>工作量实测</a>
 <a href="#license"><span>附</span>许可说明</a>
@@ -382,26 +383,26 @@ table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
 <div class="k">概况</div>
 <div class="row"><span>原书</span><b>第 4 版</b></div>
 <div class="row"><span>作者</span><b>O. Levin</b></div>
-<div class="row"><span>已译页</span><b>28</b></div>
+<div class="row"><span>已译页</span><b>42</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
-<div class="row"><span>状态</span><b>阶段 1</b></div>
+<div class="row"><span>状态</span><b>阶段 2</b></div>
 </div>
-<div class="side-status">阶段 1 样章：第 0 章与 1.1 节已全译，共 28 页；后续按章推进。</div>
-<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–49<br>非官方译本 · 零外链单文件</div>
+<div class="side-status">阶段 2 进行中：第 0 章、1.1 与 1.2 节已全译，共 42 页；继续推进 1.3–1.5 节与章末小结。</div>
+<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–63<br>非官方译本 · 零外链单文件</div>
 </aside>
 
 <main class="content">
 
 <header class="masthead">
 <h1>离散数学开放导论 · 中文译本</h1>
-<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　第 0 章 导论与预备（p21–31）＋ 第 1 章 1.1 数学命题（p33–49）</p>
+<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　第 0 章 导论与预备（p21–31）＋ 第 1 章 1.1 数学命题（p33–49）与 1.2 蕴涵（p50–63）</p>
 </header>
 
 <div class="notice"><b>非官方中文译本。</b>本译本依据 Oscar Levin《Discrete Mathematics: An Open Introduction》第 4 版（CC BY-NC-SA 4.0）译出，非官方版本，仅供学习与非商业使用；译本以 CC BY-NC-SA 4.0 发布。详见文末「许可说明」。</div>
 
-<div class="sec" id="sec0"><span class="num">00</span><h2>译本说明</h2><span class="tag">阶段 1 样章 · 累计 28 页</span></div>
+<div class="sec" id="sec0"><span class="num">00</span><h2>译本说明</h2><span class="tag">阶段 2 · 累计 42 页</span></div>
 
-<p>本文件为阶段 1 样章的累计成品，包含两部分：第 0 章「导论与预备」全部两节（0.1 什么是离散数学？、0.2 离散结构，原书 p21–31，p32 为空白页）；第 1 章「逻辑与证明」的 1.1 节「数学命题」（原书 p33–49）。正文、探究活动、学习目标、预习活动、例题、阅读问题、练习题与补充习题全译，章节号、子节号、定义与例题号、题号与原书一致，便于逐字对照。</p>
+<p>本文件为累计成品：第 0 章「导论与预备」全部两节（0.1 什么是离散数学？、0.2 离散结构，原书 p21–31，p32 为空白页）；第 1 章「逻辑与证明」的 1.1 节「数学命题」（原书 p33–49）与 1.2 节「蕴涵」（原书 p50–63）。正文、探究活动、学习目标、预习活动、例题、阅读问题、练习题与补充习题全译，章节号、子节号、定义与例题号、题号与原书一致，便于逐字对照。</p>
 
 <p>几项体例约定：<b>Investigate!</b>（探究活动）、<b>Try it</b>（动手试一试）、<b>By the way...</b>（顺便一说）、<b>Reading Questions</b>（阅读问题）、<b>Practice Problems</b>（练习题）、<b>Additional Exercises</b>（补充习题）均以原书的行内粗体标签呈现；定义、注、例沿用「行内粗体标签＋正文」的书页样式，不使用卡片框。原书插图按约定以文字描述加页码替代，不复制受版权保护的图；真值表按原书数据重排为可离线阅读的表格；原书网上版折叠的提示与答案不在本文件范围内，后续按第 8 批统一处理。</p>
 
@@ -1034,6 +1035,374 @@ table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
 </li>
 </ol>
 
+<div class="sec" id="sec12"><span class="n">1.2</span><h2>蕴涵</h2><span class="tag">原书 p50–63</span></div>
+
+<div class="subsec"><span class="n">1.2</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>说明蕴涵在什么条件下为真。</li>
+<li>识别哪些陈述与给定的蕴涵或其逆命题等价。</li>
+<li>解释一个蕴涵、它的逆命题与它的逆否命题三者真值之间的关系。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">1.2.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>小蒂米的妈妈对他说：「如果你不把西兰花全吃掉，你就吃不到冰淇淋。」当然，蒂米最爱冰淇淋，于是他飞快地把西兰花吃得一干二净（其实味道还真不错）。</p>
+<p>晚饭过后，蒂米去要冰淇淋，却被告知：不给！蒂米有理由生气吗？为什么有，或为什么没有？</p>
+</div>
+
+<p>到目前为止，数学中最重要的陈述类型就是蕴涵。它同时也是我们几种基本分子陈述中最不直观的一种。本节的目标，就是让我们对这个关键概念更加熟悉。</p>
+
+<p>要理解这类陈述为什么如此普遍，不妨看看勾股定理。不管社交媒体上怎么说，勾股定理并不是 <span class="m"><i>a</i>² + <i>b</i>² = <i>c</i>²</span>。好吧，当然，式子里有变量，所以我们一定是在用约定、取它的全称概括：<span class="m">∀<i>a</i>, <i>b</i>, <i>c</i> ∈ ℝ，<i>a</i>² + <i>b</i>² = <i>c</i>²</span>。于是 <span class="m"><i>1</i>² + <i>5</i>² = <i>2</i>²</span>？？？好啦，算我夸张。这个等式成立的前提是：<span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是一个直角三角形两条直角边的长，而 <span class="m"><i>c</i></span> 是斜边的长。换句话说：</p>
+
+<p class="center-quote">如果 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是一个斜边长为 <span class="m"><i>c</i></span> 的直角三角形的两条直角边的长，那么 <span class="m"><i>a</i>² + <i>b</i>² = <i>c</i>²</span>。</p>
+
+<p>数学要做的就是作出一般性的断言，但一个断言很少会对绝对所有的数学对象都成立。我们把断言限制到某一类特定对象上的办法，正是用蕴涵：「任取一个对象，只要它是对的类型，那么关于它这件事就成立。」</p>
+
+<p>类似地，正如我们在「量词与谓词」小节看到的，当我们断言「每个正方形都是矩形」时，我们实际说的是一个蕴涵：「如果某物是正方形，那么它是矩形。」</p>
+
+<p>这里提醒一下我们所说的蕴涵是什么意思。</p>
+
+<div class="box"><div class="k">定义 1.2.2　蕴涵</div>
+<p><b>蕴涵</b>（implication，也叫条件句 conditional）是形如 <span class="m"><i>P</i> → <i>Q</i></span> 的分子陈述，其中 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 都是陈述。我们称：</p>
+<p>· <span class="m"><i>P</i></span> 是<b>假设</b>（hypothesis，或前件 antecedent）。</p>
+<p>· <span class="m"><i>Q</i></span> 是<b>结论</b>（conclusion，或后件 consequent）。</p>
+<p>当 <span class="m"><i>P</i></span> 为假或 <span class="m"><i>Q</i></span> 为真（或两者同时成立）时，蕴涵为真，其余情况为假。特别地，<span class="m"><i>P</i> → <i>Q</i></span> 为假的唯一方式是：<span class="m"><i>P</i></span> 为真而 <span class="m"><i>Q</i></span> 为假。</p>
+</div>
+
+<p>蕴涵为真的定义也可以用真值表来表示：</p>
+
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>P</i>→<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td></tr></table>
+</div>
+<div class="fig"><b>图 1.2.3　<span class="m"><i>P</i> → <i>Q</i></span> 的真值表</b>（译表重排；原书 p51）</div>
+
+<p>这张真值表说得通吗？我们该相信它吗？请特别看第三行：F、T、T，再想想这个蕴涵——「如果 <span class="m">5 &lt; 3</span>，那么 <span class="m">5 + 3 = 8</span>」。这句话感觉是真的吗？真值表说它应该是（因为 <span class="m">5 &lt; 3</span> 为假，而 <span class="m">5 + 3 = 8</span> 为真）。</p>
+
+<p>本节余下的大部分内容，就是要让我们自己相信这张真值表确实说得通。</p>
+
+<div class="subsec"><span class="n">PREV</span>预习活动</div>
+<p>在继续读本节正文之前，先完成这个预习活动，开始思考本节要处理的问题类型。</p>
+
+<div class="act">
+<ol class="ol-num">
+<li>考虑陈述：「如果汤米不吃他的西兰花，那么他就吃不到冰淇淋。」下面哪些陈述意思相同（即在相同情形下为真）？把所有符合的都选上。
+<div class="opts">
+<p>A. 如果汤米确实吃了西兰花，那么他会吃到冰淇淋。</p>
+<p>B. 如果汤米吃到了冰淇淋，那么他吃了西兰花。</p>
+<p>C. 如果汤米没吃到冰淇淋，那么他没吃西兰花。</p>
+<p>D. 汤米吃了西兰花，却仍然没吃到任何冰淇淋。</p>
+</div>
+</li>
+<li>假设你那位不太可靠的叔叔向你提出这样一笔交易：如果你把车借给他，他就给你带玉米卷。下面哪些情形下，说他是个骗子（即他的陈述为假）才算公平？把所有符合的都选上。
+<div class="opts">
+<p>A. 你把车借给他。他给你带了玉米卷。</p>
+<p>B. 你把车借给他。他再也没给你买过玉米卷。</p>
+<p>C. 你没把车借给他。他还是给你带了玉米卷。</p>
+<p>D. 你没把车借给他。他也从没给你带过玉米卷。</p>
+</div>
+</li>
+<li>考虑句子「如果 <span class="m"><i>x</i> ≥ 10</span>，那么 <span class="m"><i>x</i>² ≥ 25</span>」。当我们用一个值替换 <span class="m"><i>x</i></span>，或者把 <span class="m"><i>x</i></span>「抓」进某个量词的作用域时，这个句子就成了一个陈述。下面哪些断言为真？把所有符合的都选上。
+<div class="opts">
+<p>A. 若把 <span class="m"><i>x</i></span> 换成 15，所得陈述为真。（注意 <span class="m">15² = 225</span>。）</p>
+<p>B. 若把 <span class="m"><i>x</i></span> 换成 3，所得陈述为真。</p>
+<p>C. 若把 <span class="m"><i>x</i></span> 换成 6，所得陈述为真。</p>
+<p>D. 全称概括（「对所有 <span class="m"><i>x</i></span>，若 <span class="m"><i>x</i> ≥ 10</span> 则 <span class="m"><i>x</i>² ≥ 25</span>」）为真。</p>
+<p>E. 存在某个数可以替换 <span class="m"><i>x</i></span>，使这个陈述为假。</p>
+</div>
+</li>
+<li>考虑陈述「如果我去看电影，那么我就吃爆米花」（它碰巧为真）。只凭你对英语的直觉，下面哪些陈述意思相同？把所有符合的都选上。
+<div class="opts">
+<p>A. 如果我吃爆米花，那么我去看电影。</p>
+<p>B. 如果我不吃爆米花，那么我不去看电影。</p>
+<p>C. 我看电影时吃爆米花，这是必然的。</p>
+<p>D. 要看电影，我吃爆米花就足够了。</p>
+<p>E. 我只有在吃爆米花时才看电影。</p>
+</div>
+</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">1.2.2</span>理解真值表</div>
+
+<p>蕴涵的真值由它两部分的真值决定。我们关于蕴涵真值条件的定义说，蕴涵为假只有一种方式：假设为真而结论为假。</p>
+
+<div class="box"><div class="k">例 1.2.4</div>
+<p>考虑陈述：</p>
+<p class="center-quote">如果 Bob 期末考试得 90 分，那么 Bob 会通过这门课。</p>
+<p>这无疑是个蕴涵：<span class="m"><i>P</i></span> 是陈述「Bob 期末考试得 90 分」，<span class="m"><i>Q</i></span> 是陈述「Bob 会通过这门课」。</p>
+<p>假设是我对 Bob 说了这句话。在什么情况下说我撒谎才算公平？如果 Bob 真的期末得了 90 分、也确实通过了这门课呢？那我没有撒谎，我的陈述为真。可是，如果 Bob 确实得了 90 分却没有通过这门课，那我就撒了谎，陈述为假。棘手的是这种情况：如果 Bob 期末没得 90 分呢？也许他通过了，也许没有。无论哪种，我撒谎了吗？我想没有。在这后两种情况里，<span class="m"><i>P</i></span> 为假，而陈述 <span class="m"><i>P</i> → <i>Q</i></span> 为真。在第一种情况里，<span class="m"><i>Q</i></span> 为真，于是 <span class="m"><i>P</i> → <i>Q</i></span> 也为真。所以只要 <span class="m"><i>P</i></span> 为假或 <span class="m"><i>Q</i></span> 为真，<span class="m"><i>P</i> → <i>Q</i></span> 就为真。</p>
+<p>说清楚一点：虽然我们有时把 <span class="m"><i>P</i> → <i>Q</i></span> 读作「<span class="m"><i>P</i></span> 蕴涵 <span class="m"><i>Q</i></span>」，但我们并不坚持陈述 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 之间一定存在某种因果关系（尽管可能有）。「如果 <span class="m"><i>x</i> &lt; <i>y</i></span>，那么 <span class="m"><i>x</i> + 1 &lt; <i>y</i> + 1</span>」是一个真陈述（至少它的全称概括是真的）。我们知道它为真，是因为理解这两部分如何相互作用：给两个数 <span class="m"><i>x</i></span> 与 <span class="m"><i>y</i></span> 都加上 1，它们的大小顺序不变。但陈述「如果 <span class="m">1 &lt; 2</span>，那么欧几里得研究过几何」同样是一个真的蕴涵。</p>
+</div>
+
+<div class="box"><div class="k">例 1.2.5</div>
+<p>判断下列陈述哪些为真、哪些为假，并简要说明理由。</p>
+<div class="opts">
+<p>1. 如果 <span class="m">1 = 1</span>，那么大多数马有 4 条腿。</p>
+<p>2. 如果 <span class="m">0 = 1</span>，那么 <span class="m">1 = 1</span>。</p>
+<p>3. 如果 8 是素数，那么圆周率 π 的第 7624 位是 8。</p>
+<p>4. 如果 π 的第 7624 位是 8，那么 <span class="m">2 + 2 = 4</span>。</p>
+</div>
+<p><b>解：</b>四个陈述全都为真。记住，蕴涵为假的唯一方式是「如果」部分为真而「那么」部分为假。</p>
+<div class="opts">
+<p>1. 假设与结论都为真，所以蕴涵为真。这个真实的数学事实与关于马的事实之间没有有意义的联系，这无关紧要。</p>
+<p>2. 假设为假而结论为真，所以蕴涵为真。</p>
+<p>3. 我根本不知道 π 的第 7624 位是多少，但这无关紧要。既然假设为假，蕴涵就自动为真。</p>
+<p>4. 不管假设真值如何，结论为真，因此蕴涵为真。</p>
+</div>
+</div>
+
+<p>这是个奇怪的例子，而且我们其实并不这样使用蕴涵。这种奇怪并不是数学家固执己见——蕴涵的真值条件必须如此，数学才说得通。我们来看看为什么。</p>
+
+<div class="box"><div class="k">例 1.2.6</div>
+<p>考虑陈述「所有正方形都是矩形」，它也可以表述为「对所有图形，如果这个图形是正方形，那么它是矩形」。这个陈述是真还是假？我们确定吗？再看下面三个图形会怎样？</p>
+<div class="fig"><b>图 1.2.7　三个图形</b>（译本不复刻原图：原书 p54 给出三个图形，自左至右分别用以代表正方形、矩形与三角形，配合下述讨论考察蕴涵 <span class="m"><i>P</i> → <i>Q</i></span> 的四种真值组合。）</div>
+<p><b>解：</b>这个陈述当然为真。正方形是有 4 条边、4 个直角且 4 条边等长的平面图形，而矩形是有 4 条边、4 个直角的平面图形。</p>
+<p>不过，当我们考虑这样一个全称陈述时，我们指的是：不管给变量（这里是「这个图形」）「代入」什么，所得陈述都为真。当陈述是针对某个具体图形时，我们得到一个蕴涵 <span class="m"><i>P</i> → <i>Q</i></span>。这意味着：如果左边那个实际的图形是正方形，那么它是矩形，这件事必须为真。很好，这个图形是正方形（<span class="m"><i>P</i></span> 为真），也是矩形（<span class="m"><i>Q</i></span> 为真），所以没错，蕴涵为真。</p>
+<p>那么对中间那个矩形，蕴涵为真吗？那个图形不是正方形（<span class="m"><i>P</i></span> 为假），却是矩形（<span class="m"><i>Q</i></span> 为真）。可是看，我们相信所有正方形都是矩形，所以这个陈述必须为真——即使对一个矩形也是如此。唯一能让这件事成立的，就是「假蕴涵真」为真！</p>
+<p>类似地，即使我们看一个三角形，「所有正方形都是矩形」也是真陈述。此时 <span class="m"><i>P</i></span> 为假（三角形不是正方形），<span class="m"><i>Q</i></span> 也为假（三角形不是矩形）。幸好，我们把蕴涵定义成在这种情况下也为真。</p>
+<p>我们给出的这些图形，分别说明了蕴涵真值表（图 1.2.3）的第 1、3、4 行。什么图形能说明第 2 行呢？那需要一个既是正方形又不是矩形的图形……当然找不到，而这恰恰是因为这个陈述为真！</p>
+</div>
+
+<div class="subsec"><span class="n">1.2.3</span>相关陈述</div>
+
+<p>蕴涵是表达两个陈述之间关系的一种方式。我们常常会问：这些陈述之间是否还有别的关系？这里介绍一些常用术语来讨论这个问题。</p>
+
+<div class="box"><div class="k">定义 1.2.7　逆命题、逆否命题与否命题</div>
+<p>给定蕴涵 <span class="m"><i>P</i> → <i>Q</i></span>，我们称：</p>
+<p>· <b>逆命题</b>（converse）是陈述 <span class="m"><i>Q</i> → <i>P</i></span>。</p>
+<p>· <b>逆否命题</b>（contrapositive）是陈述 <span class="m">¬<i>Q</i> → ¬<i>P</i></span>。</p>
+<p>· <b>否命题</b>（inverse）是陈述 <span class="m">¬<i>P</i> → ¬<i>Q</i></span>。</p>
+</div>
+
+<div class="box"><div class="k">例 1.2.8</div>
+<p>考虑蕴涵「如果你打扫房间，那么你可以去参加派对」。给出它的逆命题、逆否命题和否命题。</p>
+<p><b>解：</b></p>
+<div class="opts">
+<p>逆命题是：「如果你可以去参加派对，那么你打扫了房间。」</p>
+<p>逆否命题是：「如果你不能去参加派对，那么你没有打扫房间。」</p>
+<p>否命题是：「如果你没有打扫房间，那么你不能去参加派对。」</p>
+</div>
+</div>
+
+<p>从符号上看，逆命题和逆否命题都交换了陈述两部分的顺序（换个角度想，就是把箭头调转方向）。逆否命题和否命题都对两个陈述取了否定。注意，如果你先取逆命题（交换顺序），再取这个逆命题的逆否命题（把顺序换回来并否定两部分），你得到的就是否命题。所以否命题不过是逆命题的逆否命题，或者说是逆否命题的逆命题——这点在聚会上讲出来挺有趣。</p>
+
+<p>处理带量词的陈述时，构造逆命题、逆否命题和否命题要忽略外面的量词。</p>
+
+<div class="box"><div class="k">量化蕴涵的逆、逆否与否命题</div>
+<p>一个量化蕴涵 <span class="m">∀<i>x</i> (<i>P</i>(<i>x</i>) → <i>Q</i>(<i>x</i>))</span> 有：</p>
+<table class="tbl-match">
+<tr><td>逆命题</td><td><span class="m">∀<i>x</i> (<i>Q</i>(<i>x</i>) → <i>P</i>(<i>x</i>))</span></td></tr>
+<tr><td>逆否命题</td><td><span class="m">∀<i>x</i> (¬<i>Q</i>(<i>x</i>) → ¬<i>P</i>(<i>x</i>))</span></td></tr>
+<tr><td>否命题</td><td><span class="m">∀<i>x</i> (¬<i>P</i>(<i>x</i>) → ¬<i>Q</i>(<i>x</i>))</span></td></tr>
+</table>
+</div>
+
+<div class="box"><div class="k">注 1.2.9</div>
+<p>我们不太可能遇到形如 <span class="m">∃<i>x</i> (<i>P</i>(<i>x</i>) → <i>Q</i>(<i>x</i>))</span> 的陈述，因为只要存在某个 <span class="m"><i>x</i></span> 使 <span class="m"><i>P</i>(<i>x</i>)</span> 为假，它就自动为真。但即便遇到，构造逆命题、逆否命题和否命题时同样适用上面的规则：交换和／或否定蕴涵的两部分时，忽略量词即可。</p>
+</div>
+
+<p>例如，「对所有图形，如果这个图形是正方形，那么它是矩形」（即所有正方形都是矩形）的逆命题是「对所有图形，如果这个图形是矩形，那么它是正方形」（即所有矩形都是正方形）。嗯，这可不真！确实存在是矩形而不是正方形的图形。事实上，这是一个真陈述而逆命题为假的例子。整个数学里这样的例子很多。也有真的蕴涵其逆命题也为真的例子，你单凭逻辑无法判断。<span class="fnmark">2</span></p>
+
+<p>「对所有图形，如果它是正方形，那么它是矩形」的逆否命题是「对所有图形，如果这个图形不是矩形，那么它不是正方形」。这是真的。事实上，一个真陈述的逆否命题总是真的！</p>
+
+<p>由于一个蕴涵的逆否命题总与原蕴涵有相同的真值，分析逆否命题往往有助于判断一个蕴涵是否为真。</p>
+
+<div class="box"><div class="k">例 1.2.10</div>
+<p>判断真假：从一副普通扑克牌中任意抽出 9 张，你手中一定至少有 3 张花色相同。它的逆命题为真吗？</p>
+<p><b>解：</b>真。原蕴涵有点难分析，因为 9 张牌的组合太多。但请看它的逆否命题：如果你没有至少 3 张花色相同的牌，那么你就没有 9 张牌。这为什么为真很容易看清：如果每种花色都不足 3 张，那么四种花色每种至多 2 张，总共至多 8 张。</p>
+<p>逆命题是：如果你至少有 3 张花色相同的牌，那么你有 9 张牌。这是假的。你可能只有 3 张黑桃、别的什么都没有。注意，为了说明逆命题（一个蕴涵）为假，我们举了一个假设为真（你确实有 3 张花色相同的牌）、而结论为假（你没有 9 张牌）的例子。换句话说，我们找了一个例子，把我们带到蕴涵真值表的第 2 行。</p>
+
+<div class="fn">
+<p><span class="n">2</span> 事实表明，勾股定理正是这样一个陈述。如果 <span class="m"><i>a</i>² + <i>b</i>² = <i>c</i>²</span>，那么存在一个以 <span class="m"><i>a</i></span>、<span class="m"><i>b</i></span> 为直角边长、<span class="m"><i>c</i></span> 为斜边长的直角三角形，这也是真的。所以我们本可以把定理写成一个双条件句：「<span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是一个斜边长为 <span class="m"><i>c</i></span> 的直角三角形的两条直角边的长，当且仅当 <span class="m"><i>a</i>² + <i>b</i>² = <i>c</i>²</span>。」</p>
+</div>
+</div>
+
+<p>理解逆命题和逆否命题，有助于理解蕴涵及其真值。</p>
+
+<div class="box"><div class="k">例 1.2.11</div>
+<p>假设我告诉 Sue：如果她期末考试得 93%，那么她这门课得 A。假定我说的是真的，在下列情况下你能得出什么结论：</p>
+<div class="opts">
+<p>1. Sue 期末考试得了 93%。</p>
+<p>2. Sue 这门课得了 A。</p>
+<p>3. Sue 期末考试没得 93%。</p>
+<p>4. Sue 这门课没得 A。</p>
+</div>
+<p><b>解：</b>首先要指出，只要 <span class="m"><i>P</i> → <i>Q</i></span> 与 <span class="m"><i>P</i></span> 都是真陈述，<span class="m"><i>Q</i></span> 也必然为真。本题中，令 <span class="m"><i>P</i></span> 表示「Sue 期末考试得 93%」，<span class="m"><i>Q</i></span> 表示「Sue 这门课会得 A」。</p>
+<div class="opts">
+<p>1. 我们有 <span class="m"><i>P</i> → <i>Q</i></span> 和 <span class="m"><i>P</i></span>，所以 <span class="m"><i>Q</i></span> 成立。Sue 得 A。</p>
+<p>2. 什么也推不出。Sue 得 A 也许是因为她做了加分作业。注意我们并不知道「如果 Sue 得 A，那么她期末得 93%」。那是原蕴涵的逆命题，可能真也可能假。</p>
+<p>3. <span class="m"><i>P</i> → <i>Q</i></span> 的逆命题的逆否命题是 <span class="m">¬<i>P</i> → ¬<i>Q</i></span>，它说的是：如果 Sue 期末没得 93%，那么她这门课不会得 A。但这并不能由原蕴涵推出。同样，什么也推不出，Sue 可能做了加分作业。</p>
+<p>4. 如果 Sue 没得 A 却期末得了 93%，会怎样？那 <span class="m"><i>P</i></span> 为真而 <span class="m"><i>Q</i></span> 为假，这就使蕴涵 <span class="m"><i>P</i> → <i>Q</i></span> 为假！所以 Sue 一定期末没得 93%。注意我们现在有了蕴涵 <span class="m">¬<i>Q</i> → ¬<i>P</i></span>，它是 <span class="m"><i>P</i> → <i>Q</i></span> 的逆否命题。由于 <span class="m"><i>P</i> → <i>Q</i></span> 假定为真，我们知道 <span class="m">¬<i>Q</i> → ¬<i>P</i></span> 也为真。</p>
+</div>
+</div>
+
+<p>如上所述，一个蕴涵并不逻辑等价于它的逆命题，但蕴涵与它的逆命题完全可能同时为真。在这种情况下，当 <span class="m"><i>P</i> → <i>Q</i></span> 与 <span class="m"><i>Q</i> → <i>P</i></span> 都为真时，我们说 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> <b>等价</b>，记作 <span class="m"><i>P</i> ↔ <i>Q</i></span>。这就是 1.1 节提到的双条件句。</p>
+
+<p>你可以把「当且仅当」陈述看成由两部分组成：一个蕴涵及其逆命题。我们可能把其中一部分叫作「if」（如果）部分，另一部分叫「only if」（仅当）部分。我们有时也说「当且仅当」陈述有两个方向：正向（<span class="m"><i>P</i> → <i>Q</i></span>）和反向（<span class="m"><i>P</i> ← <i>Q</i></span>，后者其实只是 <span class="m"><i>Q</i> → <i>P</i></span> 的简写记号）。</p>
+
+<p>我们来想清楚哪部分是哪个。<span class="m"><i>P</i> → <i>Q</i></span> 是「if」部分还是「only if」部分？举个例子。</p>
+
+<div class="box"><div class="k">例 1.2.12</div>
+<p>假设「我唱歌当且仅当我在洗澡」为真。我们知道这意味着两件事：如果我在唱歌，那么我在洗澡；以及它的逆命题，如果我在洗澡，那么我在唱歌。令 <span class="m"><i>P</i></span> 为陈述「我唱歌」，<span class="m"><i>Q</i></span> 为「我在洗澡」。于是 <span class="m"><i>P</i> → <i>Q</i></span> 是陈述「如果我唱歌，那么我在洗澡」。那么，它是「当且仅当」陈述的哪一部分？</p>
+<p>我们真正要问的是「我在洗澡时我唱歌」（I sing if I'm in the shower）和「我只有在洗澡时才唱歌」（I sing only if I'm in the shower）的含义。前一句（「if」部分）什么时候为假？当我人在洗澡却没唱歌的时候。这与陈述「如果我在洗澡，那么我在唱歌」为假的条件相同。所以「if」部分是 <span class="m"><i>Q</i> → <i>P</i></span>。另一方面，说「我只有在洗澡时才唱歌」等同于说「如果我唱歌，那么我在洗澡」，所以「only if」部分是 <span class="m"><i>P</i> → <i>Q</i></span>。</p>
+<p>知道哪部分是「if」、哪部分是「only if」并不特别重要，但这确实说明了一件非常重要的事：表达一个蕴涵的方式有很多种！</p>
+</div>
+
+<div class="box"><div class="k">例 1.2.13</div>
+<p>尽可能多地改述蕴涵「如果我做梦，那么我睡着了」，然后对它的逆命题做同样的事。</p>
+<p><b>解：</b>下面这些都与原蕴涵等价：</p>
+<div class="opts">
+<p>1. 如果我做梦，那么我睡着了。（I am asleep if I dream.）</p>
+<p>2. 我只有在睡着时才做梦。（I dream only if I am asleep.）</p>
+<p>3. 要做梦，我必须睡着。</p>
+<p>4. 要做梦，我睡着是必要的。</p>
+<p>5. 要睡着，做梦就足够了。</p>
+<p>6. 除非我睡着了，否则我没在做梦。</p>
+</div>
+<p>下面这些都等价于它的逆命题（如果我睡着了，那么我在做梦）：</p>
+<div class="opts">
+<p>1. 如果我睡着了，那么我在做梦。（I dream if I am asleep.）</p>
+<p>2. 我只有在做梦时才睡着。（I am asleep only if I dream.）</p>
+<p>3. 要睡着，我做梦是必要的。</p>
+<p>4. 要做梦，我睡着就足够了。</p>
+<p>5. 如果我没做梦，那么我没睡着。</p>
+</div>
+</div>
+
+<p>希望你认同上面的例子。我们特意收录「必要／充分」这些版本，因为它们讨论数学时很常见。我们一劳永逸地约定它们的含义。</p>
+
+<div class="box"><div class="k">定义 1.2.14　必要与充分</div>
+<p>· 「<span class="m"><i>P</i></span> 是 <span class="m"><i>Q</i></span> 的必要条件」表示 <span class="m"><i>Q</i> → <i>P</i></span>。</p>
+<p>· 「<span class="m"><i>P</i></span> 是 <span class="m"><i>Q</i></span> 的充分条件」表示 <span class="m"><i>P</i> → <i>Q</i></span>。</p>
+<p>· 如果 <span class="m"><i>P</i></span> 对 <span class="m"><i>Q</i></span> 既必要又充分，那么 <span class="m"><i>P</i> ↔ <i>Q</i></span>。</p>
+</div>
+
+<p>老实说，如果不够小心，我自己也会把这些弄混。我发现保留一个标准例子作参照很有帮助。</p>
+
+<div class="box"><div class="k">例 1.2.15</div>
+<p>在一副普通扑克牌中，红色花色是红心和方块，黑色花色是梅花和黑桃。因此，抽一张牌后，如果我的牌是黑桃，那么我的牌是黑色的，这是真的。</p>
+<p>用「必要／充分」的说法重述这个事实。</p>
+<p><b>解：</b>对我的牌来说是黑桃，黑色是必要的。然而，光是黑色并不足以说明我拿的是黑桃（因为我可能拿的是梅花）。</p>
+<p>我也可以说，要有黑色的牌，拿到黑桃就足够了，而拿到黑桃并不是必要的。</p>
+<p>想想你需要多少证据，这很有帮助。知道这张牌是黑桃，是否足以断定它是黑色的？是的，这就足够了！是黑桃是这张牌为黑色的充分条件。</p>
+</div>
+
+<p>思考条件的必要性与充分性，在写证明、论证结论时也有帮助。如果你想确立某个数学事实，想想还有哪些事实足以证明它；如果你有一个假设，想想在那个假设为真时，还必然有什么是必要的。</p>
+
+<div class="subsec"><span class="n">1.2.4</span>阅读问题</div>
+
+<ol class="ol-num">
+<li>「所有哺乳动物都有毛发」碰巧为真。下面哪些也为真？
+<div class="opts">
+<p>A. 有毛发是成为哺乳动物的必要条件。</p>
+<p>B. 有毛发是成为哺乳动物的充分条件。</p>
+<p>C. 如果一种动物没有毛发，那么它不是哺乳动物。</p>
+<p>D. 一种动物是哺乳动物，仅当它有毛发。</p>
+</div>
+</li>
+<li>举一个真蕴涵（用文字写出来）而逆命题为假的例子。解释为什么你的蕴涵为真、为什么它的逆命题为假。</li>
+<li>读完本节后你还有什么问题？至少写一个关于本节内容、你感到好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">1.2.5</span>练习题</div>
+
+<ol class="ol-num">
+<li>我的保险箱里有一张纸，上面用彩色蜡笔画了两个图形：一个是圆，另一个是五边形，每个图形只用一种颜色。假设你相信我说的这句话：「如果圆是紫色的，那么五边形是橙色的。」那么，关于下列陈述的真值，你能知道什么？
+<div class="opts">
+<p>1. 圆和五边形都是紫色的。</p>
+<p>2. 圆和五边形都是橙色的。</p>
+<p>3. 圆不是紫色的，或者五边形是橙色的。</p>
+<p>4. 如果五边形是橙色的，那么圆是紫色的。</p>
+<p>5. 如果五边形不是橙色的，那么圆不是紫色的。</p>
+</div>
+</li>
+<li>假设陈述「如果正方形是黄色的，那么圆是紫色的」为真，同时假定它的逆命题为假。尽可能判断下面每个陈述的真假。
+<div class="opts">
+<p>1. 圆是紫色的。</p>
+<p>2. 正方形是黄色的，当且仅当圆不是紫色的。</p>
+<p>3. 正方形是黄色的。</p>
+<p>4. 正方形是黄色的，当且仅当圆是紫色的。</p>
+</div>
+</li>
+<li>考虑陈述「如果你给我魔豆，那么我给你一头牛」。判断下面每个陈述是原陈述的逆命题、逆否命题，还是都不是。
+<div class="opts">
+<p>1. 如果我将给你一头牛，那么你将不给我魔豆。</p>
+<p>2. 如果我将给你一头牛，那么你将给我魔豆。</p>
+<p>3. 如果你将不给我魔豆，那么我将不给你一头牛。</p>
+<p>4. 如果你将给我魔豆，那么我将不给你一头牛。</p>
+<p>5. 你将给我魔豆，而我将不给你一头牛。</p>
+<p>6. 如果我将不给你一头牛，那么你将不给我魔豆。</p>
+</div>
+</li>
+<li>你发现了一篇关于图论的旧论文，讨论图的「黏度」（viscosity）——就你所知，这也许是作者凭空捏造的东西。论文里一条定理断言：「如果一个图满足条件 (V)，那么这个图是黏的。」下面哪些是这一断言的等价说法？哪些等价于该断言的逆命题？
+<div class="opts">
+<p>1. 只有黏图才满足条件 (V)。</p>
+<p>2. 一个图要成为黏的，它满足条件 (V) 是必要的。</p>
+<p>3. 一个图是黏的，仅当它满足条件 (V)。</p>
+<p>4. 满足条件 (V) 是一个图为黏的必要条件。</p>
+<p>5. 如果一个图满足条件 (V)，那么它是黏的。</p>
+</div>
+</li>
+<li>下面哪些陈述等价于蕴涵「如果你中了彩票，那么你会富有」，哪些等价于该蕴涵的逆命题？
+<div class="opts">
+<p>1. 如果你不富有，那么你没有中彩票。</p>
+<p>2. 中彩票足以使人富有。</p>
+<p>3. 要么你中了彩票，要么你不富有。</p>
+<p>4. 如果你富有，那么你一定中过彩票。</p>
+<p>5. 你中彩票当且仅当你富有。</p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">1.2.6</span>补充习题</div>
+
+<ol class="ol-num">
+<li>翻译成汉语：
+<div class="opts">
+<p>1. <span class="m">∀<i>x</i> (<i>E</i>(<i>x</i>) → <i>E</i>(<i>x</i> + 2))</span></p>
+<p>2. <span class="m">∀<i>x</i> ∃<i>y</i> (sin(<i>x</i>) = <i>y</i>)</span></p>
+<p>3. <span class="m">∀<i>y</i> ∃<i>x</i> (sin(<i>x</i>) = <i>y</i>)</span></p>
+<p>4. <span class="m">∀<i>x</i> ∀<i>y</i> (<i>x</i>³ = <i>y</i>³ → <i>x</i> = <i>y</i>)</span></p>
+</div>
+</li>
+<li>考虑陈述「如果 Oscar 吃中餐，那么他喝牛奶」。
+<div class="opts">
+<p>1. 写出该陈述的逆命题。</p>
+<p>2. 写出该陈述的逆否命题。</p>
+<p>3. 逆否命题有可能为假吗？如果为假，那会告诉你什么？</p>
+<p>4. 假设原陈述为真，且 Oscar 喝牛奶。你能（关于他是否吃中餐）得出什么结论？解释。</p>
+<p>5. 假设原陈述为真，且 Oscar 不喝牛奶。你能（关于他是否吃中餐）得出什么结论？解释。</p>
+</div>
+</li>
+<li>把下面每个陈述写成「如果……，那么……」的形式。注意，有些陈述可能为假（这对本题无妨）。
+<div class="opts">
+<p>1. 要减肥，你必须锻炼。</p>
+<p>2. 要减肥，你只需要锻炼。</p>
+<p>3. 每个美国人都是爱国的。</p>
+<p>4. 你是爱国的，仅当你是美国人。</p>
+<p>5. 有理数集是实数集的子集。</p>
+<p>6. 一个数是素数，只要它不是偶数。</p>
+<p>7. 要么野马队赢下超级碗，要么他们根本不参加超级碗。</p>
+</div>
+</li>
+<li>考虑蕴涵「如果你打扫房间，那么你可以看电视」。尽可能多地改述这个蕴涵，然后对它的逆命题做同样的事。</li>
+<li>回顾微积分里的结论：如果函数在点 <span class="m"><i>c</i></span> 处可导，那么它在 <span class="m"><i>c</i></span> 处连续，但逆命题不成立（例如在点 0 处的 <span class="m"><i>f</i>(<i>x</i>) = |<i>x</i>|</span>）。用「必要／充分」的语言重述这个事实。</li>
+<li>考虑陈述「对所有自然数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是素数，则 <span class="m"><i>n</i></span> 是孤独数（solitary）」。本题中你不需要知道孤独数是什么意思，只需知道它是某些数具有、另一些数不具有的性质。
+<div class="opts">
+<p>1. 写出该陈述的逆命题和逆否命题，并注明哪个是哪个。注意：原陈述断言一个蕴涵对所有 <span class="m"><i>n</i></span> 成立，我们是对那个蕴涵取逆命题和逆否命题。</p>
+<p>2. 写出原陈述的否定。要证明该陈述为假，你需要说明什么？</p>
+<p>3. 即使你不知道 10 是不是孤独数（事实上没人知道），陈述「如果 10 是素数，那么 10 是孤独数」是真还是假？解释。</p>
+<p>4. 事实表明 8 是孤独数。这对原陈述、它的逆命题或逆否命题的真假告诉了你什么？解释。</p>
+<p>5. 假设原陈述为真，关于素数集 <span class="m"><i>P</i></span> 与孤独数集 <span class="m"><i>S</i></span> 之间的关系，你能说什么？解释。</p>
+</div>
+</li>
+</ol>
+
 <div class="sec" id="terms"><span class="num">附</span><h2>术语对照表</h2><span class="tag">随译随补 · 与附录符号表对齐</span></div>
 
 <p>同一术语全书不换译法。下表收录本批（第 0 章）出现的全部术语，后续各批续补，并在第 8 批与 List of Symbols 对齐。</p>
@@ -1126,44 +1495,55 @@ table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
 <tr><td>free / bound variable</td><td>自由变量／约束变量</td><td></td></tr>
 <tr><td>scope</td><td>辖域</td><td>量词作用范围</td></tr>
 <tr><td>knight / knave</td><td>骑士／无赖</td><td>1.1 探究活动角色</td></tr>
+<tr><td>hypothesis / antecedent</td><td>假设／前件</td><td>蕴涵 <span class="m"><i>P</i> → <i>Q</i></span> 的 <i>P</i></td></tr>
+<tr><td>conclusion / consequent</td><td>结论／后件</td><td>蕴涵的 <i>Q</i></td></tr>
+<tr><td>converse</td><td>逆命题</td><td><span class="m"><i>Q</i> → <i>P</i></span></td></tr>
+<tr><td>contrapositive</td><td>逆否命题</td><td><span class="m">¬<i>Q</i> → ¬<i>P</i></span>，与原蕴涵同真值</td></tr>
+<tr><td>inverse</td><td>否命题</td><td><span class="m">¬<i>P</i> → ¬<i>Q</i></span></td></tr>
+<tr><td>equivalent</td><td>等价</td><td>双向皆真，记作 <span class="m"><i>P</i> ↔ <i>Q</i></span></td></tr>
+<tr><td>necessary condition</td><td>必要条件</td><td>「<i>P</i> 是 <i>Q</i> 必要的」＝ <span class="m"><i>Q</i> → <i>P</i></span></td></tr>
+<tr><td>sufficient condition</td><td>充分条件</td><td>「<i>P</i> 是 <i>Q</i> 充分的」＝ <span class="m"><i>P</i> → <i>Q</i></span></td></tr>
+<tr><td>if and only if</td><td>当且仅当</td><td>if 部分是 <span class="m"><i>Q</i> → <i>P</i></span>，only if 部分是 <i>P</i> → <i>Q</i></td></tr>
+<tr><td>viscosity / viscous</td><td>黏度／黏的</td><td>1.2 练习 4 虚拟概念</td></tr>
+<tr><td>solitary number</td><td>孤独数</td><td>1.2 补充习题 6</td></tr>
 </table>
 </div>
 
-<div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 1 验收数据 · 两批累计</span></div>
+<div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 2 验收数据 · 三批累计</span></div>
 
-<p>本页给出阶段 1 两批（原书 p21–31 与 p33–49）的规模与验收数据，作为阶段 2 按章批量的估算基线。统计口径：原文取官方第 4 版 PDF 相应页的 <span class="m">get_text</span> 结果；译文正文取 <span class="m">00_head</span>、<span class="m">01_s01</span>、<span class="m">02_s02a</span>、<span class="m">03_s02b</span>、<span class="m">04a_ch1</span> 至 <span class="m">04g_additional</span> 共 11 个分片，术语表、实测页、许可说明等附录页不计入。</p>
+<p>本页给出三批（原书 p21–31、p33–49、p50–63）的规模与验收数据，作为后续批次的估算基线。统计口径：原文取官方第 4 版 PDF 相应页的 <span class="m">get_text</span> 结果；译文正文取 <span class="m">00_head</span>、<span class="m">01_s01</span>、<span class="m">02_s02a</span>、<span class="m">03_s02b</span>、<span class="m">04a_ch1</span> 至 <span class="m">04o_additional12</span> 共 19 个分片，术语表、实测页、许可说明等附录页不计入。</p>
 
 <div class="table-wrap">
 <table>
-<tr><th style="width:30%">指标</th><th style="width:17%">第 1 批（第 0 章）</th><th style="width:18%">第 2 批（1.1 节）</th><th>累计 / 口径</th></tr>
-<tr><td><b>原书页数</b></td><td>11 页</td><td>17 页</td><td><b>28 页</b>；p32 为空白页</td></tr>
-<tr><td><b>原文规模</b></td><td>4,678 词 / 25,721 字符</td><td>5,874 词 / 32,155 字符</td><td><b>10,552 词 / 57,876 字符</b></td></tr>
-<tr><td><b>译文正文</b></td><td>6,450 汉字</td><td>7,043 汉字</td><td><b>13,493 汉字</b>；全页含附录 15,064</td></tr>
-<tr><td><b>平均每页</b></td><td>425 词 → 586 汉字</td><td>346 词 → 414 汉字</td><td><b>377 词 → 482 汉字</b></td></tr>
-<tr><td><b>数学片段</b></td><td>95 处</td><td>214 处</td><td><b>309 处</b>行内 <span class="m">.m</span>；另有显示公式 9 处（3＋6）</td></tr>
-<tr><td><b>探究活动</b></td><td>3 个</td><td>3 个</td><td><b>6 个</b>；Investigate! 2、Try it 2、预习活动 1，另含 0.1 节讨论 1</td></tr>
-<tr><td><b>定义 / 例 / 注 / 法则</b></td><td>3 个</td><td>15 个</td><td><b>18 个</b>；含定义 1.1.3／1.1.6／1.1.8／1.1.9／1.1.13／1.1.15 等</td></tr>
-<tr><td><b>阅读问题</b></td><td>5 道</td><td>3 道</td><td><b>8 道</b></td></tr>
-<tr><td><b>练习 / 补充习题</b></td><td>0 道</td><td>10 ＋ 3 道</td><td><b>13 道</b>；第 0 章无正式习题，自 1.1 节起出现</td></tr>
-<tr><td><b>预习活动题</b></td><td>0 道</td><td>4 道</td><td><b>4 道</b>；每题含 A–D 选项</td></tr>
-<tr><td><b>表格</b></td><td>2 组</td><td>4 组</td><td><b>6 组</b>；真值表 5 张小表、配对表 2、4×4 真值矩阵 1、数列表 1</td></tr>
-<tr><td><b>图</b></td><td>2 幅</td><td>1 幅</td><td><b>3 幅</b>；均以文字描述＋页码替代，未复制原图</td></tr>
-<tr><td><b>术语 / 脚注</b></td><td>58 条</td><td>27 条</td><td><b>85 条</b>术语、<b>3 条</b>脚注</td></tr>
+<tr><th style="width:26%">指标</th><th style="width:15%">第 1 批（第 0 章）</th><th style="width:15%">第 2 批（1.1 节）</th><th style="width:15%">第 3 批（1.2 节）</th><th>累计 / 口径</th></tr>
+<tr><td><b>原书页数</b></td><td>11 页</td><td>17 页</td><td>14 页</td><td><b>42 页</b>；p32 为空白页</td></tr>
+<tr><td><b>原文规模</b></td><td>4,678 词</td><td>5,874 词</td><td>4,943 词</td><td><b>15,495 词</b></td></tr>
+<tr><td><b>译文正文</b></td><td>6,450 汉字</td><td>7,043 汉字</td><td>6,234 汉字</td><td><b>19,727 汉字</b>；全页含附录 21,365</td></tr>
+<tr><td><b>平均每页</b></td><td>425 词 → 586 汉字</td><td>346 词 → 414 汉字</td><td>353 词 → 445 汉字</td><td><b>369 词 → 470 汉字</b></td></tr>
+<tr><td><b>数学片段</b></td><td>95 处</td><td>214 处</td><td>140 处</td><td><b>449 处</b>行内 <span class="m">.m</span>；另有显示公式 9 处（1.1 节）</td></tr>
+<tr><td><b>探究活动</b></td><td>3 个</td><td>3 个</td><td>2 个</td><td><b>8 个</b>；Investigate! 3、Try it 2、预习活动 2，另含 0.1 节讨论 1</td></tr>
+<tr><td><b>定义 / 例 / 注 / 法则</b></td><td>3 个</td><td>15 个</td><td>14 个</td><td><b>32 个</b>；1.2 节含定义 1.2.2／1.2.7／1.2.9／1.2.14、例 1.2.4–1.2.15</td></tr>
+<tr><td><b>阅读问题</b></td><td>5 道</td><td>3 道</td><td>3 道</td><td><b>11 道</b></td></tr>
+<tr><td><b>练习 / 补充习题</b></td><td>0 道</td><td>10 ＋ 3 道</td><td>5 ＋ 6 道</td><td><b>24 道</b>大题（含小题共 60+）</td></tr>
+<tr><td><b>预习活动题</b></td><td>0 道</td><td>4 道</td><td>4 道</td><td><b>8 道</b>；每题含 A–D/E 选项</td></tr>
+<tr><td><b>表格</b></td><td>2 组</td><td>4 组</td><td>2 组</td><td><b>8 组</b>；含真值表、配对表、4×4 矩阵、数列项表、量化蕴涵表</td></tr>
+<tr><td><b>图</b></td><td>2 幅</td><td>1 幅</td><td>2 幅</td><td><b>5 幅</b>；均以文字描述＋页码替代，未复制原图</td></tr>
+<tr><td><b>术语 / 脚注</b></td><td>58 条</td><td>27 条</td><td>11 条</td><td><b>96 条</b>术语、<b>4 条</b>脚注</td></tr>
 </table>
 </div>
 
-<p>第 1 批汉字数按更新后的译本说明页重算为 6,450（此前单批实测为 6,258），差别仅来自说明页文本扩充，不影响原书正文的翻译量。</p>
+<p>第 1、2 批汉字数按更新后的译本说明页重算（6,450／7,043），差别仅来自说明页文本扩充，不影响原书正文的翻译量。第 3 批（1.2 节）每页 445 汉字，高于 1.1 节的 414，主要因本节包含大量命题改述与必要／充分条件的成对例句。</p>
 
 <div class="qh">验收结果</div>
 <ol class="ol-num">
 <li><b>语法自检</b>：通过。0 残留 TeX 命令、0 残留 <span class="m">&#36;</span> 定界符、0 裸 <span class="m">&lt;</span>、主要块级标签开闭配对、0 外链。</li>
-<li><b>Playwright 1440px</b>：通过。文档 <span class="m">scrollWidth = 1440</span>，横向溢出节点 0，替换字符（缺字方框）0；真值表、配对表、4×4 矩阵均在版心内。</li>
+<li><b>Playwright 1440px</b>：通过。文档 <span class="m">scrollWidth = 1440</span>，横向溢出节点 0，替换字符（缺字方框）0；真值表、配对表、量化蕴涵表均在版心内。</li>
 <li><b>窄屏 880px</b>：通过。侧栏转顶部横向导航，无横向滚动。</li>
-<li><b>交互</b>：通过。点击 #sec11 后导航高亮落在 #sec11，回到顶部按钮正常显示。</li>
-<li><b>编号连续性</b>：通过。0.1／0.2／1.1 节号、0.2.1–0.2.8 与 1.1.1–1.1.6 子节号、定义 1.1.3／1.1.6／1.1.8／1.1.9／1.1.13／1.1.15、例 1.1.4／1.1.7／1.1.11／1.1.12、图 1.1.10，与各编号列表题号均与原书一致。</li>
+<li><b>交互</b>：通过。点击 #sec12 后导航高亮落在 #sec12，回到顶部按钮正常显示。</li>
+<li><b>编号连续性</b>：通过。0.1／0.2／1.1／1.2 节号、1.1.1–1.1.6 与 1.2.1–1.2.6 子节号、定义 1.2.2／1.2.7／1.2.9／1.2.14、例 1.2.4–1.2.15、图 1.2.3／1.2.7，与各编号列表题号均与原书一致。</li>
 </ol>
 
-<div class="callout"><b>耗时口径</b>：两批均在单轮会话内完成，含原文抽取、术语与版式定稿、分片翻译、构建与全量校验；未逐页单独计时，故本页不虚报「每页耗时」。阶段 2 起按批记录起止时钟时间，再补每页耗时与每批习题量的对照。</div>
+<div class="callout"><b>耗时口径</b>：三批均在单轮会话内完成，含原文抽取、术语与版式定稿、分片翻译、构建与全量校验；未逐页单独计时，故本页不虚报「每页耗时」。阶段 2 其余批次继续按批记录规模与习题量。</div>
 
 <div class="sec" id="license"><span class="num">附</span><h2>许可说明</h2><span class="tag">阶段 0 决策落地</span></div>
 
@@ -1171,7 +1551,7 @@ table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
 <p>Oscar Levin, <i>Discrete Mathematics: An Open Introduction</i>, 4th edition。官网 <span class="m">discrete.openmathbooks.org/dmoi4/</span>，PDF 为官方第 4 版（549 页、254 个书签）。原书以 <b>CC BY-NC-SA 4.0</b> 许可发布：允许修改与改编（含翻译），条件为署名、非商业、改编版本以兼容许可发布。第 4 版相较第 3 版新增了 NC（非商业）条款。</p></div>
 
 <div class="box"><div class="k">译本</div>
-<p>本译本为<b>非官方中文译本</b>，译者邓达善，依据上述第 4 版译出；译本以 <b>CC BY-NC-SA 4.0</b> 发布（与原许可兼容，满足 SA 条款）。允许免费复制与分发，但须保留原作者与原书署名、不得用于任何商业用途、衍生版本须采用兼容许可；不得暗示本译本为官方中文版。本文件覆盖原书 p21–31 与 p33–49，译稿随版本更新跟踪。</p></div>
+<p>本译本为<b>非官方中文译本</b>，译者邓达善，依据上述第 4 版译出；译本以 <b>CC BY-NC-SA 4.0</b> 发布（与原许可兼容，满足 SA 条款）。允许免费复制与分发，但须保留原作者与原书署名、不得用于任何商业用途、衍生版本须采用兼容许可；不得暗示本译本为官方中文版。本文件覆盖原书 p21–31、p33–49 与 p50–63，译稿随版本更新跟踪。</p></div>
 
 <p>本批对插图的处置：按体例约定，原书图以文字描述加页码替代，不复制受版权保护的图；原书 PDF 不入仓库。原书网上版折叠的提示与答案不在本文件范围内。</p>
 
@@ -1179,7 +1559,7 @@ table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
 
 <div class="callout"><b>边界</b>：以上为许可文本解读，不是法律意见。与 Book of Proof（CC BY-NC-<b>ND</b> 4.0，公开须书面授权）不同，DMOI 主线可以合法公开与推送 GitHub。</div>
 
-<div class="foot">离散数学开放导论 · 中文译本（非官方）　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　本文件范围：第 0 章 导论与预备（p21–31）＋ 1.1 数学命题（p33–49）　|　单文件 HTML，零外部依赖</div>
+<div class="foot">离散数学开放导论 · 中文译本（非官方）　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　本文件范围：第 0 章 导论与预备（p21–31）＋ 1.1 数学命题（p33–49）＋ 1.2 蕴涵（p50–63）　|　单文件 HTML，零外部依赖</div>
 
 </main>
 </div>
