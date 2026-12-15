@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>离散数学开放导论 · 中文译本（第 0 章、1.1 与 1.2 节）</title>
+<title>离散数学开放导论 · 中文译本（第 0 章、1.1、1.2 与 1.3 节）</title>
 <!--
   双栏文档站主题模板（2026-11-10 用户指定，后续生成 HTML 优先套用）
   用法：复制本文件 → 改 <title>、brand、nav 章节、右侧内容 → 保持 CSS 与末尾 JS 不动。
@@ -374,6 +374,7 @@ table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
 <a href="#sec02"><span>0.2</span>离散结构</a>
 <a href="#sec11"><span>1.1</span>数学命题</a>
 <a href="#sec12"><span>1.2</span>蕴涵</a>
+<a href="#sec13"><span>1.3</span>逻辑规则</a>
 <a href="#terms"><span>附</span>术语对照表</a>
 <a href="#measure"><span>附</span>工作量实测</a>
 <a href="#license"><span>附</span>许可说明</a>
@@ -383,26 +384,26 @@ table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
 <div class="k">概况</div>
 <div class="row"><span>原书</span><b>第 4 版</b></div>
 <div class="row"><span>作者</span><b>O. Levin</b></div>
-<div class="row"><span>已译页</span><b>42</b></div>
+<div class="row"><span>已译页</span><b>60</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
 <div class="row"><span>状态</span><b>阶段 2</b></div>
 </div>
-<div class="side-status">阶段 2 进行中：第 0 章、1.1 与 1.2 节已全译，共 42 页；继续推进 1.3–1.5 节与章末小结。</div>
-<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–63<br>非官方译本 · 零外链单文件</div>
+<div class="side-status">阶段 2 进行中：第 0 章、1.1、1.2 与 1.3 节已全译，共 60 页；继续推进 1.4–1.5 节与章末小结。</div>
+<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–81<br>非官方译本 · 零外链单文件</div>
 </aside>
 
 <main class="content">
 
 <header class="masthead">
 <h1>离散数学开放导论 · 中文译本</h1>
-<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　第 0 章 导论与预备（p21–31）＋ 第 1 章 1.1 数学命题（p33–49）与 1.2 蕴涵（p50–63）</p>
+<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　第 0 章 导论与预备（p21–31）＋ 第 1 章 1.1 数学命题（p33–49）、1.2 蕴涵（p50–63）与 1.3 逻辑规则（p64–81）</p>
 </header>
 
 <div class="notice"><b>非官方中文译本。</b>本译本依据 Oscar Levin《Discrete Mathematics: An Open Introduction》第 4 版（CC BY-NC-SA 4.0）译出，非官方版本，仅供学习与非商业使用；译本以 CC BY-NC-SA 4.0 发布。详见文末「许可说明」。</div>
 
-<div class="sec" id="sec0"><span class="num">00</span><h2>译本说明</h2><span class="tag">阶段 2 · 累计 42 页</span></div>
+<div class="sec" id="sec0"><span class="num">00</span><h2>译本说明</h2><span class="tag">阶段 2 · 累计 60 页</span></div>
 
-<p>本文件为累计成品：第 0 章「导论与预备」全部两节（0.1 什么是离散数学？、0.2 离散结构，原书 p21–31，p32 为空白页）；第 1 章「逻辑与证明」的 1.1 节「数学命题」（原书 p33–49）与 1.2 节「蕴涵」（原书 p50–63）。正文、探究活动、学习目标、预习活动、例题、阅读问题、练习题与补充习题全译，章节号、子节号、定义与例题号、题号与原书一致，便于逐字对照。</p>
+<p>本文件为累计成品：第 0 章「导论与预备」全部两节（0.1 什么是离散数学？、0.2 离散结构，原书 p21–31，p32 为空白页）；第 1 章「逻辑与证明」的 1.1 节「数学命题」（原书 p33–49）、1.2 节「蕴涵」（原书 p50–63）与 1.3 节「逻辑规则」（原书 p64–81）。正文、探究活动、学习目标、预习活动、例题、阅读问题、练习题与补充习题全译，章节号、子节号、定义与例题号、题号与原书一致，便于逐字对照。</p>
 
 <p>几项体例约定：<b>Investigate!</b>（探究活动）、<b>Try it</b>（动手试一试）、<b>By the way...</b>（顺便一说）、<b>Reading Questions</b>（阅读问题）、<b>Practice Problems</b>（练习题）、<b>Additional Exercises</b>（补充习题）均以原书的行内粗体标签呈现；定义、注、例沿用「行内粗体标签＋正文」的书页样式，不使用卡片框。原书插图按约定以文字描述加页码替代，不复制受版权保护的图；真值表按原书数据重排为可离线阅读的表格；原书网上版折叠的提示与答案不在本文件范围内，后续按第 8 批统一处理。</p>
 
@@ -1403,6 +1404,447 @@ table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
 </li>
 </ol>
 
+<div class="sec" id="sec13"><span class="n">1.3</span><h2>逻辑规则</h2><span class="tag">原书 p64–81</span></div>
+
+<div class="subsec"><span class="n">1.3</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>用真值表判断两个陈述是否逻辑等价。</li>
+<li>用真值表判断一条推理规则是否有效。</li>
+<li>用逻辑等价与推理规则化简陈述、作出推理。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">1.3.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>福尔摩斯总穿着他仅有的两件背心之一：一件花呢的、一件薄荷绿的。他总是要么穿绿背心，要么穿红鞋。每当他穿紫衬衫配绿背心时，他就选择不打领结。除非同时穿着紫衬衫或红鞋，否则他从不穿绿背心。每当他穿红鞋时，他也穿紫衬衫。今天，福尔摩斯打了一条领结。他还穿了什么？</p>
+</div>
+
+<div class="act">
+<div class="k">动手试一试 1.3.2</div>
+<p>花几分钟思考上面的探究题。这个谜题的六个陈述中，只有一个是原子陈述。用这个原子陈述和另一个陈述，推出一条关于福尔摩斯可能（或不可能）穿什么的新陈述。解释你为什么认为你的新陈述为真。</p>
+</div>
+
+<div class="aside"><b>提示</b>　原子陈述是「福尔摩斯打了领结」。那几个分子陈述中，只有一个把它当作自己的组成部分之一。</div>
+
+<p>逻辑研究陈述之间如何相互作用。更确切地说，我们考虑的是陈述的<b>逻辑形式</b>如何相互作用。逻辑学并不在意原子陈述的内容，也不在意谓词的含义。例如，「如果蜘蛛有六条腿，那么 Sam 走路一瘸一拐」和「如果月亮是奶酪做的，那么切达干酪是一种奶酪」，从逻辑的角度看是完全相同的。逻辑不关心 Sam 是不是蜘蛛，也不关心月亮的烹饪构成。两个陈述有相同的形式：它们都是蕴涵 <span class="m"><i>P</i> → <i>Q</i></span>。</p>
+
+<p>当然，在数学中我们常常确实知道不同原子陈述之间的某种关系。例如，我们知道「是偶数」与「是 10 的倍数」之间的关系。这种关系使我们能断言「如果我想的那个数是 10 的倍数，那么它是偶数」。假设我还告诉你，我现在想的数不是偶数。我们就能推出：我想的不是 10 的倍数！关键在于，只要接受这里各陈述为真，我们就能作出这个推理，而无需思考数的性质。如果我们能把论证的内容与其逻辑形式分离，在处理复杂推理时会感到极大的解放，并获得亟需的清晰。</p>
+
+<p>本节的目标，是建立一些依据陈述的逻辑形式来分析其真假如何相互作用的方法。我们会看到，有些分子陈述无论其原子部分是真是假都必然为真，有些则必然总为假。对另一些陈述，可能两个陈述总是同真或同假，或者只要一个陈述为真，另一个就必然为真。</p>
+
+<p>确立这些关系的主要方法是真值表。构造和分析真值表有非常清晰的程序，但对包含许多原子陈述的复杂论证，真值表会变得非常庞大、笨重。因此，我们用真值表来理解一些基本的等价关系与推理规则，再把这些规则串联进推理过程，构造更大的论证。</p>
+
+<div class="subsec"><span class="n">PREV</span>预习活动</div>
+<p>在继续读本节正文之前，先完成这个预习活动，开始思考本节要处理的问题类型。</p>
+
+<div class="act">
+<ol class="ol-num">
+<li>考虑陈述「每当福尔摩斯穿紫衬衫和绿背心时，他就选择不打领结」。令 <span class="m"><i>P</i></span> 为陈述「福尔摩斯穿紫衬衫」，<span class="m"><i>G</i></span> 为「福尔摩斯穿绿背心」，<span class="m"><i>B</i></span> 为「福尔摩斯打领结」。下面哪一个是把该陈述翻译成命题逻辑的最佳选项？
+<div class="opts">
+<p>A. <span class="m">(<i>P</i> ∧ <i>G</i>) → ¬<i>B</i></span></p>
+<p>B. <span class="m">(<i>P</i> ∧ <i>G</i>) → <i>B</i></span></p>
+<p>C. <span class="m">(<i>P</i> ∨ <i>G</i>) → ¬<i>B</i></span></p>
+<p>D. <span class="m"><i>P</i> ∧ (<i>G</i> → <i>B</i>)</span></p>
+</div>
+</li>
+<li>考虑陈述「除非同时穿着紫衬衫或红鞋，否则福尔摩斯从不穿绿背心」。<span class="m"><i>P</i></span> 与 <span class="m"><i>G</i></span> 同上题，令 <span class="m"><i>R</i></span> 为陈述「福尔摩斯穿红鞋」。下面哪一个是最佳翻译？
+<div class="opts">
+<p>A. <span class="m"><i>G</i> → (<i>P</i> ∨ <i>R</i>)</span></p>
+<p>B. <span class="m">¬<i>G</i> → (<i>P</i> ∨ <i>R</i>)</span></p>
+<p>C. <span class="m">(<i>P</i> ∨ <i>R</i>) → <i>G</i></span></p>
+<p>D. <span class="m">(<i>P</i> ∨ <i>R</i>) → ¬<i>G</i></span></p>
+</div>
+</li>
+<li>考虑陈述「如果你主修数学，你就会得到一份高薪工作」和陈述「要么你不主修数学，要么你会得到一份高薪工作」。在下面哪些情形中，两个陈述同时为真？把所有符合的都选上。
+<div class="opts">
+<p>A. 你主修数学并得到高薪工作。</p>
+<p>B. 你主修数学且没有得到高薪工作。</p>
+<p>C. 你不主修数学但得到了高薪工作。</p>
+<p>D. 你不主修数学且没有得到高薪工作。</p>
+</div>
+</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">1.3.2</span>真值表</div>
+
+<p>先看一个关于大富翁（Monopoly）游戏的问题：</p>
+<p class="center-quote">如果你比任何其他玩家都掷出更多对子，那么你会输；或者，如果你输了，那么你一定买了最多的地产。</p>
+<p>是真还是假？我们马上回答，而且完全不需要懂大富翁。我们只看这个陈述的逻辑形式。</p>
+
+<p>我们要判定陈述 <span class="m">(<i>P</i> → <i>Q</i>) ∨ (<i>Q</i> → <i>R</i>)</span> 何时为真。按定义 1.1.9 中联结词的定义，它要为真，必须 <span class="m"><i>P</i> → <i>Q</i></span> 为真或 <span class="m"><i>Q</i> → <i>R</i></span> 为真（或两者都真）。而第一种情况要求 <span class="m"><i>P</i></span> 假或 <span class="m"><i>Q</i></span> 真，第二种情况要求 <span class="m"><i>Q</i></span> 假或 <span class="m"><i>R</i></span> 真。所以——是啊，这有点乱。幸好，我们可以用一张表来记录所有可能性，这就是真值表。</p>
+
+<p>思路是这样的：每一行列出各命题变元的一种 T 与 F（真与假）的组合，然后记下所讨论的（分子）陈述在该情形下为真还是假。对 T 与 F 的每一种可能组合都这样做，于是我们能清楚看到陈述在哪些情况下为真、哪些情况下为假。对复杂陈述，我们先填入陈述各部分的真值，把任务拆成更小、更可管理的碎块。</p>
+
+<p>由于一个陈述的真值完全由其各部分的真值及连接方式决定，你所需的只是每个逻辑联结词的真值表——这些我们已在图 1.1.10 见过。这里考虑的真值表都是在基本表之上搭建、把基本规则反复应用而成。</p>
+
+<div class="box"><div class="k">例 1.3.3</div>
+<p>为陈述 <span class="m">¬<i>P</i> ∨ <i>Q</i></span> 制作真值表。</p>
+<p><b>解：</b>注意这个陈述不是 <span class="m">¬(<i>P</i> ∨ <i>Q</i>)</span>；否定只属于 <span class="m"><i>P</i></span> 一个。这里的主联结词是 <span class="m">∨</span>，意味着我们将最后才用它那张真值表。我们先用 <span class="m">¬</span> 的真值表，再用 <span class="m">∨</span> 的真值表，把 <span class="m">¬<i>P</i></span> 与 <span class="m"><i>Q</i></span> 当作「输入」。</p>
+<p>因为有两个变量，T 与 F 共有四种组合。把它们合在一起，得到下面的真值表。</p>
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th>¬<i>P</i></th><th>¬<i>P</i>∨<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>F</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td><td>T</td></tr></table>
+</div>
+<div class="fig"><b>图 1.3.4　<span class="m">¬<i>P</i> ∨ <i>Q</i></span> 的真值表</b>（译表重排；原书 p67）</div>
+<p>我们加了一列 <span class="m">¬<i>P</i></span>，让最后一列更易填。<span class="m">¬<i>P</i></span> 列各项由 <span class="m"><i>P</i></span> 列决定；填最后一列时，只需看 <span class="m"><i>Q</i></span> 列与 <span class="m">¬<i>P</i></span> 列，套用 <span class="m">∨</span> 的规则。</p>
+</div>
+
+<p>现在回答那个大富翁问题。</p>
+
+<div class="box"><div class="k">例 1.3.5</div>
+<p>用真值表分析陈述「如果你比任何其他玩家都掷出更多对子，那么你会输；或者，如果你输了，那么你一定买了最多的地产」。</p>
+<p><b>解：</b>用符号把陈述表示为 <span class="m">(<i>P</i> → <i>Q</i>) ∨ (<i>Q</i> → <i>R</i>)</span>，其中 <span class="m"><i>P</i></span> 是「你比任何其他玩家都掷出更多对子」，<span class="m"><i>Q</i></span> 是「你会输」，<span class="m"><i>R</i></span> 是「你一定买了最多的地产」。现在做真值表。</p>
+<p>真值表必须有 8 行，以涵盖三个陈述真假的所有组合。完整真值表如下：</p>
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>R</i></th><th><i>P</i>→<i>Q</i></th><th><i>Q</i>→<i>R</i></th><th>(<i>P</i>→<i>Q</i>)∨(<i>Q</i>→<i>R</i>)</th></tr><tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>T</td><td>F</td><td>T</td><td>F</td><td>T</td></tr><tr><td>T</td><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr></table>
+</div>
+<div class="fig"><b>图 1.3.6　<span class="m">(<i>P</i> → <i>Q</i>) ∨ (<i>Q</i> → <i>R</i>)</span> 的真值表</b>（译表重排；原书 p67）</div>
+<p>前三列只是系统列出三个陈述所有 T 与 F 的组合（看出四个陈述时该如何列出 16 种组合了吗？）。接下来两列由 <span class="m"><i>P</i></span>、<span class="m"><i>Q</i></span>、<span class="m"><i>R</i></span> 的值和蕴涵的定义决定。最后一列则由前两列的值和 <span class="m">∨</span> 的定义决定。我们关心的正是这最后一列。</p>
+<p>注意，在全部八种可能情形下，所讨论的陈述都为真。所以这个关于大富翁的陈述为真（无论你拥有多少地产、掷出多少对子、是输是赢）。</p>
+<p>这个关于大富翁的陈述是一个<b>永真式</b>（tautology）——仅凭逻辑形式就必然为真的陈述。永真式总为真，却没告诉我们多少关于世界的信息。判定它为真不需要任何大富翁知识，因而知道它为真也告诉不了我们任何关于大富翁的事。同样，「如果月亮是奶酪做的，那么猫王还活着；或者，如果猫王还活着，那么独角兽有 5 条腿」也同样为真。</p>
+</div>
+
+<div class="subsec"><span class="n">1.3.3</span>逻辑等价</div>
+
+<p>你也许在例 1.3.3 中注意到：<span class="m">¬<i>P</i> ∨ <i>Q</i></span> 真值表的最后一列，与 <span class="m"><i>P</i> → <i>Q</i></span> 真值表的最后一列完全相同：</p>
+
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>P</i>→<i>Q</i></th><th>¬<i>P</i>∨<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td><td>T</td></tr></table>
+</div>
+<div class="fig"><b>图 1.3.7　<span class="m"><i>P</i> → <i>Q</i></span> 与 <span class="m">¬<i>P</i> ∨ <i>Q</i></span> 对照</b>（译表重排；原书 p68）</div>
+
+<p>这说明：无论 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 是什么，<span class="m">¬<i>P</i> ∨ <i>Q</i></span> 与 <span class="m"><i>P</i> → <i>Q</i></span> 总是同真或同假。因此我们说这些陈述<b>逻辑等价</b>。</p>
+
+<div class="box"><div class="k">定义 1.3.5　逻辑等价</div>
+<p>两个（分子）陈述 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> <b>逻辑等价</b>，当且仅当 <span class="m"><i>P</i></span> 为真恰好当 <span class="m"><i>Q</i></span> 为真，即在对原子部分真值的任何指派下，<span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 都有相同的真值。记作 <span class="m"><i>P</i> ≡ <i>Q</i></span>。</p>
+</div>
+
+<p>要验证两个陈述逻辑等价，可以为每个陈述做一张真值表，检查两列是否完全相同。</p>
+
+<p>在 1.2 节我们断言：只要一个蕴涵为真，它的逆否命题也为真。现在可以把它写成下面的定理。</p>
+
+<div class="box"><div class="k">定理 1.3.6</div>
+<p>一个蕴涵逻辑等价于它的逆否命题，即 <span class="m"><i>P</i> → <i>Q</i> ≡ ¬<i>Q</i> → ¬<i>P</i></span>。</p>
+<p><b>证明：</b>只需检查真值表。</p>
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>P</i>→<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td></tr></table>
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th>¬<i>Q</i></th><th>¬<i>P</i></th><th>¬<i>Q</i>→¬<i>P</i></th></tr><tr><td>T</td><td>T</td><td>F</td><td>F</td><td>T</td></tr><tr><td>T</td><td>F</td><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr></table>
+</div>
+<p>（注意两表中真值组合的排列顺序相同，因此容易看出最后一列完全一致。）</p>
+</div>
+
+<p>认出两个陈述逻辑等价可能非常有用。改述一个数学陈述，往往能让人洞察它在说什么、如何证明或反驳它。借助真值表，我们能系统地验证两个陈述确实逻辑等价。</p>
+
+<div class="box"><div class="k">例 1.3.7</div>
+<p>陈述「天不会下雨或下雪」与「天不会下雨且不会下雪」逻辑等价吗？</p>
+<p><b>解：</b>我们要知道 <span class="m">¬(<i>P</i> ∨ <i>Q</i>)</span> 是否逻辑等价于 <span class="m">¬<i>P</i> ∧ ¬<i>Q</i></span>。做一张包含两个陈述的真值表：</p>
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th>¬(<i>P</i>∨<i>Q</i>)</th><th>¬<i>P</i>∧¬<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>F</td><td>F</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>F</td><td>T</td><td>T</td></tr></table>
+</div>
+<p>由于两个陈述的真值在每一行都相等，它们逻辑等价。</p>
+</div>
+
+<p>注意这个例子给了我们一种把否定「分配」到析取（「或」）之上的方法。对合取（「与」）我们也有类似规则：</p>
+
+<div class="box"><div class="k">定理 1.3.8　德摩根律</div>
+<p>析取或合取的否定，分别逻辑等价于各否定式的合取或析取。即</p>
+<p class="center-quote"><span class="m">¬(<i>P</i> ∧ <i>Q</i>) ≡ ¬<i>P</i> ∨ ¬<i>Q</i></span></p>
+<p class="center-quote"><span class="m">¬(<i>P</i> ∨ <i>Q</i>) ≡ ¬<i>P</i> ∧ ¬<i>Q</i></span></p>
+</div>
+
+<p>这提示我们，或许可以对陈述施加某种「代数」（好吧，确实有，叫作<b>布尔代数</b>），把一个陈述变成另一个。我们可以开始收集有用的逻辑等价例子，把它们接连应用到一个陈述上，而不必写出复杂的真值表。</p>
+
+<p>德摩根律不能直接帮我们处理蕴涵，但如上所见，每个蕴涵都能写成析取：</p>
+
+<div class="box"><div class="k">蕴涵即析取</div>
+<p class="center-quote"><span class="m"><i>P</i> → <i>Q</i> ≡ ¬<i>P</i> ∨ <i>Q</i></span></p>
+<p>例：「如果一个数是 4 的倍数，那么它是偶数」等价于「一个数不是 4 的倍数，或者（否则）它是偶数」。</p>
+</div>
+
+<p>有了这条和德摩根律，你可以取任意陈述化简到否定只加在原子命题之前。嗯，除非你得到多重否定叠在一起。不过这也容易处理：</p>
+
+<div class="box"><div class="k">双重否定</div>
+<p class="center-quote"><span class="m">¬¬<i>P</i> ≡ <i>P</i></span></p>
+<p>例：「并非 <span class="m"><i>c</i></span> 不是奇数」意为「<span class="m"><i>c</i></span> 是奇数」。</p>
+</div>
+
+<p>来看看如何应用我们遇到的这些等价关系。</p>
+
+<div class="box"><div class="k">例 1.3.9</div>
+<p>不用真值表，证明 <span class="m">¬(<i>P</i> → <i>Q</i>)</span> 与 <span class="m"><i>P</i> ∧ ¬<i>Q</i></span> 逻辑等价。</p>
+<p><b>解：</b>我们从其中一个陈述出发，通过一串逻辑等价的陈述把它变成另一个。从 <span class="m">¬(<i>P</i> → <i>Q</i>)</span> 开始。可以把蕴涵改写成析取，所以它逻辑等价于</p>
+<p class="center-quote"><span class="m">¬(¬<i>P</i> ∨ <i>Q</i>)</span></p>
+<p>再用德摩根律得到</p>
+<p class="center-quote"><span class="m">¬¬<i>P</i> ∧ ¬<i>Q</i></span></p>
+<p>最后用双重否定得到 <span class="m"><i>P</i> ∧ ¬<i>Q</i></span>。</p>
+</div>
+
+<p>注意上例说明：一个蕴涵的否定<b>不是</b>蕴涵，而是一个合取！这一点我们在 1.1 节见过，但它非常重要、非常有用，值得单列为定理。</p>
+
+<div class="box"><div class="k">定理 1.3.10　蕴涵的否定</div>
+<p>一个蕴涵的否定是一个合取：<span class="m">¬(<i>P</i> → <i>Q</i>) ≡ <i>P</i> ∧ ¬<i>Q</i></span>。</p>
+<p>也就是说，蕴涵为假的唯一方式是：假设为真<b>并且</b>结论为假。</p>
+</div>
+
+<p>要验证两个陈述逻辑等价，可以用真值表，也可以用一串逻辑等价的替换。真值表法虽然笨重，优点却是能验证两个陈述<b>不</b>逻辑等价。</p>
+
+<div class="box"><div class="k">例 1.3.11</div>
+<p>陈述 <span class="m">(<i>P</i> ∨ <i>Q</i>) → <i>R</i></span> 与 <span class="m">(<i>P</i> → <i>R</i>) ∨ (<i>Q</i> → <i>R</i>)</span> 逻辑等价吗？</p>
+<p><b>解：</b>注意，我们固然可以用逻辑等价替换改写这些陈述，指望把其中一个变成另一个，但我们永远无法确定：我们的失败究竟是因为它们不逻辑等价，还是因为我们缺乏想象力。所以改用真值表：</p>
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>R</i></th><th>(<i>P</i>∨<i>Q</i>)→<i>R</i></th><th>(<i>P</i>→<i>R</i>)∨(<i>Q</i>→<i>R</i>)</th></tr><tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td></tr><tr><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td></tr><tr><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>F</td><td>T</td><td>F</td><td>F</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td></tr></table>
+</div>
+<p>看第 4 行（或第 6 行）。此时 <span class="m">(<i>P</i> → <i>R</i>) ∨ (<i>Q</i> → <i>R</i>)</span> 为真，而 <span class="m">(<i>P</i> ∨ <i>Q</i>) → <i>R</i></span> 为假。因此两个陈述不逻辑等价。</p>
+<p>虽然不具备逻辑等价关系，但确实：只要 <span class="m">(<i>P</i> ∨ <i>Q</i>) → <i>R</i></span> 为真，<span class="m">(<i>P</i> → <i>R</i>) ∨ (<i>Q</i> → <i>R</i>)</span> 也为真。这告诉我们可以从前者推出后者，只是反方向不行。</p>
+</div>
+
+<div class="subsec"><span class="n">1.3.4</span>量词陈述的等价</div>
+
+<p>到目前为止我们看过的例子都只涉及命题逻辑，其基本单元是或真或假的陈述。含谓词与量词的陈述之间，同样可以说逻辑等价。</p>
+
+<p>有时量词与等价无关。例如 <span class="m">∀<i>x</i> (<i>P</i>(<i>x</i>) → <i>Q</i>(<i>x</i>)) ≡ ∀<i>x</i> (¬<i>P</i>(<i>x</i>) ∨ <i>Q</i>(<i>x</i>))</span>。一旦把 <span class="m"><i>x</i></span> 换成常量，剩下的就是两个依其命题形式而逻辑等价的陈述。</p>
+
+<p>另一些时候（更有意思的时候），恰恰是量词的逻辑使陈述逻辑等价。这里特别有意思的是：我们<b>不能</b>用真值表验证这些等价！取而代之，我们需要把论域当成一个集合来推理。例如，看看否定如何与量词相互作用。</p>
+
+<p>考虑「所有奇数都是素数」这个断言。我们可以符号化为 <span class="m">∀<i>x</i> (<i>O</i>(<i>x</i>) → <i>P</i>(<i>x</i>))</span>。这个陈述显然不真，所以为真的是「并非所有奇数都是素数」（即 <span class="m">¬∀<i>x</i> (<i>O</i>(<i>x</i>) → <i>P</i>(<i>x</i>))</span>）。怎么知道？简单：9。是的，9 是奇数却不是素数。但仅有一个奇数不是素数就够了吗？</p>
+
+<p>要反驳一个全称断言，只需一个反例，只需说明存在一个数使该断言为假。在我们的例子里，有如下等价：</p>
+<p class="center-quote"><span class="m">¬∀<i>x</i> (<i>O</i>(<i>x</i>) → <i>P</i>(<i>x</i>)) ≡ ∃<i>x</i> (<i>O</i>(<i>x</i>) ∧ ¬<i>P</i>(<i>x</i>))</span></p>
+<p>若暂且忽略量词，剩下 <span class="m">¬(<i>O</i> → <i>P</i>) ≡ <i>O</i> ∧ ¬<i>P</i></span>，这正是定理 1.3.10 的一个例子。新而有趣的部分是：当我们否定一个全称量词时，得到的是一个存在量词。否定一个存在量词则得到一个全称量词。这说得通：如果不存在具有某性质的东西，那么一切东西都不具有该性质。</p>
+
+<div class="box"><div class="k">量词与否定</div>
+<p>· <span class="m">¬∀<i>x</i> <i>P</i>(<i>x</i>)</span> 等价于 <span class="m">∃<i>x</i> ¬<i>P</i>(<i>x</i>)</span>。</p>
+<p>· <span class="m">¬∃<i>x</i> <i>P</i>(<i>x</i>)</span> 等价于 <span class="m">∀<i>x</i> ¬<i>P</i>(<i>x</i>)</span>。</p>
+<p>用符号说，我们可以把否定号移过量词，但这会使量词改变类型。</p>
+</div>
+
+<p>另一种理解方式：全称量词就像（可能无穷的）合取，因为它断言这个性质对这件事、那件事、还有那件事……所有事情都成立。存在量词就像（可能无穷的）析取：该性质对至少一件事成立，也许是这件、或那件、或另一件……德摩根律告诉我们，否定一个合取会得到析取，否定一个析取会得到合取。一切如愿以偿，岂不妙哉？</p>
+
+<div class="box"><div class="k">例 1.3.12</div>
+<p>假设我们断言不存在最小的数。可符号化为</p>
+<p class="center-quote"><span class="m">¬∃<i>x</i> ∀<i>y</i> (<i>x</i> ≤ <i>y</i>)</span></p>
+<p>（「不存在这样的数 <span class="m"><i>x</i></span>：对所有数 <span class="m"><i>y</i></span>，<span class="m"><i>x</i></span> 小于或等于 <span class="m"><i>y</i></span>。」）</p>
+<p>然而，我们知道否定如何与量词相互作用：把否定移过量词时，量词类型（全称与存在之间）互换。所以上面的陈述应逻辑等价于</p>
+<p class="center-quote"><span class="m">∀<i>x</i> ∃<i>y</i> (<i>y</i> &lt; <i>x</i>)</span></p>
+<p>注意 <span class="m"><i>y</i> &lt; <i>x</i></span> 是 <span class="m"><i>x</i> ≤ <i>y</i></span> 的否定。它读作「对每个数 <span class="m"><i>x</i></span>，存在一个数 <span class="m"><i>y</i></span> 比 <span class="m"><i>x</i></span> 小」。我们看到，这是表达原断言的另一种方式。</p>
+</div>
+
+<p>必须强调，谓词逻辑扩展了命题逻辑（很像量子力学扩展了经典力学）。我们学到的关于逻辑等价与推理的一切仍然适用。不过谓词逻辑让我们以更高的分辨率分析陈述，深入到单个命题 <span class="m"><i>P</i></span>、<span class="m"><i>Q</i></span> 等内部。</p>
+
+<p>要做到这一点，需要理解量词与联结词如何相互作用。关于否定与量词我们已经见了一些。其它联结词呢？看一个例子，探究全称量词与析取如何（或不能）协同工作。</p>
+
+<div class="box"><div class="k">例 1.3.13</div>
+<p>考虑两个陈述：</p>
+<p class="center-quote"><span class="m">∀<i>x</i> (<i>P</i>(<i>x</i>) ∨ <i>Q</i>(<i>x</i>))</span></p>
+<p class="center-quote"><span class="m">∀<i>x</i> <i>P</i>(<i>x</i>) ∨ ∀<i>x</i> <i>Q</i>(<i>x</i>)</span></p>
+<p>它们逻辑等价吗？</p>
+<p><b>解：</b>这两个陈述<b>不</b>逻辑等价。直觉上，左边的陈述断言每样东西要么是 <span class="m"><i>P</i></span> 类东西、要么是 <span class="m"><i>Q</i></span> 类东西；右边的陈述断言要么所有东西都是 <span class="m"><i>P</i></span> 类东西，要么所有东西都是 <span class="m"><i>Q</i></span> 类东西。二者感觉不同。</p>
+<p>为确证这一点，我们想找谓词 <span class="m"><i>P</i>(<i>x</i>)</span>、<span class="m"><i>Q</i>(<i>x</i>)</span> 与某个论域，使一个陈述为真、另一个为假。不妨令 <span class="m"><i>P</i>(<i>x</i>)</span> 为「<span class="m"><i>x</i></span> 是偶数」，<span class="m"><i>Q</i>(<i>x</i>)</span> 为「<span class="m"><i>x</i></span> 是奇数」，论域取所有整数（因为奇偶对整数集才有意义）。</p>
+<p>左边的陈述为真！每个数非偶即奇。但每个数都是偶数吗？不是。每个数都是奇数吗？也不是。所以右边的陈述为假（它是「假或假」）。</p>
+<p>有趣的是，右边的陈述蕴含左边的陈述，即 <span class="m">(∀<i>x</i> <i>P</i>(<i>x</i>) ∨ ∀<i>x</i> <i>Q</i>(<i>x</i>)) → ∀<i>x</i> (<i>P</i>(<i>x</i>) ∨ <i>Q</i>(<i>x</i>))</span> 总为真。</p>
+<p>这类似永真式，不过「永真式」一词我们只留给命题逻辑中的必然真理。谓词逻辑中必然为真的陈述，获得一个更响亮的称号：<b>逻辑定律</b>（law of logic，有时也叫逻辑有效 logically valid，但没那么有趣）。</p>
+</div>
+
+<p>我们还可以考察量词之间如何相互作用。</p>
+
+<div class="box"><div class="k">例 1.3.14</div>
+<p>能交换量词的顺序吗？例如考虑两个陈述 <span class="m">∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 与 <span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span>。它们逻辑等价吗？</p>
+<p><b>解：</b>这两个陈述<b>不</b>逻辑等价。要看出这一点，应给出谓词 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 的一种解释，使一个为真、另一个为假。令 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 为谓词 <span class="m"><i>x</i> &lt; <i>y</i></span>。在自然数中，对所有 <span class="m"><i>x</i></span> 都存在比它大的 <span class="m"><i>y</i></span>，这是真的（因为数有无穷多个）；然而，不存在一个自然数 <span class="m"><i>y</i></span> 比所有数 <span class="m"><i>x</i></span> 都大。因此可能 <span class="m">∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 为真而 <span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 为假。</p>
+<p>反过来却不行。如果存在某个 <span class="m"><i>y</i></span> 使每个 <span class="m"><i>x</i></span> 都满足 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span>，那么当然对每个 <span class="m"><i>x</i></span> 都存在某个 <span class="m"><i>y</i></span> 满足 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span>。前者说我们能找到一个对每个 <span class="m"><i>x</i></span> 都管用的 <span class="m"><i>y</i></span>；后者允许不同的 <span class="m"><i>x</i></span> 用不同的 <span class="m"><i>y</i></span>，但没有什么阻止我们使用那个对所有 <span class="m"><i>x</i></span> 都管用的同一个 <span class="m"><i>y</i></span>。换句话说，虽然两者不逻辑等价，我们确有一条有效的推理规则：</p>
+<p class="center-quote"><span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span>　∴　<span class="m">∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span></p>
+<p>换种说法，单条陈述 <span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>) → ∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 总为真，它是一条逻辑定律。</p>
+</div>
+
+<div class="subsec"><span class="n">1.3.5</span>推理</div>
+
+<p>前面我们声称下面是一个有效论证：</p>
+<p class="center-quote">如果 Edith 吃了蔬菜，她就可以吃一块饼干。Edith 吃了蔬菜。所以 Edith 得到一块饼干。</p>
+<p>怎么知道它有效？看陈述的形式。令 <span class="m"><i>P</i></span> 表示「Edith 吃蔬菜」，<span class="m"><i>Q</i></span> 表示「Edith 可以吃一块饼干」。论证的逻辑形式就是：</p>
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → <i>Q</i></span>；<span class="m"><i>P</i></span>；∴ <span class="m"><i>Q</i></span></div>
+<p>这是一个<b>推理规则</b>（deduction rule）的例子——一种永远有效的论证形式。这一条尤其著名，叫<b>肯定前件式</b>（modus ponens）。你相信它是有效的推理规则吗？如果不信，看下面的真值表：</p>
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>P</i>→<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td></tr></table>
+</div>
+<p>这正是 <span class="m"><i>P</i> → <i>Q</i></span> 的真值表，但这里要紧的是：推理规则的每一行在真值表里都有自己的一列。记住，一个论证有效，当且仅当前提为真时结论必然为真。这里的前提是 <span class="m"><i>P</i> → <i>Q</i></span> 和 <span class="m"><i>P</i></span>。真值表中哪些行对应这两者同时为真？<span class="m"><i>P</i></span> 在头两行为真，而其中只有第一行 <span class="m"><i>P</i> → <i>Q</i></span> 也为真。瞧，就在这一行，<span class="m"><i>Q</i></span> 也为真。所以若 <span class="m"><i>P</i> → <i>Q</i></span> 与 <span class="m"><i>P</i></span> 都为真，<span class="m"><i>Q</i></span> 必然为真。</p>
+
+<p>可以把推理规则看作逻辑等价的一种单向形式。两个陈述逻辑等价，当且仅当在真值表中第一个陈述为真的每一行，第二个也为真；并且第二个为真的每一行，第一个也为真。而推理只要求这两个条件中的前一个。</p>
+
+<p>再看几个例子。</p>
+
+<div class="box"><div class="k">例 1.3.15</div>
+<p>证明下面是一个有效的推理规则：</p>
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → <i>Q</i></span>；<span class="m">¬<i>P</i> → <i>Q</i></span>；∴ <span class="m"><i>Q</i></span></div>
+<p><b>解：</b>做一张真值表，包含论证形式的所有各行：</p>
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>P</i>→<i>Q</i></th><th>¬<i>P</i></th><th>¬<i>P</i>→<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td><td>F</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td></tr><tr><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td><td>T</td><td>F</td></tr></table>
+</div>
+<p>（我们加了一列 <span class="m">¬<i>P</i></span>，作为得到 <span class="m">¬<i>P</i> → <i>Q</i></span> 列的辅助步骤。）</p>
+<p>现在看 <span class="m"><i>P</i> → <i>Q</i></span> 与 <span class="m">¬<i>P</i> → <i>Q</i></span> 同时为真的所有行，只有第 1、3 行。嘿！在这些行里 <span class="m"><i>Q</i></span> 也为真，所以这个论证形式有效（是一条有效的推理规则）。</p>
+</div>
+
+<div class="box"><div class="k">例 1.3.16</div>
+<p>判断下面是否为有效的推理规则：</p>
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → <i>R</i></span>；<span class="m"><i>Q</i> → <i>R</i></span>；<span class="m"><i>R</i></span>；∴ <span class="m"><i>P</i> ∨ <i>Q</i></span></div>
+<p><b>解：</b>做一张包含全部四个陈述的真值表。</p>
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>R</i></th><th><i>P</i>→<i>R</i></th><th><i>Q</i>→<i>R</i></th><th><i>P</i>∨<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td></tr><tr><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td>F</td></tr><tr><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td><td>F</td></tr></table>
+</div>
+<p>看倒数第 2 行。这里论证的三个前提全为真，但结论为假。因此这不是有效的推理规则。</p>
+<p>既然真值表就在眼前，再看第 1、3、5 行。这是仅有的三行，其中 <span class="m"><i>P</i> → <i>R</i></span>、<span class="m"><i>Q</i> → <i>R</i></span> 与 <span class="m"><i>P</i> ∨ <i>Q</i></span> 全为真。这些行里 <span class="m"><i>R</i></span> 也碰巧为真。于是我们发现了一条新的、已知有效的推理规则：</p>
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → <i>R</i></span>；<span class="m"><i>Q</i> → <i>R</i></span>；<span class="m"><i>P</i> ∨ <i>Q</i></span>；∴ <span class="m"><i>R</i></span></div>
+</div>
+
+<div class="box"><div class="k">量词推理</div>
+<p>对于量词，我们也可以写出一些推理规则。例如这样一条：</p>
+<p class="center-quote"><span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span>　∴　<span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span></p>
+<p>如果每样东西都是 <span class="m"><i>P</i></span> 类东西，那么必定存在某样东西是 <span class="m"><i>P</i></span> 类东西。<span class="fnmark">3</span> 这些规则无法用真值表验证，对这类谓词逻辑的完整处理超出了本书范围。</p>
+<div class="fn">
+<p><span class="n">3</span> 注意，这确实假定了你的论域非空。</p>
+</div>
+</div>
+
+<div class="subsec"><span class="n">1.3.6</span>阅读问题</div>
+
+<ol class="ol-num">
+<li>要检验两个陈述是否逻辑等价，可以用真值表。说明你在真值表中要找什么，才能断定两个陈述逻辑等价；又是什么会告诉你它们不逻辑等价。</li>
+<li>要检验一条推理规则是否有效，可以用真值表。说明在完成的真值表中你要找什么，才能说这条推理规则有效；又是什么会告诉你它无效。</li>
+<li>读完本节后你有什么问题？至少写一个关于本节内容、你感到好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">1.3.7</span>练习题</div>
+
+<ol class="ol-num">
+<li>为陈述 <span class="m">(<i>P</i> ∧ <i>Q</i>) → (<i>P</i> ∨ <i>Q</i>)</span> 制作真值表。</li>
+<li>补全陈述 <span class="m">¬<i>Q</i> ∨ (<i>Q</i> → <i>P</i>)</span> 的真值表。若已知该陈述为假，关于 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 你能得出什么？</li>
+<li>为陈述 <span class="m"><i>Q</i> → (¬<i>P</i> ∨ <i>R</i>)</span> 构造真值表。</li>
+<li>通过为两个陈述各补全真值表，判断 <span class="m"><i>P</i> → (<i>Q</i> ∨ <i>R</i>)</span> 与 <span class="m">(<i>P</i> → <i>Q</i>) ∨ (<i>P</i> → <i>R</i>)</span> 是否逻辑等价。</li>
+<li>判断下面是否为有效的推理规则：
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → <i>Q</i></span>；<span class="m">¬<i>Q</i></span>；∴ <span class="m">¬<i>P</i></span></div>
+</li>
+<li>判断下面是否为有效的推理规则：
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → (<i>Q</i> ∨ <i>R</i>)</span>；<span class="m">¬(<i>P</i> → <i>Q</i>)</span>；∴ <span class="m"><i>R</i></span></div>
+</li>
+<li>判断下面是否为有效的推理规则：
+<div class="fig"><b>推理形式</b>　<span class="m">(<i>P</i> ∧ <i>Q</i>) → <i>R</i></span>；<span class="m">¬<i>P</i> ∨ ¬<i>Q</i></span>；∴ <span class="m">¬<i>R</i></span></div>
+</li>
+<li>判断下面是否为有效的推理规则：
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → <i>Q</i></span>；<span class="m"><i>P</i> ∧ ¬<i>Q</i></span>；∴ <span class="m"><i>R</i></span></div>
+</li>
+<li>下面哪些陈述是逻辑定律？即，无论论域是什么、无论把谓词解释成什么意思，哪些都为真？把所有符合的都选上。
+<div class="opts">
+<p>A. <span class="m">∀<i>x</i> (<i>P</i>(<i>x</i>) ∨ ¬<i>P</i>(<i>x</i>))</span></p>
+<p>B. <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>) → ∀<i>x</i> <i>P</i>(<i>x</i>)</span></p>
+<p>C. <span class="m">¬∀<i>x</i> <i>P</i>(<i>x</i>) → ∃<i>x</i> <i>P</i>(<i>x</i>)</span></p>
+<p>D. <span class="m">∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>) ↔ ∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span></p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">1.3.8</span>补充习题</div>
+
+<ol class="ol-num">
+<li>你撞见两只巨魔在玩《策略》® 游戏。他们说：
+<div class="opts">
+<p><b>巨魔 1：</b>如果我们是表兄弟，那么我们俩都是无赖。</p>
+<p><b>巨魔 2：</b>我们是表兄弟，或者我们俩都是无赖。</p>
+</div>
+<p>两只巨魔可能都是骑士吗？记住，所有巨魔要么总是说真话的骑士，要么总是说谎的无赖。解释你的答案，并说明如何用真值表得出它。</p>
+</li>
+<li>接着你遇到三只巨魔，他们很贴心地戴着名牌。他们说：
+<div class="opts">
+<p><b>Pat：</b>如果 Quinn 或我是骑士，那么 Ryan 也是。</p>
+<p><b>Quinn：</b>Ryan 是骑士，而且如果 Pat 是骑士，那么我也是。</p>
+<p><b>Ryan：</b>Quinn 是无赖，但 Pat 和我同类。</p>
+</div>
+<p>做一张包含全部三个陈述的真值表，再用它判定每只巨魔的身份。</p>
+</li>
+<li>考虑关于一场派对的陈述：「如果是你的生日或者会有蛋糕，那么会有蛋糕。」
+<div class="opts">
+<p>1. 把上述陈述翻译成符号。明确说明哪个陈述是 <span class="m"><i>P</i></span>、哪个是 <span class="m"><i>Q</i></span>。</p>
+<p>2. 为该陈述制作真值表。</p>
+<p>3. 假设该陈述为真，若已知会有蛋糕，你能得出什么（如果有的话）？</p>
+<p>4. 假设该陈述为真，若已知不会有蛋糕，你能得出什么（如果有的话）？</p>
+<p>5. 假设你发现该陈述是个谎言。你能得出什么？</p>
+</div>
+</li>
+<li>Geoff Poshingten 在一家高档披萨店决定点一份 calzone（意式馅饼）。侍者问他想要什么馅料，他回答：「我要意大利辣香肠或者香肠。另外，如果我要香肠，那我一定还要鹌鹑。哦，还有，如果我要意大利辣香肠或鹌鹑，那我一定还要里科塔奶酪。」
+<div class="opts">
+<p>1. 把 Geoff 点的东西翻译成逻辑符号。</p>
+<p>2. 侍者知道 Geoff 要么是说谎者、要么是说真话者（即他说的每句话全假，或全真）。是哪一个？</p>
+<p>3. 关于 Geoff 想要的 calzone 里的配料，侍者能得出什么（如果有的话）？</p>
+</div>
+</li>
+<li>判断下面两个陈述是否逻辑等价：<span class="m">¬(<i>P</i> → <i>Q</i>)</span> 与 <span class="m"><i>P</i> ∧ ¬<i>Q</i></span>。说明你如何确定自己正确。</li>
+<li>化简下列陈述（使否定只出现在变量之前）。
+<div class="opts">
+<p>1. <span class="m">¬(<i>P</i> → ¬<i>Q</i>)</span></p>
+<p>2. <span class="m">(¬<i>P</i> ∨ ¬<i>Q</i>) → ¬(¬<i>Q</i> ∧ <i>R</i>)</span></p>
+<p>3. <span class="m">¬((<i>P</i> → ¬<i>Q</i>) ∨ ¬(<i>R</i> ∧ ¬<i>R</i>))</span></p>
+<p>4. 「如果 Sam 不是男人那么 Chris 是女人，并且 Chris 不是女人，这是假的。」</p>
+</div>
+</li>
+<li>用德摩根律和你所知的其它逻辑等价事实化简下列陈述，写出每一步。最终的陈述中，否定应只直接出现在句子变元或谓词（<span class="m"><i>P</i></span>、<span class="m"><i>Q</i></span>、<span class="m"><i>E</i>(<i>x</i>)</span> 等）旁边，且无双重否定。最好只用合取、析取和否定。
+<div class="opts">
+<p>1. <span class="m">¬((¬<i>P</i> ∧ <i>Q</i>) ∨ ¬(<i>R</i> ∨ ¬<i>S</i>))</span></p>
+<p>2. <span class="m">¬((¬<i>P</i> → ¬<i>Q</i>) ∧ (¬<i>Q</i> → <i>R</i>))</span>（小心蕴涵）。</p>
+<p>3. 对上面两小题，用真值表验证你的答案正确，即检查原陈述与你给出的化简式确实逻辑等价。</p>
+</div>
+</li>
+<li>考虑陈述「如果一个数是三角形数或平方数，那么它不是素数」。
+<div class="opts">
+<p>1. 为陈述 <span class="m">(<i>T</i> ∨ <i>S</i>) → ¬<i>P</i></span> 制作真值表。</p>
+<p>2. 如果你相信该陈述为假，那么一个反例需要具备什么性质？结合真值表说明。</p>
+<p>3. 如果该陈述为真，关于必然为素数的数 5657，你能得出什么？同样结合真值表说明。</p>
+</div>
+</li>
+</ol>
+
+<ol class="ol-num" style="counter-reset:q 8">
+<li>Tommy Flanagan 告诉你他昨天下午吃了什么。他说：「我要么吃了爆米花，要么吃了葡萄干。另外，如果我吃了黄瓜三明治，那么我喝了汽水。但我既没喝汽水也没喝茶。」当然，你知道 Tommy 是世界上最差的骗子，他说的每句话都是假的。Tommy 到底吃了什么？把 Tommy 的每个陈述用句子变元（<span class="m"><i>P</i></span>、<span class="m"><i>Q</i></span>、<span class="m"><i>R</i></span>、<span class="m"><i>S</i></span>、<span class="m"><i>T</i></span>）写出来，取它们的否定，并据此推出 Tommy 实际吃了什么。</li>
+<li>能把蕴涵串起来吗？即，若 <span class="m"><i>P</i> → <i>Q</i></span> 且 <span class="m"><i>Q</i> → <i>R</i></span>，是否意味着 <span class="m"><i>P</i> → <i>R</i></span>？证明下面是有效的推理规则：
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → <i>Q</i></span>；<span class="m"><i>Q</i> → <i>R</i></span>；∴ <span class="m"><i>P</i> → <i>R</i></span></div>
+</li>
+<li>设 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 是（可以是分子的）命题陈述。证明 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 逻辑等价，当且仅当 <span class="m"><i>P</i> ↔ <i>Q</i></span> 是永真式。</li>
+<li>设 <span class="m"><i>P</i><sub>1</sub></span>、<span class="m"><i>P</i><sub>2</sub></span>、…、<span class="m"><i>P</i><sub><i>n</i></sub></span> 与 <span class="m"><i>Q</i></span> 是（可以是分子的）命题陈述。进一步假设
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i><sub>1</sub></span>；<span class="m"><i>P</i><sub>2</sub></span>；…；<span class="m"><i>P</i><sub><i>n</i></sub></span>；∴ <span class="m"><i>Q</i></span></div>
+<p>是一条有效的推理规则。证明陈述 <span class="m">(<i>P</i><sub>1</sub> ∧ <i>P</i><sub>2</sub> ∧ ··· ∧ <i>P</i><sub><i>n</i></sub>) → <i>Q</i></span> 是永真式。</p>
+</li>
+<li>考虑下面的陈述，用谓词 <span class="m"><i>F</i>(<i>x</i>, <i>y</i>)</span> 表示「人 <span class="m"><i>x</i></span> 能在时刻 <span class="m"><i>y</i></span> 被愚弄」，把每句翻译成符号。判断在此语境下或一般情形下，是否有陈述彼此等价、或是否蕴含其它陈述。
+<div class="opts">
+<p>1. 你能在某些时候愚弄所有人。</p>
+<p>2. 你能在所有时候愚弄某些人。</p>
+<p>3. 你总能愚弄某些人。</p>
+<p>4. 有些时候你能愚弄所有人。</p>
+</div>
+</li>
+<li>设 <span class="m"><i>P</i>(<i>x</i>)</span> 是使 <span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span> 为真的谓词。<span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span> 是否也为真？换句话说，<span class="m">∀<i>x</i> <i>P</i>(<i>x</i>) → ∃<i>x</i> <i>P</i>(<i>x</i>)</span> 是否总为真？逆命题是否总为真？假定论域非空。</li>
+<li>当我们想通过考察「假设某陈述为假会怎样」来证明它时，化简否定会特别有用。对下面每个陈述，尽可能简单地写出它的否定。不要只说「……是假的」。
+<div class="opts">
+<p>1. 每个数非偶即奇。</p>
+<p>2. 存在一个既是等差数列又是等比数列的数列。</p>
+<p>3. 对所有数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是素数，则 <span class="m"><i>n</i> + 3</span> 不是素数。</p>
+</div>
+</li>
+<li>在把逻辑等价用于「内部」命题部分之前，我们可以先用把否定移过量词的规则化简谓词逻辑陈述。化简下列陈述（使否定只直接出现在谓词旁边）。
+<div class="opts">
+<p>1. <span class="m">¬∃<i>x</i> ∀<i>y</i> (¬<i>O</i>(<i>x</i>) ∨ <i>E</i>(<i>y</i>))</span></p>
+<p>2. <span class="m">¬∀<i>x</i> ¬∀<i>y</i> ¬(<i>x</i> &lt; <i>y</i> ∧ ∃<i>z</i> (<i>x</i> &lt; <i>z</i> ∨ <i>y</i> &lt; <i>z</i>))</span></p>
+<p>3. 存在一个数 <span class="m"><i>n</i></span>，对它而言没有别的数小于或等于 <span class="m"><i>n</i></span>。</p>
+<p>4. 「对每个数 <span class="m"><i>n</i></span>，都存在另外两个数使 <span class="m"><i>n</i></span> 介于它们之间」是假的。</p>
+</div>
+</li>
+<li>化简下列陈述，直到否定号只直接出现在谓词旁边。
+<div class="opts">
+<p>1. <span class="m">¬∀<i>x</i> ∀<i>y</i> (<i>x</i> &lt; <i>y</i> ∨ <i>y</i> &lt; <i>x</i>)</span></p>
+<p>2. <span class="m">¬(∃<i>x</i> <i>P</i>(<i>x</i>) → ∀<i>y</i> <i>P</i>(<i>y</i>))</span></p>
+</div>
+</li>
+</ol>
+
 <div class="sec" id="terms"><span class="num">附</span><h2>术语对照表</h2><span class="tag">随译随补 · 与附录符号表对齐</span></div>
 
 <p>同一术语全书不换译法。下表收录本批（第 0 章）出现的全部术语，后续各批续补，并在第 8 批与 List of Symbols 对齐。</p>
@@ -1506,44 +1948,56 @@ table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
 <tr><td>if and only if</td><td>当且仅当</td><td>if 部分是 <span class="m"><i>Q</i> → <i>P</i></span>，only if 部分是 <i>P</i> → <i>Q</i></td></tr>
 <tr><td>viscosity / viscous</td><td>黏度／黏的</td><td>1.2 练习 4 虚拟概念</td></tr>
 <tr><td>solitary number</td><td>孤独数</td><td>1.2 补充习题 6</td></tr>
+<tr><td>tautology</td><td>永真式</td><td>仅凭逻辑形式必然为真</td></tr>
+<tr><td>logical equivalence</td><td>逻辑等价</td><td><span class="m"><i>P</i> ≡ <i>Q</i></span>，任意指派下同真值</td></tr>
+<tr><td>theorem</td><td>定理</td><td>已证明的陈述</td></tr>
+<tr><td>De Morgan's laws</td><td>德摩根律</td><td><span class="m">¬(<i>P</i>∧<i>Q</i>) ≡ ¬<i>P</i>∨¬<i>Q</i></span> 等</td></tr>
+<tr><td>Boolean algebra</td><td>布尔代数</td><td>1.3 节提及的陈述「代数」</td></tr>
+<tr><td>double negation</td><td>双重否定</td><td><span class="m">¬¬<i>P</i> ≡ <i>P</i></span></td></tr>
+<tr><td>quantifier negation</td><td>量词否定</td><td><span class="m">¬∀ ≡ ∃¬</span>、<span class="m">¬∃ ≡ ∀¬</span></td></tr>
+<tr><td>law of logic / logically valid</td><td>逻辑定律／逻辑有效</td><td>谓词逻辑中必然为真的陈述</td></tr>
+<tr><td>deduction rule</td><td>推理规则</td><td>永远有效的论证形式</td></tr>
+<tr><td>modus ponens</td><td>肯定前件式</td><td><span class="m"><i>P</i>→<i>Q</i>, <i>P</i> ∴ <i>Q</i></span></td></tr>
+<tr><td>modus tollens</td><td>否定后件式</td><td><span class="m"><i>P</i>→<i>Q</i>, ¬<i>Q</i> ∴ ¬<i>P</i></span>（练习 5）</td></tr>
+<tr><td>countermodel / counterexample</td><td>反例</td><td>使一个陈述真、另一个假的解释</td></tr>
 </table>
 </div>
 
-<div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 2 验收数据 · 三批累计</span></div>
+<div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 2 验收数据 · 四批累计</span></div>
 
-<p>本页给出三批（原书 p21–31、p33–49、p50–63）的规模与验收数据，作为后续批次的估算基线。统计口径：原文取官方第 4 版 PDF 相应页的 <span class="m">get_text</span> 结果；译文正文取 <span class="m">00_head</span>、<span class="m">01_s01</span>、<span class="m">02_s02a</span>、<span class="m">03_s02b</span>、<span class="m">04a_ch1</span> 至 <span class="m">04o_additional12</span> 共 19 个分片，术语表、实测页、许可说明等附录页不计入。</p>
+<p>本页给出四批（原书 p21–31、p33–49、p50–63、p64–81）的规模与验收数据，作为后续批次的估算基线。统计口径：原文取官方第 4 版 PDF 相应页的 <span class="m">get_text</span> 结果；译文正文取 <span class="m">00_head</span>、<span class="m">01_s01</span>、<span class="m">02_s02a</span>、<span class="m">03_s02b</span>、<span class="m">04a_ch1</span> 至 <span class="m">04x_additional13b</span> 共 28 个分片，术语表、实测页、许可说明等附录页不计入。</p>
 
 <div class="table-wrap">
 <table>
-<tr><th style="width:26%">指标</th><th style="width:15%">第 1 批（第 0 章）</th><th style="width:15%">第 2 批（1.1 节）</th><th style="width:15%">第 3 批（1.2 节）</th><th>累计 / 口径</th></tr>
-<tr><td><b>原书页数</b></td><td>11 页</td><td>17 页</td><td>14 页</td><td><b>42 页</b>；p32 为空白页</td></tr>
-<tr><td><b>原文规模</b></td><td>4,678 词</td><td>5,874 词</td><td>4,943 词</td><td><b>15,495 词</b></td></tr>
-<tr><td><b>译文正文</b></td><td>6,450 汉字</td><td>7,043 汉字</td><td>6,234 汉字</td><td><b>19,727 汉字</b>；全页含附录 21,365</td></tr>
-<tr><td><b>平均每页</b></td><td>425 词 → 586 汉字</td><td>346 词 → 414 汉字</td><td>353 词 → 445 汉字</td><td><b>369 词 → 470 汉字</b></td></tr>
-<tr><td><b>数学片段</b></td><td>95 处</td><td>214 处</td><td>140 处</td><td><b>449 处</b>行内 <span class="m">.m</span>；另有显示公式 9 处（1.1 节）</td></tr>
-<tr><td><b>探究活动</b></td><td>3 个</td><td>3 个</td><td>2 个</td><td><b>8 个</b>；Investigate! 3、Try it 2、预习活动 2，另含 0.1 节讨论 1</td></tr>
-<tr><td><b>定义 / 例 / 注 / 法则</b></td><td>3 个</td><td>15 个</td><td>14 个</td><td><b>32 个</b>；1.2 节含定义 1.2.2／1.2.7／1.2.9／1.2.14、例 1.2.4–1.2.15</td></tr>
-<tr><td><b>阅读问题</b></td><td>5 道</td><td>3 道</td><td>3 道</td><td><b>11 道</b></td></tr>
-<tr><td><b>练习 / 补充习题</b></td><td>0 道</td><td>10 ＋ 3 道</td><td>5 ＋ 6 道</td><td><b>24 道</b>大题（含小题共 60+）</td></tr>
-<tr><td><b>预习活动题</b></td><td>0 道</td><td>4 道</td><td>4 道</td><td><b>8 道</b>；每题含 A–D/E 选项</td></tr>
-<tr><td><b>表格</b></td><td>2 组</td><td>4 组</td><td>2 组</td><td><b>8 组</b>；含真值表、配对表、4×4 矩阵、数列项表、量化蕴涵表</td></tr>
-<tr><td><b>图</b></td><td>2 幅</td><td>1 幅</td><td>2 幅</td><td><b>5 幅</b>；均以文字描述＋页码替代，未复制原图</td></tr>
-<tr><td><b>术语 / 脚注</b></td><td>58 条</td><td>27 条</td><td>11 条</td><td><b>96 条</b>术语、<b>4 条</b>脚注</td></tr>
+<tr><th style="width:23%">指标</th><th style="width:12%">第 1 批<br>第 0 章</th><th style="width:12%">第 2 批<br>1.1 节</th><th style="width:12%">第 3 批<br>1.2 节</th><th style="width:12%">第 4 批<br>1.3 节</th><th>累计 / 口径</th></tr>
+<tr><td><b>原书页数</b></td><td>11 页</td><td>17 页</td><td>14 页</td><td>18 页</td><td><b>60 页</b>；p32 为空白页</td></tr>
+<tr><td><b>原文规模</b></td><td>4,678 词</td><td>5,874 词</td><td>4,943 词</td><td>5,878 词</td><td><b>21,373 词</b></td></tr>
+<tr><td><b>译文正文</b></td><td>6,450 汉字</td><td>7,043 汉字</td><td>6,234 汉字</td><td>6,882 汉字</td><td><b>26,609 汉字</b></td></tr>
+<tr><td><b>平均每页</b></td><td>425 词 → 586 汉字</td><td>346 词 → 414 汉字</td><td>353 词 → 445 汉字</td><td>327 词 → 382 汉字</td><td><b>356 词 → 443 汉字</b></td></tr>
+<tr><td><b>数学片段</b></td><td>95 处</td><td>214 处</td><td>140 处</td><td>262 处</td><td><b>711 处</b>行内 <span class="m">.m</span>；另有显示公式 9 处（1.1 节）</td></tr>
+<tr><td><b>探究活动</b></td><td>3 个</td><td>3 个</td><td>2 个</td><td>3 个</td><td><b>11 个</b>；Investigate! 4、Try it 3、预习活动 3，另含 0.1 节讨论 1</td></tr>
+<tr><td><b>定义 / 定理 / 例 / 注</b></td><td>3 个</td><td>15 个</td><td>14 个</td><td>18 个</td><td><b>50 个</b>；1.3 节含定理 1.3.6／1.3.8／1.3.10、定义 1.3.5、例 1.3.3–1.3.16</td></tr>
+<tr><td><b>阅读问题</b></td><td>5 道</td><td>3 道</td><td>3 道</td><td>3 道</td><td><b>14 道</b></td></tr>
+<tr><td><b>练习 / 补充习题</b></td><td>0 道</td><td>10 ＋ 3 道</td><td>5 ＋ 6 道</td><td>9 ＋ 17 道</td><td><b>50 道</b>大题（含小题共 90+）</td></tr>
+<tr><td><b>预习活动题</b></td><td>0 道</td><td>4 道</td><td>4 道</td><td>3 道</td><td><b>11 道</b>；每题含 A–D/E 选项</td></tr>
+<tr><td><b>表格</b></td><td>2 组</td><td>4 组</td><td>2 组</td><td>10 组</td><td><b>18 组</b>；1.3 节含 10 张真值表（永真式、等价、推理规则验证）</td></tr>
+<tr><td><b>图</b></td><td>2 幅</td><td>1 幅</td><td>2 幅</td><td>13 幅</td><td><b>18 幅</b>；原书图以文字描述＋页码替代，推理形式以独立块呈现，均未复制原图</td></tr>
+<tr><td><b>术语 / 脚注</b></td><td>58 条</td><td>27 条</td><td>11 条</td><td>23 条</td><td><b>108 条</b>术语、<b>5 条</b>脚注</td></tr>
 </table>
 </div>
 
-<p>第 1、2 批汉字数按更新后的译本说明页重算（6,450／7,043），差别仅来自说明页文本扩充，不影响原书正文的翻译量。第 3 批（1.2 节）每页 445 汉字，高于 1.1 节的 414，主要因本节包含大量命题改述与必要／充分条件的成对例句。</p>
+<p>第 1、2 批汉字数按更新后的译本说明页重算（6,450／7,043），差别仅来自说明页文本扩充，不影响原书正文的翻译量。第 4 批（1.3 节）数学片段密度最高（262 处／18 页），因为本节大量使用符号陈述与真值表；每页 382 汉字低于 1.1／1.2 节，正是符号密度高、文字相对少的体现。</p>
 
 <div class="qh">验收结果</div>
 <ol class="ol-num">
 <li><b>语法自检</b>：通过。0 残留 TeX 命令、0 残留 <span class="m">&#36;</span> 定界符、0 裸 <span class="m">&lt;</span>、主要块级标签开闭配对、0 外链。</li>
-<li><b>Playwright 1440px</b>：通过。文档 <span class="m">scrollWidth = 1440</span>，横向溢出节点 0，替换字符（缺字方框）0；真值表、配对表、量化蕴涵表均在版心内。</li>
+<li><b>Playwright 1440px</b>：通过。文档 <span class="m">scrollWidth = 1440</span>，横向溢出节点 0，替换字符（缺字方框）0；10 张真值表（含 6 列大表）均在版心内。</li>
 <li><b>窄屏 880px</b>：通过。侧栏转顶部横向导航，无横向滚动。</li>
-<li><b>交互</b>：通过。点击 #sec12 后导航高亮落在 #sec12，回到顶部按钮正常显示。</li>
-<li><b>编号连续性</b>：通过。0.1／0.2／1.1／1.2 节号、1.1.1–1.1.6 与 1.2.1–1.2.6 子节号、定义 1.2.2／1.2.7／1.2.9／1.2.14、例 1.2.4–1.2.15、图 1.2.3／1.2.7，与各编号列表题号均与原书一致。</li>
+<li><b>交互</b>：通过。点击 #sec13 后导航高亮落在 #sec13，回到顶部按钮正常显示。</li>
+<li><b>编号连续性</b>：通过。1.1.1–1.1.6、1.2.1–1.2.6、1.3.1–1.3.8 子节号，定义 1.3.5、定理 1.3.6／1.3.8／1.3.10、例 1.3.3–1.3.16，与各编号列表题号均与原书一致；补充习题续号列表显式设置起始值。</li>
 </ol>
 
-<div class="callout"><b>耗时口径</b>：三批均在单轮会话内完成，含原文抽取、术语与版式定稿、分片翻译、构建与全量校验；未逐页单独计时，故本页不虚报「每页耗时」。阶段 2 其余批次继续按批记录规模与习题量。</div>
+<div class="callout"><b>耗时口径</b>：四批均在单轮会话内完成，含原文抽取、术语与版式定稿、分片翻译、构建与全量校验；未逐页单独计时，故本页不虚报「每页耗时」。阶段 2 其余批次继续按批记录规模与习题量。</div>
 
 <div class="sec" id="license"><span class="num">附</span><h2>许可说明</h2><span class="tag">阶段 0 决策落地</span></div>
 
@@ -1551,7 +2005,7 @@ table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
 <p>Oscar Levin, <i>Discrete Mathematics: An Open Introduction</i>, 4th edition。官网 <span class="m">discrete.openmathbooks.org/dmoi4/</span>，PDF 为官方第 4 版（549 页、254 个书签）。原书以 <b>CC BY-NC-SA 4.0</b> 许可发布：允许修改与改编（含翻译），条件为署名、非商业、改编版本以兼容许可发布。第 4 版相较第 3 版新增了 NC（非商业）条款。</p></div>
 
 <div class="box"><div class="k">译本</div>
-<p>本译本为<b>非官方中文译本</b>，译者邓达善，依据上述第 4 版译出；译本以 <b>CC BY-NC-SA 4.0</b> 发布（与原许可兼容，满足 SA 条款）。允许免费复制与分发，但须保留原作者与原书署名、不得用于任何商业用途、衍生版本须采用兼容许可；不得暗示本译本为官方中文版。本文件覆盖原书 p21–31、p33–49 与 p50–63，译稿随版本更新跟踪。</p></div>
+<p>本译本为<b>非官方中文译本</b>，译者邓达善，依据上述第 4 版译出；译本以 <b>CC BY-NC-SA 4.0</b> 发布（与原许可兼容，满足 SA 条款）。允许免费复制与分发，但须保留原作者与原书署名、不得用于任何商业用途、衍生版本须采用兼容许可；不得暗示本译本为官方中文版。本文件覆盖原书 p21–31、p33–49、p50–63 与 p64–81，译稿随版本更新跟踪。</p></div>
 
 <p>本批对插图的处置：按体例约定，原书图以文字描述加页码替代，不复制受版权保护的图；原书 PDF 不入仓库。原书网上版折叠的提示与答案不在本文件范围内。</p>
 
@@ -1559,7 +2013,7 @@ table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
 
 <div class="callout"><b>边界</b>：以上为许可文本解读，不是法律意见。与 Book of Proof（CC BY-NC-<b>ND</b> 4.0，公开须书面授权）不同，DMOI 主线可以合法公开与推送 GitHub。</div>
 
-<div class="foot">离散数学开放导论 · 中文译本（非官方）　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　本文件范围：第 0 章 导论与预备（p21–31）＋ 1.1 数学命题（p33–49）＋ 1.2 蕴涵（p50–63）　|　单文件 HTML，零外部依赖</div>
+<div class="foot">离散数学开放导论 · 中文译本（非官方）　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　本文件范围：第 0 章 导论与预备（p21–31）＋ 1.1 数学命题（p33–49）＋ 1.2 蕴涵（p50–63）＋ 1.3 逻辑规则（p64–81）　|　单文件 HTML，零外部依赖</div>
 
 </main>
 </div>
