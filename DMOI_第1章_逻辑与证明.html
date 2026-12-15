@@ -1,0 +1,3043 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 1 章 逻辑与证明 · DMOI 中文译本</title>
+<!--
+  双栏文档站主题模板（2026-11-10 用户指定，后续生成 HTML 优先套用）
+  用法：复制本文件 → 改 <title>、brand、nav 章节、右侧内容 → 保持 CSS 与末尾 JS 不动。
+  组件齐全：章节锚点+滚动高亮 / 数据卡 / 条目卡 / 路径代码块 / 表格 / 折叠区 / 命令块 / 提示块 / 回到顶部。
+  若需要「勾选条目 → 批量生成含备份的命令」，参考成品 注册表失效项扫描清单.html 的 JS。
+  配色/排版不要改：冷调低饱和、全无衬线、单主色、细边框、无渐变无阴影。
+-->
+<style>
+:root{
+  --bg:#F7F9FA; --paper:#FFFFFF; --ink:#22272B; --ink2:#66727B; --ink3:#94A0A8;
+  --line:#E2E7EB; --line2:#EDF0F3; --code:#F5F7F9;
+  --accent:#3B5A6A; --accent-soft:#EAF0F3; --accent-line:#C9D6DE;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.72;-webkit-font-smoothing:antialiased}
+.layout{display:flex;align-items:flex-start;max-width:1320px;margin:0 auto;min-height:100vh}
+
+.sidebar{position:sticky;top:0;flex:0 0 238px;width:238px;height:100vh;overflow-y:auto;background:var(--paper);border-right:1px solid var(--line);padding:26px 18px 22px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:26px}
+.brand .sq{width:22px;height:22px;border-radius:5px;background:var(--accent);flex:0 0 auto}
+.brand .t{font-size:13px;font-weight:600;letter-spacing:-.01em}
+.brand .s{font-size:11px;color:var(--ink3)}
+.nav-label{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink3);margin:0 0 9px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--ink2);font-size:12.5px;padding:7px 9px;border-radius:5px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.nav a span{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.nav a:hover{background:var(--accent-soft);color:var(--accent)}
+.nav a.on{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.nav a.on span{color:var(--accent)}
+.side-rule{height:1px;background:var(--line);margin:22px 0 18px}
+.side-block{margin-bottom:20px}
+.side-block .k{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink3);margin-bottom:8px}
+.side-block .row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);padding:3px 0}
+.side-block .row b{font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.side-status{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:9px 11px;font-size:11.5px;color:var(--accent);line-height:1.6;margin-bottom:18px}
+.side-foot{margin-top:auto;font-size:11px;color:var(--ink3);line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+
+.content{flex:1;min-width:0;max-width:960px;padding:38px 40px 76px}
+.masthead{padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--accent);margin-bottom:11px}
+h1{font-family:var(--sans);font-size:29px;font-weight:600;letter-spacing:-.025em;line-height:1.3;margin:0 0 9px}
+.masthead .meta{color:var(--ink2);font-size:12.5px;margin:0}
+
+.notice{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:14px 17px;margin-bottom:24px;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.notice b{color:var(--accent);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:26px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 15px 15px}
+.stat .n{font-family:var(--sans);font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-.035em;color:var(--ink)}
+.stat .l{color:var(--ink2);font-size:11.5px;margin-top:4px}
+
+.toolbar{position:sticky;top:12px;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-bottom:26px}
+.toolbar .lead{font-size:12.5px;color:var(--ink2)}
+.toolbar .lead b{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--accent);margin:0 3px}
+.toolbar .spacer{flex:1}
+
+.sec{scroll-margin-top:76px;margin:36px 0 14px;display:flex;align-items:center;gap:11px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.sec .num{font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.08em;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sec h2{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:-.015em;margin:0}
+.tag{font-size:11px;padding:2px 9px;border:1px solid var(--line);border-radius:5px;margin-left:auto;color:var(--ink2);background:var(--paper);white-space:nowrap}
+
+.item{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 19px 17px;margin-bottom:10px;transition:background .15s,border-color .15s}
+.item.picked{background:#F8FAFB;border-color:var(--accent-line)}
+.item h3{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0 0 9px}
+.item h3 .idx{font-size:11px;font-weight:600;color:var(--ink3);margin-right:10px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.item.picked h3 .idx{color:var(--accent)}
+.note{color:var(--ink3);font-size:11.5px;font-weight:400}
+.path{display:block;font-family:var(--mono);font-size:11.5px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-radius:5px;padding:6px 10px;margin:7px 0;word-break:break-all;color:#4B555C}
+.why{color:var(--ink2);font-size:12.5px;margin:9px 0 12px}
+code{font-family:var(--mono);font-size:11.5px;background:var(--code);padding:1px 5px;border-radius:3px;color:#4B555C}
+.cmdrow{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding-top:11px;border-top:1px solid var(--line2)}
+.pick{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);cursor:pointer;user-select:none;margin-right:auto}
+.pick input{accent-color:var(--accent);width:14px;height:14px;cursor:pointer}
+button{font:inherit;font-size:11.5px;letter-spacing:.01em;padding:5px 12px;border:1px solid var(--line);background:transparent;border-radius:5px;cursor:pointer;color:var(--ink2);transition:all .15s}
+button:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{border-color:var(--accent);color:var(--accent)}
+button.primary:hover:not(:disabled){background:var(--accent);color:#fff}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--ink2);background:#F7F9FA}
+tr:last-child td{border-bottom:none}
+td b{font-weight:600;color:var(--ink)}
+
+details{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:0 18px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;font-size:13px;font-weight:500;padding:13px 0;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:17px;font-family:var(--mono);color:var(--ink3);font-size:14px}
+details[open] summary::before{content:"−"}
+details[open] summary{border-bottom:1px solid var(--line2)}
+details ul{margin:12px 0 14px;padding-left:22px;color:var(--ink2);font-size:12.5px}
+details li{margin-bottom:6px}
+
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:15px 17px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:#4B555C;margin:0 0 14px}
+.callout{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 17px;font-size:12.5px;color:var(--ink2)}
+.callout b{color:var(--accent)}
+
+.foot{margin-top:42px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink3);font-size:11.5px;line-height:1.8}
+.foot code{font-size:11px}
+
+.to-top{position:fixed;right:26px;bottom:26px;z-index:20;display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--accent);font-size:11.5px;letter-spacing:.01em;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s,border-color .15s,background .15s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{border-color:var(--accent);background:var(--accent-soft)}
+.to-top svg{width:12px;height:12px;display:block;flex:0 0 auto}
+.to-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){.to-top{right:14px;bottom:14px}}
+
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{position:static;width:100%;height:auto;flex:none;border-right:none;border-bottom:1px solid var(--line);padding:16px 18px}
+  .brand{margin-bottom:14px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px}
+  .nav a{border-left:none;border-bottom:2px solid transparent;border-radius:4px}
+  .nav a.on{border-left:none;border-bottom-color:var(--accent)}
+  .side-rule,.side-block,.side-status,.side-foot{display:none}
+  .content{padding:26px 18px 60px;max-width:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .sec{scroll-margin-top:70px}
+  h1{font-size:25px}
+}
+@media print{
+  body{background:#fff}.sidebar{display:none}.content{padding:0;max-width:none}
+  .toolbar,button,.pick{display:none!important}
+  .item,details,.stat,.table-wrap{break-inside:avoid}
+}
+
+/* ============================================================
+   DMOI 中文译本原书风覆盖层
+   目标：贴近原版 PDF（LaTeX/Computer Modern 书页）——纯黑白、衬线、
+   窄版心、行内粗体标签、两栏习题、章节首页、首字下沉、页眉页脚。
+   注入位置在模板样式块结束标签之前，故同名规则后置覆盖；模板 CSS/JS 不动。
+   ============================================================ */
+:root{
+  --bg:#FFFFFF; --paper:#FFFFFF; --ink:#111111; --ink2:#333333; --ink3:#666666;
+  --line:#999999; --line2:#CCCCCC; --code:#FFFFFF;
+  --accent:#111111; --accent-soft:#F2F2F2; --accent-line:#999999;
+  --sans:"Times New Roman","SimSun","Songti SC","Noto Serif CJK SC",Georgia,serif;
+  --serif:"Times New Roman","SimSun","Songti SC","Noto Serif CJK SC",Georgia,serif;
+  --math:"Cambria Math","STIX Two Math","Segoe UI Symbol","Times New Roman",serif;
+  --mono:"Cambria Math","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.layout{display:flex;align-items:flex-start;max-width:1120px;margin:0 auto;min-height:100vh;background:#fff}
+
+/* ---- 侧栏：素净黑白，像书前附页 ---- */
+.sidebar{position:sticky;top:0;flex:0 0 214px;width:214px;height:100vh;overflow-y:auto;background:#fff;border-right:1px solid var(--line2);padding:30px 16px 22px;display:flex;flex-direction:column;font-family:var(--serif)}
+.brand{display:block;gap:0;margin-bottom:22px}
+.brand .sq{display:none}
+.brand .t{font-size:14px;font-weight:700;letter-spacing:0}
+.brand .s{font-size:11px;color:var(--ink3);font-style:italic;margin-top:3px}
+.nav-label{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--ink3);margin:0 0 8px;text-transform:uppercase}
+.nav{display:flex;flex-direction:column;gap:0}
+.nav a{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--ink2);font-size:12.5px;padding:5px 4px;border-radius:0;border-left:2px solid transparent;transition:none}
+.nav a span{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:0}
+.nav a:hover{background:none;color:#000;text-decoration:underline}
+.nav a.on{background:none;color:#000;border-left-color:#111;font-weight:700}
+.nav a.on span{color:#111}
+.side-rule{height:1px;background:var(--line2);margin:20px 0 16px}
+.side-block{margin-bottom:18px}
+.side-block .k{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--ink3);margin-bottom:6px}
+.side-block .row{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink2);padding:2px 0}
+.side-block .row b{font-weight:700;color:#111;font-variant-numeric:tabular-nums}
+.side-status{background:none;border:0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);border-radius:0;padding:8px 0;font-size:11px;color:var(--ink2);line-height:1.65;margin-bottom:16px}
+.side-status b{color:#111}
+.side-foot{margin-top:auto;font-size:10.5px;color:var(--ink3);line-height:1.7;border-top:1px solid var(--line2);padding-top:12px;font-style:italic}
+
+/* ---- 正文区：窄版心、书页感 ---- */
+.content{flex:1;min-width:0;max-width:none;padding:36px 30px 80px;background:#fff}
+.content::before{content:"0. Introduction and Preliminaries";display:block;max-width:625px;margin:0 auto 24px;padding-bottom:6px;border-bottom:1px solid var(--line2);font-style:italic;font-size:11.5px;color:var(--ink3);letter-spacing:.02em}
+
+/* 章节首页：右上 CHAPTER 1 + 横线 + 居中章名 + 横线 */
+.masthead{padding:0;margin:0 0 26px;border-bottom:0;text-align:center}
+.masthead .eyebrow{font-size:0;letter-spacing:.2em;color:#111;margin:0 0 0;font-weight:700;text-align:right;border-bottom:1px solid #111;padding-bottom:5px}
+.masthead .eyebrow::after{content:"CHAPTER 0";font-size:15px;letter-spacing:.2em;font-weight:700}
+.masthead h1{font-family:var(--serif);font-size:25px;font-weight:700;letter-spacing:0;line-height:1.3;margin:0 0 14px;border-bottom:1px solid #111;padding:16px 0 12px}
+.masthead .meta{color:var(--ink2);font-size:12px;font-style:italic;margin:0 0 4px}
+.notice{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;margin:0 0 22px;font-size:11.5px;color:var(--ink2);line-height:1.75}
+.notice b{color:#111;font-weight:700}
+.stats{display:none}
+
+/* 小节标题（原版：左对齐粗体、无横线）；习题标题（带 style）上加横线 */
+.sec{scroll-margin-top:24px;margin:30px 0 14px;display:block;padding:0;border-bottom:0}
+.sec::after{content:"";display:block;clear:both}
+.sec .num{display:none}
+.sec h2{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:0;margin:0;display:inline}
+.tag{font-size:11px;padding:0;border:0;border-radius:0;margin:2px 0 0;color:var(--ink3);background:none;white-space:nowrap;float:right;font-style:italic;font-weight:400}
+.sec[style]{border-top:1px solid #111;padding-top:9px}
+
+/* 正文段落：首行缩进；分组标题 A./B./C./D. 不缩进 */
+.content > p{text-indent:1.6em;margin:0 0 10px}
+.content > p:has(> b:first-child){text-indent:0;font-size:14.5px;margin:14px 0 6px}
+.content > p:has(> b:first-child) b{font-weight:700}
+p.sub{font-size:12px;color:var(--ink2);font-style:italic;text-indent:0;margin:-2px 0 16px}
+#sec1 + p{text-indent:0}
+#sec1 + p::first-letter{float:left;font-family:var(--serif);font-size:48px;line-height:.86;font-weight:700;color:#111;padding:3px 7px 0 0}
+b,strong{font-weight:700}
+i,em{font-style:italic}
+
+/* 定义 / 事实 / 例：原版为行内粗体标签，无框无底色 */
+.box{background:none;border:0;border-radius:0;padding:0;margin:14px 0}
+.box .k{display:inline;font-size:inherit;font-weight:700;letter-spacing:0;color:#111;margin:0}
+.box .k::after{content:"　"}
+.box > p:first-of-type{display:inline}
+.box p{font-size:15px;color:#111}
+.box .mathd{margin:10px 0}
+.box p:last-child{margin-bottom:0}
+
+/* 数学式：居中显示式 / 行内式，用数学字体（本机字体，不外链） */
+.m{font-family:var(--math);font-size:14.5px;letter-spacing:0;color:#111;white-space:nowrap;font-style:normal}
+.mathd{text-align:center;margin:14px 0;padding:2px 0;font-size:15px;color:#111;overflow-x:auto;font-family:var(--math)}
+.mathd .m{font-size:15px}
+code{font-family:var(--math);font-size:13.5px;background:none;padding:0;border-radius:0;color:#111}
+
+/* 习题：原版为两栏、数字加句点、无分隔线；例内列表仍单栏 */
+.lst{counter-reset:q;list-style:none;padding:0;margin:0 0 12px}
+.lst li{position:relative;padding:3px 0 3px 26px;border-bottom:0;font-size:14px;color:#111;line-height:1.55;break-inside:avoid}
+.lst li::before{counter-increment:q;content:counter(q) ".";position:absolute;left:0;top:3px;font-size:13.5px;color:#111;font-variant-numeric:tabular-nums;font-family:var(--serif)}
+.lst li .m{font-size:14px}
+.content > ol.lst{columns:2;column-gap:34px;margin:0 0 16px}
+.content > ol.lst li{font-size:13.5px;padding:3px 0 3px 24px}
+
+/* 图注：居中「图 1.1. …」，无虚线框 */
+.fig{border:0;border-radius:0;padding:6px 0 10px;text-align:center;color:var(--ink2);font-size:12.5px;line-height:1.7;margin:12px 0 16px}
+.fig b{color:#111;font-weight:700;font-size:13px}
+.fig::before{content:"";display:block;width:64px;height:1px;background:var(--line2);margin:0 auto 8px}
+
+/* 表格 / 提示框：细线、无圆角无底色 */
+.table-wrap{overflow-x:auto;border:0;border-radius:0;background:none}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:0}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:12px;font-weight:700;letter-spacing:0;color:#111;background:none;border-bottom:1px solid #111}
+tr:last-child td{border-bottom:none}
+td b{font-weight:700;color:#111}
+.callout{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.callout b{color:#111}
+.alert{background:none;border:0;border-top:1px solid #111;border-bottom:1px solid #111;border-radius:0;padding:10px 0;margin-bottom:20px;font-size:13px;color:var(--ink2);line-height:1.8}
+.alert b{color:#111;font-weight:700}
+
+/* 页脚小字 */
+.foot{margin-top:40px;padding-top:10px;border-top:1px solid var(--line2);color:var(--ink3);font-size:11px;line-height:1.8;font-style:italic}
+.foot code{font-size:11px}
+.foot i{font-style:italic}
+
+/* 回顶按钮：素净 */
+.to-top{border:1px solid var(--line);border-radius:0;background:#fff;color:#111;font-family:var(--serif);font-size:11.5px}
+.to-top:hover{border-color:#111;background:#f2f2f2}
+.to-top:focus-visible{outline:2px solid #111;outline-offset:2px}
+
+/* 版心居中：用 !important 压过 `.content > p` 等更高特异性的 margin 简写 */
+.content > *{max-width:625px;margin-left:auto !important;margin-right:auto !important}
+
+/* ---- 窄屏：沿用模板的横向导航，但保持书版字体 ---- */
+@media (max-width:900px){
+  .layout{flex-direction:column;max-width:100%}
+  .sidebar{position:static;width:100%;height:auto;flex:none;border-right:none;border-bottom:1px solid var(--line2);padding:14px 16px}
+  .brand{margin-bottom:10px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:2px}
+  .nav a{border-left:none;border-bottom:2px solid transparent;border-radius:0}
+  .nav a.on{border-left:none;border-bottom-color:#111}
+  .side-rule,.side-block,.side-status,.side-foot{display:none}
+  .content{padding:24px 18px 60px;max-width:none}
+  .content::before{margin-bottom:18px}
+  .content > *{max-width:100%}
+  .content > ol.lst{columns:1}
+  .masthead h1{font-size:22px}
+  .stats{display:none}
+  .sec{scroll-margin-top:16px}
+}
+
+/* ---- 打印：隐藏侧栏，纸页化 ---- */
+@media print{
+  @page{margin:20mm 18mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.6}
+  .sidebar,.to-top,.to-top.show{display:none!important}
+  .layout{display:block;max-width:none}
+  .content{padding:0;max-width:none}
+  .content > *{max-width:none}
+  .content::before{border-bottom:1px solid #999;margin-bottom:14px}
+  .masthead h1{font-size:18pt}
+  .sec,.box,.lst li,.fig,.table-wrap{break-inside:avoid}
+  .content > ol.lst{columns:2}
+  .toolbar,button,.pick{display:none!important}
+}
+
+
+/* ============================================================
+   DMOI 专属体例（探究式教材）
+   ============================================================ */
+/* 探究活动 / Try it / By the way：细线上下框，行内粗体标签 */
+.act{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0 14px;margin:16px 0 20px}
+.act > .k{display:block;font-weight:700;font-size:14px;letter-spacing:0;margin:0 0 6px}
+.act > .k::after{content:""}
+.act p{text-indent:0;margin:6px 0;font-size:14.5px}
+.act .lead{font-size:12.5px;font-style:italic;color:var(--ink2);margin:0 0 10px}
+.act ol.lst{columns:1;counter-reset:q;margin:0}
+.act ol.lst li{padding-left:26px;font-size:14px;line-height:1.7}
+.act ol.lst li::before{content:counter(q) "."}
+.aside{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:9px 0;margin:14px 0;font-size:14px}
+.aside b{font-weight:700}
+.aside p{text-indent:0;margin:4px 0}
+/* 小节 / 子节标题 */
+.sec h2{font-size:17px}
+.subsec{font-family:var(--serif);font-size:15px;font-weight:700;margin:24px 0 8px;max-width:625px;text-indent:0}
+.subsec .n{font-variant-numeric:tabular-nums;margin-right:10px}
+/* 节目标 Objectives */
+.obj{counter-reset:q;margin:0 0 18px}
+.obj .k{font-weight:700;font-size:14.5px;text-indent:0;margin:0 0 6px}
+.obj ol.lst{columns:1}
+.obj ol.lst li{font-size:14px;line-height:1.7}
+/* 例 / 定义：行内粗体标签 */
+.box{margin:16px 0}
+.box .k::after{content:"　"}
+.box > p:first-of-type{display:inline}
+/* 阅读问题 / 习题：编号列表 */
+.qh{font-weight:700;font-size:14.5px;text-indent:0;margin:20px 0 8px}
+.ol-num{counter-reset:q;list-style:none;padding:0;margin:0 0 14px}
+.ol-num li{position:relative;padding:3px 0 3px 26px;font-size:14px;line-height:1.7}
+.ol-num li::before{counter-increment:q;content:counter(q) ".";position:absolute;left:0;top:3px;font-size:13.5px;font-variant-numeric:tabular-nums}
+/* 脚注 */
+.fn{border-top:1px solid var(--line2);margin-top:26px;padding-top:8px;font-size:12px;color:var(--ink2)}
+.fn p{text-indent:0;margin:4px 0}
+.fn .n{font-weight:700;color:#111}
+/* 图形替代：文字描述 + 页码 */
+.fig{text-align:left;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:9px 0;margin:12px 0}
+.fig::before{display:none}
+.fig b{font-size:13px}
+/* 表格：数列项表 */
+table.tbl-seq{width:auto;min-width:0;font-size:14px;margin:12px 0}
+table.tbl-seq th,table.tbl-seq td{border:1px solid var(--line2);padding:4px 14px;text-align:center;font-family:var(--math)}
+/* 术语表 */
+table.tbl-term{font-size:13.5px}
+table.tbl-term td:first-child{width:38%;font-family:var(--math);font-style:italic}
+table.tbl-term td:nth-child(2){width:30%}
+
+
+/* ---- 1.1 节新增体例 ---- */
+.center-quote{text-align:center;font-style:italic;margin:12px auto;max-width:560px;text-indent:0}
+.opts{margin:6px 0 10px 26px}
+.opts p{text-indent:0;margin:3px 0;font-size:13.8px;line-height:1.62}
+.truths{display:flex;flex-wrap:wrap;gap:12px 18px;justify-content:center;margin:14px 0 8px}
+.truths table{width:auto;min-width:0;border-collapse:collapse;font-size:13px}
+.truths th,.truths td{border:1px solid var(--line2);padding:3px 10px;text-align:center;font-family:var(--math)}
+.truths th{background:none;border-bottom:1px solid #111;font-weight:700}
+.fnmark{font-size:.72em;vertical-align:super;line-height:0;color:#111}
+table.tbl-match td:first-child{width:50%;font-family:var(--math)}
+table.tbl-grid{width:auto;min-width:0;margin:12px 0;border-collapse:collapse}
+table.tbl-grid th,table.tbl-grid td{border:1px solid var(--line2);padding:4px 14px;text-align:center;font-family:var(--math);font-weight:400}
+table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
+
+
+/* ---- 1.4 节新增体例 ---- */
+.qed{display:block;text-align:right;font-size:13px;line-height:1;margin:-6px 0 10px;color:#111}
+.box .qed{margin:-2px 0 2px}
+table.tbl-style{width:auto;min-width:0;margin:14px 0;border-collapse:collapse;font-size:13.8px}
+table.tbl-style th,table.tbl-style td{border:1px solid var(--line2);padding:6px 16px;text-align:left;vertical-align:top}
+table.tbl-style th{background:none;border-bottom:1px solid #111;font-weight:700}
+table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
+
+
+/* ============================================================
+   2026-12-15 分册版：页眉章号 / 分册导航 / 翻页 / 总目录
+   ============================================================ */
+body[data-ch="index"] .masthead .eyebrow::after{content:"CONTENTS"}
+body[data-ch="all"]   .masthead .eyebrow::after{content:"FULL TEXT"}
+body[data-ch="0"]     .masthead .eyebrow::after{content:"CHAPTER 0"}
+body[data-ch="1"]     .masthead .eyebrow::after{content:"CHAPTER 1"}
+body[data-ch="2"]     .masthead .eyebrow::after{content:"CHAPTER 2"}
+body[data-ch="apx"]   .masthead .eyebrow::after{content:"APPENDIX"}
+
+/* 版心页眉随分册切换（原为第 0 章硬编码） */
+body[data-ch="0"]     .content::before{content:"0. Introduction and Preliminaries"}
+body[data-ch="1"]     .content::before{content:"1. Logic and Proofs"}
+body[data-ch="2"]     .content::before{content:"2. Graph Theory"}
+body[data-ch="apx"]   .content::before{content:"Appendix"}
+body[data-ch="index"] .content::before{content:"Contents  ·  全书目录"}
+
+.notice a{color:#111;text-decoration:underline;text-underline-offset:2px}
+.nav a.home{font-weight:700;color:#111;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px}
+.nav a.cur{font-weight:700;color:#111;text-decoration:underline;text-underline-offset:3px}
+.nav a.cur span{color:#111}
+
+.pager{display:flex;align-items:center;gap:14px;margin:38px 0 8px;padding:11px 0;border-top:1px solid #111;border-bottom:1px solid var(--line2);font-family:var(--serif);font-size:12.5px}
+.pager a{flex:1;text-decoration:none;color:var(--ink2)}
+.pager a:hover{color:#111;text-decoration:underline}
+.pager .prev{text-align:left}
+.pager .mid{flex:0 0 auto;text-align:center;color:#111;font-weight:700}
+.pager .next{text-align:right}
+
+.toc-grp{margin:0 0 20px}
+.toc-h{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #111;padding:0 0 5px;margin:0 0 6px;font-family:var(--serif);font-size:15px;font-weight:700}
+.toc-h a{text-decoration:none;color:#111}
+.toc-h a:hover{text-decoration:underline}
+.toc-h span{font-size:10.5px;font-weight:400;font-style:italic;color:var(--ink3)}
+.toc-list{display:flex;flex-direction:column}
+.toc-list a{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#111;font-size:13.5px;padding:4px 0;border-bottom:1px solid var(--line2)}
+.toc-list a:last-child{border-bottom:0}
+.toc-list a:hover{text-decoration:underline}
+.toc-list .n{flex:0 0 34px;font-family:var(--serif);font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.toc-list .t{flex:1}
+.toc-list .p{flex:0 0 auto;font-size:11.5px;font-style:italic;color:var(--ink3);font-variant-numeric:tabular-nums}
+.toc-list.files a{font-size:12.5px;gap:8px}
+.toc-list.files .t{flex:0 0 168px;font-family:var(--math)}
+.toc-list.files .d{flex:1;font-size:12px;color:var(--ink2)}
+.toc-list.files .p{font-style:normal;font-size:11.5px}
+@media (max-width:900px){
+  .toc-list.files .t{flex:0 0 auto}
+  .toc-list.files .d{display:none}
+  .pager{flex-wrap:wrap;font-size:11.5px}
+}
+@media print{.pager{display:none!important}}
+/* ============================================================
+   2026-12-15 排版调整层
+/* ============================================================
+   2026-12-15 排版调整层（restyle.py 注入，位于 dmoi.css 之后）
+   字体 / 段落 / 可视化：黑白书页风 + 轻量语义色
+   ============================================================ */
+:root{
+  /* 字体栈：CJK 优先清晰衬线；拉丁与数学用经典字体，全部本机可用 */
+  /* 2026-12-15 改为全无衬线阅读栈：正文/标题/界面统一 Noto Sans SC，数学保留数学字体 */
+  --serif:"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB","Segoe UI",Arial,sans-serif;
+  --sans:"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --math:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;
+  --ui:"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --ink:#161616; --ink2:#2F2F2F; --ink3:#666;
+  --rule:#B5B5B5; --tint:#F4F4F2; --tint2:#EAEAE7;
+}
+html{font-size:16px;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+body{background:#FFF;color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.95;word-break:normal;letter-spacing:.012em;font-feature-settings:"kern" 1,"liga" 1;-webkit-text-size-adjust:100%}
+.content{max-width:none;padding-top:42px}
+
+/* ---------- 正文段落 ---------- */
+/* 固定中文书页排版：首行缩进 2em + 段间不留空（不再提供切换按钮）。
+   仅段首/标题后/盒子后/列表后的第一段不缩进。 */
+.content > p{font-size:16px;line-height:1.98;margin:0 0 2px;text-indent:2em;letter-spacing:.012em}
+.content > p + p{margin-top:0}
+.content > p:has(> b:first-child){margin-top:16px;font-size:16px;line-height:1.98}
+.content p b{font-weight:700}
+.content > p:first-child,
+.sec + p,
+.subsec + p,
+.box + p,
+.act + p,
+.aside + p,
+.table-wrap + p,
+.mathd + p,
+ol + p,
+ul + p{text-indent:0}
+.content > p:has(> b:first-child){text-indent:0;margin-top:14px}
+.content > p:has(> b:first-child) + p{text-indent:2em}
+
+/* ---------- 标题层级 ---------- */
+.sec h2{font-size:19px;font-weight:700;letter-spacing:.02em;border-bottom:1px solid var(--ink);padding-bottom:6px;display:block;margin-top:34px}
+.sec{margin:26px 0 16px;display:block}
+.sec .tag{float:right;font-size:11px;color:var(--ink3);font-style:italic;margin-top:8px}
+.subsec{font-size:15.5px;font-weight:700;letter-spacing:.02em;margin:26px 0 10px;border-left:3px solid var(--ink);padding-left:10px;line-height:1.5}
+.subsec .n{font-family:var(--math);font-size:.92em;margin-right:4px}
+.masthead h1{font-size:28px;letter-spacing:.04em}
+.masthead .eyebrow::after{font-size:13px;letter-spacing:.28em}
+
+/* ---------- 探究活动 / 动手试一试：左侧竖线 + 小标签 ---------- */
+.act{border:0;border-left:3px solid var(--ink);padding:2px 0 2px 18px;margin:20px 0 22px}
+.act > .k{font-size:13px;letter-spacing:.06em;margin:0 0 8px;text-transform:none}
+.act p{font-size:15.6px;line-height:1.9;margin:6px 0}
+.act .lead{font-size:12.5px;padding:6px 10px;border-left:2px solid var(--rule);background:var(--tint);margin:8px 0}
+
+/* ---------- 定义 / 事实 / 例：轻底色 + 左竖线，行内标签保留 ---------- */
+.box{background:var(--tint);border-left:3px solid var(--ink);padding:12px 16px 12px 16px;margin:16px 0;border-radius:0}
+.box .k{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;margin:0 0 4px;float:none}
+.box .k::after{content:""}
+.box > p:first-of-type{display:block;margin-top:0}
+.box p{font-size:15.4px;line-height:1.88;margin:5px 0;text-indent:0}
+.box p + p{text-indent:2em}
+.box p:has(> b:first-child){text-indent:0}
+
+/* ---------- 顺便一说 / 提醒 ---------- */
+.aside{border:0;border-left:2px solid var(--rule);background:none;padding:8px 0 8px 14px;margin:14px 0;font-size:14.6px;color:var(--ink2)}
+.aside b:first-child{font-size:13px;color:var(--ink)}
+.callout,.alert{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:9px 0;font-size:14px;color:var(--ink2);line-height:1.85}
+
+/* ---------- 清单 / 编号列表 ---------- */
+.ol-num li, .content ol li, .content ul li{line-height:1.85;margin-bottom:5px;font-size:15.2px}
+.ol-num{counter-reset:n;list-style:none;margin:0 0 12px;padding-left:0}
+.ol-num li{position:relative;padding-left:26px}
+.ol-num li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:0;width:18px;text-align:center;font-family:var(--math);font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums;line-height:1.9}
+.content > ol.lst{columns:2;column-gap:32px;font-size:14.6px}
+
+/* ---------- 数学式：上标不撑行高，行内更顺 ---------- */
+.m{font-size:.96em;line-height:1.5}
+.m sub,.m sup{line-height:0}
+sub,.sup{font-size:.72em;line-height:1;position:relative;vertical-align:baseline}
+sub{bottom:-.26em}
+sup{top:-.46em}
+.mathd{margin:16px 0;font-size:16.5px;line-height:1.5;color:#111}
+.mathd .m{font-size:1em;white-space:normal}
+
+/* ---------- 表格：可读性 ---------- */
+table{font-size:14.4px;line-height:1.75;border-collapse:collapse}
+th{font-size:12.5px;letter-spacing:.04em;padding:8px 12px;border-bottom:1px solid var(--ink)}
+td{padding:7px 12px;border-bottom:1px solid var(--tint2);vertical-align:top}
+tr:nth-child(even) td{background:#FCFCFB}
+.table-wrap{border:1px solid var(--tint2);padding:2px 0;margin:14px 0}
+table.tbl-style,table.tbl-grid,table.tbl-seq{font-size:14.2px}
+table.tbl-style td:first-child{padding-left:12px}
+
+/* ---------- 图注 / 脚注 / 证明结束符 ---------- */
+.fig{font-size:13.6px;line-height:1.85;color:var(--ink2);padding:10px 0;border-top:1px solid var(--tint2);border-bottom:1px solid var(--tint2)}
+.fig b{font-size:13px}
+.fn{font-size:12.6px;line-height:1.85}
+.fnmark{font-size:.68em;vertical-align:super;line-height:0;margin:0 1px}
+.qed{font-size:12px;color:var(--ink3);letter-spacing:-.08em}
+
+/* ---------- 可视化增强 1：阅读问题 → 交互清单 ---------- */
+.rq{list-style:none;counter-reset:rq;margin:14px 0 18px;padding:0}
+.rq > li{position:relative;padding:10px 14px 10px 44px;border:1px solid var(--tint2);border-radius:0;margin:8px 0;background:#fff;line-height:1.85;font-size:15px;cursor:pointer;transition:background .15s,border-color .15s}
+.rq > li::before{counter-increment:rq;content:counter(rq);position:absolute;left:12px;top:10px;width:22px;height:22px;border:1px solid var(--ink);border-radius:50%;text-align:center;font-family:var(--math);font-size:12px;line-height:20px;color:var(--ink);background:#fff}
+.rq > li::after{content:"";position:absolute;left:15px;top:14px;width:14px;height:8px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg);opacity:0;transition:opacity .15s}
+.rq > li:hover{border-color:var(--rule);background:var(--tint)}
+.rq > li.done{color:var(--ink3)}
+.rq > li.done::before{background:var(--ink)}
+.rq > li.done::after{opacity:1}
+.rq > li.done{background:var(--tint)}
+.rq > li.done .rq-x{text-decoration:line-through;text-decoration-color:var(--rule);text-decoration-thickness:1px}
+.rq-hint{font-size:12px;color:var(--ink3);font-style:italic;margin:-6px 0 10px}
+
+/* ---------- 可视化增强 2：定义/定理/例 标签徽记色（单色体系，仅深浅区分） ---------- */
+.box .k{display:inline-block;padding:0 6px 0 0}
+.box:has(.k:contains("定义")){border-left-color:#111}
+.box:has(.k:contains("定理")){border-left-color:#333}
+.box:has(.k:contains("例")){border-left-color:#555;background:#FAFAF8}
+.box:has(.k:contains("事实")){border-left-color:#777}
+.box:has(.k:contains("注")){border-left-color:#999;background:none}
+
+/* ---------- 可视化增强 3：探究式页面 small caps / 侧栏 ---------- */
+.brand .t{font-size:15px;letter-spacing:.06em}
+.nav a{font-size:13px;padding:6px 4px}
+.nav a.on{font-weight:700}
+.side-block .row{font-size:12px}
+@media (max-width:900px){
+  .content{padding:22px 16px 76px}
+  .content > p{font-size:15.4px}
+  .sec h2{font-size:18px}
+  .content > ol.lst{columns:1}
+}
+@media print{
+  body{font-size:10.6pt;line-height:1.62}
+  .content > p{text-indent:2em;margin:0 0 3px}
+  .box{background:#fff;border-left:2px solid #000;padding-left:10px}
+  .act{border-left:2px solid #000}
+  .rq > li{cursor:default}
+}
+
+
+/* ============================================================
+   2026-12-15 布局优化：版心自适应 / 侧栏可折叠 / 紧凑留白
+   ============================================================ */
+/* 尺寸变量：全部由视口推导，任意分辨率下都不出现固定版心 */
+:root{
+  --shell:min(96vw,1400px);        /* 外壳最大宽度 */
+  --measure:clamp(680px,62vw,880px); /* 阅读宽度：随视口流动，680–880px 之间 */
+  --side-w:clamp(188px,15vw,232px); /* 侧栏宽度随视口 188–232px 流动 */
+  --side-w-collapsed:52px;
+}
+.layout{max-width:var(--shell);width:100%;margin:0 auto}
+.sidebar{flex:0 0 var(--side-w);width:var(--side-w)}
+.content{padding:clamp(16px,2.4vw,32px) clamp(16px,2.8vw,48px) 76px}
+.content > *{max-width:var(--measure);margin-left:0 !important;margin-right:auto !important}
+.content::before{max-width:var(--measure);margin:0 0 16px}
+.masthead{margin:0 0 18px}
+.masthead h1{font-size:clamp(21px,2.1vw,27px);padding:12px 0 10px;margin:0 0 10px}
+.notice{padding:8px 0;margin:0 0 16px;font-size:11.5px}
+.sec{margin:22px 0 12px}
+.sec h2{margin-top:24px;padding-bottom:5px}
+.subsec{margin:20px 0 8px}
+.box{margin:14px 0;padding:11px clamp(12px,1.4vw,17px)}
+.act{margin:16px 0 18px;padding:2px 0 2px 16px}
+
+/* 侧栏可折叠：默认展开；点击按钮收起为窄轨，只留图标竖条 */
+.sidebar{transition:width .18s ease,padding .18s ease,flex-basis .18s ease;overflow-x:hidden}
+.side-toggle{display:flex;align-items:center;gap:6px;width:100%;margin:0 0 10px;padding:5px 8px;border:1px solid var(--line2);
+  background:#fff;color:var(--ink2);font:inherit;font-size:11.5px;cursor:pointer;text-align:left;border-radius:0}
+.side-toggle:hover{border-color:var(--ink);color:#111;background:var(--tint)}
+.side-toggle .ic{display:inline-block;width:10px;height:10px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .18s;flex:0 0 auto}
+body.side-collapsed .side-toggle .ic{transform:rotate(-135deg)}
+body.side-collapsed .sidebar{flex:0 0 var(--side-w-collapsed);width:var(--side-w-collapsed);padding:16px 8px}
+body.side-collapsed .sidebar .brand,
+body.side-collapsed .sidebar .nav-label,
+body.side-collapsed .sidebar .nav,
+body.side-collapsed .sidebar .side-rule,
+body.side-collapsed .sidebar .side-block,
+body.side-collapsed .sidebar .side-status,
+body.side-collapsed .sidebar .side-foot{display:none}
+body.side-collapsed .sidebar{display:flex;flex-direction:column;justify-content:flex-start}
+body.side-collapsed .side-toggle{width:36px;height:32px;padding:0;justify-content:center;margin-bottom:12px}
+body.side-collapsed .side-toggle .lbl{display:none}
+body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px;letter-spacing:.12em;color:var(--ink3);
+  writing-mode:vertical-rl;margin:6px auto 0;font-weight:700}
+/* ---- 自适应断点：大屏 / 中屏 / 平板 / 手机 ---- */
+/* 超宽屏：内容仍左贴侧栏，右侧留白自然增长，不强行拉满 */
+@media (min-width:1600px){
+  :root{--measure:880px}
+  .content{padding-left:clamp(32px,3vw,64px)}
+}
+/* 中屏：侧栏与版心同步收窄 */
+@media (max-width:1240px){
+  :root{--measure:clamp(640px,68vw,760px);--side-w:200px}
+}
+/* 平板竖屏 / 小笔记本：侧栏转顶部横向 */
+@media (max-width:900px){
+  :root{--measure:100%;--side-w:100%}
+  .layout{max-width:100%}
+  .content{padding:20px clamp(14px,3.4vw,26px) 76px}
+  .content > *{max-width:100%}
+  .content::before{max-width:none}
+  .side-toggle{display:none}
+  body.side-collapsed .sidebar{width:100%;flex:none;padding:14px 16px}
+  body.side-collapsed .sidebar .brand,
+  body.side-collapsed .sidebar .nav-label,
+  body.side-collapsed .sidebar .nav{display:block}
+  body.side-collapsed .sidebar::before{display:none}
+}
+/* 手机：进一步压缩字号与间距 */
+@media (max-width:600px){
+  body{font-size:15.5px}
+  .content{padding:16px clamp(12px,4vw,20px) 64px}
+  .masthead h1{font-size:20px;padding:10px 0 8px}
+  .sec h2{font-size:17px;margin-top:20px}
+  .box{padding:10px 12px;margin:12px 0}
+  .act{padding-left:12px}
+  .content > ol.lst{columns:1}
+}
+/* 打印 */
+@media print{.side-toggle{display:none!important}}
+
+
+</style>
+</head>
+<body data-ch="1">
+<div class="layout">
+
+<aside class="sidebar">
+<button type="button" class="side-toggle" id="sideToggle" aria-label="折叠目录" title="折叠 / 展开目录"><i class="ic"></i><span class="lbl">目录</span></button>
+<div class="brand"><div class="sq"></div><div><div class="t">离散数学开放导论</div><div class="s">中文译本 · 第 4 版</div></div></div>
+<div class="nav-label">站点</div>
+<nav class="nav">
+<a href="index.html" class="home">总目录 · 全书</a>
+<a href="#sec11" class="on"><span>1.1</span>数学命题</a>
+<a href="#sec12"><span>1.2</span>蕴涵</a>
+<a href="#sec13"><span>1.3</span>逻辑规则</a>
+<a href="#sec14"><span>1.4</span>证明</a>
+<a href="#sec15"><span>1.5</span>关于离散结构的证明</a>
+<a href="#sec16"><span>1.6</span>本章小结</a>
+</nav>
+<div class="nav-label" style="margin-top:14px">全书分册</div>
+<nav class="nav">
+<a href="DMOI_第0章_导论与预备.html"><span>0</span>第 0 章 导论与预备</a>
+<a href="DMOI_第1章_逻辑与证明.html" class="cur"><span>1</span>第 1 章 逻辑与证明</a>
+<a href="DMOI_第2章_图论.html"><span>2</span>第 2 章 图论</a>
+<a href="DMOI_附录_术语与许可.html"><span>附</span>附录 术语、实测与许可</a>
+<a href="DMOI_合订本_全文.html"><span>合</span>合订本（全文）</a>
+</nav>
+<div class="side-rule"></div>
+<div class="side-block">
+<div class="k">概况</div>
+<div class="row"><span>原书</span><b>第 4 版</b></div>
+<div class="row"><span>作者</span><b>O. Levin</b></div>
+<div class="row"><span>已译页</span><b>188</b></div>
+<div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
+<div class="row"><span>状态</span><b>阶段 2</b></div>
+</div>
+<div class="side-status">阶段 2：第 1 章「逻辑与证明」与第 2 章「图论」已全部译完，累计 188 页；下一批进入第 3 章计数。</div>
+<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–209<br>非官方译本 · 按章分册 · 零外链</div>
+</aside>
+
+<main class="content">
+
+<header class="masthead">
+<div class="eyebrow"></div>
+<h1>第 1 章　逻辑与证明</h1>
+<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　原书 p33–118</p>
+</header>
+
+<div class="notice"><b>非官方中文译本。</b>本译本依据 Oscar Levin《Discrete Mathematics: An Open Introduction》第 4 版（CC BY-NC-SA 4.0）译出，非官方版本，仅供学习与非商业使用；译本以 CC BY-NC-SA 4.0 发布。详见<a href="DMOI_附录_术语与许可.html#license">许可说明</a>。</div>
+<div class="sec" id="sec11"><span class="num">1.1</span><h2>数学命题</h2><span class="tag">原书 p33–49 · 样章第二部分</span></div>
+
+<p>逻辑是研究<b>推论</b>（consequence）的学问。给定几个数学陈述或事实，我们希望能够从中推出某些结论。例如，我告诉你某个实值函数在区间 <span class="m">[0, 1]</span> 上连续，且 <span class="m"><i>f</i>(0) = −1</span>、<span class="m"><i>f</i>(1) = 5</span>，我们能断定 <span class="m">[0, 1]</span> 之间存在某点使函数图像穿过 <span class="m"><i>x</i></span> 轴吗？能，靠的是微积分里的介值定理。我们能断定这样的点<b>恰好只有一个</b>吗？不能。每当我们在数学里找到一个「答案」，背后其实都有一个（也许隐藏着的）论证。</p>
+
+<p>数学真正要做的是确立一般性陈述（比如介值定理），靠的是一种叫<b>证明</b>的论证：从某些给定条件（我们论证的<b>前提</b>）出发，从中找出我们所关心的结论。</p>
+
+<p>问题在于，你跟朋友争论时显然知道，不是所有论证都是好论证。坏论证就是结论并不由前提推出的论证，也就是说结论不是前提的推论。逻辑研究的正是：什么使一个论证好或坏。换句话说，逻辑致力于判定在什么情况下结论是、或不是一组前提的推论。</p>
+
+<p>1.1 节先从<b>陈述</b>开始——它是论证的积木。弄清楚什么算陈述、陈述可以采取哪些形式，是理解论证的第一步。1.2 节仔细看陈述如何组合。1.3 节看我们能发展出哪些数学工具来更好地分析这些陈述及其相互作用。最后在 1.4、1.5 节把这一切合起来，看看怎样用这些工具构造论证、证明陈述。</p>
+
+<div class="subsec"><span class="n">1.1</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>识别陈述的逻辑结构，依据各部分真值确定该陈述的真值。</li>
+<li>识别陈述中量词的使用，并依据这些量词确定陈述的真值。</li>
+<li>在自然语言陈述与逻辑符号陈述之间互译。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">1.1.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>你正穿过一片虚构的森林，遇到三只守桥的巨魔。每只巨魔要么是骑士（总说真话），要么是无赖（总说假话）。你必须正确指出每只是骑士还是无赖，他们才让你过去。每只巨魔各说了一句话：</p>
+<p><b>巨魔 1：</b>如果我是无赖，那么这里恰好有两个骑士。<br><b>巨魔 2：</b>巨魔 1 在说谎。<br><b>巨魔 3：</b>要么我们全是无赖，要么我们中至少有一个是骑士。</p>
+<p>每只巨魔各是什么？</p>
+</div>
+
+<div class="act">
+<div class="k">动手试一试 1.1.2</div>
+<p>花几分钟想想上面的探究题。如果已知巨魔 1 确实是无赖（即他的话为假），你能得出什么结论？先写下你的初步想法。</p>
+</div>
+
+<p>做数学，必须能谈论数学、写下数学。你此前的数学经验也许大多是求问题的数值答案；随着我们走向更高级、更抽象的数学，写作会在数学过程中扮演更重要的角色。事实上，数学作为一门独立的学科，其主要目标就是确立一般的数学真理。我们怎么知道这些事实（也许叫定理或命题）是真的？我们构造有效的论证，也就是<b>证明</b>，来确立陈述的真理性。这里的「论证」不是你跟妈妈晚饭吃什么意见不合时发生的那种论证，而是有严格技术定义的术语。</p>
+
+<div class="box"><div class="k">定义 1.1.3　论证</div>
+<p><b>论证</b>是一串陈述，其中最后一个叫<b>结论</b>，其余的叫<b>前提</b>。</p>
+<p>当所有前提都为真时结论必然为真，这个论证就是<b>有效的</b>（valid）。如果一个论证不有效，就是<b>无效的</b>（invalid）：所有前提都可以为真，而结论仍可能为假。</p>
+<p>一个论证是<b>可靠的</b>（sound），当且仅当它有效且所有前提都为真。一个陈述的<b>证明</b>，就是以该陈述为结论的可靠论证。</p>
+</div>
+
+<div class="aside"><b>顺便一说……</b>　我们对论证、有效论证、可靠论证的定义，与哲学中的定义完全相同；哲学是研究逻辑与推理的另一门主要学科。</div>
+
+<p>要判断我们是否已经证明了一个陈述，必须同时决定两件事：每个前提是否为真，以及论证是否有效（结论是否由前提推出）。怎么做到？</p>
+
+<div class="box"><div class="k">例 1.1.4</div>
+<p>考虑下面两个论证：</p>
+<p>如果 Edith 吃了她的蔬菜，那么她可以吃一块饼干。<br>Edith 吃了她的蔬菜。<br>∴ Edith 得到一块饼干。</p>
+<p>Florence 必须吃了她的蔬菜才能得到饼干。<br>Florence 吃了她的蔬菜。<br>∴ Florence 得到一块饼干。</p>
+<p>（符号 <span class="m">∴</span> 表示「所以」。）这两个论证有效吗？</p>
+<p><b>解：</b>你是否同意：第一个论证有效，第二个无效？我们很快会更清楚地建立其中的逻辑；但只要你的直觉认同这个判断，就已经很好了。</p>
+<p>注意两个论证看上去几乎一模一样。Edith 和 Florence 都吃了蔬菜，两种情形里吃蔬菜与饼干之间都有联系。然而我们断言：推出 Edith 得到饼干是有效的，推出 Florence 得到饼干却是无效的。差别一定在「吃蔬菜」与「得到饼干」之间的联系上。我们必须善于阅读并理解这些句子：这两句话意思相同吗？</p>
+<p>遗憾的是，日常语言里我们常常马马虎虎，你也许会想说它们等价。但注意，仅仅因为 Florence <b>必须</b>吃蔬菜才能得到饼干，我们并没有声称这么做就<b>足够</b>（比如她也许还得打扫房间）。在日常（非数学）实践中，你可能会忍不住认为这「另一个方向」是隐含的；数学里我们从来没有这种奢侈。</p>
+</div>
+
+<div class="box"><div class="k">注 1.1.5</div>
+<p>上例中的论证说明了另一点：即使你不关心数学领域人类知识的进步，学会分析论证也是有用的；即使你不想给奶奶一块饼干也一样。如果你在用数学解决别的学科的问题，仍然需要证明你的解是正确的——那你最好有一个好的论证来说明它确实正确。</p>
+</div>
+
+<p>既然论证由陈述构成，就必须约定什么才算陈述。</p>
+
+<div class="box"><div class="k">定义 1.1.6</div>
+<p><b>陈述</b>是一个或真或假的陈述句。如果论证中的句子不能为真或为假，就无法判断论证是否有效，因为有效性描述的是前提与结论的真值之间的关系。</p>
+<p>本节的目标是探索陈述可以有哪些不同的「形状」。我们会看到，较复杂的陈述可以由较简单的陈述以某种方式构造出来，而且其真值完全由各部分的真值决定。</p>
+</div>
+
+<div class="subsec"><span class="n">PREV</span>预习活动</div>
+<p>在往下读本节正文之前，先完成这个预习活动，开始思考本节要处理的问题类型。</p>
+
+<div class="act">
+<ol class="ol-num">
+<li>下面哪些句子应该算陈述？也就是说，下面哪些句子你可能声称它或真或假？把所有符合的都选上。
+<div class="opts">
+<p>A. 前 100 个正整数之和。</p>
+<p>B. 前 100 个正整数之和是多少？</p>
+<p>C. 前 100 个正整数之和是 5050。</p>
+<p>D. 前 100 个正整数之和是 5050 吗？</p>
+<p>E. 前 100 个正整数之和是 17。</p>
+</div>
+</li>
+<li>你和室友争论起来，他大言不惭地说菠萝放在披萨上和冰沙里都好吃。从逻辑的观点看，下面哪些是合理的回应？
+<div class="opts">
+<p>A. 这个陈述为假，因为尽管菠萝在冰沙里好吃，放在披萨上却不好吃。</p>
+<p>B. 这个陈述为假，因为虽然菠萝在披萨上好吃、在冰沙里也好吃，但「披萨冰沙」永远不好吃。</p>
+<p>C. 这个陈述一半为真，因为不管你怎么看披萨上的菠萝，至少大家都同意菠萝在冰沙里好吃。</p>
+<p>D. 这个陈述为假，因为凡是喜欢披萨上放菠萝的人，都不喜欢冰沙里放菠萝。</p>
+</div>
+</li>
+<li>你室友现在提出一个更离谱的主张：如果一部超级英雄电影属于漫威电影宇宙，那它就是好电影。从逻辑的观点看，下面哪些回应是合理的？
+<div class="opts">
+<p>A. 这是假的，因为有好的超级英雄电影，比如《神奇女侠》和《黑暗骑士》，它们改编自 DC 漫画，不属于漫威电影宇宙。</p>
+<p>B. 这个陈述为假，因为至少有一部属于漫威电影宇宙的超级英雄电影并不好。</p>
+<p>C. 这个陈述为假，因为举例来说，《绿灯侠》既不是漫威的，也不是好的。</p>
+<p>D. 这个陈述为真，因为超过一半的漫威电影是好的。</p>
+</div>
+</li>
+<li>你室友还是不放过那些离谱主张。现在他说：要么每只巨魔都是无赖，要么至少有一只巨魔是骑士。对此你能说什么？
+<div class="opts">
+<p>A. 对，这是真的，因为每只巨魔要么是骑士要么是无赖。若并非所有巨魔都是无赖，那么必定有某只巨魔是骑士。</p>
+<p>B. 这是假的，因为有些巨魔是骑士，另一些巨魔是无赖。</p>
+<p>C. 这个陈述为假，因为没有办法核实两种说法中哪一种成立。</p>
+<p>D. 这个陈述为假，因为没有哪只巨魔会说所有巨魔都是无赖，因为无赖总说谎。</p>
+</div>
+</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">1.1.2</span>原子陈述与分子陈述</div>
+
+<p>陈述就是或真或假的陈述句。若一个陈述不能再分成更小的陈述，就称它是<b>原子的</b>（atomic）；否则称为<b>分子的</b>（molecular）。</p>
+
+<div class="box"><div class="k">例 1.1.7</div>
+<p>下面是陈述（事实上是原子陈述）：</p>
+<div class="opts">
+<p>· 美国的电话号码有 10 位数字。</p>
+<p>· 月亮是奶酪做的。</p>
+<p>· 42 是完全平方数。</p>
+<p>· 任何大于 2 的偶数都能写成两个素数之和。</p>
+<p>· <span class="m">3 + 7 = 12</span></p>
+</div>
+<p>下面这些不是陈述：</p>
+<div class="opts">
+<p>· 你想来块蛋糕吗？</p>
+<p>· 两个平方数之和。</p>
+<p>· <span class="m">1 + 3 + 5 + 7 + ··· + 2<i>n</i> + 1</span>。</p>
+<p>· 回你房间去！</p>
+<p>· <span class="m">3 + <i>x</i> = 12</span></p>
+</div>
+<p><span class="m">3 + <i>x</i> = 12</span> 不是陈述，是因为它含有变量。取决于 <span class="m"><i>x</i></span> 是什么，这个句子或真或假，但此刻它既不真也不假。把它变成陈述的一个办法，是以某种方式指定变量的值：可以作具体代入，例如「<span class="m">3 + <i>x</i> = 12</span>，其中 <span class="m"><i>x</i> = 9</span>」，这是个真陈述；也可以用量词把自由变量「抓住」，例如「对所有 <span class="m"><i>x</i></span> 的值，<span class="m">3 + <i>x</i> = 12</span>」，这是假的。下面「量词与谓词」小节会更详细地讨论量词。</p>
+</div>
+
+<p>可以用逻辑联结词，由较简单（原子或分子）的陈述构造出更复杂的（分子）陈述。例如这是个分子陈述：</p>
+<p class="center-quote">美国的电话号码有 10 位数字，并且 42 是完全平方数。</p>
+<p>注意它可以拆成两个更小的陈述，这两个短陈述由一个「并且」连起来。我们要考虑 5 种联结词：「与」（Sam 是男人，并且 Chris 是女人）、「或」（Sam 是男人，或者 Chris 是女人）、「如果……那么……」（如果 Sam 是男人，那么 Chris 是女人）、「当且仅当」（Sam 是男人当且仅当 Chris 是女人），以及「非」（Sam 不是男人）。前四种叫<b>二元联结词</b>（因为它们连接两个陈述），「非」则是<b>一元联结词</b>（因为它只作用于一个陈述）。</p>
+
+<p>这些分子陈述当然仍是陈述，所以它们也必须或真或假。这里关键的发现是：分子陈述取哪个真值，完全由联结词的类型和各部分的真值决定。我们不需要知道各部分实际说了什么、彼此有没有实质联系，只需要知道那些部分是真还是假。</p>
+
+<p>分析逻辑联结词，只需考虑<b>命题变元</b>（有时叫语句变元），通常是字母表中间的大写字母：<span class="m"><i>P</i>, <i>Q</i>, <i>R</i>, <i>S</i>, …</span>。我们把它们看作代表（通常是原子的）陈述，但变元只能取两个值：真或假。<span class="fnmark">1</span> 逻辑联结词也有符号：<span class="m">∧, ∨, →, ↔, ¬</span>。</p>
+
+<div class="box"><div class="k">定义 1.1.8　逻辑联结词</div>
+<p>· <span class="m"><i>P</i> ∧ <i>Q</i></span> 读作「<span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span>」，称为<b>合取</b>（conjunction）。</p>
+<p>· <span class="m"><i>P</i> ∨ <i>Q</i></span> 读作「<span class="m"><i>P</i></span> 或 <span class="m"><i>Q</i></span>」，称为<b>析取</b>（disjunction）。</p>
+<p>· <span class="m"><i>P</i> → <i>Q</i></span> 读作「如果 <span class="m"><i>P</i></span> 则 <span class="m"><i>Q</i></span>」，称为<b>蕴涵</b>或<b>条件句</b>（implication / conditional）。</p>
+<p>· <span class="m"><i>P</i> ↔ <i>Q</i></span> 读作「<span class="m"><i>P</i></span> 当且仅当 <span class="m"><i>Q</i></span>」，称为<b>双条件句</b>（biconditional）。</p>
+<p>· <span class="m">¬<i>P</i></span> 读作「非 <span class="m"><i>P</i></span>」，称为<b>否定</b>（negation）。</p>
+</div>
+
+<p>一个陈述的真值由各部分的真值决定，取决于用的是哪个联结词：</p>
+
+<div class="box"><div class="k">定义 1.1.9　联结词的真值条件</div>
+<p>· <span class="m"><i>P</i> ∧ <i>Q</i></span> 为真，当且仅当 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 都为真。</p>
+<p>· <span class="m"><i>P</i> ∨ <i>Q</i></span> 为真，当且仅当 <span class="m"><i>P</i></span> 为真、或 <span class="m"><i>Q</i></span> 为真、或两者都真。</p>
+<p>· <span class="m"><i>P</i> → <i>Q</i></span> 为真，当且仅当 <span class="m"><i>P</i></span> 为假或 <span class="m"><i>Q</i></span> 为真（或两者同时成立）。</p>
+<p>· <span class="m"><i>P</i> ↔ <i>Q</i></span> 为真，当且仅当 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 同为真或同为假。</p>
+<p>· <span class="m">¬<i>P</i></span> 为真，当且仅当 <span class="m"><i>P</i></span> 为假。</p>
+</div>
+
+<p>上述每个定义都可以用一张表表示，这种表叫<b>真值表</b>：只要把各部分真值的每一种可能组合下陈述的真值列出来即可。</p>
+
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>P</i>∧<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>F</td></tr><tr><td>F</td><td>F</td><td>F</td></tr></table>
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>P</i>∨<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>T</td></tr><tr><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>F</td></tr></table>
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>P</i>→<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td></tr></table>
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>P</i>↔<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>F</td></tr><tr><td>F</td><td>F</td><td>T</td></tr></table>
+<table><tr><th><i>P</i></th><th>¬<i>P</i></th></tr><tr><td>T</td><td>F</td></tr><tr><td>F</td><td>T</td></tr></table>
+</div>
+<div class="fig"><b>图 1.1.10　逻辑联结词的真值表</b>（译表重排；原书 p40 为五张并排小表，此处按同一数据排版）</div>
+
+<p>例如可以用 <span class="m"><i>P</i> → <i>Q</i></span> 的真值表判断「如果 5 是偶数，那么 6 是偶数」是真还是假。这里 <span class="m"><i>P</i></span> 是「5 是偶数」，<span class="m"><i>Q</i></span> 是「6 是偶数」。因为 5 不是偶数，<span class="m"><i>P</i></span> 为假；因为 6 是偶数，<span class="m"><i>Q</i></span> 为真。真值表告诉我们 <span class="m"><i>P</i> → <i>Q</i></span> 在 <span class="m"><i>P</i></span> 假、<span class="m"><i>Q</i></span> 真时为真（第 3 行），所以「如果 5 是偶数，那么 6 是偶数」为真。（如果你不喜欢这个陈述为真，先记住这个疑问，我们很快会设法化解。）</p>
+
+<p>注意对我们来说，<b>或</b>是<b>包容的或</b>（而不是有时使用的排斥或）：<span class="m"><i>P</i> ∨ <i>Q</i></span> 在 <span class="m"><i>P</i></span> 真、<span class="m"><i>Q</i></span> 真或两者都真时为真。至于其它联结词，「与」和否定都如你所料。双条件句（当且仅当）也许略显奇怪，但你应当把它理解为：陈述的两个部分等价，即它们真值相同。剩下的只有蕴涵 <span class="m"><i>P</i> → <i>Q</i></span>，它在数学里的意义与日常用法略有不同。不过蕴涵在数学中太常见、太有用了，我们必须达到运用自如的程度——这值得单独拿一节来讲（1.2 节）。</p>
+
+<div class="box"><div class="k">例 1.1.11</div>
+<p>利用联结词的真值条件，判断下面哪些陈述为真、哪些为假。</p>
+<div class="opts">
+<p>1. 17 是素数，并且 17 是奇数。</p>
+<p>2. 17 是素数，并且 18 是素数。</p>
+<p>3. 17 是素数，或者 18 是素数。</p>
+<p>4. 17 是素数，或者 19 是素数。</p>
+<p>5. 如果 17 是素数，那么 19 是素数。</p>
+<p>6. 如果 18 是素数，那么我最喜欢的数是 17。</p>
+<p>7. 17 是素数当且仅当 19 是素数。</p>
+<p>8. 17 不是素数当且仅当 19 不是素数。</p>
+</div>
+<p><b>解：</b>先约定几个事实：17 确实是素数且是奇数，18 两者都不是，19 是素数。</p>
+<div class="opts">
+<p>1. <b>真。</b>合取的两部分都真，所以整个陈述为真。</p>
+<p>2. <b>假。</b>第一部分真，第二部分假，所以整个陈述为假。</p>
+<p>3. <b>真。</b>第一部分为真，所以整个陈述为真。在析取里一旦看到一个真陈述，就可以停止检查并断言整个陈述为真。</p>
+<p>4. <b>真。</b>由于用的是包容的或，两部分都真时陈述为真。</p>
+<p>5. <b>真。</b>别担心「17 是素数」并没有一个好理由导致「19 是素数」——这不是条件句的意思。既然「那么」后面的部分为真，整个陈述就为真。</p>
+<p>6. <b>真。</b>这句话的「如果」部分为假，这就够了。我敢打赌你甚至不知道我最喜欢的数是多少，而你也不需要知道。该陈述为真。</p>
+<p>7. <b>真。</b>两部分真值相同吗？相同，都真。所以整个陈述为真。</p>
+<p>8. <b>同样为真。</b>现在两部分都为假（因为都是真陈述的否定），所以整个陈述为真。</p>
+</div>
+</div>
+
+<p>我们定义逻辑联结词及其真值的方式非常精确、技术化，而语言常常不是。学会交流数学，有一部分就是学会数学语言的文化规范，以及怎样把日常语言中的陈述翻译成这些技术性的陈述。练习会让这件事越来越容易，所以务必多跟别人谈论你正在学的数学。</p>
+
+<p>下面是几个日常语言难以翻译的例子。</p>
+
+<div class="box"><div class="k">例 1.1.12</div>
+<p>识别下列各陈述的逻辑结构。</p>
+<div class="opts">
+<p>1. 4 和 5 都是素数。</p>
+<p>2. 4 或 5 中只有一个是素数。</p>
+<p>3. 你必须每天出勤并完成作业，才能通过这门课。</p>
+<p>4. 每个数不是偶数就是奇数。</p>
+</div>
+<p><b>解：</b></p>
+<div class="opts">
+<p>1. 你是否同意这与「4 是素数，并且 5 是素数」是同一个陈述？注意不能把它写成 <span class="m"><i>P</i> ∧ <i>Q</i></span>，其中 <span class="m"><i>P</i></span> 取「4」、<span class="m"><i>Q</i></span> 取「5 是素数」。但若令 <span class="m"><i>P</i></span> 为陈述「4 是素数」，合取的两部分便都是陈述了。</p>
+<p>2. 同样，不能把「或」某一边的东西直接当作陈述。但若令 <span class="m"><i>P</i></span> 为「4 是素数」、<span class="m"><i>Q</i></span> 为「5 是素数」，就可以写成 <span class="m">(<i>P</i> ∨ <i>Q</i>) ∧ ¬(<i>P</i> ∧ <i>Q</i>)</span>：即 4 是素数或 5 是素数，且并非「4 是素数且 5 是素数」。</p>
+<p>3. 同一陈述还可以这样说：如果你通过了这门课，那么你一定每天出了勤、也完成了作业。若同意这只是把原话说得更清楚，就可以把结构画成 <span class="m"><i>P</i> → (<i>Q</i> ∧ <i>R</i>)</span>。</p>
+<p>4. 注意这与「每个数都是偶数，或者每个数都是奇数」<b>不同</b>。当然，说「3 是偶数或是奇数」等同于说「3 是偶数，或者 3 是奇数」。语言真让人困惑！</p>
+<p>我们目前还没有相应的逻辑工具，只能把这句话当作 <span class="m"><i>P</i></span> 处理，其中 <span class="m"><i>P</i></span> 是「每个数不是偶数就是奇数」这个陈述。幸运的是，这个工具马上就有了——就从现在开始。</p>
+</div>
+</div>
+
+<div class="fn">
+<p><span class="n">1</span> 在计算机编程中，这类变量叫作布尔变量。</p>
+</div>
+
+<div class="subsec"><span class="n">1.1.3</span>量词与谓词</div>
+
+<p>你知道吗：所有哺乳动物都有毛？每个整数不是偶数就是奇数？有些奇数不是素数？</p>
+
+<p>我们的目标是探索怎样用数学记号写出这类陈述，以突出它们的逻辑结构。这需要引入一种新的基本句子，叫<b>谓词</b>（predicate）：它像陈述，但含有一个自由变量。当你把那个变量换成某个具体的常量时，句子就变成了真正的陈述。可以把谓词看作对代入「占位符」变量的值作出断言。</p>
+
+<p>谓词可以通过在某些常量处求值而变成（或真或假的）陈述，也可以断言某些或所有可能的常量会使所得陈述为真或为假。这要靠<b>量词</b>来完成。</p>
+
+<div class="box"><div class="k">定义 1.1.13　量词</div>
+<p><b>全称量词</b>写作 <span class="m">∀</span>，读作「对所有」。 <b>存在量词</b>写作 <span class="m">∃</span>，读作「存在」或「对某些」。</p>
+</div>
+
+<p>写谓词的方式通常与写函数类似，只是用大写字母。例如可以用谓词 <span class="m"><i>P</i>(<i>x</i>)</span> 表示「<span class="m"><i>x</i></span> 是素数」。于是可以说 <span class="m"><i>P</i>(7)</span> 为真（因为 7 是素数），<span class="m"><i>P</i>(8)</span> 为假。或者用量词，可以（假假地）声称所有数都是素数，写作 <span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span>；也可以（真实地）声称至少存在一个素数，写作 <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span>。</p>
+
+<div class="box"><div class="k">例 1.1.14</div>
+<p>把「每个数不是偶数就是奇数」翻译成符号。</p>
+<p><b>解：</b>在动用符号之前，最好先把它改写成能体现逻辑结构的说法。这句话在断言什么？任给一个数，它或者是偶数，或者是奇数。我们并不是在说「所有数都是偶数，或者所有数都是奇数」。</p>
+<p>令 <span class="m"><i>E</i>(<i>x</i>)</span> 表示「<span class="m"><i>x</i></span> 是偶数」，<span class="m"><i>O</i>(<i>x</i>)</span> 表示「<span class="m"><i>x</i></span> 是奇数」，就可以写</p>
+<div class="mathd"><span class="m"><i>E</i>(<i>x</i>) ∨ <i>O</i>(<i>x</i>)</span></div>
+<p>表示「<span class="m"><i>x</i></span> 是偶数或 <span class="m"><i>x</i></span> 是奇数」。按这句话的说法，这对哪些 <span class="m"><i>x</i></span> 成立？全部。于是把陈述写成</p>
+<div class="mathd"><span class="m">∀<i>x</i> (<i>O</i>(<i>x</i>) ∨ <i>E</i>(<i>x</i>))</span></div>
+<p>我们加了一些括号，以强调全称量词的<b>辖域</b>包含两个谓词。注意，若把这句话误解为「或者所有数都是偶数，或者所有数都是奇数」，就会写成 <span class="m">∀<i>x</i> <i>O</i>(<i>x</i>) ∨ ∀<i>x</i> <i>E</i>(<i>x</i>)</span>，这与原句<b>不同</b>。</p>
+</div>
+
+<p>正如对命题逻辑和逻辑联结词所做的那样，应当确定一个带量词的谓词何时为真、何时为假。我们说 <span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span> 为真，如果无论用什么常量 <span class="m"><i>a</i></span> 代替 <span class="m"><i>x</i></span>，<span class="m"><i>P</i>(<i>a</i>)</span> 都为真；类似地，<span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span> 为真，如果至少存在一个值 <span class="m"><i>a</i></span> 使 <span class="m"><i>P</i>(<i>a</i>)</span> 为真。</p>
+
+<p>不过这里必须小心。考虑陈述</p>
+<div class="mathd"><span class="m">∀<i>x</i> ∃<i>y</i> (<i>y</i> &lt; <i>x</i>)</span></div>
+<p>读作「对每个 <span class="m"><i>x</i></span>，存在某个 <span class="m"><i>y</i></span> 使 <span class="m"><i>y</i> &lt; <i>x</i></span>」。注意 <span class="m">&lt;</span> 是有两个自由变量的谓词；我们选择把符号写在两个变量之间，而不是写成怪模怪样的 <span class="m"><i>L</i>(<i>y</i>, <i>x</i>)</span> 或 <span class="m">&lt;(<i>y</i>, <i>x</i>)</span>。</p>
+
+<p>这个陈述真吗？答案取决于我们的<b>论域</b>。当我们说「所有」<span class="m"><i>x</i></span> 时，指的是所有正整数、所有实数、所有大象，还是别的什么？通常这一点由陈述的上下文暗示。在离散数学里，我们几乎总是对自然数 0, 1, 2, … 作量化，这里就取自然数为论域。</p>
+
+<p>要让陈述为真，无论选哪个自然数，都必须存在一个严格更小的自然数。也许可以取 <span class="m"><i>y</i> = <i>x</i> − 1</span>？但问题来了：若 <span class="m"><i>x</i> = 0</span> 呢？那 <span class="m"><i>y</i> = −1</span>，而它（在我们的论域里）根本不是数！于是我们看到该陈述为假，因为存在一个数小于或等于所有其它数。用符号写就是</p>
+<div class="mathd"><span class="m">∃<i>x</i> ∀<i>y</i> (<i>y</i> ≥ <i>x</i>)</span></div>
+
+<p>处理量词与联结词的若干规则将在 1.3 节探讨。眼下先把重点放在把日常语言的非正式陈述翻译成更精确的逻辑语言上。这种翻译没有完美的算法，但有几条好用的经验法则。</p>
+
+<div class="box"><div class="k">每一个＿＿都是＿＿。</div>
+<p>任何形如「每个 P 类的东西都是 Q 类的东西」的陈述，都可写成 <span class="m">∀<i>x</i> (<i>P</i>(<i>x</i>) → <i>Q</i>(<i>x</i>))</span>。</p>
+<p>例：「所有哺乳动物都有毛」变成 <span class="m">∀<i>x</i> (<i>M</i>(<i>x</i>) → <i>H</i>(<i>x</i>))</span>，其中 <span class="m"><i>M</i>(<i>x</i>)</span> 表示 <span class="m"><i>x</i></span> 是哺乳动物，<span class="m"><i>H</i>(<i>x</i>)</span> 表示 <span class="m"><i>x</i></span> 有毛。</p>
+<p>要理解这一点，可以从集合的角度想想这类陈述在说什么。我们断言哺乳动物之集<b>包含于</b>（或是其<b>子集</b>）有毛之物之集。「<span class="m"><i>A</i></span> 是 <span class="m"><i>B</i></span> 的子集」的准确含义正是：<span class="m"><i>A</i></span> 的每个元素都是 <span class="m"><i>B</i></span> 的元素；这也可以表述为「若 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i></span> 的元素，则 <span class="m"><i>x</i></span> 也是 <span class="m"><i>B</i></span> 的元素」。</p>
+</div>
+
+<div class="box"><div class="k">有些＿＿是＿＿。</div>
+<p>任何形如「有些 P 类的东西是 Q 类的东西」的陈述，都可写成 <span class="m">∃<i>x</i> (<i>P</i>(<i>x</i>) ∧ <i>Q</i>(<i>x</i>))</span>。</p>
+<p>例：「有些猫会游泳」变成 <span class="m">∃<i>x</i> (<i>C</i>(<i>x</i>) ∧ <i>S</i>(<i>x</i>))</span>，其中 <span class="m"><i>C</i>(<i>x</i>)</span> 表示 <span class="m"><i>x</i></span> 是猫，<span class="m"><i>S</i>(<i>x</i>)</span> 表示 <span class="m"><i>x</i></span> 会游泳。</p>
+<p>同样，从集合的角度想会很有帮助。说有些猫会游泳，就是说有些东西既属于猫之集、又属于会游泳之物之集。这样的动物属于这两个集合的<b>交集</b>，可以描述为既属于第一个集合、又属于第二个集合。这种形式的存在陈述断言：两个集合的交集非空。</p>
+</div>
+
+<div class="aside"><b>译注</b>　上面两条法则的小标题在原书 PDF 中显示为「Every blank is blank.」与「Some blanks are blank.」，是交互填空占位未渲染的结果；此处按上下文补全为「每一个＿＿都是＿＿」「有些＿＿是＿＿」。</div>
+
+<div class="box"><div class="k">隐含量词。</div>
+<p>在数学里讲精确总是好事，但有时也可以稍微放松，只要大家约定好一套惯例。一个例子是：约定含有带自由变量谓词的句子是作为陈述来理解的，其中这些变量被全称量化。</p>
+<p>例如，你相信「如果一个图形是正方形，那它就是矩形」吗？可如果它不是陈述，这话怎么可能为真？说得更精确些，我们有两个谓词：<span class="m"><i>S</i>(<i>x</i>)</span> 表示「<span class="m"><i>x</i></span> 是正方形」，<span class="m"><i>R</i>(<i>x</i>)</span> 表示「<span class="m"><i>x</i></span> 是矩形」。我们眼前这个句子是</p>
+<div class="mathd"><span class="m"><i>S</i>(<i>x</i>) → <i>R</i>(<i>x</i>)</span></div>
+<p>它既不真也不假，因为它不是陈述。但得了吧！我们心里想的明明是下面这个陈述：</p>
+<div class="mathd"><span class="m">∀<i>x</i> (<i>S</i>(<i>x</i>) → <i>R</i>(<i>x</i>))</span></div>
+<p>这也正是我们的惯例告诉我们要考虑的。得到的陈述叫作原句的<b>全称概括</b>（universal generalization）。</p>
+</div>
+
+<div class="box"><div class="k">定义 1.1.15</div>
+<p>给定一个含自由变量的句子，它的<b>全称概括</b>是在句子开头加上足够多的全称量词，使所有自由变量都被约束后得到的陈述。</p>
+<p>类似地，我们常常对谓词与陈述的区分也马马虎虎。例如可能写「令 <span class="m"><i>P</i>(<i>n</i>)</span> 为陈述『<span class="m"><i>n</i></span> 是素数』」，严格说这并不正确。隐含的意思是：我们把 <span class="m"><i>P</i>(<i>n</i>)</span> 定义为一个谓词，对每个 <span class="m"><i>n</i></span> 它变成陈述「<span class="m"><i>n</i></span> 是素数」。</p>
+</div>
+
+<div class="subsec"><span class="n">1.1.4</span>阅读问题</div>
+
+<ol class="rq">
+<li>把下列每个符号陈述与它的陈述类型配对。
+<table class="tbl-match">
+<tr><td><span class="m"><i>P</i> → <i>Q</i></span></td><td><span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span>（合取）</td></tr>
+<tr><td><span class="m"><i>P</i> ∨ <i>Q</i></span></td><td>若 <span class="m"><i>P</i></span>，则 <span class="m"><i>Q</i></span>（蕴涵）</td></tr>
+<tr><td><span class="m"><i>P</i> ∧ <i>Q</i></span></td><td><span class="m"><i>P</i></span> 或 <span class="m"><i>Q</i></span>（析取）</td></tr>
+<tr><td><span class="m">¬<i>P</i></span></td><td>非 <span class="m"><i>P</i></span>（否定）</td></tr>
+</table>
+</li>
+<li>考虑句子「若 <span class="m"><i>x</i> &gt; 3</span>，则 <span class="m"><i>x</i></span> 是偶数」。下面哪些关于这个句子的说法为真？把所有符合的都选上。
+<div class="opts">
+<p>A. 这个句子是假陈述，因为它含有自由变量。</p>
+<p>B. 这个句子的全称概括是陈述。</p>
+<p>C. 如果把 10 代入 <span class="m"><i>x</i></span>，所得陈述为真。</p>
+<p>D. 无论代入哪个自然数，这个句子都变成真陈述。</p>
+</div>
+</li>
+<li>读完本节你有什么问题？至少写一个关于本节内容、你好奇想问的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">1.1.5</span>练习题</div>
+
+<ol class="ol-num">
+<li>对下面每个句子，判断它是原子陈述、分子陈述，还是根本不是陈述。
+<div class="opts">
+<p>1. 有人说末日近了，也有人说我们很快就会看到哈米吉多顿。</p>
+<p>2. 妈妈正要过来，把它放回本该在的地方。</p>
+<p>3. 学会游泳。</p>
+</div>
+</li>
+<li>把下面每个句子归类为原子陈述、分子陈述或根本不是陈述。若是分子陈述，指出它是哪一种（合取、析取、条件句、双条件句、否定）。
+<div class="opts">
+<p>1. 每个人都有可能被愚弄。</p>
+<p>2. 每个大于 1 的自然数要么是素数，要么是合数。</p>
+<p>3. 回你房间去！</p>
+<p>4. 野马队会赢下超级碗，否则我就把帽子吃了。</p>
+<p>5. 这件衬衫不是黑色的。</p>
+</div>
+</li>
+<li>判断下面每个分子陈述是真、是假，还是无法确定。假设你不知道我最喜欢的数是什么（但你知道哪些数是素数）。
+<div class="opts">
+<p>1. 如果 4 是我最喜欢的数，那么 4 + 1 是我最喜欢的数。</p>
+<p>2. 8 是我最喜欢的数，且 3 不是素数。</p>
+<p>3. 4 是我最喜欢的数，或 4 是素数。</p>
+<p>4. 如果 4 是素数，那么 2 · 4 是素数。</p>
+<p>5. 如果 3 是素数，那么 3 是我最喜欢的数。</p>
+<p>6. 8 是我最喜欢的数，且 4 不是素数。</p>
+</div>
+</li>
+<li>令 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 为谓词「人 <span class="m"><i>x</i></span> 能在时刻 <span class="m"><i>y</i></span> 被愚弄」。把每个陈述与它的符号表示配对。
+<table class="tbl-match">
+<tr><td>总有某些人能被愚弄。</td><td><span class="m">∃<i>x</i> ∀<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span></td></tr>
+<tr><td>有些时候所有人都能被愚弄。</td><td><span class="m">∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span></td></tr>
+<tr><td>每个人在某些时候都能被愚弄。</td><td><span class="m">∀<i>y</i> ∃<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span></td></tr>
+<tr><td>有些人一直都能被愚弄。</td><td><span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span></td></tr>
+</table>
+</li>
+<li>你的朋友相信你无法同时愚弄所有人。这句话的另一种说法是什么？又该怎样用符号写出来（用 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 表示「你能在时刻 <span class="m"><i>y</i></span> 愚弄 <span class="m"><i>x</i></span>」）？
+<div class="opts">
+<p>A. 在任何时候，都有某个人无法被愚弄。<span class="m">∀<i>y</i> ∃<i>x</i> ¬<i>P</i>(<i>x</i>, <i>y</i>)</span></p>
+<p>B. 在任何时候，所有人都没被愚弄。<span class="m">∀<i>y</i> ∀<i>x</i> ¬<i>P</i>(<i>x</i>, <i>y</i>)</span></p>
+<p>C. 有些时候，某个人没被愚弄。<span class="m">∃<i>y</i> ∃<i>x</i> ¬<i>P</i>(<i>x</i>, <i>y</i>)</span></p>
+<p>D. 有些时候，所有人都没被愚弄。<span class="m">∃<i>y</i> ∀<i>x</i> ¬<i>P</i>(<i>x</i>, <i>y</i>)</span></p>
+</div>
+</li>
+<li>不管你认为在不同时刻有多少人能被愚弄，若把 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 重新解释为 <span class="m"><i>x</i> &lt; <i>y</i></span>，并且只对自然数量化（于是 <span class="m">∀<i>x</i></span> 表示「对所有自然数」，<span class="m">∃<i>x</i></span> 表示「存在一个自然数」），你能得出什么结论？把所有符合的都选上。
+<div class="opts">
+<p>A. <span class="m">∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 为真。</p>
+<p>B. <span class="m">∃<i>x</i> ∀<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 为真。</p>
+<p>C. <span class="m">∀<i>y</i> ∃<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 为真。</p>
+<p>D. <span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 为真。</p>
+<p>E. 无论 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 是什么意思，我们都能断定 <span class="m">∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 与 <span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> <b>不</b>逻辑等价。</p>
+</div>
+</li>
+<li>令 <span class="m"><i>P</i>(<i>x</i>)</span> 为谓词「<span class="m">17<i>x</i> + 1</span> 是偶数」。
+<div class="opts">
+<p>(a) <span class="m"><i>P</i>(15)</span> 是真还是假？</p>
+<p>(b) 由 <span class="m"><i>P</i>(15)</span> 的真值，关于 <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span> 你能得出什么（如果有的话）？</p>
+<p>(c) 由 <span class="m"><i>P</i>(15)</span> 的真值，关于 <span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span> 你能得出什么（如果有的话）？</p>
+</div>
+</li>
+<li>令 <span class="m"><i>P</i>(<i>x</i>)</span> 为谓词「<span class="m">18<i>x</i> + 1</span> 是偶数」。
+<div class="opts">
+<p>(a) <span class="m"><i>P</i>(15)</span> 是真还是假？</p>
+<p>(b) 由 <span class="m"><i>P</i>(15)</span> 的真值，关于 <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span> 你能得出什么（如果有的话）？</p>
+<p>(c) 由 <span class="m"><i>P</i>(15)</span> 的真值，关于 <span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span> 你能得出什么（如果有的话）？</p>
+</div>
+</li>
+<li>考虑句子 <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>) → ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span>。关于这个句子我们能说些什么？把所有符合的都选上。
+<div class="opts">
+<p>A. 这个句子是陈述，因为它含有量词。</p>
+<p>B. 这个句子不是陈述，因为 <span class="m"><i>x</i></span> 和 <span class="m"><i>y</i></span> 都是自由变量。</p>
+<p>C. 这个句子不是陈述，因为 <span class="m"><i>y</i></span> 是自由变量。</p>
+<p>D. 这个句子的全称概括是陈述。</p>
+</div>
+</li>
+<li>设 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 是定义在一个很小的论域上的二元谓词，论域只有整数 1、2、3、4。对这 16 个数对，<span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 或真或假，如下表（<span class="m"><i>x</i></span> 取行，<span class="m"><i>y</i></span> 取列）。
+<table class="tbl-grid">
+<tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+<tr><th>1</th><td>T</td><td>F</td><td>F</td><td>F</td></tr>
+<tr><th>2</th><td>F</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><th>3</th><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><th>4</th><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+</table>
+<p>例如 <span class="m"><i>P</i>(1, 3)</span> 为假，正如第一行第三列的 F 所示。用该表判断下列陈述的真假。</p>
+<div class="opts">
+<p>1. <span class="m">∀<i>y</i> ∃<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span>。</p>
+<p>2. <span class="m">∃<i>x</i> ∀<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span>。</p>
+<p>3. <span class="m">∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span>。</p>
+<p>4. <span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span>。</p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">1.1.6</span>补充习题</div>
+
+<ol class="ol-num">
+<li>设 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 是两个陈述：<span class="m"><i>P</i></span>：Jack 通过了数学；<span class="m"><i>Q</i></span>：Jill 通过了数学。
+<div class="opts">
+<p>1. 把「Jack 和 Jill 都通过了数学」翻译成符号。</p>
+<p>2. 把「如果 Jack 通过了数学，那么 Jill 没通过」翻译成符号。</p>
+<p>3. 把 <span class="m"><i>P</i> ∨ <i>Q</i></span> 译成英语。</p>
+<p>4. 把 <span class="m">¬(<i>P</i> ∧ <i>Q</i>) → <i>Q</i></span> 译成英语。</p>
+<p>5. 假设你知道：如果 Jack 通过了数学，那么 Jill 也通过了。若进一步知道：<br>(a) Jill 通过了数学？<br>(b) Jill 没通过数学？<br>你分别能得出什么结论？</p>
+</div>
+</li>
+<li>翻译成符号。用 <span class="m"><i>E</i>(<i>x</i>)</span> 表示「<span class="m"><i>x</i></span> 是偶数」，用 <span class="m"><i>O</i>(<i>x</i>)</span> 表示「<span class="m"><i>x</i></span> 是奇数」。
+<div class="opts">
+<p>1. 没有数既是偶数又是奇数。</p>
+<p>2. 任何偶数加一都是奇数。</p>
+<p>3. 存在一个偶数的素数。</p>
+<p>4. 任意两个数之间都有第三个数。</p>
+<p>5. 一个数与其加一所得的数之间不存在其它数。</p>
+</div>
+</li>
+<li>对下面每个陈述，给出一个使它为真的论域，再给出一个使它为假的论域。
+<div class="opts">
+<p>1. <span class="m">∀<i>x</i> ∃<i>y</i> (<i>y</i><sup>2</sup> = <i>x</i>)</span>。</p>
+<p>2. <span class="m">∀<i>x</i> ∀<i>y</i> (<i>x</i> &lt; <i>y</i> → ∃<i>z</i> (<i>x</i> &lt; <i>z</i> &lt; <i>y</i>))</span>。</p>
+<p>3. <span class="m">∃<i>x</i> ∀<i>y</i> ∀<i>z</i> (<i>y</i> &lt; <i>z</i> → <i>y</i> ≤ <i>x</i> ≤ <i>z</i>)</span>。</p>
+</div>
+</li>
+</ol>
+
+<div class="sec" id="sec12"><span class="n">1.2</span><h2>蕴涵</h2><span class="tag">原书 p50–63</span></div>
+
+<div class="subsec"><span class="n">1.2</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>说明蕴涵在什么条件下为真。</li>
+<li>识别哪些陈述与给定的蕴涵或其逆命题等价。</li>
+<li>解释一个蕴涵、它的逆命题与它的逆否命题三者真值之间的关系。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">1.2.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>小蒂米的妈妈对他说：「如果你不把西兰花全吃掉，你就吃不到冰淇淋。」当然，蒂米最爱冰淇淋，于是他飞快地把西兰花吃得一干二净（其实味道还真不错）。</p>
+<p>晚饭过后，蒂米去要冰淇淋，却被告知：不给！蒂米有理由生气吗？为什么有，或为什么没有？</p>
+</div>
+
+<p>到目前为止，数学中最重要的陈述类型就是蕴涵。它同时也是我们几种基本分子陈述中最不直观的一种。本节的目标，就是让我们对这个关键概念更加熟悉。</p>
+
+<p>要理解这类陈述为什么如此普遍，不妨看看勾股定理。不管社交媒体上怎么说，勾股定理并不是 <span class="m"><i>a</i>² + <i>b</i>² = <i>c</i>²</span>。好吧，当然，式子里有变量，所以我们一定是在用约定、取它的全称概括：<span class="m">∀<i>a</i>, <i>b</i>, <i>c</i> ∈ ℝ，<i>a</i>² + <i>b</i>² = <i>c</i>²</span>。于是 <span class="m"><i>1</i>² + <i>5</i>² = <i>2</i>²</span>？？？好啦，算我夸张。这个等式成立的前提是：<span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是一个直角三角形两条直角边的长，而 <span class="m"><i>c</i></span> 是斜边的长。换句话说：</p>
+
+<p class="center-quote">如果 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是一个斜边长为 <span class="m"><i>c</i></span> 的直角三角形的两条直角边的长，那么 <span class="m"><i>a</i>² + <i>b</i>² = <i>c</i>²</span>。</p>
+
+<p>数学要做的就是作出一般性的断言，但一个断言很少会对绝对所有的数学对象都成立。我们把断言限制到某一类特定对象上的办法，正是用蕴涵：「任取一个对象，只要它是对的类型，那么关于它这件事就成立。」</p>
+
+<p>类似地，正如我们在「量词与谓词」小节看到的，当我们断言「每个正方形都是矩形」时，我们实际说的是一个蕴涵：「如果某物是正方形，那么它是矩形。」</p>
+
+<p>这里提醒一下我们所说的蕴涵是什么意思。</p>
+
+<div class="box"><div class="k">定义 1.2.2　蕴涵</div>
+<p><b>蕴涵</b>（implication，也叫条件句 conditional）是形如 <span class="m"><i>P</i> → <i>Q</i></span> 的分子陈述，其中 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 都是陈述。我们称：</p>
+<p>· <span class="m"><i>P</i></span> 是<b>假设</b>（hypothesis，或前件 antecedent）。</p>
+<p>· <span class="m"><i>Q</i></span> 是<b>结论</b>（conclusion，或后件 consequent）。</p>
+<p>当 <span class="m"><i>P</i></span> 为假或 <span class="m"><i>Q</i></span> 为真（或两者同时成立）时，蕴涵为真，其余情况为假。特别地，<span class="m"><i>P</i> → <i>Q</i></span> 为假的唯一方式是：<span class="m"><i>P</i></span> 为真而 <span class="m"><i>Q</i></span> 为假。</p>
+</div>
+
+<p>蕴涵为真的定义也可以用真值表来表示：</p>
+
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>P</i>→<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td></tr></table>
+</div>
+<div class="fig"><b>图 1.2.3　<span class="m"><i>P</i> → <i>Q</i></span> 的真值表</b>（译表重排；原书 p51）</div>
+
+<p>这张真值表说得通吗？我们该相信它吗？请特别看第三行：F、T、T，再想想这个蕴涵——「如果 <span class="m">5 &lt; 3</span>，那么 <span class="m">5 + 3 = 8</span>」。这句话感觉是真的吗？真值表说它应该是（因为 <span class="m">5 &lt; 3</span> 为假，而 <span class="m">5 + 3 = 8</span> 为真）。</p>
+
+<p>本节余下的大部分内容，就是要让我们自己相信这张真值表确实说得通。</p>
+
+<div class="subsec"><span class="n">PREV</span>预习活动</div>
+<p>在继续读本节正文之前，先完成这个预习活动，开始思考本节要处理的问题类型。</p>
+
+<div class="act">
+<ol class="ol-num">
+<li>考虑陈述：「如果汤米不吃他的西兰花，那么他就吃不到冰淇淋。」下面哪些陈述意思相同（即在相同情形下为真）？把所有符合的都选上。
+<div class="opts">
+<p>A. 如果汤米确实吃了西兰花，那么他会吃到冰淇淋。</p>
+<p>B. 如果汤米吃到了冰淇淋，那么他吃了西兰花。</p>
+<p>C. 如果汤米没吃到冰淇淋，那么他没吃西兰花。</p>
+<p>D. 汤米吃了西兰花，却仍然没吃到任何冰淇淋。</p>
+</div>
+</li>
+<li>假设你那位不太可靠的叔叔向你提出这样一笔交易：如果你把车借给他，他就给你带玉米卷。下面哪些情形下，说他是个骗子（即他的陈述为假）才算公平？把所有符合的都选上。
+<div class="opts">
+<p>A. 你把车借给他。他给你带了玉米卷。</p>
+<p>B. 你把车借给他。他再也没给你买过玉米卷。</p>
+<p>C. 你没把车借给他。他还是给你带了玉米卷。</p>
+<p>D. 你没把车借给他。他也从没给你带过玉米卷。</p>
+</div>
+</li>
+<li>考虑句子「如果 <span class="m"><i>x</i> ≥ 10</span>，那么 <span class="m"><i>x</i>² ≥ 25</span>」。当我们用一个值替换 <span class="m"><i>x</i></span>，或者把 <span class="m"><i>x</i></span>「抓」进某个量词的作用域时，这个句子就成了一个陈述。下面哪些断言为真？把所有符合的都选上。
+<div class="opts">
+<p>A. 若把 <span class="m"><i>x</i></span> 换成 15，所得陈述为真。（注意 <span class="m">15² = 225</span>。）</p>
+<p>B. 若把 <span class="m"><i>x</i></span> 换成 3，所得陈述为真。</p>
+<p>C. 若把 <span class="m"><i>x</i></span> 换成 6，所得陈述为真。</p>
+<p>D. 全称概括（「对所有 <span class="m"><i>x</i></span>，若 <span class="m"><i>x</i> ≥ 10</span> 则 <span class="m"><i>x</i>² ≥ 25</span>」）为真。</p>
+<p>E. 存在某个数可以替换 <span class="m"><i>x</i></span>，使这个陈述为假。</p>
+</div>
+</li>
+<li>考虑陈述「如果我去看电影，那么我就吃爆米花」（它碰巧为真）。只凭你对英语的直觉，下面哪些陈述意思相同？把所有符合的都选上。
+<div class="opts">
+<p>A. 如果我吃爆米花，那么我去看电影。</p>
+<p>B. 如果我不吃爆米花，那么我不去看电影。</p>
+<p>C. 我看电影时吃爆米花，这是必然的。</p>
+<p>D. 要看电影，我吃爆米花就足够了。</p>
+<p>E. 我只有在吃爆米花时才看电影。</p>
+</div>
+</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">1.2.2</span>理解真值表</div>
+
+<p>蕴涵的真值由它两部分的真值决定。我们关于蕴涵真值条件的定义说，蕴涵为假只有一种方式：假设为真而结论为假。</p>
+
+<div class="box"><div class="k">例 1.2.4</div>
+<p>考虑陈述：</p>
+<p class="center-quote">如果 Bob 期末考试得 90 分，那么 Bob 会通过这门课。</p>
+<p>这无疑是个蕴涵：<span class="m"><i>P</i></span> 是陈述「Bob 期末考试得 90 分」，<span class="m"><i>Q</i></span> 是陈述「Bob 会通过这门课」。</p>
+<p>假设是我对 Bob 说了这句话。在什么情况下说我撒谎才算公平？如果 Bob 真的期末得了 90 分、也确实通过了这门课呢？那我没有撒谎，我的陈述为真。可是，如果 Bob 确实得了 90 分却没有通过这门课，那我就撒了谎，陈述为假。棘手的是这种情况：如果 Bob 期末没得 90 分呢？也许他通过了，也许没有。无论哪种，我撒谎了吗？我想没有。在这后两种情况里，<span class="m"><i>P</i></span> 为假，而陈述 <span class="m"><i>P</i> → <i>Q</i></span> 为真。在第一种情况里，<span class="m"><i>Q</i></span> 为真，于是 <span class="m"><i>P</i> → <i>Q</i></span> 也为真。所以只要 <span class="m"><i>P</i></span> 为假或 <span class="m"><i>Q</i></span> 为真，<span class="m"><i>P</i> → <i>Q</i></span> 就为真。</p>
+<p>说清楚一点：虽然我们有时把 <span class="m"><i>P</i> → <i>Q</i></span> 读作「<span class="m"><i>P</i></span> 蕴涵 <span class="m"><i>Q</i></span>」，但我们并不坚持陈述 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 之间一定存在某种因果关系（尽管可能有）。「如果 <span class="m"><i>x</i> &lt; <i>y</i></span>，那么 <span class="m"><i>x</i> + 1 &lt; <i>y</i> + 1</span>」是一个真陈述（至少它的全称概括是真的）。我们知道它为真，是因为理解这两部分如何相互作用：给两个数 <span class="m"><i>x</i></span> 与 <span class="m"><i>y</i></span> 都加上 1，它们的大小顺序不变。但陈述「如果 <span class="m">1 &lt; 2</span>，那么欧几里得研究过几何」同样是一个真的蕴涵。</p>
+</div>
+
+<div class="box"><div class="k">例 1.2.5</div>
+<p>判断下列陈述哪些为真、哪些为假，并简要说明理由。</p>
+<div class="opts">
+<p>1. 如果 <span class="m">1 = 1</span>，那么大多数马有 4 条腿。</p>
+<p>2. 如果 <span class="m">0 = 1</span>，那么 <span class="m">1 = 1</span>。</p>
+<p>3. 如果 8 是素数，那么圆周率 π 的第 7624 位是 8。</p>
+<p>4. 如果 π 的第 7624 位是 8，那么 <span class="m">2 + 2 = 4</span>。</p>
+</div>
+<p><b>解：</b>四个陈述全都为真。记住，蕴涵为假的唯一方式是「如果」部分为真而「那么」部分为假。</p>
+<div class="opts">
+<p>1. 假设与结论都为真，所以蕴涵为真。这个真实的数学事实与关于马的事实之间没有有意义的联系，这无关紧要。</p>
+<p>2. 假设为假而结论为真，所以蕴涵为真。</p>
+<p>3. 我根本不知道 π 的第 7624 位是多少，但这无关紧要。既然假设为假，蕴涵就自动为真。</p>
+<p>4. 不管假设真值如何，结论为真，因此蕴涵为真。</p>
+</div>
+</div>
+
+<p>这是个奇怪的例子，而且我们其实并不这样使用蕴涵。这种奇怪并不是数学家固执己见——蕴涵的真值条件必须如此，数学才说得通。我们来看看为什么。</p>
+
+<div class="box"><div class="k">例 1.2.6</div>
+<p>考虑陈述「所有正方形都是矩形」，它也可以表述为「对所有图形，如果这个图形是正方形，那么它是矩形」。这个陈述是真还是假？我们确定吗？再看下面三个图形会怎样？</p>
+<div class="fig"><b>图 1.2.7　三个图形</b>（译本不复刻原图：原书 p54 给出三个图形，自左至右分别用以代表正方形、矩形与三角形，配合下述讨论考察蕴涵 <span class="m"><i>P</i> → <i>Q</i></span> 的四种真值组合。）</div>
+<p><b>解：</b>这个陈述当然为真。正方形是有 4 条边、4 个直角且 4 条边等长的平面图形，而矩形是有 4 条边、4 个直角的平面图形。</p>
+<p>不过，当我们考虑这样一个全称陈述时，我们指的是：不管给变量（这里是「这个图形」）「代入」什么，所得陈述都为真。当陈述是针对某个具体图形时，我们得到一个蕴涵 <span class="m"><i>P</i> → <i>Q</i></span>。这意味着：如果左边那个实际的图形是正方形，那么它是矩形，这件事必须为真。很好，这个图形是正方形（<span class="m"><i>P</i></span> 为真），也是矩形（<span class="m"><i>Q</i></span> 为真），所以没错，蕴涵为真。</p>
+<p>那么对中间那个矩形，蕴涵为真吗？那个图形不是正方形（<span class="m"><i>P</i></span> 为假），却是矩形（<span class="m"><i>Q</i></span> 为真）。可是看，我们相信所有正方形都是矩形，所以这个陈述必须为真——即使对一个矩形也是如此。唯一能让这件事成立的，就是「假蕴涵真」为真！</p>
+<p>类似地，即使我们看一个三角形，「所有正方形都是矩形」也是真陈述。此时 <span class="m"><i>P</i></span> 为假（三角形不是正方形），<span class="m"><i>Q</i></span> 也为假（三角形不是矩形）。幸好，我们把蕴涵定义成在这种情况下也为真。</p>
+<p>我们给出的这些图形，分别说明了蕴涵真值表（图 1.2.3）的第 1、3、4 行。什么图形能说明第 2 行呢？那需要一个既是正方形又不是矩形的图形……当然找不到，而这恰恰是因为这个陈述为真！</p>
+</div>
+
+<div class="subsec"><span class="n">1.2.3</span>相关陈述</div>
+
+<p>蕴涵是表达两个陈述之间关系的一种方式。我们常常会问：这些陈述之间是否还有别的关系？这里介绍一些常用术语来讨论这个问题。</p>
+
+<div class="box"><div class="k">定义 1.2.7　逆命题、逆否命题与否命题</div>
+<p>给定蕴涵 <span class="m"><i>P</i> → <i>Q</i></span>，我们称：</p>
+<p>· <b>逆命题</b>（converse）是陈述 <span class="m"><i>Q</i> → <i>P</i></span>。</p>
+<p>· <b>逆否命题</b>（contrapositive）是陈述 <span class="m">¬<i>Q</i> → ¬<i>P</i></span>。</p>
+<p>· <b>否命题</b>（inverse）是陈述 <span class="m">¬<i>P</i> → ¬<i>Q</i></span>。</p>
+</div>
+
+<div class="box"><div class="k">例 1.2.8</div>
+<p>考虑蕴涵「如果你打扫房间，那么你可以去参加派对」。给出它的逆命题、逆否命题和否命题。</p>
+<p><b>解：</b></p>
+<div class="opts">
+<p>逆命题是：「如果你可以去参加派对，那么你打扫了房间。」</p>
+<p>逆否命题是：「如果你不能去参加派对，那么你没有打扫房间。」</p>
+<p>否命题是：「如果你没有打扫房间，那么你不能去参加派对。」</p>
+</div>
+</div>
+
+<p>从符号上看，逆命题和逆否命题都交换了陈述两部分的顺序（换个角度想，就是把箭头调转方向）。逆否命题和否命题都对两个陈述取了否定。注意，如果你先取逆命题（交换顺序），再取这个逆命题的逆否命题（把顺序换回来并否定两部分），你得到的就是否命题。所以否命题不过是逆命题的逆否命题，或者说是逆否命题的逆命题——这点在聚会上讲出来挺有趣。</p>
+
+<p>处理带量词的陈述时，构造逆命题、逆否命题和否命题要忽略外面的量词。</p>
+
+<div class="box"><div class="k">量化蕴涵的逆、逆否与否命题</div>
+<p>一个量化蕴涵 <span class="m">∀<i>x</i> (<i>P</i>(<i>x</i>) → <i>Q</i>(<i>x</i>))</span> 有：</p>
+<table class="tbl-match">
+<tr><td>逆命题</td><td><span class="m">∀<i>x</i> (<i>Q</i>(<i>x</i>) → <i>P</i>(<i>x</i>))</span></td></tr>
+<tr><td>逆否命题</td><td><span class="m">∀<i>x</i> (¬<i>Q</i>(<i>x</i>) → ¬<i>P</i>(<i>x</i>))</span></td></tr>
+<tr><td>否命题</td><td><span class="m">∀<i>x</i> (¬<i>P</i>(<i>x</i>) → ¬<i>Q</i>(<i>x</i>))</span></td></tr>
+</table>
+</div>
+
+<div class="box"><div class="k">注 1.2.9</div>
+<p>我们不太可能遇到形如 <span class="m">∃<i>x</i> (<i>P</i>(<i>x</i>) → <i>Q</i>(<i>x</i>))</span> 的陈述，因为只要存在某个 <span class="m"><i>x</i></span> 使 <span class="m"><i>P</i>(<i>x</i>)</span> 为假，它就自动为真。但即便遇到，构造逆命题、逆否命题和否命题时同样适用上面的规则：交换和／或否定蕴涵的两部分时，忽略量词即可。</p>
+</div>
+
+<p>例如，「对所有图形，如果这个图形是正方形，那么它是矩形」（即所有正方形都是矩形）的逆命题是「对所有图形，如果这个图形是矩形，那么它是正方形」（即所有矩形都是正方形）。嗯，这可不真！确实存在是矩形而不是正方形的图形。事实上，这是一个真陈述而逆命题为假的例子。整个数学里这样的例子很多。也有真的蕴涵其逆命题也为真的例子，你单凭逻辑无法判断。<span class="fnmark">2</span></p>
+
+<p>「对所有图形，如果它是正方形，那么它是矩形」的逆否命题是「对所有图形，如果这个图形不是矩形，那么它不是正方形」。这是真的。事实上，一个真陈述的逆否命题总是真的！</p>
+
+<p>由于一个蕴涵的逆否命题总与原蕴涵有相同的真值，分析逆否命题往往有助于判断一个蕴涵是否为真。</p>
+
+<div class="box"><div class="k">例 1.2.10</div>
+<p>判断真假：从一副普通扑克牌中任意抽出 9 张，你手中一定至少有 3 张花色相同。它的逆命题为真吗？</p>
+<p><b>解：</b>真。原蕴涵有点难分析，因为 9 张牌的组合太多。但请看它的逆否命题：如果你没有至少 3 张花色相同的牌，那么你就没有 9 张牌。这为什么为真很容易看清：如果每种花色都不足 3 张，那么四种花色每种至多 2 张，总共至多 8 张。</p>
+<p>逆命题是：如果你至少有 3 张花色相同的牌，那么你有 9 张牌。这是假的。你可能只有 3 张黑桃、别的什么都没有。注意，为了说明逆命题（一个蕴涵）为假，我们举了一个假设为真（你确实有 3 张花色相同的牌）、而结论为假（你没有 9 张牌）的例子。换句话说，我们找了一个例子，把我们带到蕴涵真值表的第 2 行。</p>
+
+<div class="fn">
+<p><span class="n">2</span> 事实表明，勾股定理正是这样一个陈述。如果 <span class="m"><i>a</i>² + <i>b</i>² = <i>c</i>²</span>，那么存在一个以 <span class="m"><i>a</i></span>、<span class="m"><i>b</i></span> 为直角边长、<span class="m"><i>c</i></span> 为斜边长的直角三角形，这也是真的。所以我们本可以把定理写成一个双条件句：「<span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是一个斜边长为 <span class="m"><i>c</i></span> 的直角三角形的两条直角边的长，当且仅当 <span class="m"><i>a</i>² + <i>b</i>² = <i>c</i>²</span>。」</p>
+</div>
+</div>
+
+<p>理解逆命题和逆否命题，有助于理解蕴涵及其真值。</p>
+
+<div class="box"><div class="k">例 1.2.11</div>
+<p>假设我告诉 Sue：如果她期末考试得 93%，那么她这门课得 A。假定我说的是真的，在下列情况下你能得出什么结论：</p>
+<div class="opts">
+<p>1. Sue 期末考试得了 93%。</p>
+<p>2. Sue 这门课得了 A。</p>
+<p>3. Sue 期末考试没得 93%。</p>
+<p>4. Sue 这门课没得 A。</p>
+</div>
+<p><b>解：</b>首先要指出，只要 <span class="m"><i>P</i> → <i>Q</i></span> 与 <span class="m"><i>P</i></span> 都是真陈述，<span class="m"><i>Q</i></span> 也必然为真。本题中，令 <span class="m"><i>P</i></span> 表示「Sue 期末考试得 93%」，<span class="m"><i>Q</i></span> 表示「Sue 这门课会得 A」。</p>
+<div class="opts">
+<p>1. 我们有 <span class="m"><i>P</i> → <i>Q</i></span> 和 <span class="m"><i>P</i></span>，所以 <span class="m"><i>Q</i></span> 成立。Sue 得 A。</p>
+<p>2. 什么也推不出。Sue 得 A 也许是因为她做了加分作业。注意我们并不知道「如果 Sue 得 A，那么她期末得 93%」。那是原蕴涵的逆命题，可能真也可能假。</p>
+<p>3. <span class="m"><i>P</i> → <i>Q</i></span> 的逆命题的逆否命题是 <span class="m">¬<i>P</i> → ¬<i>Q</i></span>，它说的是：如果 Sue 期末没得 93%，那么她这门课不会得 A。但这并不能由原蕴涵推出。同样，什么也推不出，Sue 可能做了加分作业。</p>
+<p>4. 如果 Sue 没得 A 却期末得了 93%，会怎样？那 <span class="m"><i>P</i></span> 为真而 <span class="m"><i>Q</i></span> 为假，这就使蕴涵 <span class="m"><i>P</i> → <i>Q</i></span> 为假！所以 Sue 一定期末没得 93%。注意我们现在有了蕴涵 <span class="m">¬<i>Q</i> → ¬<i>P</i></span>，它是 <span class="m"><i>P</i> → <i>Q</i></span> 的逆否命题。由于 <span class="m"><i>P</i> → <i>Q</i></span> 假定为真，我们知道 <span class="m">¬<i>Q</i> → ¬<i>P</i></span> 也为真。</p>
+</div>
+</div>
+
+<p>如上所述，一个蕴涵并不逻辑等价于它的逆命题，但蕴涵与它的逆命题完全可能同时为真。在这种情况下，当 <span class="m"><i>P</i> → <i>Q</i></span> 与 <span class="m"><i>Q</i> → <i>P</i></span> 都为真时，我们说 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> <b>等价</b>，记作 <span class="m"><i>P</i> ↔ <i>Q</i></span>。这就是 1.1 节提到的双条件句。</p>
+
+<p>你可以把「当且仅当」陈述看成由两部分组成：一个蕴涵及其逆命题。我们可能把其中一部分叫作「if」（如果）部分，另一部分叫「only if」（仅当）部分。我们有时也说「当且仅当」陈述有两个方向：正向（<span class="m"><i>P</i> → <i>Q</i></span>）和反向（<span class="m"><i>P</i> ← <i>Q</i></span>，后者其实只是 <span class="m"><i>Q</i> → <i>P</i></span> 的简写记号）。</p>
+
+<p>我们来想清楚哪部分是哪个。<span class="m"><i>P</i> → <i>Q</i></span> 是「if」部分还是「only if」部分？举个例子。</p>
+
+<div class="box"><div class="k">例 1.2.12</div>
+<p>假设「我唱歌当且仅当我在洗澡」为真。我们知道这意味着两件事：如果我在唱歌，那么我在洗澡；以及它的逆命题，如果我在洗澡，那么我在唱歌。令 <span class="m"><i>P</i></span> 为陈述「我唱歌」，<span class="m"><i>Q</i></span> 为「我在洗澡」。于是 <span class="m"><i>P</i> → <i>Q</i></span> 是陈述「如果我唱歌，那么我在洗澡」。那么，它是「当且仅当」陈述的哪一部分？</p>
+<p>我们真正要问的是「我在洗澡时我唱歌」（I sing if I'm in the shower）和「我只有在洗澡时才唱歌」（I sing only if I'm in the shower）的含义。前一句（「if」部分）什么时候为假？当我人在洗澡却没唱歌的时候。这与陈述「如果我在洗澡，那么我在唱歌」为假的条件相同。所以「if」部分是 <span class="m"><i>Q</i> → <i>P</i></span>。另一方面，说「我只有在洗澡时才唱歌」等同于说「如果我唱歌，那么我在洗澡」，所以「only if」部分是 <span class="m"><i>P</i> → <i>Q</i></span>。</p>
+<p>知道哪部分是「if」、哪部分是「only if」并不特别重要，但这确实说明了一件非常重要的事：表达一个蕴涵的方式有很多种！</p>
+</div>
+
+<div class="box"><div class="k">例 1.2.13</div>
+<p>尽可能多地改述蕴涵「如果我做梦，那么我睡着了」，然后对它的逆命题做同样的事。</p>
+<p><b>解：</b>下面这些都与原蕴涵等价：</p>
+<div class="opts">
+<p>1. 如果我做梦，那么我睡着了。（I am asleep if I dream.）</p>
+<p>2. 我只有在睡着时才做梦。（I dream only if I am asleep.）</p>
+<p>3. 要做梦，我必须睡着。</p>
+<p>4. 要做梦，我睡着是必要的。</p>
+<p>5. 要睡着，做梦就足够了。</p>
+<p>6. 除非我睡着了，否则我没在做梦。</p>
+</div>
+<p>下面这些都等价于它的逆命题（如果我睡着了，那么我在做梦）：</p>
+<div class="opts">
+<p>1. 如果我睡着了，那么我在做梦。（I dream if I am asleep.）</p>
+<p>2. 我只有在做梦时才睡着。（I am asleep only if I dream.）</p>
+<p>3. 要睡着，我做梦是必要的。</p>
+<p>4. 要做梦，我睡着就足够了。</p>
+<p>5. 如果我没做梦，那么我没睡着。</p>
+</div>
+</div>
+
+<p>希望你认同上面的例子。我们特意收录「必要／充分」这些版本，因为它们讨论数学时很常见。我们一劳永逸地约定它们的含义。</p>
+
+<div class="box"><div class="k">定义 1.2.14　必要与充分</div>
+<p>· 「<span class="m"><i>P</i></span> 是 <span class="m"><i>Q</i></span> 的必要条件」表示 <span class="m"><i>Q</i> → <i>P</i></span>。</p>
+<p>· 「<span class="m"><i>P</i></span> 是 <span class="m"><i>Q</i></span> 的充分条件」表示 <span class="m"><i>P</i> → <i>Q</i></span>。</p>
+<p>· 如果 <span class="m"><i>P</i></span> 对 <span class="m"><i>Q</i></span> 既必要又充分，那么 <span class="m"><i>P</i> ↔ <i>Q</i></span>。</p>
+</div>
+
+<p>老实说，如果不够小心，我自己也会把这些弄混。我发现保留一个标准例子作参照很有帮助。</p>
+
+<div class="box"><div class="k">例 1.2.15</div>
+<p>在一副普通扑克牌中，红色花色是红心和方块，黑色花色是梅花和黑桃。因此，抽一张牌后，如果我的牌是黑桃，那么我的牌是黑色的，这是真的。</p>
+<p>用「必要／充分」的说法重述这个事实。</p>
+<p><b>解：</b>对我的牌来说是黑桃，黑色是必要的。然而，光是黑色并不足以说明我拿的是黑桃（因为我可能拿的是梅花）。</p>
+<p>我也可以说，要有黑色的牌，拿到黑桃就足够了，而拿到黑桃并不是必要的。</p>
+<p>想想你需要多少证据，这很有帮助。知道这张牌是黑桃，是否足以断定它是黑色的？是的，这就足够了！是黑桃是这张牌为黑色的充分条件。</p>
+</div>
+
+<p>思考条件的必要性与充分性，在写证明、论证结论时也有帮助。如果你想确立某个数学事实，想想还有哪些事实足以证明它；如果你有一个假设，想想在那个假设为真时，还必然有什么是必要的。</p>
+
+<div class="subsec"><span class="n">1.2.4</span>阅读问题</div>
+
+<ol class="rq">
+<li>「所有哺乳动物都有毛发」碰巧为真。下面哪些也为真？
+<div class="opts">
+<p>A. 有毛发是成为哺乳动物的必要条件。</p>
+<p>B. 有毛发是成为哺乳动物的充分条件。</p>
+<p>C. 如果一种动物没有毛发，那么它不是哺乳动物。</p>
+<p>D. 一种动物是哺乳动物，仅当它有毛发。</p>
+</div>
+</li>
+<li>举一个真蕴涵（用文字写出来）而逆命题为假的例子。解释为什么你的蕴涵为真、为什么它的逆命题为假。</li>
+<li>读完本节后你还有什么问题？至少写一个关于本节内容、你感到好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">1.2.5</span>练习题</div>
+
+<ol class="ol-num">
+<li>我的保险箱里有一张纸，上面用彩色蜡笔画了两个图形：一个是圆，另一个是五边形，每个图形只用一种颜色。假设你相信我说的这句话：「如果圆是紫色的，那么五边形是橙色的。」那么，关于下列陈述的真值，你能知道什么？
+<div class="opts">
+<p>1. 圆和五边形都是紫色的。</p>
+<p>2. 圆和五边形都是橙色的。</p>
+<p>3. 圆不是紫色的，或者五边形是橙色的。</p>
+<p>4. 如果五边形是橙色的，那么圆是紫色的。</p>
+<p>5. 如果五边形不是橙色的，那么圆不是紫色的。</p>
+</div>
+</li>
+<li>假设陈述「如果正方形是黄色的，那么圆是紫色的」为真，同时假定它的逆命题为假。尽可能判断下面每个陈述的真假。
+<div class="opts">
+<p>1. 圆是紫色的。</p>
+<p>2. 正方形是黄色的，当且仅当圆不是紫色的。</p>
+<p>3. 正方形是黄色的。</p>
+<p>4. 正方形是黄色的，当且仅当圆是紫色的。</p>
+</div>
+</li>
+<li>考虑陈述「如果你给我魔豆，那么我给你一头牛」。判断下面每个陈述是原陈述的逆命题、逆否命题，还是都不是。
+<div class="opts">
+<p>1. 如果我将给你一头牛，那么你将不给我魔豆。</p>
+<p>2. 如果我将给你一头牛，那么你将给我魔豆。</p>
+<p>3. 如果你将不给我魔豆，那么我将不给你一头牛。</p>
+<p>4. 如果你将给我魔豆，那么我将不给你一头牛。</p>
+<p>5. 你将给我魔豆，而我将不给你一头牛。</p>
+<p>6. 如果我将不给你一头牛，那么你将不给我魔豆。</p>
+</div>
+</li>
+<li>你发现了一篇关于图论的旧论文，讨论图的「黏度」（viscosity）——就你所知，这也许是作者凭空捏造的东西。论文里一条定理断言：「如果一个图满足条件 (V)，那么这个图是黏的。」下面哪些是这一断言的等价说法？哪些等价于该断言的逆命题？
+<div class="opts">
+<p>1. 只有黏图才满足条件 (V)。</p>
+<p>2. 一个图要成为黏的，它满足条件 (V) 是必要的。</p>
+<p>3. 一个图是黏的，仅当它满足条件 (V)。</p>
+<p>4. 满足条件 (V) 是一个图为黏的必要条件。</p>
+<p>5. 如果一个图满足条件 (V)，那么它是黏的。</p>
+</div>
+</li>
+<li>下面哪些陈述等价于蕴涵「如果你中了彩票，那么你会富有」，哪些等价于该蕴涵的逆命题？
+<div class="opts">
+<p>1. 如果你不富有，那么你没有中彩票。</p>
+<p>2. 中彩票足以使人富有。</p>
+<p>3. 要么你中了彩票，要么你不富有。</p>
+<p>4. 如果你富有，那么你一定中过彩票。</p>
+<p>5. 你中彩票当且仅当你富有。</p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">1.2.6</span>补充习题</div>
+
+<ol class="ol-num">
+<li>翻译成汉语：
+<div class="opts">
+<p>1. <span class="m">∀<i>x</i> (<i>E</i>(<i>x</i>) → <i>E</i>(<i>x</i> + 2))</span></p>
+<p>2. <span class="m">∀<i>x</i> ∃<i>y</i> (sin(<i>x</i>) = <i>y</i>)</span></p>
+<p>3. <span class="m">∀<i>y</i> ∃<i>x</i> (sin(<i>x</i>) = <i>y</i>)</span></p>
+<p>4. <span class="m">∀<i>x</i> ∀<i>y</i> (<i>x</i>³ = <i>y</i>³ → <i>x</i> = <i>y</i>)</span></p>
+</div>
+</li>
+<li>考虑陈述「如果 Oscar 吃中餐，那么他喝牛奶」。
+<div class="opts">
+<p>1. 写出该陈述的逆命题。</p>
+<p>2. 写出该陈述的逆否命题。</p>
+<p>3. 逆否命题有可能为假吗？如果为假，那会告诉你什么？</p>
+<p>4. 假设原陈述为真，且 Oscar 喝牛奶。你能（关于他是否吃中餐）得出什么结论？解释。</p>
+<p>5. 假设原陈述为真，且 Oscar 不喝牛奶。你能（关于他是否吃中餐）得出什么结论？解释。</p>
+</div>
+</li>
+<li>把下面每个陈述写成「如果……，那么……」的形式。注意，有些陈述可能为假（这对本题无妨）。
+<div class="opts">
+<p>1. 要减肥，你必须锻炼。</p>
+<p>2. 要减肥，你只需要锻炼。</p>
+<p>3. 每个美国人都是爱国的。</p>
+<p>4. 你是爱国的，仅当你是美国人。</p>
+<p>5. 有理数集是实数集的子集。</p>
+<p>6. 一个数是素数，只要它不是偶数。</p>
+<p>7. 要么野马队赢下超级碗，要么他们根本不参加超级碗。</p>
+</div>
+</li>
+<li>考虑蕴涵「如果你打扫房间，那么你可以看电视」。尽可能多地改述这个蕴涵，然后对它的逆命题做同样的事。</li>
+<li>回顾微积分里的结论：如果函数在点 <span class="m"><i>c</i></span> 处可导，那么它在 <span class="m"><i>c</i></span> 处连续，但逆命题不成立（例如在点 0 处的 <span class="m"><i>f</i>(<i>x</i>) = |<i>x</i>|</span>）。用「必要／充分」的语言重述这个事实。</li>
+<li>考虑陈述「对所有自然数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是素数，则 <span class="m"><i>n</i></span> 是孤独数（solitary）」。本题中你不需要知道孤独数是什么意思，只需知道它是某些数具有、另一些数不具有的性质。
+<div class="opts">
+<p>1. 写出该陈述的逆命题和逆否命题，并注明哪个是哪个。注意：原陈述断言一个蕴涵对所有 <span class="m"><i>n</i></span> 成立，我们是对那个蕴涵取逆命题和逆否命题。</p>
+<p>2. 写出原陈述的否定。要证明该陈述为假，你需要说明什么？</p>
+<p>3. 即使你不知道 10 是不是孤独数（事实上没人知道），陈述「如果 10 是素数，那么 10 是孤独数」是真还是假？解释。</p>
+<p>4. 事实表明 8 是孤独数。这对原陈述、它的逆命题或逆否命题的真假告诉了你什么？解释。</p>
+<p>5. 假设原陈述为真，关于素数集 <span class="m"><i>P</i></span> 与孤独数集 <span class="m"><i>S</i></span> 之间的关系，你能说什么？解释。</p>
+</div>
+</li>
+</ol>
+
+<div class="sec" id="sec13"><span class="n">1.3</span><h2>逻辑规则</h2><span class="tag">原书 p64–81</span></div>
+
+<div class="subsec"><span class="n">1.3</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>用真值表判断两个陈述是否逻辑等价。</li>
+<li>用真值表判断一条推理规则是否有效。</li>
+<li>用逻辑等价与推理规则化简陈述、作出推理。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">1.3.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>福尔摩斯总穿着他仅有的两件背心之一：一件花呢的、一件薄荷绿的。他总是要么穿绿背心，要么穿红鞋。每当他穿紫衬衫配绿背心时，他就选择不打领结。除非同时穿着紫衬衫或红鞋，否则他从不穿绿背心。每当他穿红鞋时，他也穿紫衬衫。今天，福尔摩斯打了一条领结。他还穿了什么？</p>
+</div>
+
+<div class="act">
+<div class="k">动手试一试 1.3.2</div>
+<p>花几分钟思考上面的探究题。这个谜题的六个陈述中，只有一个是原子陈述。用这个原子陈述和另一个陈述，推出一条关于福尔摩斯可能（或不可能）穿什么的新陈述。解释你为什么认为你的新陈述为真。</p>
+</div>
+
+<div class="aside"><b>提示</b>　原子陈述是「福尔摩斯打了领结」。那几个分子陈述中，只有一个把它当作自己的组成部分之一。</div>
+
+<p>逻辑研究陈述之间如何相互作用。更确切地说，我们考虑的是陈述的<b>逻辑形式</b>如何相互作用。逻辑学并不在意原子陈述的内容，也不在意谓词的含义。例如，「如果蜘蛛有六条腿，那么 Sam 走路一瘸一拐」和「如果月亮是奶酪做的，那么切达干酪是一种奶酪」，从逻辑的角度看是完全相同的。逻辑不关心 Sam 是不是蜘蛛，也不关心月亮的烹饪构成。两个陈述有相同的形式：它们都是蕴涵 <span class="m"><i>P</i> → <i>Q</i></span>。</p>
+
+<p>当然，在数学中我们常常确实知道不同原子陈述之间的某种关系。例如，我们知道「是偶数」与「是 10 的倍数」之间的关系。这种关系使我们能断言「如果我想的那个数是 10 的倍数，那么它是偶数」。假设我还告诉你，我现在想的数不是偶数。我们就能推出：我想的不是 10 的倍数！关键在于，只要接受这里各陈述为真，我们就能作出这个推理，而无需思考数的性质。如果我们能把论证的内容与其逻辑形式分离，在处理复杂推理时会感到极大的解放，并获得亟需的清晰。</p>
+
+<p>本节的目标，是建立一些依据陈述的逻辑形式来分析其真假如何相互作用的方法。我们会看到，有些分子陈述无论其原子部分是真是假都必然为真，有些则必然总为假。对另一些陈述，可能两个陈述总是同真或同假，或者只要一个陈述为真，另一个就必然为真。</p>
+
+<p>确立这些关系的主要方法是真值表。构造和分析真值表有非常清晰的程序，但对包含许多原子陈述的复杂论证，真值表会变得非常庞大、笨重。因此，我们用真值表来理解一些基本的等价关系与推理规则，再把这些规则串联进推理过程，构造更大的论证。</p>
+
+<div class="subsec"><span class="n">PREV</span>预习活动</div>
+<p>在继续读本节正文之前，先完成这个预习活动，开始思考本节要处理的问题类型。</p>
+
+<div class="act">
+<ol class="ol-num">
+<li>考虑陈述「每当福尔摩斯穿紫衬衫和绿背心时，他就选择不打领结」。令 <span class="m"><i>P</i></span> 为陈述「福尔摩斯穿紫衬衫」，<span class="m"><i>G</i></span> 为「福尔摩斯穿绿背心」，<span class="m"><i>B</i></span> 为「福尔摩斯打领结」。下面哪一个是把该陈述翻译成命题逻辑的最佳选项？
+<div class="opts">
+<p>A. <span class="m">(<i>P</i> ∧ <i>G</i>) → ¬<i>B</i></span></p>
+<p>B. <span class="m">(<i>P</i> ∧ <i>G</i>) → <i>B</i></span></p>
+<p>C. <span class="m">(<i>P</i> ∨ <i>G</i>) → ¬<i>B</i></span></p>
+<p>D. <span class="m"><i>P</i> ∧ (<i>G</i> → <i>B</i>)</span></p>
+</div>
+</li>
+<li>考虑陈述「除非同时穿着紫衬衫或红鞋，否则福尔摩斯从不穿绿背心」。<span class="m"><i>P</i></span> 与 <span class="m"><i>G</i></span> 同上题，令 <span class="m"><i>R</i></span> 为陈述「福尔摩斯穿红鞋」。下面哪一个是最佳翻译？
+<div class="opts">
+<p>A. <span class="m"><i>G</i> → (<i>P</i> ∨ <i>R</i>)</span></p>
+<p>B. <span class="m">¬<i>G</i> → (<i>P</i> ∨ <i>R</i>)</span></p>
+<p>C. <span class="m">(<i>P</i> ∨ <i>R</i>) → <i>G</i></span></p>
+<p>D. <span class="m">(<i>P</i> ∨ <i>R</i>) → ¬<i>G</i></span></p>
+</div>
+</li>
+<li>考虑陈述「如果你主修数学，你就会得到一份高薪工作」和陈述「要么你不主修数学，要么你会得到一份高薪工作」。在下面哪些情形中，两个陈述同时为真？把所有符合的都选上。
+<div class="opts">
+<p>A. 你主修数学并得到高薪工作。</p>
+<p>B. 你主修数学且没有得到高薪工作。</p>
+<p>C. 你不主修数学但得到了高薪工作。</p>
+<p>D. 你不主修数学且没有得到高薪工作。</p>
+</div>
+</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">1.3.2</span>真值表</div>
+
+<p>先看一个关于大富翁（Monopoly）游戏的问题：</p>
+<p class="center-quote">如果你比任何其他玩家都掷出更多对子，那么你会输；或者，如果你输了，那么你一定买了最多的地产。</p>
+<p>是真还是假？我们马上回答，而且完全不需要懂大富翁。我们只看这个陈述的逻辑形式。</p>
+
+<p>我们要判定陈述 <span class="m">(<i>P</i> → <i>Q</i>) ∨ (<i>Q</i> → <i>R</i>)</span> 何时为真。按定义 1.1.9 中联结词的定义，它要为真，必须 <span class="m"><i>P</i> → <i>Q</i></span> 为真或 <span class="m"><i>Q</i> → <i>R</i></span> 为真（或两者都真）。而第一种情况要求 <span class="m"><i>P</i></span> 假或 <span class="m"><i>Q</i></span> 真，第二种情况要求 <span class="m"><i>Q</i></span> 假或 <span class="m"><i>R</i></span> 真。所以——是啊，这有点乱。幸好，我们可以用一张表来记录所有可能性，这就是真值表。</p>
+
+<p>思路是这样的：每一行列出各命题变元的一种 T 与 F（真与假）的组合，然后记下所讨论的（分子）陈述在该情形下为真还是假。对 T 与 F 的每一种可能组合都这样做，于是我们能清楚看到陈述在哪些情况下为真、哪些情况下为假。对复杂陈述，我们先填入陈述各部分的真值，把任务拆成更小、更可管理的碎块。</p>
+
+<p>由于一个陈述的真值完全由其各部分的真值及连接方式决定，你所需的只是每个逻辑联结词的真值表——这些我们已在图 1.1.10 见过。这里考虑的真值表都是在基本表之上搭建、把基本规则反复应用而成。</p>
+
+<div class="box"><div class="k">例 1.3.3</div>
+<p>为陈述 <span class="m">¬<i>P</i> ∨ <i>Q</i></span> 制作真值表。</p>
+<p><b>解：</b>注意这个陈述不是 <span class="m">¬(<i>P</i> ∨ <i>Q</i>)</span>；否定只属于 <span class="m"><i>P</i></span> 一个。这里的主联结词是 <span class="m">∨</span>，意味着我们将最后才用它那张真值表。我们先用 <span class="m">¬</span> 的真值表，再用 <span class="m">∨</span> 的真值表，把 <span class="m">¬<i>P</i></span> 与 <span class="m"><i>Q</i></span> 当作「输入」。</p>
+<p>因为有两个变量，T 与 F 共有四种组合。把它们合在一起，得到下面的真值表。</p>
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th>¬<i>P</i></th><th>¬<i>P</i>∨<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>F</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td><td>T</td></tr></table>
+</div>
+<div class="fig"><b>图 1.3.4　<span class="m">¬<i>P</i> ∨ <i>Q</i></span> 的真值表</b>（译表重排；原书 p67）</div>
+<p>我们加了一列 <span class="m">¬<i>P</i></span>，让最后一列更易填。<span class="m">¬<i>P</i></span> 列各项由 <span class="m"><i>P</i></span> 列决定；填最后一列时，只需看 <span class="m"><i>Q</i></span> 列与 <span class="m">¬<i>P</i></span> 列，套用 <span class="m">∨</span> 的规则。</p>
+</div>
+
+<p>现在回答那个大富翁问题。</p>
+
+<div class="box"><div class="k">例 1.3.5</div>
+<p>用真值表分析陈述「如果你比任何其他玩家都掷出更多对子，那么你会输；或者，如果你输了，那么你一定买了最多的地产」。</p>
+<p><b>解：</b>用符号把陈述表示为 <span class="m">(<i>P</i> → <i>Q</i>) ∨ (<i>Q</i> → <i>R</i>)</span>，其中 <span class="m"><i>P</i></span> 是「你比任何其他玩家都掷出更多对子」，<span class="m"><i>Q</i></span> 是「你会输」，<span class="m"><i>R</i></span> 是「你一定买了最多的地产」。现在做真值表。</p>
+<p>真值表必须有 8 行，以涵盖三个陈述真假的所有组合。完整真值表如下：</p>
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>R</i></th><th><i>P</i>→<i>Q</i></th><th><i>Q</i>→<i>R</i></th><th>(<i>P</i>→<i>Q</i>)∨(<i>Q</i>→<i>R</i>)</th></tr><tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>T</td><td>F</td><td>T</td><td>F</td><td>T</td></tr><tr><td>T</td><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr></table>
+</div>
+<div class="fig"><b>图 1.3.6　<span class="m">(<i>P</i> → <i>Q</i>) ∨ (<i>Q</i> → <i>R</i>)</span> 的真值表</b>（译表重排；原书 p67）</div>
+<p>前三列只是系统列出三个陈述所有 T 与 F 的组合（看出四个陈述时该如何列出 16 种组合了吗？）。接下来两列由 <span class="m"><i>P</i></span>、<span class="m"><i>Q</i></span>、<span class="m"><i>R</i></span> 的值和蕴涵的定义决定。最后一列则由前两列的值和 <span class="m">∨</span> 的定义决定。我们关心的正是这最后一列。</p>
+<p>注意，在全部八种可能情形下，所讨论的陈述都为真。所以这个关于大富翁的陈述为真（无论你拥有多少地产、掷出多少对子、是输是赢）。</p>
+<p>这个关于大富翁的陈述是一个<b>永真式</b>（tautology）——仅凭逻辑形式就必然为真的陈述。永真式总为真，却没告诉我们多少关于世界的信息。判定它为真不需要任何大富翁知识，因而知道它为真也告诉不了我们任何关于大富翁的事。同样，「如果月亮是奶酪做的，那么猫王还活着；或者，如果猫王还活着，那么独角兽有 5 条腿」也同样为真。</p>
+</div>
+
+<div class="subsec"><span class="n">1.3.3</span>逻辑等价</div>
+
+<p>你也许在例 1.3.3 中注意到：<span class="m">¬<i>P</i> ∨ <i>Q</i></span> 真值表的最后一列，与 <span class="m"><i>P</i> → <i>Q</i></span> 真值表的最后一列完全相同：</p>
+
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>P</i>→<i>Q</i></th><th>¬<i>P</i>∨<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td><td>T</td></tr></table>
+</div>
+<div class="fig"><b>图 1.3.7　<span class="m"><i>P</i> → <i>Q</i></span> 与 <span class="m">¬<i>P</i> ∨ <i>Q</i></span> 对照</b>（译表重排；原书 p68）</div>
+
+<p>这说明：无论 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 是什么，<span class="m">¬<i>P</i> ∨ <i>Q</i></span> 与 <span class="m"><i>P</i> → <i>Q</i></span> 总是同真或同假。因此我们说这些陈述<b>逻辑等价</b>。</p>
+
+<div class="box"><div class="k">定义 1.3.5　逻辑等价</div>
+<p>两个（分子）陈述 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> <b>逻辑等价</b>，当且仅当 <span class="m"><i>P</i></span> 为真恰好当 <span class="m"><i>Q</i></span> 为真，即在对原子部分真值的任何指派下，<span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 都有相同的真值。记作 <span class="m"><i>P</i> ≡ <i>Q</i></span>。</p>
+</div>
+
+<p>要验证两个陈述逻辑等价，可以为每个陈述做一张真值表，检查两列是否完全相同。</p>
+
+<p>在 1.2 节我们断言：只要一个蕴涵为真，它的逆否命题也为真。现在可以把它写成下面的定理。</p>
+
+<div class="box"><div class="k">定理 1.3.6</div>
+<p>一个蕴涵逻辑等价于它的逆否命题，即 <span class="m"><i>P</i> → <i>Q</i> ≡ ¬<i>Q</i> → ¬<i>P</i></span>。</p>
+<p><b>证明：</b>只需检查真值表。</p>
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>P</i>→<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td></tr></table>
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th>¬<i>Q</i></th><th>¬<i>P</i></th><th>¬<i>Q</i>→¬<i>P</i></th></tr><tr><td>T</td><td>T</td><td>F</td><td>F</td><td>T</td></tr><tr><td>T</td><td>F</td><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr></table>
+</div>
+<p>（注意两表中真值组合的排列顺序相同，因此容易看出最后一列完全一致。）</p>
+</div>
+
+<p>认出两个陈述逻辑等价可能非常有用。改述一个数学陈述，往往能让人洞察它在说什么、如何证明或反驳它。借助真值表，我们能系统地验证两个陈述确实逻辑等价。</p>
+
+<div class="box"><div class="k">例 1.3.7</div>
+<p>陈述「天不会下雨或下雪」与「天不会下雨且不会下雪」逻辑等价吗？</p>
+<p><b>解：</b>我们要知道 <span class="m">¬(<i>P</i> ∨ <i>Q</i>)</span> 是否逻辑等价于 <span class="m">¬<i>P</i> ∧ ¬<i>Q</i></span>。做一张包含两个陈述的真值表：</p>
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th>¬(<i>P</i>∨<i>Q</i>)</th><th>¬<i>P</i>∧¬<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>F</td><td>F</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>F</td><td>T</td><td>T</td></tr></table>
+</div>
+<p>由于两个陈述的真值在每一行都相等，它们逻辑等价。</p>
+</div>
+
+<p>注意这个例子给了我们一种把否定「分配」到析取（「或」）之上的方法。对合取（「与」）我们也有类似规则：</p>
+
+<div class="box"><div class="k">定理 1.3.8　德摩根律</div>
+<p>析取或合取的否定，分别逻辑等价于各否定式的合取或析取。即</p>
+<p class="center-quote"><span class="m">¬(<i>P</i> ∧ <i>Q</i>) ≡ ¬<i>P</i> ∨ ¬<i>Q</i></span></p>
+<p class="center-quote"><span class="m">¬(<i>P</i> ∨ <i>Q</i>) ≡ ¬<i>P</i> ∧ ¬<i>Q</i></span></p>
+</div>
+
+<p>这提示我们，或许可以对陈述施加某种「代数」（好吧，确实有，叫作<b>布尔代数</b>），把一个陈述变成另一个。我们可以开始收集有用的逻辑等价例子，把它们接连应用到一个陈述上，而不必写出复杂的真值表。</p>
+
+<p>德摩根律不能直接帮我们处理蕴涵，但如上所见，每个蕴涵都能写成析取：</p>
+
+<div class="box"><div class="k">蕴涵即析取</div>
+<p class="center-quote"><span class="m"><i>P</i> → <i>Q</i> ≡ ¬<i>P</i> ∨ <i>Q</i></span></p>
+<p>例：「如果一个数是 4 的倍数，那么它是偶数」等价于「一个数不是 4 的倍数，或者（否则）它是偶数」。</p>
+</div>
+
+<p>有了这条和德摩根律，你可以取任意陈述化简到否定只加在原子命题之前。嗯，除非你得到多重否定叠在一起。不过这也容易处理：</p>
+
+<div class="box"><div class="k">双重否定</div>
+<p class="center-quote"><span class="m">¬¬<i>P</i> ≡ <i>P</i></span></p>
+<p>例：「并非 <span class="m"><i>c</i></span> 不是奇数」意为「<span class="m"><i>c</i></span> 是奇数」。</p>
+</div>
+
+<p>来看看如何应用我们遇到的这些等价关系。</p>
+
+<div class="box"><div class="k">例 1.3.9</div>
+<p>不用真值表，证明 <span class="m">¬(<i>P</i> → <i>Q</i>)</span> 与 <span class="m"><i>P</i> ∧ ¬<i>Q</i></span> 逻辑等价。</p>
+<p><b>解：</b>我们从其中一个陈述出发，通过一串逻辑等价的陈述把它变成另一个。从 <span class="m">¬(<i>P</i> → <i>Q</i>)</span> 开始。可以把蕴涵改写成析取，所以它逻辑等价于</p>
+<p class="center-quote"><span class="m">¬(¬<i>P</i> ∨ <i>Q</i>)</span></p>
+<p>再用德摩根律得到</p>
+<p class="center-quote"><span class="m">¬¬<i>P</i> ∧ ¬<i>Q</i></span></p>
+<p>最后用双重否定得到 <span class="m"><i>P</i> ∧ ¬<i>Q</i></span>。</p>
+</div>
+
+<p>注意上例说明：一个蕴涵的否定<b>不是</b>蕴涵，而是一个合取！这一点我们在 1.1 节见过，但它非常重要、非常有用，值得单列为定理。</p>
+
+<div class="box"><div class="k">定理 1.3.10　蕴涵的否定</div>
+<p>一个蕴涵的否定是一个合取：<span class="m">¬(<i>P</i> → <i>Q</i>) ≡ <i>P</i> ∧ ¬<i>Q</i></span>。</p>
+<p>也就是说，蕴涵为假的唯一方式是：假设为真<b>并且</b>结论为假。</p>
+</div>
+
+<p>要验证两个陈述逻辑等价，可以用真值表，也可以用一串逻辑等价的替换。真值表法虽然笨重，优点却是能验证两个陈述<b>不</b>逻辑等价。</p>
+
+<div class="box"><div class="k">例 1.3.11</div>
+<p>陈述 <span class="m">(<i>P</i> ∨ <i>Q</i>) → <i>R</i></span> 与 <span class="m">(<i>P</i> → <i>R</i>) ∨ (<i>Q</i> → <i>R</i>)</span> 逻辑等价吗？</p>
+<p><b>解：</b>注意，我们固然可以用逻辑等价替换改写这些陈述，指望把其中一个变成另一个，但我们永远无法确定：我们的失败究竟是因为它们不逻辑等价，还是因为我们缺乏想象力。所以改用真值表：</p>
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>R</i></th><th>(<i>P</i>∨<i>Q</i>)→<i>R</i></th><th>(<i>P</i>→<i>R</i>)∨(<i>Q</i>→<i>R</i>)</th></tr><tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td></tr><tr><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td></tr><tr><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>F</td><td>T</td><td>F</td><td>F</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td></tr></table>
+</div>
+<p>看第 4 行（或第 6 行）。此时 <span class="m">(<i>P</i> → <i>R</i>) ∨ (<i>Q</i> → <i>R</i>)</span> 为真，而 <span class="m">(<i>P</i> ∨ <i>Q</i>) → <i>R</i></span> 为假。因此两个陈述不逻辑等价。</p>
+<p>虽然不具备逻辑等价关系，但确实：只要 <span class="m">(<i>P</i> ∨ <i>Q</i>) → <i>R</i></span> 为真，<span class="m">(<i>P</i> → <i>R</i>) ∨ (<i>Q</i> → <i>R</i>)</span> 也为真。这告诉我们可以从前者推出后者，只是反方向不行。</p>
+</div>
+
+<div class="subsec"><span class="n">1.3.4</span>量词陈述的等价</div>
+
+<p>到目前为止我们看过的例子都只涉及命题逻辑，其基本单元是或真或假的陈述。含谓词与量词的陈述之间，同样可以说逻辑等价。</p>
+
+<p>有时量词与等价无关。例如 <span class="m">∀<i>x</i> (<i>P</i>(<i>x</i>) → <i>Q</i>(<i>x</i>)) ≡ ∀<i>x</i> (¬<i>P</i>(<i>x</i>) ∨ <i>Q</i>(<i>x</i>))</span>。一旦把 <span class="m"><i>x</i></span> 换成常量，剩下的就是两个依其命题形式而逻辑等价的陈述。</p>
+
+<p>另一些时候（更有意思的时候），恰恰是量词的逻辑使陈述逻辑等价。这里特别有意思的是：我们<b>不能</b>用真值表验证这些等价！取而代之，我们需要把论域当成一个集合来推理。例如，看看否定如何与量词相互作用。</p>
+
+<p>考虑「所有奇数都是素数」这个断言。我们可以符号化为 <span class="m">∀<i>x</i> (<i>O</i>(<i>x</i>) → <i>P</i>(<i>x</i>))</span>。这个陈述显然不真，所以为真的是「并非所有奇数都是素数」（即 <span class="m">¬∀<i>x</i> (<i>O</i>(<i>x</i>) → <i>P</i>(<i>x</i>))</span>）。怎么知道？简单：9。是的，9 是奇数却不是素数。但仅有一个奇数不是素数就够了吗？</p>
+
+<p>要反驳一个全称断言，只需一个反例，只需说明存在一个数使该断言为假。在我们的例子里，有如下等价：</p>
+<p class="center-quote"><span class="m">¬∀<i>x</i> (<i>O</i>(<i>x</i>) → <i>P</i>(<i>x</i>)) ≡ ∃<i>x</i> (<i>O</i>(<i>x</i>) ∧ ¬<i>P</i>(<i>x</i>))</span></p>
+<p>若暂且忽略量词，剩下 <span class="m">¬(<i>O</i> → <i>P</i>) ≡ <i>O</i> ∧ ¬<i>P</i></span>，这正是定理 1.3.10 的一个例子。新而有趣的部分是：当我们否定一个全称量词时，得到的是一个存在量词。否定一个存在量词则得到一个全称量词。这说得通：如果不存在具有某性质的东西，那么一切东西都不具有该性质。</p>
+
+<div class="box"><div class="k">量词与否定</div>
+<p>· <span class="m">¬∀<i>x</i> <i>P</i>(<i>x</i>)</span> 等价于 <span class="m">∃<i>x</i> ¬<i>P</i>(<i>x</i>)</span>。</p>
+<p>· <span class="m">¬∃<i>x</i> <i>P</i>(<i>x</i>)</span> 等价于 <span class="m">∀<i>x</i> ¬<i>P</i>(<i>x</i>)</span>。</p>
+<p>用符号说，我们可以把否定号移过量词，但这会使量词改变类型。</p>
+</div>
+
+<p>另一种理解方式：全称量词就像（可能无穷的）合取，因为它断言这个性质对这件事、那件事、还有那件事……所有事情都成立。存在量词就像（可能无穷的）析取：该性质对至少一件事成立，也许是这件、或那件、或另一件……德摩根律告诉我们，否定一个合取会得到析取，否定一个析取会得到合取。一切如愿以偿，岂不妙哉？</p>
+
+<div class="box"><div class="k">例 1.3.12</div>
+<p>假设我们断言不存在最小的数。可符号化为</p>
+<p class="center-quote"><span class="m">¬∃<i>x</i> ∀<i>y</i> (<i>x</i> ≤ <i>y</i>)</span></p>
+<p>（「不存在这样的数 <span class="m"><i>x</i></span>：对所有数 <span class="m"><i>y</i></span>，<span class="m"><i>x</i></span> 小于或等于 <span class="m"><i>y</i></span>。」）</p>
+<p>然而，我们知道否定如何与量词相互作用：把否定移过量词时，量词类型（全称与存在之间）互换。所以上面的陈述应逻辑等价于</p>
+<p class="center-quote"><span class="m">∀<i>x</i> ∃<i>y</i> (<i>y</i> &lt; <i>x</i>)</span></p>
+<p>注意 <span class="m"><i>y</i> &lt; <i>x</i></span> 是 <span class="m"><i>x</i> ≤ <i>y</i></span> 的否定。它读作「对每个数 <span class="m"><i>x</i></span>，存在一个数 <span class="m"><i>y</i></span> 比 <span class="m"><i>x</i></span> 小」。我们看到，这是表达原断言的另一种方式。</p>
+</div>
+
+<p>必须强调，谓词逻辑扩展了命题逻辑（很像量子力学扩展了经典力学）。我们学到的关于逻辑等价与推理的一切仍然适用。不过谓词逻辑让我们以更高的分辨率分析陈述，深入到单个命题 <span class="m"><i>P</i></span>、<span class="m"><i>Q</i></span> 等内部。</p>
+
+<p>要做到这一点，需要理解量词与联结词如何相互作用。关于否定与量词我们已经见了一些。其它联结词呢？看一个例子，探究全称量词与析取如何（或不能）协同工作。</p>
+
+<div class="box"><div class="k">例 1.3.13</div>
+<p>考虑两个陈述：</p>
+<p class="center-quote"><span class="m">∀<i>x</i> (<i>P</i>(<i>x</i>) ∨ <i>Q</i>(<i>x</i>))</span></p>
+<p class="center-quote"><span class="m">∀<i>x</i> <i>P</i>(<i>x</i>) ∨ ∀<i>x</i> <i>Q</i>(<i>x</i>)</span></p>
+<p>它们逻辑等价吗？</p>
+<p><b>解：</b>这两个陈述<b>不</b>逻辑等价。直觉上，左边的陈述断言每样东西要么是 <span class="m"><i>P</i></span> 类东西、要么是 <span class="m"><i>Q</i></span> 类东西；右边的陈述断言要么所有东西都是 <span class="m"><i>P</i></span> 类东西，要么所有东西都是 <span class="m"><i>Q</i></span> 类东西。二者感觉不同。</p>
+<p>为确证这一点，我们想找谓词 <span class="m"><i>P</i>(<i>x</i>)</span>、<span class="m"><i>Q</i>(<i>x</i>)</span> 与某个论域，使一个陈述为真、另一个为假。不妨令 <span class="m"><i>P</i>(<i>x</i>)</span> 为「<span class="m"><i>x</i></span> 是偶数」，<span class="m"><i>Q</i>(<i>x</i>)</span> 为「<span class="m"><i>x</i></span> 是奇数」，论域取所有整数（因为奇偶对整数集才有意义）。</p>
+<p>左边的陈述为真！每个数非偶即奇。但每个数都是偶数吗？不是。每个数都是奇数吗？也不是。所以右边的陈述为假（它是「假或假」）。</p>
+<p>有趣的是，右边的陈述蕴含左边的陈述，即 <span class="m">(∀<i>x</i> <i>P</i>(<i>x</i>) ∨ ∀<i>x</i> <i>Q</i>(<i>x</i>)) → ∀<i>x</i> (<i>P</i>(<i>x</i>) ∨ <i>Q</i>(<i>x</i>))</span> 总为真。</p>
+<p>这类似永真式，不过「永真式」一词我们只留给命题逻辑中的必然真理。谓词逻辑中必然为真的陈述，获得一个更响亮的称号：<b>逻辑定律</b>（law of logic，有时也叫逻辑有效 logically valid，但没那么有趣）。</p>
+</div>
+
+<p>我们还可以考察量词之间如何相互作用。</p>
+
+<div class="box"><div class="k">例 1.3.14</div>
+<p>能交换量词的顺序吗？例如考虑两个陈述 <span class="m">∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 与 <span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span>。它们逻辑等价吗？</p>
+<p><b>解：</b>这两个陈述<b>不</b>逻辑等价。要看出这一点，应给出谓词 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 的一种解释，使一个为真、另一个为假。令 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 为谓词 <span class="m"><i>x</i> &lt; <i>y</i></span>。在自然数中，对所有 <span class="m"><i>x</i></span> 都存在比它大的 <span class="m"><i>y</i></span>，这是真的（因为数有无穷多个）；然而，不存在一个自然数 <span class="m"><i>y</i></span> 比所有数 <span class="m"><i>x</i></span> 都大。因此可能 <span class="m">∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 为真而 <span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 为假。</p>
+<p>反过来却不行。如果存在某个 <span class="m"><i>y</i></span> 使每个 <span class="m"><i>x</i></span> 都满足 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span>，那么当然对每个 <span class="m"><i>x</i></span> 都存在某个 <span class="m"><i>y</i></span> 满足 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span>。前者说我们能找到一个对每个 <span class="m"><i>x</i></span> 都管用的 <span class="m"><i>y</i></span>；后者允许不同的 <span class="m"><i>x</i></span> 用不同的 <span class="m"><i>y</i></span>，但没有什么阻止我们使用那个对所有 <span class="m"><i>x</i></span> 都管用的同一个 <span class="m"><i>y</i></span>。换句话说，虽然两者不逻辑等价，我们确有一条有效的推理规则：</p>
+<p class="center-quote"><span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span>　∴　<span class="m">∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span></p>
+<p>换种说法，单条陈述 <span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>) → ∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 总为真，它是一条逻辑定律。</p>
+</div>
+
+<div class="subsec"><span class="n">1.3.5</span>推理</div>
+
+<p>前面我们声称下面是一个有效论证：</p>
+<p class="center-quote">如果 Edith 吃了蔬菜，她就可以吃一块饼干。Edith 吃了蔬菜。所以 Edith 得到一块饼干。</p>
+<p>怎么知道它有效？看陈述的形式。令 <span class="m"><i>P</i></span> 表示「Edith 吃蔬菜」，<span class="m"><i>Q</i></span> 表示「Edith 可以吃一块饼干」。论证的逻辑形式就是：</p>
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → <i>Q</i></span>；<span class="m"><i>P</i></span>；∴ <span class="m"><i>Q</i></span></div>
+<p>这是一个<b>推理规则</b>（deduction rule）的例子——一种永远有效的论证形式。这一条尤其著名，叫<b>肯定前件式</b>（modus ponens）。你相信它是有效的推理规则吗？如果不信，看下面的真值表：</p>
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>P</i>→<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td></tr></table>
+</div>
+<p>这正是 <span class="m"><i>P</i> → <i>Q</i></span> 的真值表，但这里要紧的是：推理规则的每一行在真值表里都有自己的一列。记住，一个论证有效，当且仅当前提为真时结论必然为真。这里的前提是 <span class="m"><i>P</i> → <i>Q</i></span> 和 <span class="m"><i>P</i></span>。真值表中哪些行对应这两者同时为真？<span class="m"><i>P</i></span> 在头两行为真，而其中只有第一行 <span class="m"><i>P</i> → <i>Q</i></span> 也为真。瞧，就在这一行，<span class="m"><i>Q</i></span> 也为真。所以若 <span class="m"><i>P</i> → <i>Q</i></span> 与 <span class="m"><i>P</i></span> 都为真，<span class="m"><i>Q</i></span> 必然为真。</p>
+
+<p>可以把推理规则看作逻辑等价的一种单向形式。两个陈述逻辑等价，当且仅当在真值表中第一个陈述为真的每一行，第二个也为真；并且第二个为真的每一行，第一个也为真。而推理只要求这两个条件中的前一个。</p>
+
+<p>再看几个例子。</p>
+
+<div class="box"><div class="k">例 1.3.15</div>
+<p>证明下面是一个有效的推理规则：</p>
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → <i>Q</i></span>；<span class="m">¬<i>P</i> → <i>Q</i></span>；∴ <span class="m"><i>Q</i></span></div>
+<p><b>解：</b>做一张真值表，包含论证形式的所有各行：</p>
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>P</i>→<i>Q</i></th><th>¬<i>P</i></th><th>¬<i>P</i>→<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td><td>F</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td></tr><tr><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td><td>T</td><td>F</td></tr></table>
+</div>
+<p>（我们加了一列 <span class="m">¬<i>P</i></span>，作为得到 <span class="m">¬<i>P</i> → <i>Q</i></span> 列的辅助步骤。）</p>
+<p>现在看 <span class="m"><i>P</i> → <i>Q</i></span> 与 <span class="m">¬<i>P</i> → <i>Q</i></span> 同时为真的所有行，只有第 1、3 行。嘿！在这些行里 <span class="m"><i>Q</i></span> 也为真，所以这个论证形式有效（是一条有效的推理规则）。</p>
+</div>
+
+<div class="box"><div class="k">例 1.3.16</div>
+<p>判断下面是否为有效的推理规则：</p>
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → <i>R</i></span>；<span class="m"><i>Q</i> → <i>R</i></span>；<span class="m"><i>R</i></span>；∴ <span class="m"><i>P</i> ∨ <i>Q</i></span></div>
+<p><b>解：</b>做一张包含全部四个陈述的真值表。</p>
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>R</i></th><th><i>P</i>→<i>R</i></th><th><i>Q</i>→<i>R</i></th><th><i>P</i>∨<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td></tr><tr><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td>F</td></tr><tr><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td><td>F</td></tr></table>
+</div>
+<p>看倒数第 2 行。这里论证的三个前提全为真，但结论为假。因此这不是有效的推理规则。</p>
+<p>既然真值表就在眼前，再看第 1、3、5 行。这是仅有的三行，其中 <span class="m"><i>P</i> → <i>R</i></span>、<span class="m"><i>Q</i> → <i>R</i></span> 与 <span class="m"><i>P</i> ∨ <i>Q</i></span> 全为真。这些行里 <span class="m"><i>R</i></span> 也碰巧为真。于是我们发现了一条新的、已知有效的推理规则：</p>
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → <i>R</i></span>；<span class="m"><i>Q</i> → <i>R</i></span>；<span class="m"><i>P</i> ∨ <i>Q</i></span>；∴ <span class="m"><i>R</i></span></div>
+</div>
+
+<div class="box"><div class="k">量词推理</div>
+<p>对于量词，我们也可以写出一些推理规则。例如这样一条：</p>
+<p class="center-quote"><span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span>　∴　<span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span></p>
+<p>如果每样东西都是 <span class="m"><i>P</i></span> 类东西，那么必定存在某样东西是 <span class="m"><i>P</i></span> 类东西。<span class="fnmark">3</span> 这些规则无法用真值表验证，对这类谓词逻辑的完整处理超出了本书范围。</p>
+<div class="fn">
+<p><span class="n">3</span> 注意，这确实假定了你的论域非空。</p>
+</div>
+</div>
+
+<div class="subsec"><span class="n">1.3.6</span>阅读问题</div>
+
+<ol class="rq">
+<li>要检验两个陈述是否逻辑等价，可以用真值表。说明你在真值表中要找什么，才能断定两个陈述逻辑等价；又是什么会告诉你它们不逻辑等价。</li>
+<li>要检验一条推理规则是否有效，可以用真值表。说明在完成的真值表中你要找什么，才能说这条推理规则有效；又是什么会告诉你它无效。</li>
+<li>读完本节后你有什么问题？至少写一个关于本节内容、你感到好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">1.3.7</span>练习题</div>
+
+<ol class="ol-num">
+<li>为陈述 <span class="m">(<i>P</i> ∧ <i>Q</i>) → (<i>P</i> ∨ <i>Q</i>)</span> 制作真值表。</li>
+<li>补全陈述 <span class="m">¬<i>Q</i> ∨ (<i>Q</i> → <i>P</i>)</span> 的真值表。若已知该陈述为假，关于 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 你能得出什么？</li>
+<li>为陈述 <span class="m"><i>Q</i> → (¬<i>P</i> ∨ <i>R</i>)</span> 构造真值表。</li>
+<li>通过为两个陈述各补全真值表，判断 <span class="m"><i>P</i> → (<i>Q</i> ∨ <i>R</i>)</span> 与 <span class="m">(<i>P</i> → <i>Q</i>) ∨ (<i>P</i> → <i>R</i>)</span> 是否逻辑等价。</li>
+<li>判断下面是否为有效的推理规则：
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → <i>Q</i></span>；<span class="m">¬<i>Q</i></span>；∴ <span class="m">¬<i>P</i></span></div>
+</li>
+<li>判断下面是否为有效的推理规则：
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → (<i>Q</i> ∨ <i>R</i>)</span>；<span class="m">¬(<i>P</i> → <i>Q</i>)</span>；∴ <span class="m"><i>R</i></span></div>
+</li>
+<li>判断下面是否为有效的推理规则：
+<div class="fig"><b>推理形式</b>　<span class="m">(<i>P</i> ∧ <i>Q</i>) → <i>R</i></span>；<span class="m">¬<i>P</i> ∨ ¬<i>Q</i></span>；∴ <span class="m">¬<i>R</i></span></div>
+</li>
+<li>判断下面是否为有效的推理规则：
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → <i>Q</i></span>；<span class="m"><i>P</i> ∧ ¬<i>Q</i></span>；∴ <span class="m"><i>R</i></span></div>
+</li>
+<li>下面哪些陈述是逻辑定律？即，无论论域是什么、无论把谓词解释成什么意思，哪些都为真？把所有符合的都选上。
+<div class="opts">
+<p>A. <span class="m">∀<i>x</i> (<i>P</i>(<i>x</i>) ∨ ¬<i>P</i>(<i>x</i>))</span></p>
+<p>B. <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>) → ∀<i>x</i> <i>P</i>(<i>x</i>)</span></p>
+<p>C. <span class="m">¬∀<i>x</i> <i>P</i>(<i>x</i>) → ∃<i>x</i> <i>P</i>(<i>x</i>)</span></p>
+<p>D. <span class="m">∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>) ↔ ∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span></p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">1.3.8</span>补充习题</div>
+
+<ol class="ol-num">
+<li>你撞见两只巨魔在玩《策略》® 游戏。他们说：
+<div class="opts">
+<p><b>巨魔 1：</b>如果我们是表兄弟，那么我们俩都是无赖。</p>
+<p><b>巨魔 2：</b>我们是表兄弟，或者我们俩都是无赖。</p>
+</div>
+<p>两只巨魔可能都是骑士吗？记住，所有巨魔要么总是说真话的骑士，要么总是说谎的无赖。解释你的答案，并说明如何用真值表得出它。</p>
+</li>
+<li>接着你遇到三只巨魔，他们很贴心地戴着名牌。他们说：
+<div class="opts">
+<p><b>Pat：</b>如果 Quinn 或我是骑士，那么 Ryan 也是。</p>
+<p><b>Quinn：</b>Ryan 是骑士，而且如果 Pat 是骑士，那么我也是。</p>
+<p><b>Ryan：</b>Quinn 是无赖，但 Pat 和我同类。</p>
+</div>
+<p>做一张包含全部三个陈述的真值表，再用它判定每只巨魔的身份。</p>
+</li>
+<li>考虑关于一场派对的陈述：「如果是你的生日或者会有蛋糕，那么会有蛋糕。」
+<div class="opts">
+<p>1. 把上述陈述翻译成符号。明确说明哪个陈述是 <span class="m"><i>P</i></span>、哪个是 <span class="m"><i>Q</i></span>。</p>
+<p>2. 为该陈述制作真值表。</p>
+<p>3. 假设该陈述为真，若已知会有蛋糕，你能得出什么（如果有的话）？</p>
+<p>4. 假设该陈述为真，若已知不会有蛋糕，你能得出什么（如果有的话）？</p>
+<p>5. 假设你发现该陈述是个谎言。你能得出什么？</p>
+</div>
+</li>
+<li>Geoff Poshingten 在一家高档披萨店决定点一份 calzone（意式馅饼）。侍者问他想要什么馅料，他回答：「我要意大利辣香肠或者香肠。另外，如果我要香肠，那我一定还要鹌鹑。哦，还有，如果我要意大利辣香肠或鹌鹑，那我一定还要里科塔奶酪。」
+<div class="opts">
+<p>1. 把 Geoff 点的东西翻译成逻辑符号。</p>
+<p>2. 侍者知道 Geoff 要么是说谎者、要么是说真话者（即他说的每句话全假，或全真）。是哪一个？</p>
+<p>3. 关于 Geoff 想要的 calzone 里的配料，侍者能得出什么（如果有的话）？</p>
+</div>
+</li>
+<li>判断下面两个陈述是否逻辑等价：<span class="m">¬(<i>P</i> → <i>Q</i>)</span> 与 <span class="m"><i>P</i> ∧ ¬<i>Q</i></span>。说明你如何确定自己正确。</li>
+<li>化简下列陈述（使否定只出现在变量之前）。
+<div class="opts">
+<p>1. <span class="m">¬(<i>P</i> → ¬<i>Q</i>)</span></p>
+<p>2. <span class="m">(¬<i>P</i> ∨ ¬<i>Q</i>) → ¬(¬<i>Q</i> ∧ <i>R</i>)</span></p>
+<p>3. <span class="m">¬((<i>P</i> → ¬<i>Q</i>) ∨ ¬(<i>R</i> ∧ ¬<i>R</i>))</span></p>
+<p>4. 「如果 Sam 不是男人那么 Chris 是女人，并且 Chris 不是女人，这是假的。」</p>
+</div>
+</li>
+<li>用德摩根律和你所知的其它逻辑等价事实化简下列陈述，写出每一步。最终的陈述中，否定应只直接出现在句子变元或谓词（<span class="m"><i>P</i></span>、<span class="m"><i>Q</i></span>、<span class="m"><i>E</i>(<i>x</i>)</span> 等）旁边，且无双重否定。最好只用合取、析取和否定。
+<div class="opts">
+<p>1. <span class="m">¬((¬<i>P</i> ∧ <i>Q</i>) ∨ ¬(<i>R</i> ∨ ¬<i>S</i>))</span></p>
+<p>2. <span class="m">¬((¬<i>P</i> → ¬<i>Q</i>) ∧ (¬<i>Q</i> → <i>R</i>))</span>（小心蕴涵）。</p>
+<p>3. 对上面两小题，用真值表验证你的答案正确，即检查原陈述与你给出的化简式确实逻辑等价。</p>
+</div>
+</li>
+<li>考虑陈述「如果一个数是三角形数或平方数，那么它不是素数」。
+<div class="opts">
+<p>1. 为陈述 <span class="m">(<i>T</i> ∨ <i>S</i>) → ¬<i>P</i></span> 制作真值表。</p>
+<p>2. 如果你相信该陈述为假，那么一个反例需要具备什么性质？结合真值表说明。</p>
+<p>3. 如果该陈述为真，关于必然为素数的数 5657，你能得出什么？同样结合真值表说明。</p>
+</div>
+</li>
+</ol>
+
+<ol class="ol-num" style="counter-reset:q 8">
+<li>Tommy Flanagan 告诉你他昨天下午吃了什么。他说：「我要么吃了爆米花，要么吃了葡萄干。另外，如果我吃了黄瓜三明治，那么我喝了汽水。但我既没喝汽水也没喝茶。」当然，你知道 Tommy 是世界上最差的骗子，他说的每句话都是假的。Tommy 到底吃了什么？把 Tommy 的每个陈述用句子变元（<span class="m"><i>P</i></span>、<span class="m"><i>Q</i></span>、<span class="m"><i>R</i></span>、<span class="m"><i>S</i></span>、<span class="m"><i>T</i></span>）写出来，取它们的否定，并据此推出 Tommy 实际吃了什么。</li>
+<li>能把蕴涵串起来吗？即，若 <span class="m"><i>P</i> → <i>Q</i></span> 且 <span class="m"><i>Q</i> → <i>R</i></span>，是否意味着 <span class="m"><i>P</i> → <i>R</i></span>？证明下面是有效的推理规则：
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → <i>Q</i></span>；<span class="m"><i>Q</i> → <i>R</i></span>；∴ <span class="m"><i>P</i> → <i>R</i></span></div>
+</li>
+<li>设 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 是（可以是分子的）命题陈述。证明 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 逻辑等价，当且仅当 <span class="m"><i>P</i> ↔ <i>Q</i></span> 是永真式。</li>
+<li>设 <span class="m"><i>P</i><sub>1</sub></span>、<span class="m"><i>P</i><sub>2</sub></span>、…、<span class="m"><i>P</i><sub><i>n</i></sub></span> 与 <span class="m"><i>Q</i></span> 是（可以是分子的）命题陈述。进一步假设
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i><sub>1</sub></span>；<span class="m"><i>P</i><sub>2</sub></span>；…；<span class="m"><i>P</i><sub><i>n</i></sub></span>；∴ <span class="m"><i>Q</i></span></div>
+<p>是一条有效的推理规则。证明陈述 <span class="m">(<i>P</i><sub>1</sub> ∧ <i>P</i><sub>2</sub> ∧ ··· ∧ <i>P</i><sub><i>n</i></sub>) → <i>Q</i></span> 是永真式。</p>
+</li>
+<li>考虑下面的陈述，用谓词 <span class="m"><i>F</i>(<i>x</i>, <i>y</i>)</span> 表示「人 <span class="m"><i>x</i></span> 能在时刻 <span class="m"><i>y</i></span> 被愚弄」，把每句翻译成符号。判断在此语境下或一般情形下，是否有陈述彼此等价、或是否蕴含其它陈述。
+<div class="opts">
+<p>1. 你能在某些时候愚弄所有人。</p>
+<p>2. 你能在所有时候愚弄某些人。</p>
+<p>3. 你总能愚弄某些人。</p>
+<p>4. 有些时候你能愚弄所有人。</p>
+</div>
+</li>
+<li>设 <span class="m"><i>P</i>(<i>x</i>)</span> 是使 <span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span> 为真的谓词。<span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span> 是否也为真？换句话说，<span class="m">∀<i>x</i> <i>P</i>(<i>x</i>) → ∃<i>x</i> <i>P</i>(<i>x</i>)</span> 是否总为真？逆命题是否总为真？假定论域非空。</li>
+<li>当我们想通过考察「假设某陈述为假会怎样」来证明它时，化简否定会特别有用。对下面每个陈述，尽可能简单地写出它的否定。不要只说「……是假的」。
+<div class="opts">
+<p>1. 每个数非偶即奇。</p>
+<p>2. 存在一个既是等差数列又是等比数列的数列。</p>
+<p>3. 对所有数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是素数，则 <span class="m"><i>n</i> + 3</span> 不是素数。</p>
+</div>
+</li>
+<li>在把逻辑等价用于「内部」命题部分之前，我们可以先用把否定移过量词的规则化简谓词逻辑陈述。化简下列陈述（使否定只直接出现在谓词旁边）。
+<div class="opts">
+<p>1. <span class="m">¬∃<i>x</i> ∀<i>y</i> (¬<i>O</i>(<i>x</i>) ∨ <i>E</i>(<i>y</i>))</span></p>
+<p>2. <span class="m">¬∀<i>x</i> ¬∀<i>y</i> ¬(<i>x</i> &lt; <i>y</i> ∧ ∃<i>z</i> (<i>x</i> &lt; <i>z</i> ∨ <i>y</i> &lt; <i>z</i>))</span></p>
+<p>3. 存在一个数 <span class="m"><i>n</i></span>，对它而言没有别的数小于或等于 <span class="m"><i>n</i></span>。</p>
+<p>4. 「对每个数 <span class="m"><i>n</i></span>，都存在另外两个数使 <span class="m"><i>n</i></span> 介于它们之间」是假的。</p>
+</div>
+</li>
+<li>化简下列陈述，直到否定号只直接出现在谓词旁边。
+<div class="opts">
+<p>1. <span class="m">¬∀<i>x</i> ∀<i>y</i> (<i>x</i> &lt; <i>y</i> ∨ <i>y</i> &lt; <i>x</i>)</span></p>
+<p>2. <span class="m">¬(∃<i>x</i> <i>P</i>(<i>x</i>) → ∀<i>y</i> <i>P</i>(<i>y</i>))</span></p>
+</div>
+</li>
+</ol>
+
+<div class="sec" id="sec14"><span class="n">1.4</span><h2>证明</h2><span class="tag">原书 p82–102</span></div>
+
+<div class="subsec"><span class="n">1.4</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>识别直接证明、逆否证明与反证法的逻辑结构，并把它们区分开来。</li>
+<li>找出错误证明中的漏洞，并判断那是逻辑上的漏洞还是数学概念上的漏洞。</li>
+<li>运用定义、以基本证明风格证明陈述。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">1.4.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>迷你数独是一个 4 × 4 的方格阵，分成四个 2 × 2 的宫。目标是在每格中填入 1 到 4 的一个数字，使得任何一行、任何一列、任何一宫中都没有重复的数字。</p>
+<p>下面是一个简单的迷你数独题，你可以试着解一下。</p>
+<div class="fig"><b>迷你数独题面</b>（按原书数据重排；原书 p62）：第一行第 1 格为 2、第二行第 3 格为 1、第三行第 2 格为 4、第四行第 4 格为 3，其余格为空。</div>
+<p>你或许会注意到：上面这道题的解，四个外角上的数字全都不同，中间四格的数字也全都不同。</p>
+<p>本次探究活动要证明这并非巧合：设某个迷你数独题四个角（下图标 <span class="m">#</span>）上的数字全都不同，证明中间四格（下图标 <span class="m">*</span>）必然也含有互不相同的数字。</p>
+<div class="fig"><b>角格与中心格示意</b>（原书 p62）：<span class="m">#</span> 位于 r1c1、r1c4、r4c1、r4c4；<span class="m">*</span> 位于 r2c2、r2c3、r3c2、r3c3。</div>
+</div>
+
+<div class="act">
+<div class="k">Try it 1.4.2</div>
+<p>试着往一个空的迷你数独里填数字，看能否推翻探究活动中要我们证明的那条陈述。是什么挡住了你？简要说明你认为这条陈述是真还是假，以及理由。</p>
+</div>
+
+<p>凡是认为数学里没有创造性的人，显然没试过写证明。找到一种办法，让全世界相信某条陈述必然为真，是一项了不起的工程，而且往往相当有挑战性。寻找证明并没有必胜的路径。例如，1742 年夏天，一位名叫克里斯蒂安·哥德巴赫的德国数学家想知道：是否每个大于 2 的偶数都能写成两个素数之和。几个世纪过去，我们至今仍没有这个看似成立的事实的证明（计算机已验证哥德巴赫猜想对所有小于 <span class="m">4 × 10<sup>18</sup></span> 的数成立，但还没有找到对一切数都成立的证明）。</p>
+
+<p>写证明有点像一门手艺。和任何手艺一样，要做到真正出色，既需要某种灵感，也需要基本功。正如音乐家可以学正确的指法、画家可以学正确的握笔方式，我们也可以考察构造论证的正确方式。</p>
+
+<p>我们可以用两片不同却相交的透镜来看一个证明。第一片是证明的<b>逻辑结构</b>：下面要考虑的三种证明风格，差别恰恰就在逻辑结构上。第二片是证明的<b>数学内容</b>：这个证明如何体现对数学概念的理解？它是否正确使用了数学对象的定义？各定义之间如何相互作用？</p>
+
+<p>回想 1.3 节说过：永真式是必然为真的陈述，但它并不会告诉我们任何有意思的东西。类似地，如果一个证明只依赖所证陈述的逻辑形式，它也不会告诉我们任何有意思的数学内容。因此我们要考察的所有证明，都必须在逻辑结构之外，还要有若干数学概念的结合。</p>
+
+<p>本节将通过例子看逻辑结构与数学结构之间的这种相互作用如何展开。我们把逻辑结构想成证明的骨架或脚手架，看看这副骨架可以有哪些不同形状；然后看证明的数学内容如何填满骨架的细节，如何给骨头添上血肉。</p>
+
+<p>当要证的陈述看上去太显然、太熟悉时，想对证明保持严谨往往很难。我们当然想证明一些关于数的简单事实，比如两个偶数之和是偶数，但我们对数太熟悉了，反而不容易认真对待这项任务。所以我们先在一个但愿算是新鲜的场合——迷你数独——里证明一些事实。</p>
+
+<div class="subsec"><span class="n">1.4.1</span>预习活动</div>
+
+<p>考虑这条陈述：</p>
+
+<p class="center-quote">如果 <span class="m"><i>ab</i></span> 是偶数，那么 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是偶数。</p>
+
+<p>下面哪几段看起来是这条陈述的有效证明？注意：可以假定下面的代数运算都是正确的（它们确实正确）。</p>
+
+<div class="box"><div class="k">1.</div>
+<p>设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 都是奇数，即存在整数 <span class="m"><i>k</i></span> 与 <span class="m"><i>m</i></span> 使 <span class="m"><i>a</i> = 2<i>k</i> + 1</span>、<span class="m"><i>b</i> = 2<i>m</i> + 1</span>。于是</p>
+<div class="mathd"><span class="m"><i>ab</i> = (2<i>k</i> + 1)(2<i>m</i> + 1) = 4<i>km</i> + 2<i>k</i> + 2<i>m</i> + 1 = 2(2<i>km</i> + <i>k</i> + <i>m</i>) + 1</span></div>
+<p>因此 <span class="m"><i>ab</i></span> 是奇数。</p>
+</div>
+
+<div class="box"><div class="k">2.</div>
+<p>假设 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是偶数——不妨设为 <span class="m"><i>a</i></span>（<span class="m"><i>b</i></span> 为偶数的情形完全一样）。即存在整数 <span class="m"><i>k</i></span> 使 <span class="m"><i>a</i> = 2<i>k</i></span>。于是</p>
+<div class="mathd"><span class="m"><i>ab</i> = (2<i>k</i>)<i>b</i> = 2(<i>kb</i>)</span></div>
+<p>故 <span class="m"><i>ab</i></span> 是偶数。</p>
+</div>
+
+<div class="box"><div class="k">3.</div>
+<p>设 <span class="m"><i>ab</i></span> 是偶数，但 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 都是奇数。也就是说，存在整数 <span class="m"><i>n</i>, <i>k</i>, <i>j</i></span> 使 <span class="m"><i>ab</i> = 2<i>n</i></span>、<span class="m"><i>a</i> = 2<i>k</i> + 1</span>、<span class="m"><i>b</i> = 2<i>j</i> + 1</span>。于是</p>
+<div class="mathd"><span class="m">2<i>n</i> = (2<i>k</i> + 1)(2<i>j</i> + 1) = 4<i>kj</i> + 2<i>k</i> + 2<i>j</i> + 1</span></div>
+<div class="mathd"><span class="m"><i>n</i> = 2<i>kj</i> + <i>k</i> + <i>j</i> + 1/2</span></div>
+<p>但 <span class="m">2<i>kj</i> + <i>k</i> + <i>j</i></span> 是整数，这就说整数 <span class="m"><i>n</i></span> 等于一个非整数，不可能。</p>
+</div>
+
+<div class="box"><div class="k">4.</div>
+<p>设 <span class="m"><i>ab</i></span> 是偶数，即 <span class="m"><i>ab</i> = 2<i>n</i></span>；又设 <span class="m"><i>a</i></span> 是奇数，即 <span class="m"><i>a</i> = 2<i>k</i> + 1</span>。</p>
+<div class="mathd"><span class="m"><i>ab</i> = (2<i>k</i> + 1)<i>b</i>，　2<i>n</i> = 2<i>kb</i> + <i>b</i>，　2<i>n</i> − 2<i>kb</i> = <i>b</i>，　2(<i>n</i> − <i>kb</i>) = <i>b</i></span></div>
+<p>因此 <span class="m"><i>b</i></span> 必为偶数。</p>
+</div>
+
+<div class="subsec"><span class="n">1.4.2</span>直接证明</div>
+
+<p>最简单的证明风格是<b>直接证明</b>。要证明一件事，往往只需要把每样东西的含义系统地解释一遍：查看定义，仔细说明、拆解它们的含义，直到你看出结论为真。</p>
+
+<p>为说明定义在证明中的重要性，先给迷你数独下几个严谨的定义。</p>
+
+<div class="box"><div class="k">定义 1.4.3　迷你数独定义</div>
+<p>一个<b>迷你数独题</b>是部分填好的 4 × 4 方格阵，分成四个 2 × 2 的宫。每格可以为空，也可以含有 1 到 4 的一个数字。</p>
+<p>称一个迷你数独题是<b>有效的</b>，只要 1 到 4 中没有任何数字在任何一行、任何一列或任何一宫里出现一次以上。</p>
+<p>一个迷你数独题的<b>解</b>是一个有效的题面，其中没有空格，且原题中所有非空格保持不变。</p>
+<p>称一个迷你数独题<b>可解</b>，如果它恰有一个解。</p>
+</div>
+
+<p>先证明关于任何有效迷你数独题的一条有用而「显然」的事实。</p>
+
+<div class="box"><div class="k">命题 1.4.4</div>
+<p>迷你数独题的任何解中，1 到 4 的每个数字在每一行、每一列、每一宫中都恰好出现一次，总共出现四次。</p>
+<p>你会说，这不明摆着吗？这不正是有效题面的意思吗？嗯，有效且填满的题面，也就是我们说的解，对吧？好吧，也不完全是，因为有效只是说没有数字重复……这不就是一回事吗？</p>
+<p>是的！正是！说出上面这番话，就是一个直接证明。</p>
+<p><b>证明：</b>设你有一个迷你数独题的解。也就是说，你有一个 4 × 4 的方格阵，每格填入 1 到 4 的一个数字，并且它是有效的<span class="fnmark">4</span>。由于题面有效，任何行、任何列、任何宫中都没有数字重复<span class="fnmark">5</span>。一行含有四个互不重复的数，而可能的数字恰好只有四个，所以这四个数字每个都恰好出现一次。对每一行、每一列、每一宫都是如此。</p>
+<p>对每个数字，由于它在四个不同的行中各恰好出现一次，所以它恰好出现四次。证毕。</p>
+<div class="fn">
+<p><span class="n">4</span> 解的定义。</p>
+<p><span class="n">5</span> 有效（valid）的定义。</p>
+</div>
+</div>
+
+<div class="box"><div class="k">注 1.4.5</div>
+<p>除了把定义解释清楚之外，这个证明还含有一个关键的数学想法：如果从一个有四个数的集合里选出四个互不相同的数，那么四个数全都被选上了。也许你还想解释一下这为什么成立，或者直接说它是鸽巢原理的一个例子（我们很快就会讲那是什么）。解释到什么程度，取决于你的证明写给谁看。写证明时带点被害妄想是健康的。</p>
+<p>确实，在多数场合我们根本不必把上面这段证明写出来，一句「显然由定义可得」大概就够了。但眼下我们正在学怎么写证明，过于咬文嚼字反而有用，好让我们把注意力放在证明结构和运用定义的重要性上。</p>
+</div>
+
+<p>来证明关于某一道数独题的事实。</p>
+
+<div class="box"><div class="k">例 1.4.6</div>
+<p>证明：对下面迷你数独题的任何解，若该解在左上角（r1c1）有一个 2，则它在右下角（r4c4）必含一个 2。</p>
+<div class="fig"><b>题面</b>（按原书数据重排；原书 p66）：已知格为 r1c2 = 1、r1c3 = 3、r4c1 = 1、r4c3 = 3，其余为空。</div>
+<p><b>解：</b>我们并不知道这道题是否可解（事实上不可解），但要注意它目前是有效的。我们要证明的是：如果在某个具体的解里 2 位于左上角，那么这个解在右下角含有一个 2。</p>
+<p><b>证明：</b>设 <span class="m"><i>S</i></span> 是这道题的一个解，并假定 <span class="m"><i>S</i></span> 的左上角是 2。由于 <span class="m"><i>S</i></span> 是有效题面，任何行、任何列、任何宫都没有重复数字。先看第一行：这一行已经有 1、2、3，所以剩下的空格（r1c4）只能是 4。</p>
+<p>再看第 4 列（最右一列）。既然现在知道右上角是 4，这一列已经有 1、3、4，于是最后一个空格（r4c4）只能是 2。</p>
+<p>故 <span class="m"><i>S</i></span> 在右下角含有一个 2，正是我们要证的。</p>
+<span class="qed">■</span>
+</div>
+
+<p>留意上面论证的一般形式。我们要证的是一个蕴涵 <span class="m"><i>P</i> → <i>Q</i></span>：若 r1c1 有 2，则 r4c4 有 2。我们先假定 <span class="m"><i>P</i></span> 为真，由此推出某件事，再由那件事推出 <span class="m"><i>Q</i></span>。这正是蕴涵 <span class="m"><i>P</i> → <i>Q</i></span> 的直接证明的样子（<span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 之间也可以有更多步）。</p>
+
+<div class="mathd"><span class="m">假定 <i>P</i>。解释、解释……解释。因此 <i>Q</i>。</span></div>
+
+<p>还必须多考虑一点：我们常常要证的是一般性的全称陈述，形如 <span class="m">∀<i>x</i> (<i>P</i>(<i>x</i>) → <i>Q</i>(<i>x</i>))</span>。为处理量词，我们固定 <span class="m"><i>x</i></span> 的任意一个实例。上面我们说「设 <span class="m"><i>S</i></span> 是这道题的一个解」；由于除了「<span class="m"><i>P</i></span> 对 <span class="m"><i>S</i></span> 成立」之外没有对 <span class="m"><i>S</i></span> 作任何附加假定，我们称 <span class="m"><i>S</i></span> 是一个<b>任意</b>解。</p>
+
+<p>如果要证明所有正方形都是矩形，先意识到这等同于说「对任何形状，若它是正方形，则它是矩形」，用符号写就是 <span class="m">∀<i>x</i> (<i>S</i>(<i>x</i>) → <i>R</i>(<i>x</i>))</span>。我们要假定 <span class="m"><i>P</i>(<i>x</i>)</span> 为真并推出 <span class="m"><i>Q</i>(<i>x</i>)</span>。用哪个 <span class="m"><i>x</i></span>？任意一个，这样证明才能适用于所有可能的 <span class="m"><i>x</i></span>。</p>
+
+<div class="box"><div class="k">例 1.4.7</div>
+<p>证明：对任何恰有三个空格的迷你数独题，若该题有解，则它可解。</p>
+<p><b>解：</b>这显然吗？一道题有解，它就可解，对吧？完全不是！再看一遍「迷你数独定义」：一道题有解，并不意味着它<b>恰好</b>有一个解（即它可解）。不过，即便我们不觉得这需要证明，不妨再谨慎过头一点，拿它当借口来聚焦证明的逻辑结构。</p>
+<p>注意，我们要证的是：无论从哪一道迷你数独题出发，这个断言都成立。我们可以从这道题开始：</p>
+<div class="fig"><b>示例题面</b>（原书 p67 给出一道具体的 4 × 4 题面，恰有三个空格；此处按体例以文字描述替代，不复制原图）</div>
+<p>显然补全这道题只有一种方式：第一行只有一个空格，只能填一个数字；随后第 2 列与第 3 列各只有一个空格，于是也能唯一地填上。</p>
+<p>在构思证明时，看一个具体例子常常有帮助，但<b>用例子证明一般性陈述永远不是正确的证明</b>。虽然迷你数独题总共只有约 1525.8 亿道（其中多数无效，有解的更少，恰有一个空格的更少之又少），我们并不真想把所有的题都查一遍。所以改为固定一道任意的有效迷你数独题，假定它有解且恰有三个空格，由此证明只可能有一个解。</p>
+<p><b>证明：</b>设 <span class="m"><i>P</i></span> 是任意一道迷你数独题，假定它恰有三个空格，且 <span class="m"><i>S</i></span> 是它的一个解。</p>
+<p>由于 <span class="m"><i>P</i></span> 是任意的，我们不知道这三个空格如何分布：可能全在不同的行，可能有两个在同一行，也可能三个都在同一行。</p>
+<p>若所有空格都在不同的行，则每行恰有一个空格。其余三格填着三个互不相同的数字（因为题面有效），所以填这个空格只有一种选择，而这个数必定就是解 <span class="m"><i>S</i></span> 中所用的数。</p>
+<p>再考虑两个空格同行、第三个空格在另一行的情形。第三个空格所在的行已有三个互不相同的数字，所以最后一格只有一种选择，且必须与 <span class="m"><i>S</i></span> 一致。填好之后，另外两个空格必在两个不同的列，每列都已填有三个数字，且这三个数字互不相同，所以每个空格也只有一种选择。于是同样地，任何解都只能是 <span class="m"><i>S</i></span>。</p>
+<p>最后，若三个空格全在同一行，则它们必在三个不同的列。于是把「空格在不同行」时用过的论证照搬一遍、只是改用列来谈，就看出 <span class="m"><i>S</i></span> 是唯一的解。</p>
+<p>所有可能的情形都已考虑，每种情形下 <span class="m"><i>S</i></span> 都是唯一解，故 <span class="m"><i>P</i></span> 可解。</p>
+<span class="qed">■</span>
+</div>
+
+<p>直接证明当然也能用来证明数学中的陈述。</p>
+
+<div class="box"><div class="k">例 1.4.8</div>
+<p>证明：对所有整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是偶数，则 <span class="m"><i>n</i>²</span> 是偶数。</p>
+<p><b>解：</b>证明的格式是这样：设 <span class="m"><i>n</i></span> 是任意整数，假定 <span class="m"><i>n</i></span> 是偶数，解释、解释、解释，因此 <span class="m"><i>n</i>²</span> 是偶数。</p>
+<p>要填细节，就说明「<span class="m"><i>n</i></span> 是偶数」是什么意思，再看这对 <span class="m"><i>n</i>²</span> 意味着什么。这里相关的定义是：「整数 <span class="m"><i>n</i></span> 是偶数，若存在整数 <span class="m"><i>k</i></span> 使 <span class="m"><i>n</i> = 2<i>k</i></span>。」完整的证明如下。</p>
+<p><b>证明：</b>设 <span class="m"><i>n</i></span> 是任意整数，假定 <span class="m"><i>n</i></span> 是偶数，则对某个整数 <span class="m"><i>k</i></span> 有 <span class="m"><i>n</i> = 2<i>k</i></span>。于是 <span class="m"><i>n</i>² = (2<i>k</i>)² = 4<i>k</i>² = 2(2<i>k</i>²)</span>。由于 <span class="m">2<i>k</i>²</span> 是整数，<span class="m"><i>n</i>²</span> 是偶数。</p>
+<span class="qed">■</span>
+</div>
+
+<div class="box"><div class="k">例 1.4.9</div>
+<p>证明：对所有整数 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span>，若 <span class="m"><i>b</i></span> 是 <span class="m"><i>a</i></span> 的倍数且 <span class="m"><i>c</i></span> 是 <span class="m"><i>b</i></span> 的倍数，则 <span class="m"><i>c</i></span> 是 <span class="m"><i>a</i></span> 的倍数。</p>
+<p><b>解：</b>即便不太记得「是……的倍数」究竟是什么意思，我们也能把这条陈述的直接证明框架搭起来，大致是：设 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span> 是任意整数，假定 <span class="m"><i>b</i></span> 是 <span class="m"><i>a</i></span> 的倍数、<span class="m"><i>c</i></span> 是 <span class="m"><i>b</i></span> 的倍数，如此这般，因此 <span class="m"><i>c</i></span> 是 <span class="m"><i>a</i></span> 的倍数。</p>
+<p>怎样把点连起来？说出假设真正的含义，再说明为什么由此得到结论真正的含义。这里需要「<span class="m"><i>b</i></span> 是 <span class="m"><i>a</i></span> 的倍数」的定义：即存在整数 <span class="m"><i>k</i></span> 使 <span class="m"><i>b</i> = <i>ka</i></span>。我们要得到什么？得到对某个整数 <span class="m"><i>l</i></span> 有 <span class="m"><i>c</i> = <i>la</i></span>。完整证明如下。</p>
+<p><b>证明：</b>设 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span> 是整数，假定 <span class="m"><i>b</i></span> 是 <span class="m"><i>a</i></span> 的倍数、<span class="m"><i>c</i></span> 是 <span class="m"><i>b</i></span> 的倍数。于是存在整数 <span class="m"><i>k</i></span> 与 <span class="m"><i>j</i></span> 使 <span class="m"><i>b</i> = <i>ka</i></span>、<span class="m"><i>c</i> = <i>jb</i></span>。把它们合起来（代入）得到</p>
+<div class="mathd"><span class="m"><i>c</i> = <i>j</i>(<i>ka</i>) = (<i>jk</i>)<i>a</i></span></div>
+<p>而 <span class="m"><i>jk</i></span> 是整数，这就说明 <span class="m"><i>c</i></span> 是 <span class="m"><i>a</i></span> 的倍数。</p>
+<span class="qed">■</span>
+</div>
+
+<div class="subsec"><span class="n">1.4.3</span>逆否证明</div>
+
+<p>回想一下，蕴涵 <span class="m"><i>P</i> → <i>Q</i></span> 与它的逆否命题 <span class="m">¬<i>Q</i> → ¬<i>P</i></span> 逻辑等价。有大量这样的例子：陈述本身难以直接证明，它的逆否命题却很容易用直接证明证出来。逆否证明所做的就是这个——它给出蕴涵之逆否命题的一个直接证明。这足够了，因为逆否命题与原蕴涵逻辑等价。</p>
+
+<p>用逆否法证明 <span class="m"><i>P</i> → <i>Q</i></span>，其骨架大致总是这样：</p>
+
+<div class="mathd"><span class="m">假定 ¬<i>Q</i>。解释、解释……解释。因此 ¬<i>P</i>。</span></div>
+
+<p>和之前一样，若有变量和量词，就把它们取成论域中的任意元素。</p>
+
+<div class="box"><div class="k">例 1.4.10</div>
+<p>证明：若一道迷你数独题可解，则它有效。</p>
+<p><b>解：</b>记住，只要没有哪一行、哪一列、哪一宫含有重复数字，题面就是有效的；题面可解是指恰有一个解，而解是没有空格的有效题面（且不改变任何已填好的格）。</p>
+<p>若尝试直接证明，我们会从一道任意的题出发，假定它可解。然后固然可以「拿到」那个解，却需要倒推回题目最初的状态，这看起来很难。常常，当一个证明似乎要求把东西拆开时，改试逆否命题更容易。我们就这么做。</p>
+<p><b>证明：</b>设 <span class="m"><i>P</i></span> 是任意一道迷你数独题，且假定它无效。这意味着至少在某一行、某一列或某一宫里，某个数字出现了一次以上。</p>
+<p>现在设我们填好了空格、但没有改动任何已填好的格。原来含重复数字的那一行、那一列或那一宫仍会带着这个重复，因此得到的完整题面不会有效。于是 <span class="m"><i>P</i></span> 不存在解，即 <span class="m"><i>P</i></span> 不可解。</p>
+<span class="qed">■</span>
+</div>
+
+<p>我们证明了「若迷你数独题无效，则它不可解」，这正是要证陈述的逆否命题，因而就构成了对原陈述的证明。</p>
+
+<p>再来两个更「数学」的例子。</p>
+
+<div class="box"><div class="k">例 1.4.11</div>
+<p>陈述「对所有整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i>²</span> 是偶数，则 <span class="m"><i>n</i></span> 是偶数」为真吗？</p>
+<p><b>解：</b>这是例 1.4.8 中用直接证明所证陈述的逆命题。试几个例子，它看起来是真的，那就来证明它。</p>
+<p>直接证明要固定一个任意的 <span class="m"><i>n</i></span> 并假定 <span class="m"><i>n</i>²</span> 是偶数，但完全不清楚这能让我们对 <span class="m"><i>n</i></span> 得出什么结论：单凭 <span class="m"><i>n</i>² = 2<i>k</i></span> 本身，并不提示如何把 <span class="m"><i>n</i></span> 写成 2 的倍数。</p>
+<p>换个办法：写出陈述的逆否命题，得到「对所有整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是奇数，则 <span class="m"><i>n</i>²</span> 是奇数」。这看起来有希望得多。我们需要「数为奇数」的定义：整数 <span class="m"><i>n</i></span> 是奇数，若对某个整数 <span class="m"><i>k</i></span> 有 <span class="m"><i>n</i> = 2<i>k</i> + 1</span>。证明大致是：设 <span class="m"><i>n</i></span> 是任意整数，假定 <span class="m"><i>n</i></span> 不是偶数，这意味着……换句话说……而这等于说……因此 <span class="m"><i>n</i>²</span> 不是偶数。现在把细节填上。</p>
+<p><b>证明：</b>我们证逆否命题。设 <span class="m"><i>n</i></span> 是任意整数，假定 <span class="m"><i>n</i></span> 不是偶数，即为奇数，则对某个整数 <span class="m"><i>k</i></span> 有 <span class="m"><i>n</i> = 2<i>k</i> + 1</span>。于是 <span class="m"><i>n</i>² = (2<i>k</i> + 1)² = 4<i>k</i>² + 4<i>k</i> + 1 = 2(2<i>k</i>² + 2<i>k</i>) + 1</span>。由于 <span class="m">2<i>k</i>² + 2<i>k</i></span> 是整数，可见 <span class="m"><i>n</i>²</span> 是奇数，因而不是偶数。</p>
+<span class="qed">■</span>
+</div>
+
+<div class="box"><div class="k">例 1.4.12</div>
+<p>证明：对所有整数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i> + <i>b</i></span> 是奇数，则 <span class="m"><i>a</i></span> 是奇数或 <span class="m"><i>b</i></span> 是奇数。</p>
+<p><b>解：</b>直接证明的麻烦在于：只知道 <span class="m"><i>a</i> + <i>b</i></span> 的某些信息，很难把 <span class="m"><i>a</i></span> 和 <span class="m"><i>b</i></span> 拆开。反过来，若分别知道 <span class="m"><i>a</i></span> 和 <span class="m"><i>b</i></span> 的信息，把它们合起来倒可能给出关于 <span class="m"><i>a</i> + <i>b</i></span> 的信息。要证陈述的逆否命题是：对所有整数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若二者都是偶数，则 <span class="m"><i>a</i> + <i>b</i></span> 是偶数。于是证明格式如下：设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，假定二者都是偶数，如此这般，因此 <span class="m"><i>a</i> + <i>b</i></span> 是偶数。完整证明如下。</p>
+<p><b>证明：</b>设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，假定二者都是偶数，则对某些整数 <span class="m"><i>k</i></span> 与 <span class="m"><i>l</i></span> 有 <span class="m"><i>a</i> = 2<i>k</i></span>、<span class="m"><i>b</i> = 2<i>l</i></span>。于是 <span class="m"><i>a</i> + <i>b</i> = 2<i>k</i> + 2<i>l</i> = 2(<i>k</i> + <i>l</i>)</span>。由于 <span class="m"><i>k</i> + <i>l</i></span> 是整数，可见 <span class="m"><i>a</i> + <i>b</i></span> 是偶数，证毕。</p>
+<span class="qed">■</span>
+</div>
+
+<p>注意，我们「<span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 都是偶数」这一假定，正是「<span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是奇数」的否定，这里用到了德摩根律。</p>
+
+<p>直接证明与逆否证明都可用于证明蕴涵。别忘了，有些没有明写成蕴涵的陈述也能改写成蕴涵。</p>
+
+<div class="box"><div class="k">例 1.4.13</div>
+<p>考虑陈述「对每个素数 <span class="m"><i>p</i></span>，要么 <span class="m"><i>p</i> = 2</span>，要么 <span class="m"><i>p</i></span> 是奇数」。可以把它改写成「对每个素数 <span class="m"><i>p</i></span>，若 <span class="m"><i>p</i> ≠ 2</span>，则 <span class="m"><i>p</i></span> 是奇数」。现在试着证明它。</p>
+<p>用下面这条作为素数的定义：整数 <span class="m"><i>p</i> &gt; 1</span> 是<b>素数</b>，若它恰有两个因子，即 1 与 <span class="m"><i>p</i></span>。</p>
+<p><b>解：</b></p>
+<p><b>证明：</b>设 <span class="m"><i>p</i></span> 是任意一个素数，假定 <span class="m"><i>p</i></span> 不是奇数，于是 <span class="m"><i>p</i></span> 能被 2 整除。由于 <span class="m"><i>p</i></span> 是素数，它恰有两个约数，而 2 已是其中之一，所以 <span class="m"><i>p</i></span> 只能被 1 和 2 整除。因此 <span class="m"><i>p</i> = 2</span>。证毕（逆否证明）。</p>
+<span class="qed">■</span>
+</div>
+
+<div class="subsec"><span class="n">1.4.4</span>反证法</div>
+
+<p>退一步想：如果一个论证的结论为假，那意味着什么？可能的原因有两个：要么论证中的逻辑有毛病，要么至少有一个假定为假。反证法利用的是后一种可能。我们从一个单独的假定出发，构造一个有效的证明，却导出一个假的结论；唯一的可能就是这个假定为假。这个假的结论就是「矛盾」，也就是一个必然为假的陈述（严格地说是形如 <span class="m"><i>P</i> ∧ ¬<i>P</i></span> 的陈述）。</p>
+
+<p>为证明陈述 <span class="m"><i>P</i></span> 而作反证法，一般形式是：</p>
+
+<p>假定 <span class="m">¬<i>P</i></span>（即 <span class="m"><i>P</i></span> 不真）。这意味着……由此告诉我们……于是可以说……但这是矛盾的，所以 <span class="m"><i>P</i></span> 事实上必为真。</p>
+
+<p>注意，若把这种论证看成对某件事的直接证明，那它就是 <span class="m">¬<i>P</i> → </span>矛盾 的直接证明。于是我们得到了这个蕴涵的一个有效证明。一个真的蕴涵怎么会导出假的结论？回想蕴涵的真值表（图 1.2.3）：蕴涵为真而结论为假的只有第 4 行，那一行假设也为假。所以 <span class="m">¬<i>P</i></span> 为假，也就是 <span class="m"><i>P</i></span> 为真。</p>
+
+<p>一旦开始写反证法，就会觉得很自然。用一个数独证明来看看。</p>
+
+<div class="box"><div class="k">例 1.4.14</div>
+<p>证明：下面迷你数独题的任何解，都必须在右上角（r1c4）含有一个 3。</p>
+<div class="fig"><b>题面</b>（按原书数据重排；原书 p72）：已知格为 r1c1 = 2、r1c3 = 3、r3c3 = 1，其余为空。</div>
+<p><b>解：</b>证明的办法不止一种，反证法常常如此。虽然出发点总是同一个（要证结论的反面），但矛盾出现在哪里可以各不相同。</p>
+<p><b>证明：</b>设 <span class="m"><i>S</i></span> 是这道题的一个解，但假定 <span class="m"><i>S</i></span> 的右上角不是 3。那么第一行必在别处含有一个 3。它不可能在第 1 列，因为那里已有 3；不可能在第 2 列，因为那格已经填了 2；也不可能在第 3 列，因为若在，最下一行就无处放 3 了。于是第一行没有 3，这与 <span class="m"><i>S</i></span> 是解矛盾。</p>
+<p>故 <span class="m"><i>S</i></span> 的右上角必为 3。</p>
+<span class="qed">■</span>
+</div>
+
+<div class="box"><div class="k">例 1.4.15</div>
+<p>证明：下面这道数独题无解。</p>
+<div class="fig"><b>题面</b>（按原书数据重排；原书 p72）：已知格为 r1c1 = 4、r3c1 = 1、r4c4 = 4，其余为空。</div>
+<p><b>解：</b>看看这条陈述的逻辑形式：</p>
+<div class="mathd"><span class="m">¬∃<i>S</i> (<i>S</i> 是一个解)</span></div>
+<p>用量词的否定规则，这等同于</p>
+<div class="mathd"><span class="m">∀<i>S</i> (<i>S</i> 不是一个解)</span></div>
+<p>若直接证明，就得考察所有可能的解并说明它们都不有效，看起来相当有挑战性。</p>
+<p>反过来，若用反证法，就可以假定要证陈述的否定，即可以假定存在一个解。那是一个单独的、可以拿来推理解，容易处理得多。</p>
+<p><b>证明：</b>为引出矛盾，假定该题确实存在一个解。这个解必须在左下的宫里含有一个 4。但能放 4 的格子只能在第 4 行或第 1 列（或两者交界）。无论哪种情形，都与第 1 列、第 4 行已有 4 矛盾。</p>
+<span class="qed">■</span>
+</div>
+
+<p>下面是三个关于数的反证法例子。</p>
+
+<div class="box"><div class="k">例 1.4.16</div>
+<p>证明 <span class="m">√2</span> 是无理数。</p>
+<p><b>解：</b></p>
+<p><b>证明：</b>假定不然，则 <span class="m">√2</span> 等于某个分数 <span class="m"><i>a</i>/<i>b</i></span>。不失一般性，设 <span class="m"><i>a</i>/<i>b</i></span> 已是最简分数（否则就约分）。于是</p>
+<div class="mathd"><span class="m">2 = <i>a</i>²/<i>b</i>²，　2<i>b</i>² = <i>a</i>²</span></div>
+<p>因此 <span class="m"><i>a</i>²</span> 是偶数，从而 <span class="m"><i>a</i></span> 是偶数。设对某个整数 <span class="m"><i>k</i></span> 有 <span class="m"><i>a</i> = 2<i>k</i></span>，于是 <span class="m"><i>a</i>² = 4<i>k</i>²</span>。进而有</p>
+<div class="mathd"><span class="m">2<i>b</i>² = 4<i>k</i>²，　<i>b</i>² = 2<i>k</i>²</span></div>
+<p>因此 <span class="m"><i>b</i>²</span> 是偶数，从而 <span class="m"><i>b</i></span> 是偶数。既然 <span class="m"><i>a</i></span> 也是偶数，可见 <span class="m"><i>a</i>/<i>b</i></span> 不是最简分数，矛盾。故 <span class="m">√2</span> 是无理数。</p>
+<span class="qed">■</span>
+</div>
+
+<div class="box"><div class="k">例 1.4.17</div>
+<p>证明：不存在整数 <span class="m"><i>x</i></span> 与 <span class="m"><i>y</i></span> 使 <span class="m"><i>x</i>² = 4<i>y</i> + 2</span>。</p>
+<p><b>解：</b></p>
+<p><b>证明：</b>用反证法。设存在整数 <span class="m"><i>x</i></span> 与 <span class="m"><i>y</i></span> 使 <span class="m"><i>x</i>² = 4<i>y</i> + 2 = 2(2<i>y</i> + 1)</span>，于是 <span class="m"><i>x</i>²</span> 是偶数。我们已经看到这蕴含 <span class="m"><i>x</i></span> 是偶数，设对某个整数 <span class="m"><i>k</i></span> 有 <span class="m"><i>x</i> = 2<i>k</i></span>，则 <span class="m"><i>x</i>² = 4<i>k</i>²</span>。由此得到 <span class="m">2<i>k</i>² = 2<i>y</i> + 1</span>。但 <span class="m">2<i>k</i>²</span> 是偶数而 <span class="m">2<i>y</i> + 1</span> 是奇数，二者不可能相等。于是得到矛盾，故不存在整数 <span class="m"><i>x</i></span> 与 <span class="m"><i>y</i></span> 使 <span class="m"><i>x</i>² = 4<i>y</i> + 2</span>。</p>
+<span class="qed">■</span>
+</div>
+
+<div class="box"><div class="k">例 1.4.18</div>
+<p><b>鸽巢原理：</b>若多于 <span class="m"><i>n</i></span> 只鸽子飞进 <span class="m"><i>n</i></span> 个鸽巢，则至少有一个鸽巢里至少有两只鸽子。请证明它！</p>
+<p><b>解：</b></p>
+<p><b>证明：</b>与题设相反，假定每个鸽巢至多含一只鸽子，那么鸽子总数至多是 <span class="m"><i>n</i></span> 只。但我们假定有多于 <span class="m"><i>n</i></span> 只鸽子，这不可能。因此必有一个鸽巢里不止一只鸽子。</p>
+<span class="qed">■</span>
+</div>
+
+<p>虽然我们把这段证明写成反证法，但由于这里的矛盾恰好就是假设的否定，其实也可以用逆否证明。有时会出现这种情况，此时两种风格都可以用。不过也有一些例子，矛盾出现在离原陈述「很远」的地方。</p>
+
+<div class="subsec"><span class="n">1.4.5</span>证明风格小结</div>
+
+<p>我们考察了三种证明风格：直接证明、逆否证明、反证法。面对一道具体题目，判断该用哪种风格可能并不容易，也没有哪条规则总能告诉我们该怎么做。一个证明往往有多种走法，这正是数学令人兴奋的原因之一。</p>
+
+<p>写证明时一个好的起点，是分别考虑每种风格下最初的假定是什么、要寻找的结论是什么。证明有点像儿童菜单上的迷宫：有一个 START 和一个 EXIT，目标是从一头走到另一头。有时从两头同时往里走、指望在中间会合，会很有帮助。</p>
+
+<div class="box"><div class="k">证明的起点与终点</div>
+<p>要证蕴涵 <span class="m"><i>P</i> → <i>Q</i></span>：</p>
+<table class="tbl-style">
+<tr><th>风格</th><th>起点</th><th>终点</th></tr>
+<tr><td>直接</td><td>假定 <span class="m"><i>P</i></span></td><td>因此 <span class="m"><i>Q</i></span></td></tr>
+<tr><td>逆否</td><td>假定 <span class="m">¬<i>Q</i></span></td><td>因此 <span class="m">¬<i>P</i></span></td></tr>
+<tr><td>反证</td><td>假定 <span class="m">¬(<i>P</i> → <i>Q</i>)</span></td><td>……这是矛盾</td></tr>
+</table>
+</div>
+
+<p>即使要证的不是蕴涵，也可以用反证法；但如果陈述是蕴涵，那么假定 <span class="m">¬(<i>P</i> → <i>Q</i>)</span> 就非常有力。记住，蕴涵为假的唯一方式是 <span class="m"><i>P</i></span> 真而 <span class="m"><i>Q</i></span> 假，所以我们实际上假定的是 <span class="m"><i>P</i> ∧ ¬<i>Q</i></span>。啊哈！<span class="m"><i>P</i></span> 正是直接证明里的假定，<span class="m">¬<i>Q</i></span> 正是逆否证明里的假定。所以反证法就像同时做另外两种证明，然后在中间会合！</p>
+
+<p>为说明这一点，我们来证明探究活动里的那条事实：若迷你数独题四个角上的数字（下图记作 <span class="m"><i>a</i></span> 到 <span class="m"><i>d</i></span>）全都不同，则中间四格（下图记作 <span class="m">*</span>）在任一解中也必然含有互不相同的数字。</p>
+
+<div class="fig"><b>角格与中心格示意</b>（原书 p74–76）：<span class="m"><i>a</i></span> 在 r1c1、<span class="m"><i>b</i></span> 在 r1c4、<span class="m"><i>c</i></span> 在 r4c1、<span class="m"><i>d</i></span> 在 r4c4；<span class="m">*</span> 在中心四格 r2c2、r2c3、r3c2、r3c3。</div>
+
+<p>下面给出三个证明：先直接证明，再逆否证明，最后反证法。</p>
+
+<div class="box"><div class="k">证明（直接）</div>
+<p>设 <span class="m"><i>P</i></span> 是一道四角数字互不相同的数独题：左上角 <span class="m"><i>a</i></span>、右上角 <span class="m"><i>b</i></span>、左下角 <span class="m"><i>c</i></span>、右下角 <span class="m"><i>d</i></span>。设 <span class="m"><i>S</i></span> 是它的任一解。</p>
+<p>在 <span class="m"><i>S</i></span> 中，<span class="m"><i>a</i></span> 这个数字无论是什么，都必须出现在第 2 行。由于 <span class="m"><i>a</i></span> 已在左上的宫里，它不能出现在第 1、2 列，所以必在第 3 或第 4 列。若在第 3 列，则 <span class="m"><i>a</i></span> 出现在某个中心格；若不在，则它在第 4 列。后一种情形下，我们问 <span class="m"><i>a</i></span> 出现在第 3 行的哪里：它不能在第 1 或第 4 列，所以必在第 2 或第 3 列，从而落在某个中心格里。</p>
+<p>同样的论证可依次用于其余三个外角格。于是，在题目的任一解中，中心四格必含有 <span class="m"><i>a</i></span> 到 <span class="m"><i>d</i></span> 这四个数字，且它们互不相同。</p>
+<span class="qed">■</span>
+</div>
+
+<p>现在用逆否证明证同一条陈述。</p>
+
+<div class="box"><div class="k">证明（逆否）</div>
+<p>设 <span class="m"><i>P</i></span> 是一道四角填了数字的迷你数独题，<span class="m"><i>S</i></span> 是它的任一解。假定在 <span class="m"><i>S</i></span> 中中心四格的数字并非全不相同，则必有两个中心格含有某个相同的数字，记为 <span class="m"><i>n</i></span>。</p>
+<p>由于 <span class="m"><i>n</i></span> 不能在同一行出现两次，它必位于两个互成对角线的中心格：要么在 r2c2 与 r3c3，要么在 r2c3 与 r3c2。无论哪种情形，<span class="m"><i>n</i></span> 在第 1 行与第 4 行还能放在哪里？它不能在第 2、3 列，所以只能在第 1、4 列。这意味着 <span class="m"><i>n</i></span> 会出现在一对相对的外角上，也就是说四角的数字并非全不相同。</p>
+<span class="qed">■</span>
+</div>
+
+<p>最后用反证法证同一条陈述。</p>
+
+<div class="box"><div class="k">证明（反证）</div>
+<p>设 <span class="m"><i>P</i></span> 是一道迷你数独题，假定四个外角全不相同，但在某个解 <span class="m"><i>S</i></span> 中中心四格并非全不相同。设左上角的数字 <span class="m"><i>a</i></span> 在中心四格里出现了两次。这只能是 <span class="m"><i>a</i></span> 出现在 r3c2 与 r2c3，如下图所示。</p>
+<div class="fig"><b>中心格示意</b>（原书 p76）：<span class="m"><i>a</i></span> 位于 r1c1、r2c3、r3c2；<span class="m"><i>b</i></span> 在 r1c4、<span class="m"><i>c</i></span> 在 r4c1、<span class="m"><i>d</i></span> 在 r4c4；另两个中心格记作 <span class="m">*</span>。</div>
+<p>但这样一来，解里第四个 <span class="m"><i>a</i></span> 能放在哪里？它只能放在 r4c4，而这又与四角数字全不相同矛盾。对其余可能「在中心重复出现」的外角数字作类似的论证，也都导出矛盾。故中心四格必含有互不相同的数字。</p>
+</div>
+
+<div class="subsec"><span class="n">1.4.6</span>阅读问题</div>
+
+<ol class="rq">
+<li>若要证明陈述「对由一位数组成的所有集合 <span class="m"><i>A</i></span>，若 <span class="m">|<i>A</i>| = 6</span>，则 <span class="m"><i>A</i></span> 含有偶数」，下列哪一项是直接证明最好的第一行？
+<div class="opts">
+<p>A. 设存在一个由一位数组成的集合 <span class="m"><i>A</i></span>，<span class="m">|<i>A</i>| = 6</span>，但只含奇数。</p>
+<p>B. 固定任意一个由一位数组成的集合 <span class="m"><i>A</i></span>，并假定 <span class="m">|<i>A</i>| = 6</span>。</p>
+<p>C. 设 <span class="m"><i>A</i></span> 是由一位数组成的集合且 <span class="m">|<i>A</i>| ≠ 6</span>。</p>
+<p>D. 设 <span class="m"><i>A</i></span> 是一个含有偶数的由一位数组成的集合。</p>
+<p>E. 设 <span class="m"><i>A</i></span> 是由一位数组成的集合，并假定它不含任何偶数。</p>
+</div></li>
+
+<li>若要证明陈述「对由一位数组成的所有集合 <span class="m"><i>A</i></span>，若 <span class="m">|<i>A</i>| = 6</span>，则 <span class="m"><i>A</i></span> 含有偶数」，下列哪一项是逆否证明最好的第一行？
+<div class="opts">
+<p>A. 设存在一个由一位数组成的集合 <span class="m"><i>A</i></span>，<span class="m">|<i>A</i>| = 6</span>，但只含奇数。</p>
+<p>B. 固定任意一个由一位数组成的集合 <span class="m"><i>A</i></span>，并假定 <span class="m">|<i>A</i>| = 6</span>。</p>
+<p>C. 设 <span class="m"><i>A</i></span> 是由一位数组成的集合且 <span class="m">|<i>A</i>| ≠ 6</span>。</p>
+<p>D. 设 <span class="m"><i>A</i></span> 是一个含有偶数的由一位数组成的集合。</p>
+<p>E. 设 <span class="m"><i>A</i></span> 是由一位数组成的集合，并假定它不含任何偶数。</p>
+</div></li>
+
+<li>若要证明陈述「对由一位数组成的所有集合 <span class="m"><i>A</i></span>，若 <span class="m">|<i>A</i>| = 6</span>，则 <span class="m"><i>A</i></span> 含有偶数」，下列哪一项是反证法最好的第一行？
+<div class="opts">
+<p>A. 设存在一个由一位数组成的集合 <span class="m"><i>A</i></span>，<span class="m">|<i>A</i>| = 6</span>，但只含奇数。</p>
+<p>B. 固定任意一个由一位数组成的集合 <span class="m"><i>A</i></span>，并假定 <span class="m">|<i>A</i>| = 6</span>。</p>
+<p>C. 设 <span class="m"><i>A</i></span> 是由一位数组成的集合且 <span class="m">|<i>A</i>| ≠ 6</span>。</p>
+<p>D. 设 <span class="m"><i>A</i></span> 是一个含有偶数的由一位数组成的集合。</p>
+<p>E. 设 <span class="m"><i>A</i></span> 是由一位数组成的集合，并假定它不含任何偶数。</p>
+</div></li>
+
+<li>读完本节后你有哪些问题？至少写一个关于本节内容、让你好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">1.4.7</span>练习题</div>
+
+<ol class="ol-num">
+<li>把下面若干语句排成陈述「对任意整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是偶数，则 <span class="m">7<i>n</i></span> 是偶数」的一个正确证明。
+<div class="opts">
+<p>• 设 <span class="m"><i>n</i></span> 是任意整数，并假定 <span class="m">7<i>n</i></span> 是偶数。</p>
+<p>• 设 <span class="m"><i>n</i></span> 是任意整数，并假定 <span class="m">7<i>n</i></span> 是奇数。</p>
+<p>• 由于 7 是奇数，而奇数与奇数的乘积是奇数，</p>
+<p>• 由于偶数除以 7 必为奇数，</p>
+<p>• <span class="m"><i>n</i></span> 必为偶数。</p>
+<p>• <span class="m">7<i>n</i></span> 必为奇数。</p>
+<p>• 设 <span class="m"><i>n</i></span> 是任意整数，并假定 <span class="m"><i>n</i></span> 是偶数。</p>
+<p>• 由于任何数与偶数的乘积都是偶数，</p>
+<p>• <span class="m">7<i>n</i></span> 必为偶数。</p>
+</div></li>
+
+<li>把下面若干语句排成陈述「对任意整数 <span class="m"><i>n</i></span>，若 <span class="m">7<i>n</i></span> 是偶数，则 <span class="m"><i>n</i></span> 是偶数」的一个正确证明。
+<div class="opts">
+<p>• 设 <span class="m"><i>n</i></span> 是任意整数，并假定 <span class="m"><i>n</i></span> 是偶数。</p>
+<p>• 由于 7 是奇数，而奇数与偶数的乘积是偶数，</p>
+<p>• <span class="m">7<i>n</i></span> 必为偶数。</p>
+<p>• 设 <span class="m"><i>n</i></span> 是任意整数，并假定 <span class="m">7<i>n</i></span> 是偶数。</p>
+<p>• 由于偶数除以 7 必为偶数，</p>
+<p>• <span class="m"><i>n</i></span> 必为偶数。</p>
+<p>• 设 <span class="m"><i>n</i></span> 是任意整数，并假定 <span class="m"><i>n</i></span> 是奇数。</p>
+<p>• 由于 7 是奇数，而奇数与奇数的乘积是奇数，</p>
+<p>• <span class="m">7<i>n</i></span> 必为奇数。</p>
+</div></li>
+
+<li>考虑陈述「对任意数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i> + <i>b</i></span> 是奇数，则 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是奇数」。用逆否证明给出该陈述的有效证明：从下面选出若干语句排成完整证明。
+<div class="opts">
+<p>• 设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，并假定 <span class="m"><i>a</i> + <i>b</i></span> 是奇数。</p>
+<p>• 设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，并假定「若 <span class="m"><i>a</i> + <i>b</i></span> 是奇数，则 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是奇数」。</p>
+<p>• 设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，并假定二者都是偶数。</p>
+<p>• 两个偶数之和必为偶数。</p>
+<p>• 因此 <span class="m"><i>a</i> + <i>b</i></span> 是偶数。</p>
+<p>• 设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，并假定 <span class="m"><i>a</i> + <i>b</i></span> 是奇数但二者都是偶数。</p>
+<p>• 两个奇数之和必为偶数。</p>
+<p>• 但这样 <span class="m"><i>a</i> + <i>b</i></span> 既是偶数又是奇数，矛盾。</p>
+</div></li>
+
+<li>考虑同一条陈述「对任意数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i> + <i>b</i></span> 是奇数，则 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是奇数」。这次用反证法，从下面选出若干语句给出有效证明。
+<div class="opts">
+<p>• 设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，并假定 <span class="m"><i>a</i> + <i>b</i></span> 是奇数。</p>
+<p>• 设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，并假定「若 <span class="m"><i>a</i> + <i>b</i></span> 是奇数，则 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是奇数」。</p>
+<p>• 设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，并假定二者都是偶数。</p>
+<p>• 设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，并假定 <span class="m"><i>a</i> + <i>b</i></span> 是奇数但二者都是偶数。</p>
+<p>• 因此 <span class="m"><i>a</i> + <i>b</i></span> 是偶数。</p>
+<p>• 两个偶数之和必为偶数。</p>
+<p>• 两个奇数之和必为偶数。</p>
+<p>• 但这样 <span class="m"><i>a</i> + <i>b</i></span> 既是偶数又是奇数，矛盾。</p>
+</div></li>
+
+<li>下面有三条陈述，各配了一个可能的证明首行。分别说明该首行是直接证明、逆否证明还是反证法的开头。
+<div class="opts">
+<p>1. 陈述：对每个整数 <span class="m"><i>n</i></span>，数 <span class="m">7<sup><i>n</i></sup> − 1</span> 能被 6 整除。首行：设存在某个整数 <span class="m"><i>n</i></span> 使 <span class="m">7<sup><i>n</i></sup> − 1</span> 不能被 6 整除。</p>
+<p>2. 陈述：对任意整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是素数，则 <span class="m"><i>n</i></span> 是孤独数。首行：设 <span class="m"><i>n</i></span> 是整数，并假定 <span class="m"><i>n</i></span> 不是孤独数。</p>
+<p>3. 陈述：若一个图形是五边形，则它的内角和为 480 度。首行：考虑任意一个图形，并假定它是五边形。</p>
+</div></li>
+
+<li>对陈述「若函数 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 是双射，则 <span class="m">|<i>A</i>| = |<i>B</i>|</span>」，三种风格的证明第一行分别该是什么？把下面的候选首行与三种风格配对。
+<div class="opts">
+<p>• 假定 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 是双射。</p>
+<p>• 假定 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 是双射且 <span class="m">|<i>A</i>| ≠ |<i>B</i>|</span>。</p>
+<p>• 假定 <span class="m">|<i>A</i>| ≠ |<i>B</i>|</span>。</p>
+</div>
+<div class="opts">
+<p>直接证明　　逆否证明　　反证法</p>
+</div></li>
+</ol>
+
+<div class="subsec"><span class="n">1.4.8</span>补充习题</div>
+
+<ol class="ol-num">
+<li>对给定的谓词 <span class="m"><i>P</i>(<i>x</i>)</span>，你可能认为 <span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span> 或 <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span> 或真或假。如何判断自己的判断是否正确？共有四种选择：给出论域中某个元素 <span class="m"><i>n</i></span> 使 <span class="m"><i>P</i>(<i>n</i>)</span> 为真、或使 <span class="m"><i>P</i>(<i>n</i>)</span> 为假；又或者论证无论 <span class="m"><i>n</i></span> 是什么，<span class="m"><i>P</i>(<i>n</i>)</span> 恒真或恒假。
+<div class="opts">
+<p>1. 要证明 <span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span> 为真，你需要做什么？</p>
+<p>2. 要证明 <span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span> 为假，你需要做什么？</p>
+<p>3. 要证明 <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span> 为真，你需要做什么？</p>
+<p>4. 要证明 <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span> 为假，你需要做什么？</p>
+</div></li>
+
+<li>考虑陈述「对所有整数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i> + <i>b</i></span> 是偶数，则 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 都是偶数」。
+<div class="opts">
+<p>1. 写出该陈述的逆否命题。</p>
+<p>2. 写出该陈述的逆命题。</p>
+<p>3. 写出该陈述的否定。</p>
+<p>4. 原陈述是真还是假？证明你的回答。</p>
+<p>5. 原陈述的逆否命题是真还是假？证明你的回答。</p>
+<p>6. 原陈述的逆命题是真还是假？证明你的回答。</p>
+<p>7. 原陈述的否定是真还是假？证明你的回答。</p>
+</div></li>
+
+<li>对下面每条陈述，说明应当用哪种证明方法，再说明证明如何开头、如何收尾。能把中间补出来有加分。
+<div class="opts">
+<p>1. 不存在整数 <span class="m"><i>x</i></span> 与 <span class="m"><i>y</i></span>，使 <span class="m"><i>x</i></span> 是大于 5 的素数且 <span class="m"><i>x</i> = 6<i>y</i> + 3</span>。</p>
+<p>2. 对所有整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是 3 的倍数，则 <span class="m"><i>n</i></span> 可以写成连续整数之和。</p>
+<p>3. 对所有整数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i>² + <i>b</i>²</span> 是奇数，则 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是奇数。</p>
+</div></li>
+
+<li>考虑陈述「对所有整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是偶数，则 <span class="m">8<i>n</i></span> 是偶数」。
+<div class="opts">
+<p>1. 证明该陈述。你用的是哪种证明？</p>
+<p>2. 逆命题为真吗？证明或反驳。</p>
+</div></li>
+
+<li>游戏 TENZI 附带 40 枚六面骰（每面标 1 到 6）。设你把 40 枚骰子全掷出去。
+<div class="opts">
+<p>1. 证明至少有七枚骰子掷出同一个数字。</p>
+<p>2. 要掷多少枚骰子，才能保证其中某四枚全都相同、或全都不同？证明你的回答。</p>
+</div></li>
+
+<li>证明：对所有整数 <span class="m"><i>n</i></span>，<span class="m"><i>n</i></span> 是偶数当且仅当 <span class="m">3<i>n</i></span> 是偶数。也就是说，两个蕴涵都要证明：若 <span class="m"><i>n</i></span> 是偶数则 <span class="m">3<i>n</i></span> 是偶数；若 <span class="m">3<i>n</i></span> 是偶数则 <span class="m"><i>n</i></span> 是偶数。</li>
+
+<li>证明 <span class="m">√3</span> 是无理数。</li>
+
+<li>考虑陈述「对所有整数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i></span> 是偶数且 <span class="m"><i>b</i></span> 是 3 的倍数，则 <span class="m"><i>ab</i></span> 是 6 的倍数」。
+<div class="opts">
+<p>1. 证明该陈述。你用的是哪种证明？</p>
+<p>2. 写出逆命题。它为真吗？证明或反驳。</p>
+</div></li>
+
+<li>证明陈述「对所有整数 <span class="m"><i>n</i></span>，若 <span class="m">5<i>n</i></span> 是奇数，则 <span class="m"><i>n</i></span> 是奇数」。明确说明你用的是哪种证明风格。</li>
+
+<li>证明陈述「对所有整数 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span>，若 <span class="m"><i>a</i>² + <i>b</i>² = <i>c</i>²</span>，则 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是偶数」。</li>
+
+<li>设你要证明如下蕴涵：对所有数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是素数，则 <span class="m"><i>n</i></span> 是孤独数。分别写出下列三种证法的开头与结尾：
+<div class="opts">
+<p>1. 直接证明</p>
+<p>2. 逆否证明</p>
+<p>3. 反证法</p>
+</div>
+不必给出证明的中间部分（因为你并不知道「孤独数」是什么意思），但务必写出证明开头几行与最后几行，好让人看清你会遵循的逻辑结构。</li>
+</ol>
+
+<ol class="ol-num" style="counter-reset:q 11">
+<li>设你收藏有稀有的 5 分邮票与 8 分邮票。你急着寄一封信，手头没有别的邮票，只好动用这批收藏。问题是：你能凑出哪些邮资金额？
+<div class="opts">
+<p>1. 证明：若两种邮票都只用偶数枚，则凑出的邮资必为偶数。</p>
+<p>2. 设凑出的邮资为偶数，证明至少有一种邮票用了偶数枚。</p>
+<p>3. 设凑出的邮资恰为 72 分，证明至少有一种邮票用了至少 6 枚。</p>
+</div></li>
+
+<li>证明：<span class="m"><i>x</i> = <i>y</i></span> 当且仅当 <span class="m"><i>xy</i> = (<i>x</i> + <i>y</i>)² / 4</span>。注意，这里要证两个「方向」：「若」的部分与「仅当」的部分。</li>
+
+<li>证明 <span class="m">log(7)</span> 是无理数。</li>
+
+<li>证明方程 <span class="m"><i>x</i>² = 4<i>y</i> + 3</span> 无整数解。</li>
+
+<li>证明：每个大于 3 的素数都比 6 的某个倍数多 1 或少 1。</li>
+
+<li>你的「朋友」给你看了他写的一个「证明」，想证明 1 = 3。证明如下：
+<div class="box"><div class="k">证明</div>
+<p>我断言 1 = 3。当然，只要对等式另一边做同样的事，我们可以对任一边做任何操作。于是两边都减 2，得到 −1 = 1。再把两边平方，得到 1 = 1。而我们都同意这是真的。</p>
+</div>
+这是怎么回事？你朋友的论证有效吗？它是「1 = 3」这一断言的证明吗？用我们学过的逻辑仔细解释。</li>
+
+<li>一副标准 52 张扑克牌由 4 种花色（红桃、方块、黑桃、梅花）组成，每种花色含 13 个不同点数（A、2、3、…、10、J、Q、K）。若随机抽若干张牌，你可能有一对（两张点数相同）或三张同花色，也可能没有；但抽够多张时，就一定能保证出现。对下列每种情况，求出要保证拿到指定牌所需抽取的最少张数，并证明你的回答。
+<div class="opts">
+<p>1. 三条（例如三张 7）。</p>
+<p>2. 五张同花（例如五张红桃）。</p>
+<p>3. 三张或全同花色、或花色全不相同的牌。</p>
+</div></li>
+
+<li>设你在一个有 19 位挚友的聚会上（连你在内共 20 人）。解释为什么聚会上必有至少两人，他们在聚会上认识的人数相同。假定朋友关系总是相互的。</li>
+
+<li>你朋友给了他列的一份 115 集最佳《神秘博士》剧集清单（按精彩程度排序）。结果其中你看过 60 集。证明：你看过的剧集里，至少有两集在你朋友的清单上恰好相隔四集。</li>
+
+<li>设你有一块 <span class="m"><i>n</i> × <i>n</i></span> 棋盘，但你的狗啃掉了一个角上的格子。你有一些多米诺骨牌，每张恰好盖住棋盘上两格。能否用互不重叠的骨牌盖住剩下的格子？对 <span class="m"><i>n</i></span> 需要有什么条件？给出充分必要条件（即确切说出哪些 <span class="m"><i>n</i></span> 可行、哪些不可行），并证明你的回答。</li>
+
+<li>如果你的 <span class="m"><i>n</i> × <i>n</i></span> 棋盘缺的是两个相对的角呢？证明无论 <span class="m"><i>n</i></span> 是多少，都无法用互不重叠的骨牌盖住剩下的格子。</li>
+</ol>
+
+<div class="sec" id="sec15"><span class="n">1.5</span><h2>关于离散结构的证明</h2><span class="tag">原书 p103–115</span></div>
+
+<div class="subsec"><span class="n">1.5</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>阅读并理解与离散结构有关的定义，从而正确使用这些定义。</li>
+<li>写出关于离散结构的证明。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">1.5.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>设一个聚会上有 15 个人。多数人彼此已经认识，但仍有一些人决定握手。有没有可能让聚会上的每个人都恰好与另外三个人握手？</p>
+</div>
+
+<p>到此为止，我们看到了陈述的逻辑形式如何提示我们搭建证明的脚手架。不过这只能帮到这里：要给骨架填上血肉，还得理解证明所谈论的数学对象与结构。一部分理解来自仔细读定义，但还有一些更具体的理解与直觉，来自和这些对象、结构打交道，进而带来那个「啊哈！」的灵感瞬间，提示证明该怎么往下走。</p>
+
+<div class="aside">
+<p><b>顺便一说……</b>我们为什么要写证明？除了练习成为更好的推理者之外，深入去做关于离散结构的严谨证明，本身就是进一步了解这些结构的途径。它们是探索数学的游乐场，帮我们建立对数学结构的直觉。所以我们研究结构，是为了写出关于它们的证明；而我们写关于它们的证明，又是为了理解这些结构。自举！</p>
+</div>
+
+<p>把焦点转向「关于离散结构的证明」还有一个理由：这样做能展示数学的一个重要特征——<b>抽象</b>。我们一直在证明关于具体问题的具体事实，甚至可能开始注意到某些陈述的证明有相似之处。这或许是因为这些问题（暗中）谈论的是同一类底层数学结构。如果我们证出关于这些结构的一般性事实，就能把这些「定理」用到许多不同的问题上。</p>
+
+<p>有些离散结构天然适配某种证明风格，某些「标准」证明技巧也只适用于特定结构。本节会看到一些这样的情形，但主要是借这个机会复习离散结构的若干基本定义与性质，并用关于它们的证明来加深理解。</p>
+
+<div class="subsec"><span class="n">1.5.1</span>预习活动</div>
+
+<p>在本次预习活动中，我们探索集合与函数的一些基本性质；本节稍后会写出关于这些想法的证明。</p>
+
+<ol class="ol-num">
+<li>记住，集合就是元素的一个汇集。这里有两条关于集合的定义：
+<div class="opts">
+<p>a. 集合 <span class="m"><i>A</i></span> 是集合 <span class="m"><i>B</i></span> 的<b>子集</b>，记作 <span class="m"><i>A</i> ⊆ <i>B</i></span>，只要 <span class="m"><i>A</i></span> 中每个元素也是 <span class="m"><i>B</i></span> 的元素。</p>
+<p>b. 给定集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的<b>并集</b>记作 <span class="m"><i>A</i> ∪ <i>B</i></span>，是包含 <span class="m"><i>A</i></span> 或 <span class="m"><i>B</i></span>（或两者）中每个元素的集合。</p>
+</div>
+来造几个例子。
+<div class="opts">
+<p>(a) 设 <span class="m"><i>B</i> = {1, 3, 5, 7, 9}</span>。给出一个含 3 个元素、且是 <span class="m"><i>B</i></span> 的子集的集合 <span class="m"><i>A</i></span>。对你给出的 <span class="m"><i>A</i></span>，<span class="m"><i>A</i> ∪ <i>B</i></span> 是什么？</p>
+<p>(b) 给出两个互不相同的集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，使 <span class="m"><i>A</i> ∪ <i>B</i> = <i>B</i></span>。对你给出的例子，<span class="m"><i>A</i> ⊆ <i>B</i></span> 吗？</p>
+<p>(c) 若存在的话，找出集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的例子，使 <span class="m"><i>A</i> ∪ <i>B</i> ≠ <i>B</i></span>。对你给出的例子，<span class="m"><i>A</i> ⊆ <i>B</i></span> 吗？</p>
+</div></li>
+
+<li>下列哪些总是成立？
+<div class="opts">
+<p>A. 对任意集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，<span class="m"><i>A</i> ∪ <i>B</i> ⊆ <i>B</i></span>。</p>
+<p>B. 对任意集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，<span class="m"><i>B</i> ⊆ <i>A</i> ∪ <i>B</i></span>。</p>
+<p>C. 对任意集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，若 <span class="m"><i>A</i> ⊆ <i>B</i></span>，则 <span class="m"><i>A</i> ∪ <i>B</i> ⊆ <i>B</i></span>。</p>
+<p>D. 对任意集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，若 <span class="m"><i>A</i> ∪ <i>B</i> = <i>B</i></span>，则 <span class="m"><i>A</i> ⊆ <i>B</i></span>。</p>
+</div></li>
+
+<li>对任意函数 <span class="m"><i>f</i> : ℕ → ℕ</span> 与任意集合 <span class="m"><i>A</i> ⊆ ℕ</span>，可以定义 <span class="m"><i>A</i></span> 在 <span class="m"><i>f</i></span> 下的<b>像</b>为：输入取 <span class="m"><i>A</i></span> 中元素时 <span class="m"><i>f</i></span> 的所有输出组成的集合，记作 <span class="m"><i>f</i>(<i>A</i>) = { <i>f</i>(<i>x</i>) : <i>x</i> ∈ <i>A</i> }</span>。
+<p>下面各项中，考察由 <span class="m"><i>f</i>(<i>x</i>) = <i>x</i>² − 3<i>x</i> + 8</span> 定义的函数 <span class="m"><i>f</i> : ℕ → ℕ</span>。</p>
+<div class="opts">
+<p>(a) 设 <span class="m"><i>A</i> = {1, 2, 3}</span>、<span class="m"><i>B</i> = {2, 4, 6}</span>。求 <span class="m"><i>f</i>(<i>A</i>)</span> 与 <span class="m"><i>f</i>(<i>B</i>)</span>，再求 <span class="m"><i>f</i>(<i>A</i>) ∪ <i>f</i>(<i>B</i>)</span>。</p>
+<p>(b) 现在求 <span class="m"><i>A</i> ∪ <i>B</i></span> 与 <span class="m"><i>f</i>(<i>A</i> ∪ <i>B</i>)</span>。</p>
+<p>(c) 若存在的话，给出两个互不相同的集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，使 <span class="m"><i>A</i> ⊆ <i>B</i></span> 且 <span class="m"><i>f</i>(<i>A</i>) ⊆ <i>f</i>(<i>B</i>)</span>。再给出（若存在）两个互不相同的集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，使 <span class="m"><i>A</i> ⊆ <i>B</i></span> 但 <span class="m"><i>f</i>(<i>A</i>) ⊈ <i>f</i>(<i>B</i>)</span>。</p>
+</div></li>
+</ol>
+
+<div class="subsec"><span class="n">1.5.2</span>关于集合的证明</div>
+
+<p>回想一下，集合是元素的一个无序汇集。可以列举元素来描述集合，也可以指定集合中全体元素都满足的某个性质。例如</p>
+
+<div class="mathd"><span class="m"><i>A</i> = {1, 2, 3, 4, 5}</span></div>
+
+<p>或</p>
+
+<div class="mathd"><span class="m"><i>B</i> = {<i>x</i> ∈ ℕ : <i>x</i> &lt; 10}</span></div>
+
+<p>第二个集合是小于 10 的自然数（0, 1, 2, …）之集。注意 <span class="m"><i>A</i></span> 中每个元素也是 <span class="m"><i>B</i></span> 的元素。下面这条定义正是要刻画这个想法。</p>
+
+<div class="box"><div class="k">定义 1.5.2</div>
+<p>集合 <span class="m"><i>A</i></span> 是集合 <span class="m"><i>B</i></span> 的<b>子集</b>，记作 <span class="m"><i>A</i> ⊆ <i>B</i></span>，只要 <span class="m"><i>A</i></span> 的每个元素也是 <span class="m"><i>B</i></span> 的元素。集合 <span class="m"><i>B</i></span> 有时称为 <span class="m"><i>A</i></span> 的<b>超集</b>。</p>
+<p>称 <span class="m"><i>A</i></span> 是 <span class="m"><i>B</i></span> 的<b>真子集</b>，记作 <span class="m"><i>A</i> ⊂ <i>B</i></span>，只要 <span class="m"><i>A</i> ⊆ <i>B</i></span> 且 <span class="m"><i>A</i> ≠ <i>B</i></span>。换句话说，<span class="m"><i>A</i></span> 中每个元素都是 <span class="m"><i>B</i></span> 的元素，且 <span class="m"><i>B</i></span> 中至少有一个元素不在 <span class="m"><i>A</i></span> 中。</p>
+</div>
+
+<div class="box"><div class="k">例 1.5.3</div>
+<p>设 <span class="m"><i>A</i> = {<i>x</i> ∈ ℕ : <i>x</i> &lt; 5}</span>，<span class="m"><i>B</i> = {<i>x</i> ∈ ℕ : <i>x</i>² &lt; 10}</span>。<span class="m"><i>B</i> ⊆ <i>A</i></span> 吗？<span class="m"><i>B</i></span> 是 <span class="m"><i>A</i></span> 的真子集吗？</p>
+<p><b>解：</b>我们问的是：每个小于 5 的自然数，是否也是平方小于 10 的自然数。其实可以直接把两个集合的元素写出来：<span class="m"><i>A</i> = {0, 1, 2, 3, 4}</span>，<span class="m"><i>B</i> = {0, 1, 2, 3}</span>（因为 <span class="m">3² = 9</span>、<span class="m">4² = 16</span>）。所以 <span class="m"><i>B</i> ⊆ <i>A</i></span>；但 <span class="m"><i>B</i> ≠ <i>A</i></span>，故事实上 <span class="m"><i>B</i> ⊂ <i>A</i></span>。</p>
+</div>
+
+<p>上例中的集合很小，把元素一一写出来很容易。但即使这不现实、甚至不可能（比如集合无限），我们仍能证明集合之间的子集关系。来仔细看看上例本可以怎样推理。</p>
+
+<p>我们断言 <span class="m"><i>B</i></span> 的每个元素也是 <span class="m"><i>A</i></span> 的元素。换个说法：对所有数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是 <span class="m"><i>B</i></span> 的元素，则 <span class="m"><i>n</i></span> 也是 <span class="m"><i>A</i></span> 的元素。认出这是一个条件陈述后，就可以用直接、逆否或反证法来证明这一事实。这里直接证明完全够用，试一试：</p>
+
+<div class="box"><div class="k">证明</div>
+<p>设 <span class="m"><i>n</i></span> 是集合 <span class="m"><i>B</i></span> 的一个元素，则由 <span class="m"><i>B</i></span> 的定义有 <span class="m"><i>n</i>² &lt; 10</span>。由于 <span class="m">4² = 16</span>，必有 <span class="m"><i>n</i> &lt; 4</span>。由 <span class="m"><i>A</i></span> 的定义以及 <span class="m">4 &lt; 5</span>，可见 <span class="m"><i>n</i> ∈ <i>A</i></span>。</p>
+</div>
+
+<p>说清楚：对这个例子而言，这个证明比我们平常会写的多得多，但它的形式应当有启发性——证明一个集合是另一个集合的子集，其实和证明一个蕴涵是一回事！</p>
+
+<p>为举例说明如何在更一般的场合运用「子集」的定义，来证一条关于子集的基本事实。</p>
+
+<div class="box"><div class="k">命题 1.5.4</div>
+<p>对任意集合 <span class="m"><i>A</i>, <i>B</i>, <i>C</i></span>，若 <span class="m"><i>A</i> ⊆ <i>B</i></span> 且 <span class="m"><i>B</i> ⊆ <i>C</i></span>，则 <span class="m"><i>A</i> ⊆ <i>C</i></span>。</p>
+<p><b>证明：</b>用直接证明。设 <span class="m"><i>A</i>, <i>B</i>, <i>C</i></span> 是集合，且假定 <span class="m"><i>A</i> ⊆ <i>B</i></span>、<span class="m"><i>B</i> ⊆ <i>C</i></span>，要证 <span class="m"><i>A</i> ⊆ <i>C</i></span>。</p>
+<p>设 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i></span> 的一个元素。由 <span class="m"><i>A</i> ⊆ <i>B</i></span> 知 <span class="m"><i>x</i> ∈ <i>B</i></span>；由 <span class="m"><i>B</i> ⊆ <i>C</i></span> 知 <span class="m"><i>x</i> ∈ <i>C</i></span>。因此 <span class="m"><i>A</i> ⊆ <i>C</i></span>。</p>
+</div>
+
+<p>现在来证一条关于数的事实：每个 9100 的倍数也是 13 的倍数。固然可以分解 9100，但有个更省事的办法：9100 的倍数之集是 91 的倍数之集的子集，而 91 的倍数之集又是 13 的倍数之集的子集。套用上面的命题即可。</p>
+
+<p>命题 1.5.4 的证明有时称为<b>元素追踪</b>证明。按子集的定义，<span class="m"><i>A</i> ⊆ <i>B</i></span> 是说 <span class="m"><i>A</i></span> 的每个元素都是 <span class="m"><i>B</i></span> 的元素，等价地说：对所有 <span class="m"><i>x</i></span>，若 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i></span> 的元素，则 <span class="m"><i>x</i></span> 是 <span class="m"><i>B</i></span> 的元素。证法之一就是「追踪」元素 <span class="m"><i>x</i></span> 从 <span class="m"><i>A</i></span> 走到 <span class="m"><i>B</i></span>。</p>
+
+<div class="box"><div class="k">例 1.5.5</div>
+<p>证明：若 <span class="m"><i>A</i> ⊆ <i>B</i></span>，则 <span class="m"><i>A</i> ∪ <i>B</i> ⊆ <i>B</i></span>。回想 <span class="m"><i>A</i> ∪ <i>B</i></span> 是 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的并集，含所有在 <span class="m"><i>A</i></span> 或 <span class="m"><i>B</i></span>（或两者）中的元素。</p>
+<p><b>解：</b>写直接证明，于是假定 <span class="m"><i>A</i> ⊆ <i>B</i></span> 并证 <span class="m"><i>A</i> ∪ <i>B</i> ⊆ <i>B</i></span>。要得到的结论是关于子集的陈述，所以对它作元素追踪证明。</p>
+<p><b>证明：</b>设 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是集合，且 <span class="m"><i>A</i> ⊆ <i>B</i></span>。现设 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i> ∪ <i>B</i></span> 中的一个元素，这意味着 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i></span> 的元素，或 <span class="m"><i>x</i></span> 是 <span class="m"><i>B</i></span> 的元素，或两者皆是<span class="fnmark">a</span>。分情况讨论：若 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i></span> 的元素，则由 <span class="m"><i>A</i> ⊆ <i>B</i></span> 知 <span class="m"><i>x</i></span> 是 <span class="m"><i>B</i></span> 的元素；另一方面，若 <span class="m"><i>x</i></span> 不是 <span class="m"><i>A</i></span> 的元素，则 <span class="m"><i>x</i></span> 必是 <span class="m"><i>B</i></span> 的元素（因为 <span class="m"><i>x</i></span> 在 <span class="m"><i>A</i> ∪ <i>B</i></span> 中）。两种情形下 <span class="m"><i>x</i></span> 都是 <span class="m"><i>B</i></span> 的元素。因此 <span class="m"><i>A</i> ∪ <i>B</i> ⊆ <i>B</i></span>。</p>
+<span class="qed">■</span>
+<div class="fn"><p><span class="n">a</span> 由并集的定义。</p></div>
+</div>
+
+<p>其实还能证一条更强的陈述：<span class="m"><i>A</i> ⊆ <i>B</i></span> 当且仅当 <span class="m"><i>A</i> ∪ <i>B</i> = <i>B</i></span>。习题中会请你完成。</p>
+
+<div class="subsec"><span class="n">1.5.3</span>关于函数的证明</div>
+
+<p>函数 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 是这样一条规则：把集合 <span class="m"><i>A</i></span>（<b>定义域</b>）中每个元素指派给集合 <span class="m"><i>B</i></span>（<b>陪域</b>）中恰好一个元素。它可以是任何规则：不必有公式或道理，只要把 <span class="m"><i>A</i></span> 的元素与 <span class="m"><i>B</i></span> 的元素配对即可。例如，令 <span class="m"><i>A</i></span> 为某门离散数学课的选课学生之集，<span class="m"><i>B</i></span> 为一年中的月份之集，定义函数 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 为「把每个学生指派到其生日所在月份」的规则。每个学生都有一个月份、且不会多于一个月份，所以这是一个函数。</p>
+
+<p>下面给出一类特殊函数的定义。</p>
+
+<div class="box"><div class="k">定义 1.5.6</div>
+<p>函数 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 是<b>单射</b>（或<b>一一映射</b>），只要 <span class="m"><i>B</i></span> 中每个元素至多是 <span class="m"><i>A</i></span> 中一个元素的像。换句话说，<span class="m"><i>B</i></span> 中没有元素是 <span class="m"><i>A</i></span> 中两个以上输入的输出。</p>
+</div>
+
+<p>下面的例子里，我们用<b>双行记号</b>描述函数：上排放输入，下排依次列出对应的输出。于是 <span class="m"><i>f</i> : {1, 2, 3, 4} → {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}</span> 可以定义为</p>
+
+<div class="fig"><b>双行记号示例</b>（按原书数据重排；原书 p87）
+<table class="tbl-grid"><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td><i>a</i></td><td><i>b</i></td><td><i>c</i></td><td><i>d</i></td></tr></table>
+</div>
+
+<p>意思是 <span class="m"><i>f</i>(1) = <i>a</i></span>、<span class="m"><i>f</i>(2) = <i>b</i></span>、<span class="m"><i>f</i>(3) = <i>c</i></span>、<span class="m"><i>f</i>(4) = <i>d</i></span>。</p>
+
+<div class="box"><div class="k">例 1.5.7</div>
+<p>设 <span class="m"><i>A</i> = {1, 2, 3}</span>、<span class="m"><i>B</i> = {2, 4, 6, 8}</span>。考虑由下式定义的函数 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 与 <span class="m"><i>g</i> : <i>A</i> → <i>B</i></span>：</p>
+<div class="fig"><b>双行记号</b>（按原书数据重排；原书 p87）
+<table class="tbl-grid"><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>2</td><td>8</td><td>6</td></tr></table>
+<table class="tbl-grid"><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>6</td><td>4</td></tr></table>
+</div>
+<p>这两个函数中哪个是单射？</p>
+<p><b>解：</b><span class="m"><i>f</i></span> 是单射：<span class="m"><i>B</i></span> 中每个元素至多是 <span class="m"><i>A</i></span> 中一个元素的像。<span class="m"><i>g</i></span> 不是单射：<span class="m"><i>B</i></span> 中的元素 4 同时是 <span class="m"><i>A</i></span> 中 1 与 3 的像。</p>
+</div>
+
+<p>再回到「学生 → 生日月份」这个函数。它有可能是单射吗？换句话说，班里是否必定有两个学生生日同月（那就说明函数不是单射）？答案似乎取决于班里有多少学生。</p>
+
+<p>不过先停下来想一想我们手上这条关于函数的更一般的事实。来证明下面这条。回想 <span class="m">|<i>A</i>|</span> 表示集合 <span class="m"><i>A</i></span> 的<b>基数</b>（大小），即 <span class="m"><i>A</i></span> 中元素的个数。</p>
+
+<div class="box"><div class="k">命题 1.5.8</div>
+<p>设 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 是函数，且 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 都是有限集。若 <span class="m">|<i>A</i>| &gt; |<i>B</i>|</span>，则 <span class="m"><i>f</i></span> 不是单射。</p>
+<p><b>证明：</b>证逆否命题：若 <span class="m"><i>f</i></span> 是单射，则 <span class="m">|<i>A</i>| ≤ |<i>B</i>|</span>。设 <span class="m">|<i>B</i>| = <i>n</i></span>。由于 <span class="m"><i>f</i></span> 是单射，<span class="m"><i>B</i></span> 中每个元素至多是 <span class="m"><i>A</i></span> 中一个元素的输出，于是 <span class="m"><i>A</i></span> 中至多有 <span class="m"><i>n</i></span> 个元素被 <span class="m"><i>f</i></span> 映到 <span class="m"><i>B</i></span>。而函数的定义要求定义域中每个元素都恰好映到陪域中一个元素，故 <span class="m"><i>A</i></span> 中至多有 <span class="m"><i>n</i></span> 个元素。</p>
+</div>
+
+<p>这个证明有没有让你想起我们那些鸽巢式的证明？应该有，因为它正是鸽巢原理的（一种）严谨表述。我们本可以直接证明「学生生日同月」那条事实，但如今只需套用上面的命题即可。当你套用某条定理或命题去直接证明另一个结果时，后者称为<b>推论</b>。</p>
+
+<div class="box"><div class="k">推论 1.5.9</div>
+<p>设某班有 25 名学生，则至少有两名学生生日同月。</p>
+<p><b>证明：</b>考虑把每个学生映到其生日月份的函数。定义域有 25 个元素、陪域有 12 个元素，由命题 1.5.8 该函数不是单射。因此至少有两名学生生日同月。</p>
+</div>
+
+<p>函数的输入总来自某个集合（称定义域），输出也落在某个集合里（称陪域）。这自然引出一批值得考虑的、关于集合与函数相互作用的事实。</p>
+
+<div class="box"><div class="k">定义 1.5.10</div>
+<p>给定函数 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 与集合 <span class="m"><i>A</i> ⊆ <i>X</i></span>，定义 <span class="m"><i>A</i></span> 在 <span class="m"><i>f</i></span> 下的<b>像</b>为集合 <span class="m"><i>f</i>(<i>A</i>) = { <i>f</i>(<i>a</i>) ∈ <i>Y</i> : <i>a</i> ∈ <i>A</i> }</span>。也就是说，<span class="m"><i>f</i>(<i>A</i>)</span> 是输入取自 <span class="m"><i>A</i></span> 时函数所有输出组成的集合。</p>
+</div>
+
+<div class="box"><div class="k">例 1.5.11</div>
+<p>设 <span class="m"><i>f</i> : ℕ → ℕ</span> 由 <span class="m"><i>f</i>(<i>n</i>) = 2<i>n</i></span> 定义，<span class="m"><i>A</i> = {1, 2, 3}</span>。求 <span class="m"><i>f</i>(<i>A</i>)</span>。</p>
+<p><b>解：</b>把 <span class="m"><i>A</i></span> 中每个元素代入 <span class="m"><i>f</i></span>：<span class="m"><i>f</i>(1) = 2</span>、<span class="m"><i>f</i>(2) = 4</span>、<span class="m"><i>f</i>(3) = 6</span>。我们要的是这些输出组成的集合，故 <span class="m"><i>f</i>(<i>A</i>) = {2, 4, 6}</span>。</p>
+</div>
+
+<p>现在来证点什么。</p>
+
+<div class="box"><div class="k">命题 1.5.12</div>
+<p>设 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是 <span class="m"><i>X</i></span> 的子集。若 <span class="m"><i>A</i> ⊆ <i>B</i></span>，则 <span class="m"><i>f</i>(<i>A</i>) ⊆ <i>f</i>(<i>B</i>)</span>。</p>
+<p><b>证明：</b>设 <span class="m"><i>f</i>, <i>A</i>, <i>B</i></span> 如命题所述，且 <span class="m"><i>A</i> ⊆ <i>B</i></span>。现取元素 <span class="m"><i>y</i> ∈ <i>f</i>(<i>A</i>)</span>。按定义，这意味着存在某个 <span class="m"><i>a</i> ∈ <i>A</i></span> 使 <span class="m"><i>f</i>(<i>a</i>) = <i>y</i></span>。由于 <span class="m"><i>a</i> ∈ <i>A</i></span> 且 <span class="m"><i>A</i> ⊆ <i>B</i></span>，有 <span class="m"><i>a</i> ∈ <i>B</i></span>。于是按定义 <span class="m"><i>y</i> = <i>f</i>(<i>a</i>) ∈ <i>f</i>(<i>B</i>)</span>。</p>
+<p>由于 <span class="m"><i>y</i></span> 是 <span class="m"><i>f</i>(<i>A</i>)</span> 中的任意元素，我们已证得 <span class="m"><i>f</i>(<i>A</i>) ⊆ <i>f</i>(<i>B</i>)</span>。</p>
+</div>
+
+<p>注意上面这个证明又是一次元素追踪证明。只要记得 <span class="m"><i>f</i>(<i>A</i>)</span> 与 <span class="m"><i>f</i>(<i>B</i>)</span> 只是两个集合的名字，这就顺理成章：要证一个集合是另一个的子集，就把元素从子集追踪到超集。</p>
+
+<div class="subsec"><span class="n">1.5.4</span>关于关系的证明</div>
+
+<p>集合 <span class="m"><i>A</i></span> 上的一个<b>关系</b>是由 <span class="m"><i>A</i></span> 中元素组成的有序对之集。可以把关系想成描述 <span class="m"><i>A</i></span> 中元素之间某类联系的办法。例如，可以在「聚会上的人」之集上定义一个关系，描述谁和谁是朋友；也可以在自然数集上定义一个关系，描述哪些数对由 <span class="m"><i>x</i> &lt; <i>y</i></span> 联系起来。</p>
+
+<p>关系渗透在数学的各个角落，常常我们甚至没意识到。每当我们对集合中两个元素作出一个陈述，就隐含地定义了一个关系：陈述为真，恰是当该有序对属于这个关系。例如「3 小于 5」为真，是因为有序对 (3, 5) 属于关系 &lt;。事实上，用「量词与谓词」那一小节发展出的语言，可以说关系就是一个谓词，只是变量取自同一个集合。</p>
+
+<p>关系常常有专门的符号，如「=」「≤」或「⊥」。谈论一般的关系时，我们要么用 ∼ 并写 <span class="m"><i>x</i> ∼ <i>y</i></span>，要么用大写字母如 <span class="m"><i>R</i></span>，写成 <span class="m"><i>R</i>(<i>x</i>, <i>y</i>)</span> 或 <span class="m"><i>x</i><i>R</i><i>y</i></span>，甚至 <span class="m">(<i>x</i>, <i>y</i>) ∈ <i>R</i></span>（这些写法意思相同）。</p>
+
+<p>研究关系时，我们试图找出关系可能具有的性质。下面是一个极常见的性质。</p>
+
+<div class="box"><div class="k">定义 1.5.13</div>
+<p>集合 <span class="m"><i>A</i></span> 上的关系 <span class="m"><i>R</i></span> 是<b>传递的</b>，只要对所有 <span class="m"><i>x</i>, <i>y</i>, <i>z</i> ∈ <i>A</i></span>，若 <span class="m"><i>x</i><i>R</i><i>y</i></span> 且 <span class="m"><i>y</i><i>R</i><i>z</i></span>，则 <span class="m"><i>x</i><i>R</i><i>z</i></span>。</p>
+</div>
+
+<div class="box"><div class="k">例 1.5.14</div>
+<p>考虑你的离散数学课学生之集上的关系 ∼：两名学生有某门别的课同修时，该关系对她们成立。这个关系传递吗？</p>
+<p><b>解：</b>不一定（尽管对某些学生集合它可能传递）。例如，设 Alice 与 Bruce 同修另一门课，比如「程序设计导论」；Carlos 没选这门课，但他和 Bruce 都选了「有机化学」。于是 Alice ∼ Bruce 且 Bruce ∼ Carlos，但 Alice ∼ Carlos 未必成立（因为 Alice 不必和 Carlos 同修有机化学）。</p>
+</div>
+
+<p>证明一个关系不传递，只需找出一个反例，也就是找出三个元素 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span> 使 <span class="m"><i>a</i> ∼ <i>b</i></span>、<span class="m"><i>b</i> ∼ <i>c</i></span>，但 <span class="m"><i>a</i> ≁ <i>c</i></span>（记住，蕴涵为假的唯一方式是假设真而结论假）。</p>
+
+<p>证明一个关系<b>是</b>传递的，或许稍更有趣些。</p>
+
+<div class="box"><div class="k">例 1.5.15</div>
+<p>考虑你的离散数学班上全体学生之集，定义关系 ∼ 对学生 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 成立（即 <span class="m"><i>a</i> ∼ <i>b</i></span> 为真），只要 <span class="m"><i>a</i></span> 比 <span class="m"><i>b</i></span> 高。证明该关系是传递的。</p>
+<p><b>解：</b>传递性的定义是一个蕴涵，所以可以试直接证明。</p>
+<p><b>证明：</b>设 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span> 是课上任意三名学生，假定 <span class="m"><i>a</i> ∼ <i>b</i></span> 且 <span class="m"><i>b</i> ∼ <i>c</i></span>，即 <span class="m"><i>a</i></span> 比 <span class="m"><i>b</i></span> 高，且 <span class="m"><i>b</i></span> 比 <span class="m"><i>c</i></span> 高。但那样 <span class="m"><i>a</i></span> 显然比 <span class="m"><i>c</i></span> 更高，故 <span class="m"><i>a</i> ∼ <i>c</i></span> 也为真。因此 ∼ 在这个集合上是传递的。</p>
+<span class="qed">■</span>
+</div>
+
+<div class="subsec"><span class="n">1.5.5</span>关于图的证明</div>
+
+<p>第 2 章整章都会用来研究关于图的证明，因为这个领域极其丰富。作为预览，这里给出一个图证明可以怎么写的例子。</p>
+
+<p><b>图</b>是顶点的集合 <span class="m"><i>V</i></span> 与边的集合 <span class="m"><i>E</i></span>。边是顶点的二元子集，可以把它想成表示顶点之间的联系。注意，这是用集合给出的抽象图定义，但我们常把图画成用线连起来的点（点代表顶点、线代表边），这样看起来直观。</p>
+
+<p>既然图表示元素（顶点）之间的一类联系，就可以用图来表示许多现实问题。例如，图的顶点可以代表聚会上的人，每条边代表两人之间的一次握手。于是，若我们想知道 15 人的聚会上能否每人恰好与 3 人握手，实际就是在问：是否存在一个 15 个顶点、每个顶点属于 3 条边的图。（「属于」？没错，因为边是顶点的二元子集，所以一条边「触到」或「出自」某顶点，意思是该顶点属于那个特定的二元子集。）</p>
+
+<p>下面给出与这个想法有关的一条定义。</p>
+
+<div class="box"><div class="k">定义 1.5.16</div>
+<p>设 <span class="m"><i>v</i></span> 是图 <span class="m"><i>G</i></span> 的一个顶点。<span class="m"><i>v</i></span> 的<b>度</b>记作 <span class="m"><i>d</i>(<i>v</i>)</span>，是含 <span class="m"><i>v</i></span> 的边的条数，即与 <span class="m"><i>v</i></span> 关联的边数。</p>
+</div>
+
+<div class="box"><div class="k">例 1.5.17</div>
+<p>考虑图 <span class="m"><i>G</i></span>，顶点 <span class="m"><i>V</i> = {1, 2, 3, 4}</span>，边 <span class="m"><i>E</i> = {{1, 2}, {1, 3}, {1, 4}, {2, 3}}</span>。<span class="m"><i>G</i></span> 中每个顶点的度是多少？</p>
+<p><b>解：</b>把图画出来会有帮助（原书 p91 给出四点四线的示意图，此处按体例以数据描述替代）。</p>
+<p>结果是 <span class="m"><i>d</i>(1) = 3</span>、<span class="m"><i>d</i>(2) = 2</span>、<span class="m"><i>d</i>(3) = 2</span>、<span class="m"><i>d</i>(4) = 1</span>。数一数与每个顶点关联的边数，或数一数每个顶点属于多少个边（子集），都能得到。</p>
+</div>
+
+<p>那么，15 个人能否每人恰好与 3 个人握手？也就是：是否存在 15 个顶点、每个顶点度都是 3 的图？答案是<b>不能</b>！</p>
+
+<p>一种看法是问这样的图会有多少条边。每个顶点关联 3 条边，数「关联次数」得 <span class="m">15 · 3 = 45</span>。但每条边关联 2 个顶点，所以每条边被数了两次，于是边数应为 <span class="m">45/2 = 22.5</span>。而图的边数必须是整数，故不存在这样的图。</p>
+
+<p>这提示我们可以把话说得更一般。下面的命题是握手引理 2.1.9（将在 2.1 节证明）的一个简单推论；这里给出这一特定表述的完整证明。</p>
+
+<div class="box"><div class="k">命题 1.5.18</div>
+<p>在任何图中，度为奇数的顶点个数必为偶数。</p>
+<p><b>证明：</b>用反证法。设存在一个图，其中度数为奇数的顶点有奇数个。考虑所有顶点度数之和：奇数度顶点的那一部分是奇数（因为奇数个奇数之和为奇数），偶数度顶点的那一部分是偶数（任意若干偶数之和必为偶数），而奇数与偶数之和是奇数，故所有度数之和为奇数。</p>
+<p>然而，图的边数等于度数之和的一半（由引理 2.1.9，或简单地因为每条边给两个顶点的度各贡献 1）。边数是整数，可见度数之和必为偶数，这与上一段所得矛盾。</p>
+<p>因此，在任何图中，度为奇数的顶点个数必为偶数。</p>
+</div>
+
+<div class="subsec"><span class="n">1.5.6</span>阅读问题</div>
+
+<ol class="rq">
+<li>下列哪一项是函数 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 为单射的定义？
+<div class="opts">
+<p>A. <span class="m"><i>B</i></span> 中每个元素至多是 <span class="m"><i>A</i></span> 中一个元素的像。</p>
+<p>B. 定义域 <span class="m"><i>A</i></span> 是比陪域 <span class="m"><i>B</i></span> 更大的集合。</p>
+<p>C. <span class="m"><i>A</i></span> 中每个元素被送到 <span class="m"><i>B</i></span> 中至多一个元素。</p>
+<p>D. 陪域 <span class="m"><i>B</i></span> 不小于定义域 <span class="m"><i>A</i></span>。</p>
+</div></li>
+
+<li>什么时候最可能在证明中使用元素追踪？
+<div class="opts">
+<p>A. 证明一个集合是另一个集合的子集时。</p>
+<p>B. 证明一个函数是单射时。</p>
+<p>C. 证明一个关系是传递的时。</p>
+<p>D. 证明一个图有奇数条边时。</p>
+</div></li>
+
+<li>读完本节后你有哪些问题？至少写一个关于本节内容、让你好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">1.5.7</span>练习题</div>
+
+<ol class="ol-num">
+<li>给定集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的<b>交集</b>记作 <span class="m"><i>A</i> ∩ <i>B</i></span>，是同时属于 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的全体元素之集。<br>
+设要证「若 <span class="m"><i>A</i> ∩ <i>B</i> = <i>B</i></span>，则 <span class="m"><i>B</i> ⊆ <i>A</i></span>」。若用直接证明，下列哪项是这个证明的好开头？
+<div class="opts">
+<p>A. 设 <span class="m"><i>a</i></span> 是 <span class="m"><i>A</i> ∩ <i>B</i></span> 的一个元素。</p>
+<p>B. 设 <span class="m"><i>b</i></span> 是 <span class="m"><i>B</i></span> 的一个元素。</p>
+<p>C. 设 <span class="m"><i>a</i></span> 是 <span class="m"><i>A</i></span> 的一个元素。</p>
+<p>D. 设 <span class="m"><i>B</i></span> 中有一个元素 <span class="m"><i>b</i></span> 不在 <span class="m"><i>A</i></span> 中。</p>
+</div></li>
+
+<li>设要证对所有集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 都有 <span class="m"><i>A</i> ∩ <i>B</i> ⊆ <i>A</i></span>。下列哪项是反证法的好开头？
+<div class="opts">
+<p>A. 设 <span class="m"><i>A</i></span> 中有一个元素 <span class="m"><i>a</i></span> 不在 <span class="m"><i>A</i> ∩ <i>B</i></span> 中。</p>
+<p>B. 设 <span class="m"><i>A</i> ∩ <i>B</i></span> 中有一个元素 <span class="m"><i>a</i></span> 不在 <span class="m"><i>A</i></span> 中。</p>
+<p>C. 设 <span class="m"><i>a</i></span> 是 <span class="m"><i>A</i></span> 的一个元素。</p>
+<p>D. 设 <span class="m"><i>a</i></span> 是 <span class="m"><i>A</i> ∩ <i>B</i></span> 的一个元素。</p>
+</div></li>
+
+<li>把下面若干语句排成陈述「对任意集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，若 <span class="m"><i>B</i> ⊆ <i>A</i> ∩ <i>B</i></span> 则 <span class="m"><i>B</i> ⊆ <i>A</i></span>」的一个正确证明。
+<div class="opts">
+<p>• 因此 <span class="m"><i>B</i> ⊆ <i>A</i> ∩ <i>B</i></span>。</p>
+<p>• 由于 <span class="m"><i>A</i> ∩ <i>B</i></span> 含所有同时属于 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的元素，<span class="m"><i>b</i></span> 是 <span class="m"><i>A</i></span> 的元素。</p>
+<p>• 于是 <span class="m"><i>b</i></span> 是 <span class="m"><i>A</i> ∩ <i>B</i></span> 的元素，因为 <span class="m"><i>B</i> ⊆ <i>A</i> ∩ <i>B</i></span>。</p>
+<p>• 设 <span class="m"><i>b</i></span> 是 <span class="m"><i>A</i> ∩ <i>B</i></span> 的一个元素。</p>
+<p>• 假定 <span class="m"><i>B</i> ⊆ <i>A</i></span>。</p>
+<p>• 假定 <span class="m"><i>B</i> ⊆ <i>A</i> ∩ <i>B</i></span>，并设 <span class="m"><i>b</i></span> 是 <span class="m"><i>B</i></span> 的一个元素。</p>
+<p>• 于是 <span class="m"><i>b</i></span> 是 <span class="m"><i>B</i></span> 的元素，因为 <span class="m"><i>B</i> ⊆ <i>A</i> ∩ <i>B</i></span>。</p>
+<p>• 因此 <span class="m"><i>B</i> ⊆ <i>A</i></span>。</p>
+<p>• 假定 <span class="m"><i>A</i> ⊆ <i>B</i></span>。</p>
+</div></li>
+
+<li>证明对任意集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，<span class="m">(<i>A</i> ∩ <i>B</i>) ∪ <i>A</i> = <i>A</i></span>。把下面的语句排成正确的证明。
+<div class="opts">
+<p>• 特别地，<span class="m"><i>x</i></span> 是 <span class="m"><i>A</i></span> 的元素。</p>
+<p>• 其次，我们证 <span class="m"><i>A</i> ⊆ (<i>A</i> ∩ <i>B</i>) ∪ <i>A</i></span>。</p>
+<p>• 设 <span class="m"><i>x</i></span> 是 <span class="m">(<i>A</i> ∩ <i>B</i>) ∪ <i>A</i></span> 的一个元素。</p>
+<p>• 因此 <span class="m"><i>A</i> ⊆ (<i>A</i> ∩ <i>B</i>) ∪ <i>A</i></span>。</p>
+<p>• 首先，我们证 <span class="m">(<i>A</i> ∩ <i>B</i>) ∪ <i>A</i> ⊆ <i>A</i></span>。</p>
+<p>• 因此 <span class="m">(<i>A</i> ∩ <i>B</i>) ∪ <i>A</i> ⊆ <i>A</i></span>。</p>
+<p>• 由于 <span class="m">(<i>A</i> ∩ <i>B</i>) ∪ <i>A</i> ⊆ <i>A</i></span> 且 <span class="m"><i>A</i> ⊆ (<i>A</i> ∩ <i>B</i>) ∪ <i>A</i></span>，得 <span class="m">(<i>A</i> ∩ <i>B</i>) ∪ <i>A</i> = <i>A</i></span>。</p>
+<p>• 于是 <span class="m"><i>x</i></span> 是 <span class="m">(<i>A</i> ∩ <i>B</i>) ∪ <i>A</i></span> 的元素，因为 <span class="m"><i>x</i></span> 在 <span class="m"><i>A</i></span> 中或在另一个集合中。</p>
+<p>• 于是 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i> ∩ <i>B</i></span> 的元素，或 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i></span> 的元素。</p>
+<p>• 设 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i></span> 的一个元素。</p>
+</div></li>
+
+<li>设 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>B</i> ⊆ <i>Y</i></span> 是陪域的一个子集。定义 <span class="m"><i>B</i></span> 在 <span class="m"><i>f</i></span> 下的<b>原像</b>为集合 <span class="m"><i>f</i><sup>−1</sup>(<i>B</i>) = {<i>x</i> ∈ <i>X</i> : <i>f</i>(<i>x</i>) ∈ <i>B</i>}</span>，即定义域中所有被映到 <span class="m"><i>B</i></span> 中元素的元素。<br>
+证明：若 <span class="m"><i>B</i><sub>1</sub> ⊆ <i>B</i><sub>2</sub></span> 是陪域的子集，则 <span class="m"><i>f</i><sup>−1</sup>(<i>B</i><sub>1</sub>) ⊆ <i>f</i><sup>−1</sup>(<i>B</i><sub>2</sub>)</span>。把下面若干语句排成正确的证明。
+<div class="opts">
+<p>• 于是 <span class="m"><i>B</i><sub>1</sub> ⊆ <i>B</i><sub>2</sub></span>。</p>
+<p>• 这意味着 <span class="m"><i>f</i>(<i>a</i>)</span> 是 <span class="m"><i>B</i><sub>1</sub></span> 的元素。</p>
+<p>• 因此 <span class="m"><i>b</i></span> 是 <span class="m"><i>B</i><sub>2</sub></span> 的元素。</p>
+<p>• 因此 <span class="m"><i>f</i><sup>−1</sup>(<i>B</i><sub>1</sub>) ⊆ <i>f</i><sup>−1</sup>(<i>B</i><sub>2</sub>)</span>。</p>
+<p>• 假定 <span class="m"><i>B</i><sub>1</sub> ⊆ <i>B</i><sub>2</sub></span>。</p>
+<p>• 由于 <span class="m"><i>B</i><sub>1</sub> ⊆ <i>B</i><sub>2</sub></span>，<span class="m"><i>f</i>(<i>a</i>)</span> 是 <span class="m"><i>B</i><sub>2</sub></span> 的元素。</p>
+<p>• 这进而意味着 <span class="m"><i>a</i></span> 是 <span class="m"><i>f</i><sup>−1</sup>(<i>B</i><sub>2</sub>)</span> 的元素。</p>
+<p>• 设 <span class="m"><i>b</i></span> 是 <span class="m"><i>B</i><sub>1</sub></span> 的一个元素。</p>
+<p>• 设 <span class="m"><i>a</i></span> 是 <span class="m"><i>f</i><sup>−1</sup>(<i>B</i><sub>1</sub>)</span> 的一个元素。</p>
+</div></li>
+</ol>
+
+<div class="subsec"><span class="n">1.5.8</span>补充习题</div>
+
+<ol class="ol-num">
+<li>证明：对任意两个集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，<span class="m"><i>A</i> ⊆ <i>B</i></span> 当且仅当 <span class="m"><i>A</i> ∪ <i>B</i> = <i>B</i></span>。</li>
+
+<li>集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的交集记作 <span class="m"><i>A</i> ∩ <i>B</i></span>，是同时属于 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的全体元素之集。证明：对任意两个集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，<span class="m"><i>A</i> ⊆ <i>B</i></span> 当且仅当 <span class="m"><i>A</i> ∩ <i>B</i> = <i>A</i></span>。</li>
+
+<li>证明：对任意集合 <span class="m"><i>A</i>, <i>B</i>, <i>C</i></span>，若 <span class="m"><i>A</i> ∪ <i>B</i> ⊆ <i>C</i></span>，则 <span class="m"><i>A</i> ⊆ <i>C</i></span> 且 <span class="m"><i>B</i> ⊆ <i>C</i></span>。</li>
+
+<li>证明：对任意集合 <span class="m"><i>A</i>, <i>B</i>, <i>C</i></span>，若 <span class="m"><i>A</i> ⊆ <i>C</i></span> 且 <span class="m"><i>B</i> ⊆ <i>C</i></span>，则 <span class="m"><i>A</i> ∪ <i>B</i> ⊆ <i>C</i></span>。</li>
+
+<li>集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的<b>差集</b>记作 <span class="m"><i>A</i> \ <i>B</i></span>，是在 <span class="m"><i>A</i></span> 中但不在 <span class="m"><i>B</i></span> 中的全体元素之集。<b>空集</b>记作 ∅，是不含任何元素的集合。证明：若 <span class="m"><i>A</i> \ <i>B</i> = <i>A</i></span>，则 <span class="m"><i>A</i> ∩ <i>B</i> = ∅</span>。</li>
+
+<li>证明：若 <span class="m"><i>A</i> \ <i>B</i> = <i>B</i> \ <i>A</i></span>，则 <span class="m"><i>A</i> = <i>B</i></span>。</li>
+
+<li>设 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是 <span class="m"><i>X</i></span> 的子集。
+<div class="opts">
+<p>(a) 证明 <span class="m"><i>f</i>(<i>A</i> ∩ <i>B</i>) ⊆ <i>f</i>(<i>A</i>) ∩ <i>f</i>(<i>B</i>)</span>。</p>
+<p>(b) 找出一个函数与两个集合 <span class="m"><i>A</i></span>、<span class="m"><i>B</i></span>，使 <span class="m"><i>f</i>(<i>A</i> ∩ <i>B</i>) ≠ <i>f</i>(<i>A</i>) ∩ <i>f</i>(<i>B</i>)</span>。</p>
+</div></li>
+
+<li>设 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是 <span class="m"><i>X</i></span> 的子集。
+<div class="opts">
+<p>(a) 证明 <span class="m"><i>f</i>(<i>A</i> ∪ <i>B</i>) ⊆ <i>f</i>(<i>A</i>) ∪ <i>f</i>(<i>B</i>)</span>。</p>
+<p>(b) 证明 <span class="m"><i>f</i>(<i>A</i>) ∪ <i>f</i>(<i>B</i>) ⊆ <i>f</i>(<i>A</i> ∪ <i>B</i>)</span>。</p>
+<p>(c) 由上面两段证明你能得出什么结论？</p>
+</div></li>
+
+<li>给定函数 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 与集合 <span class="m"><i>B</i> ⊆ <i>Y</i></span>，定义 <span class="m"><i>B</i></span> 在 <span class="m"><i>f</i></span> 下的<b>原像</b>为 <span class="m"><i>f</i><sup>−1</sup>(<i>B</i>) = {<i>x</i> ∈ <i>X</i> : <i>f</i>(<i>x</i>) ∈ <i>B</i>}</span>，即定义域中所有被映到 <span class="m"><i>B</i></span> 中元素的元素。
+<div class="opts">
+<p>(a) 对由 <span class="m"><i>f</i>(<i>n</i>) = <i>n</i>²</span> 定义的 <span class="m"><i>f</i> : ℕ → ℕ</span>，下列各集合分别是什么？① <span class="m"><i>f</i><sup>−1</sup>({1, 4, 9})</span>；② <span class="m"><i>f</i><sup>−1</sup>({2, 3, 5, 7})</span>；③ <span class="m"><i>f</i><sup>−1</sup>({1, 2, …, 10})</span>。</p>
+<p>(b) 证明：对任意集合 <span class="m"><i>C</i> ⊆ <i>X</i></span>，<span class="m"><i>C</i> ⊆ <i>f</i><sup>−1</sup>(<i>f</i>(<i>C</i>))</span>。</p>
+<p>(c) 给出一个函数 <span class="m"><i>f</i></span> 与一个集合 <span class="m"><i>C</i></span>，使 <span class="m"><i>C</i> ≠ <i>f</i><sup>−1</sup>(<i>f</i>(<i>C</i>))</span>。</p>
+<p>(d) 证明：对任意集合 <span class="m"><i>D</i> ⊆ <i>Y</i></span>，<span class="m"><i>f</i>(<i>f</i><sup>−1</sup>(<i>D</i>)) ⊆ <i>D</i></span>。</p>
+<p>(e) 给出一个函数 <span class="m"><i>f</i></span> 与一个集合 <span class="m"><i>D</i></span>，使 <span class="m"><i>f</i>(<i>f</i><sup>−1</sup>(<i>D</i>)) ≠ <i>D</i></span>。</p>
+</div></li>
+
+<li>设 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是 <span class="m"><i>Y</i></span> 的子集。证明 <span class="m"><i>f</i><sup>−1</sup>(<i>A</i> ∩ <i>B</i>) = <i>f</i><sup>−1</sup>(<i>A</i>) ∩ <i>f</i><sup>−1</sup>(<i>B</i>)</span>。</li>
+
+<li>设 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是 <span class="m"><i>Y</i></span> 的子集。证明 <span class="m"><i>f</i><sup>−1</sup>(<i>A</i> ∪ <i>B</i>) = <i>f</i><sup>−1</sup>(<i>A</i>) ∪ <i>f</i><sup>−1</sup>(<i>B</i>)</span>。</li>
+
+<li>对下列每个关系，判断是否传递；若传递，给出证明；若不传递，给出反例。
+<div class="opts">
+<p>(a) ℤ 上的「|」（整除）关系，定义为 <span class="m"><i>a</i> | <i>b</i></span> 只要 <span class="m"><i>b</i></span> 是 <span class="m"><i>a</i></span> 的倍数。</p>
+<p>(b) ℝ 上的「≤」（小于等于）关系。</p>
+<p>(c) 平面上直线之集上的「⊥」（垂直于）关系。</p>
+<p>(d) 平面上三角形之集上的「∼」（相似于）关系（两个三角形相似指它们角相同，但大小未必相同）。</p>
+</div></li>
+</ol>
+
+<div class="sec" id="sec16"><span class="n">1.6</span><h2>本章小结</h2><span class="tag">原书 p116–118</span></div>
+
+<p>我们既把逻辑当作数学自身的一个分支学科来看，也把它当作帮助我们更好理解、更好书写证明的工具。我们注意到：数学陈述有其特定的逻辑形式，而分析这种形式有助于弄清陈述在说什么。</p>
+
+<p>在最基础的层面，一个陈述可能用逻辑联结词把更简单的陈述组合起来。我们常常使用变量，并对这些变量作量化。如何依据这些联结词与量词判定陈述的真假，正是逻辑所研究的事。由此，我们能判断两个陈述是否逻辑等价，或若干陈述是否（在逻辑上）蕴涵另一个陈述。</p>
+
+<p>写证明（在数学的任何领域）时，我们的目标是解释一条数学陈述为什么为真。因此，至关重要的是我们的论证确实蕴涵该陈述为真。要确保这一点，先得知道「陈述为真」是什么意思，还得确保构成证明的那些陈述正确地蕴涵结论。要检查一个证明是否正确，离不开对逻辑的扎实理解。</p>
+
+<p>不过，理解逻辑有帮助还有另一个理由：弄清一条陈述的逻辑结构，往往就提示了该怎样写出它的证明。</p>
+
+<p>这并不是说写证明总是一帆风顺。再看一次哥德巴赫猜想：</p>
+
+<p class="center-quote">每个大于 2 的偶数都能写成两个素数之和。</p>
+
+<p>我们不打算在这里证明它，但至少可以基于陈述的逻辑形式，说出一个证明大概会是什么样。也许该把陈述改写一下，把量词和联结词凸显出来：</p>
+
+<p class="center-quote">对所有整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是偶数且大于 2，则存在整数 <span class="m"><i>p</i></span> 与 <span class="m"><i>q</i></span>，使 <span class="m"><i>p</i></span> 与 <span class="m"><i>q</i></span> 都是素数，且 <span class="m"><i>n</i> = <i>p</i> + <i>q</i></span>。</p>
+
+<p>直接证明会是什么样？陈述以全称量词开头，所以我们会以「设 <span class="m"><i>n</i></span> 是任意整数」起手。剩下的部分是一个蕴涵；直接证明要假定「如果」部分，于是下一行是「假定 <span class="m"><i>n</i></span> 大于 2 且为偶数」。我完全不知道再往下该写什么，但最终我们得找出两个素数 <span class="m"><i>p</i></span> 与 <span class="m"><i>q</i></span>（依赖于 <span class="m"><i>n</i></span>），并说明凭什么知道 <span class="m"><i>n</i> = <i>p</i> + <i>q</i></span>。</p>
+
+<p>或者试一试反证法。为此先假定要证陈述的否定。否定是什么？凭我们学过的内容，应当能看出它是：</p>
+
+<p class="center-quote">存在整数 <span class="m"><i>n</i></span>，它是偶数且大于 2，但对所有整数 <span class="m"><i>p</i></span> 与 <span class="m"><i>q</i></span>，要么 <span class="m"><i>p</i></span> 或 <span class="m"><i>q</i></span> 不是素数，要么 <span class="m"><i>n</i> ≠ <i>p</i> + <i>q</i></span>。</p>
+
+<p>这条陈述有可能为真吗？反证法会先假定它为真，最终导出矛盾，从而证明我们「它为真」的假定是错的。而如果你真能找到这样一个矛盾，你就证明了数学中最著名的未解问题之一。祝好运。</p>
+
+<div class="subsec"><span class="n">1.6</span>章节复习</div>
+
+<ol class="ol-num">
+<li>补全陈述 <span class="m">¬<i>P</i> → (<i>Q</i> ∧ <i>R</i>)</span> 的真值表。</li>
+
+<li>设你知道陈述「如果 Peter 不高，那么 Quincy 胖且 Robert 瘦」为假。若又知道 Quincy 确实胖，关于 Peter 与 Robert 你能得出什么结论（如果有的话）？请解释（可引用第 1.6.1 题）。</li>
+
+<li>陈述 <span class="m"><i>P</i> → (<i>Q</i> ∨ <i>R</i>)</span> 与 <span class="m">(<i>P</i> → <i>Q</i>) ∨ (<i>P</i> → <i>R</i>)</span> 逻辑等价吗？解释你的回答。</li>
+
+<li>下面是有效的推理规则吗？请解释。
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → <i>Q</i></span>；<span class="m"><i>P</i> → <i>R</i></span>；∴ <span class="m"><i>P</i> → (<i>Q</i> ∧ <i>R</i>)</span></div>
+</li>
+
+<li>对下面每条陈述，写出它的否定、逆命题与逆否命题。
+<div class="opts">
+<p>1. 如果停电，食物就会变质。</p>
+<p>2. 如果门关着，灯就是灭的。</p>
+<p>3. <span class="m">∀<i>x</i> (<i>x</i> &lt; 1 → <i>x</i>² &lt; 1)</span>。</p>
+<p>4. 对所有自然数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是素数，则 <span class="m"><i>n</i></span> 是孤独数。</p>
+<p>5. 对所有函数 <span class="m"><i>f</i></span>，若 <span class="m"><i>f</i></span> 可导，则 <span class="m"><i>f</i></span> 连续。</p>
+<p>6. 对所有整数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i> · <i>b</i></span> 是偶数，则 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 都是偶数。</p>
+<p>7. 对每个整数 <span class="m"><i>x</i></span> 与每个整数 <span class="m"><i>y</i></span>，存在整数 <span class="m"><i>n</i></span>，使得若 <span class="m"><i>x</i> &gt; 0</span> 则 <span class="m"><i>nx</i> &gt; <i>y</i></span>。</p>
+<p>8. 对所有实数 <span class="m"><i>x</i></span> 与 <span class="m"><i>y</i></span>，若 <span class="m"><i>xy</i> = 0</span>，则 <span class="m"><i>x</i> = 0</span> 或 <span class="m"><i>y</i> = 0</span>。</p>
+<p>9. 对 Math 228 的每个学生，若他们不理解蕴涵，就会考试不及格。</p>
+</div></li>
+
+<li>考虑陈述「对所有整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是偶数且 <span class="m"><i>n</i> ≤ 7</span>，则 <span class="m"><i>n</i></span> 是负数或 <span class="m"><i>n</i> ∈ {0, 2, 4, 6}</span>」。
+<div class="opts">
+<p>1. 该陈述为真吗？解释原因。</p>
+<p>2. 写出该陈述的否定。它为真吗？解释。</p>
+<p>3. 写出该陈述的逆否命题。它为真吗？解释。</p>
+<p>4. 写出该陈述的逆命题。它为真吗？解释。</p>
+</div></li>
+
+<li>考虑陈述：<span class="m">∀<i>x</i> (∀<i>y</i> (<i>x</i> + <i>y</i> = <i>y</i>) → ∀<i>z</i> (<i>x</i> · <i>z</i> = 0))</span>。
+<div class="opts">
+<p>1. 用文字说明这条陈述在说什么。它为真吗？务必说明你取的论域是什么。</p>
+<p>2. 写出该陈述的逆命题，分别用文字和符号。逆命题为真吗？</p>
+<p>3. 写出该陈述的逆否命题，分别用文字和符号。逆否命题为真吗？</p>
+<p>4. 写出该陈述的否定，分别用文字和符号。否定为真吗？</p>
+</div></li>
+
+<li>化简下列各式。
+<div class="opts">
+<p>1. <span class="m">¬(¬(<i>P</i> ∧ ¬<i>Q</i>) → ¬(¬<i>R</i> ∨ ¬(<i>P</i> → <i>R</i>)))</span>。</p>
+<p>2. <span class="m">¬∃<i>x</i> ¬∀<i>y</i> ¬∃<i>z</i> (<i>z</i> = <i>x</i> + <i>y</i> → ∃<i>w</i> (<i>x</i> − <i>y</i> = <i>w</i>))</span>。</p>
+</div></li>
+
+<li>考虑陈述「对所有整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是奇数，则 <span class="m">7<i>n</i></span> 是奇数」。
+<div class="opts">
+<p>1. 证明该陈述。你用的是哪种证明？</p>
+<p>2. 证明其逆命题。你用的是哪种证明？</p>
+</div></li>
+
+<li>设你打碎了存钱罐，一把抓起 22 枚硬币（1 分、5 分、10 分、25 分）。
+<div class="opts">
+<p>1. 证明你必定至少有 6 枚同一面额的硬币。</p>
+<p>2. 设 1 分硬币的枚数是奇数，证明其余某种硬币的枚数必为奇数。</p>
+<p>3. 要抓多少枚硬币，才能确保要么有 4 枚全同、要么有 4 枚面额全不同？证明你的回答。</p>
+</div></li>
+
+<li>你撞见四只巨魔在打桥牌。它们宣称：
+<div class="opts">
+<p>巨魔 1：这里所有巨魔都至少看见一个无赖。</p>
+<p>巨魔 2：我看见至少一只巨魔，它看见的只有无赖。</p>
+<p>巨魔 3：有些巨魔怕山羊。</p>
+<p>巨魔 4：所有巨魔都怕山羊。</p>
+</div>
+有没有不怕山羊的巨魔？当然，别忘了所有巨魔要么是骑士（永远说真话），要么是无赖（永远说谎）。</li>
+</ol>
+
+
+<div class="pager">
+<a class="prev" href="DMOI_第0章_导论与预备.html">← 上一册　第 0 章 导论与预备</a>
+<a class="mid" href="index.html">总目录</a>
+<a class="next" href="DMOI_第2章_图论.html">下一册　第 2 章 图论 →</a>
+</div>
+
+<div class="foot">本册范围：第 1 章 逻辑与证明 1.1–1.6 全部六节（p33–118），p32 为空白页　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　按章分册 HTML，零外部依赖</div>
+
+</main>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部" onclick="goTop()">
+<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M6 2L2.5 5.5M6 2L9.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>回到顶部</span>
+</button>
+
+<script>
+function goTop(){
+  window.scrollTo({top:0,behavior:'smooth'});
+  var links=document.querySelectorAll('.nav a[href^="#"]');
+  links.forEach(function(a){a.classList.remove('on');});
+  if(links.length){links[0].classList.add('on');}
+}
+function initTop(){
+  var btn=document.getElementById('toTop');
+  function sync(){ if(window.scrollY>380){btn.classList.add('show');}else{btn.classList.remove('show');} }
+  window.addEventListener('scroll',sync,{passive:true});
+  sync();
+}
+function initNav(){
+  var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var secs=[].slice.call(document.querySelectorAll('.sec[id]'));
+  if(!('IntersectionObserver' in window))return;
+  var ob=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);}); }
+    });
+  },{rootMargin:'-2% 0px -84% 0px',threshold:0});
+  secs.forEach(function(s){ob.observe(s);});
+}
+initNav();
+initTop();
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var secs=[].slice.call(document.querySelectorAll('.sec[id]'));
+  var t=null;
+  function fix(){
+    var best=null,bd=1e9;
+    secs.forEach(function(s){
+      var d=Math.abs(s.getBoundingClientRect().top-30);
+      if(bd>d){bd=d;best=s;}
+    });
+    if(best){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+best.id);});}
+  }
+  window.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(fix,180);},{passive:true});
+})();
+function initRq(){
+  document.querySelectorAll('.rq > li').forEach(function(li){
+    li.setAttribute('role','checkbox');
+    li.setAttribute('tabindex','0');
+    li.setAttribute('aria-checked','false');
+    function t(){
+      var on=li.classList.toggle('done');
+      li.setAttribute('aria-checked',on?'true':'false');
+      var x=li.querySelector('.rq-x');
+      if(!x){
+        x=document.createElement('span'); x.className='rq-x';
+        while(li.firstChild){x.appendChild(li.firstChild);}
+        li.appendChild(x);
+      }
+    }
+    li.addEventListener('click',t);
+    li.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();t();}});
+  });
+}
+initRq();
+function initSideToggle(){
+  var b=document.getElementById('sideToggle');
+  if(!b){return;}
+  var KEY='dmoi-side';
+  var saved=null;
+  try{saved=localStorage.getItem(KEY);}catch(e){}
+  if(saved==='1'){
+    document.body.classList.add('side-collapsed');
+    b.setAttribute('aria-label','展开目录');
+    b.setAttribute('title','展开目录');
+  }
+  b.addEventListener('click',function(){
+    var c=document.body.classList.toggle('side-collapsed');
+    b.setAttribute('aria-label',c?'展开目录':'折叠目录');
+    b.setAttribute('title',c?'展开目录':'折叠目录');
+    try{localStorage.setItem(KEY,c?'1':'0');}catch(e){}
+    try{window.dispatchEvent(new Event('resize'));}catch(e){}
+  });
+}
+initSideToggle();
+</script>
+</body>
+</html>

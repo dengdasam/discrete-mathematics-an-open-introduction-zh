@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMOI 中文译本 · 总目录（第 0–2 章）</title>
+<!--
+  双栏文档站主题模板（2026-11-10 用户指定，后续生成 HTML 优先套用）
+  用法：复制本文件 → 改 <title>、brand、nav 章节、右侧内容 → 保持 CSS 与末尾 JS 不动。
+  组件齐全：章节锚点+滚动高亮 / 数据卡 / 条目卡 / 路径代码块 / 表格 / 折叠区 / 命令块 / 提示块 / 回到顶部。
+  若需要「勾选条目 → 批量生成含备份的命令」，参考成品 注册表失效项扫描清单.html 的 JS。
+  配色/排版不要改：冷调低饱和、全无衬线、单主色、细边框、无渐变无阴影。
+-->
+<style>
+:root{
+  --bg:#F7F9FA; --paper:#FFFFFF; --ink:#22272B; --ink2:#66727B; --ink3:#94A0A8;
+  --line:#E2E7EB; --line2:#EDF0F3; --code:#F5F7F9;
+  --accent:#3B5A6A; --accent-soft:#EAF0F3; --accent-line:#C9D6DE;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.72;-webkit-font-smoothing:antialiased}
+.layout{display:flex;align-items:flex-start;max-width:1320px;margin:0 auto;min-height:100vh}
+
+.sidebar{position:sticky;top:0;flex:0 0 238px;width:238px;height:100vh;overflow-y:auto;background:var(--paper);border-right:1px solid var(--line);padding:26px 18px 22px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:26px}
+.brand .sq{width:22px;height:22px;border-radius:5px;background:var(--accent);flex:0 0 auto}
+.brand .t{font-size:13px;font-weight:600;letter-spacing:-.01em}
+.brand .s{font-size:11px;color:var(--ink3)}
+.nav-label{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink3);margin:0 0 9px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--ink2);font-size:12.5px;padding:7px 9px;border-radius:5px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.nav a span{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.nav a:hover{background:var(--accent-soft);color:var(--accent)}
+.nav a.on{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.nav a.on span{color:var(--accent)}
+.side-rule{height:1px;background:var(--line);margin:22px 0 18px}
+.side-block{margin-bottom:20px}
+.side-block .k{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink3);margin-bottom:8px}
+.side-block .row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);padding:3px 0}
+.side-block .row b{font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.side-status{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:9px 11px;font-size:11.5px;color:var(--accent);line-height:1.6;margin-bottom:18px}
+.side-foot{margin-top:auto;font-size:11px;color:var(--ink3);line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+
+.content{flex:1;min-width:0;max-width:960px;padding:38px 40px 76px}
+.masthead{padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--accent);margin-bottom:11px}
+h1{font-family:var(--sans);font-size:29px;font-weight:600;letter-spacing:-.025em;line-height:1.3;margin:0 0 9px}
+.masthead .meta{color:var(--ink2);font-size:12.5px;margin:0}
+
+.notice{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:14px 17px;margin-bottom:24px;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.notice b{color:var(--accent);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:26px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 15px 15px}
+.stat .n{font-family:var(--sans);font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-.035em;color:var(--ink)}
+.stat .l{color:var(--ink2);font-size:11.5px;margin-top:4px}
+
+.toolbar{position:sticky;top:12px;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-bottom:26px}
+.toolbar .lead{font-size:12.5px;color:var(--ink2)}
+.toolbar .lead b{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--accent);margin:0 3px}
+.toolbar .spacer{flex:1}
+
+.sec{scroll-margin-top:76px;margin:36px 0 14px;display:flex;align-items:center;gap:11px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.sec .num{font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.08em;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sec h2{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:-.015em;margin:0}
+.tag{font-size:11px;padding:2px 9px;border:1px solid var(--line);border-radius:5px;margin-left:auto;color:var(--ink2);background:var(--paper);white-space:nowrap}
+
+.item{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 19px 17px;margin-bottom:10px;transition:background .15s,border-color .15s}
+.item.picked{background:#F8FAFB;border-color:var(--accent-line)}
+.item h3{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0 0 9px}
+.item h3 .idx{font-size:11px;font-weight:600;color:var(--ink3);margin-right:10px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.item.picked h3 .idx{color:var(--accent)}
+.note{color:var(--ink3);font-size:11.5px;font-weight:400}
+.path{display:block;font-family:var(--mono);font-size:11.5px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-radius:5px;padding:6px 10px;margin:7px 0;word-break:break-all;color:#4B555C}
+.why{color:var(--ink2);font-size:12.5px;margin:9px 0 12px}
+code{font-family:var(--mono);font-size:11.5px;background:var(--code);padding:1px 5px;border-radius:3px;color:#4B555C}
+.cmdrow{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding-top:11px;border-top:1px solid var(--line2)}
+.pick{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);cursor:pointer;user-select:none;margin-right:auto}
+.pick input{accent-color:var(--accent);width:14px;height:14px;cursor:pointer}
+button{font:inherit;font-size:11.5px;letter-spacing:.01em;padding:5px 12px;border:1px solid var(--line);background:transparent;border-radius:5px;cursor:pointer;color:var(--ink2);transition:all .15s}
+button:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{border-color:var(--accent);color:var(--accent)}
+button.primary:hover:not(:disabled){background:var(--accent);color:#fff}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--ink2);background:#F7F9FA}
+tr:last-child td{border-bottom:none}
+td b{font-weight:600;color:var(--ink)}
+
+details{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:0 18px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;font-size:13px;font-weight:500;padding:13px 0;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:17px;font-family:var(--mono);color:var(--ink3);font-size:14px}
+details[open] summary::before{content:"−"}
+details[open] summary{border-bottom:1px solid var(--line2)}
+details ul{margin:12px 0 14px;padding-left:22px;color:var(--ink2);font-size:12.5px}
+details li{margin-bottom:6px}
+
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:15px 17px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:#4B555C;margin:0 0 14px}
+.callout{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 17px;font-size:12.5px;color:var(--ink2)}
+.callout b{color:var(--accent)}
+
+.foot{margin-top:42px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink3);font-size:11.5px;line-height:1.8}
+.foot code{font-size:11px}
+
+.to-top{position:fixed;right:26px;bottom:26px;z-index:20;display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--accent);font-size:11.5px;letter-spacing:.01em;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s,border-color .15s,background .15s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{border-color:var(--accent);background:var(--accent-soft)}
+.to-top svg{width:12px;height:12px;display:block;flex:0 0 auto}
+.to-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){.to-top{right:14px;bottom:14px}}
+
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{position:static;width:100%;height:auto;flex:none;border-right:none;border-bottom:1px solid var(--line);padding:16px 18px}
+  .brand{margin-bottom:14px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px}
+  .nav a{border-left:none;border-bottom:2px solid transparent;border-radius:4px}
+  .nav a.on{border-left:none;border-bottom-color:var(--accent)}
+  .side-rule,.side-block,.side-status,.side-foot{display:none}
+  .content{padding:26px 18px 60px;max-width:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .sec{scroll-margin-top:70px}
+  h1{font-size:25px}
+}
+@media print{
+  body{background:#fff}.sidebar{display:none}.content{padding:0;max-width:none}
+  .toolbar,button,.pick{display:none!important}
+  .item,details,.stat,.table-wrap{break-inside:avoid}
+}
+
+/* ============================================================
+   DMOI 中文译本原书风覆盖层
+   目标：贴近原版 PDF（LaTeX/Computer Modern 书页）——纯黑白、衬线、
+   窄版心、行内粗体标签、两栏习题、章节首页、首字下沉、页眉页脚。
+   注入位置在模板样式块结束标签之前，故同名规则后置覆盖；模板 CSS/JS 不动。
+   ============================================================ */
+:root{
+  --bg:#FFFFFF; --paper:#FFFFFF; --ink:#111111; --ink2:#333333; --ink3:#666666;
+  --line:#999999; --line2:#CCCCCC; --code:#FFFFFF;
+  --accent:#111111; --accent-soft:#F2F2F2; --accent-line:#999999;
+  --sans:"Times New Roman","SimSun","Songti SC","Noto Serif CJK SC",Georgia,serif;
+  --serif:"Times New Roman","SimSun","Songti SC","Noto Serif CJK SC",Georgia,serif;
+  --math:"Cambria Math","STIX Two Math","Segoe UI Symbol","Times New Roman",serif;
+  --mono:"Cambria Math","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.layout{display:flex;align-items:flex-start;max-width:1120px;margin:0 auto;min-height:100vh;background:#fff}
+
+/* ---- 侧栏：素净黑白，像书前附页 ---- */
+.sidebar{position:sticky;top:0;flex:0 0 214px;width:214px;height:100vh;overflow-y:auto;background:#fff;border-right:1px solid var(--line2);padding:30px 16px 22px;display:flex;flex-direction:column;font-family:var(--serif)}
+.brand{display:block;gap:0;margin-bottom:22px}
+.brand .sq{display:none}
+.brand .t{font-size:14px;font-weight:700;letter-spacing:0}
+.brand .s{font-size:11px;color:var(--ink3);font-style:italic;margin-top:3px}
+.nav-label{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--ink3);margin:0 0 8px;text-transform:uppercase}
+.nav{display:flex;flex-direction:column;gap:0}
+.nav a{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--ink2);font-size:12.5px;padding:5px 4px;border-radius:0;border-left:2px solid transparent;transition:none}
+.nav a span{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:0}
+.nav a:hover{background:none;color:#000;text-decoration:underline}
+.nav a.on{background:none;color:#000;border-left-color:#111;font-weight:700}
+.nav a.on span{color:#111}
+.side-rule{height:1px;background:var(--line2);margin:20px 0 16px}
+.side-block{margin-bottom:18px}
+.side-block .k{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--ink3);margin-bottom:6px}
+.side-block .row{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink2);padding:2px 0}
+.side-block .row b{font-weight:700;color:#111;font-variant-numeric:tabular-nums}
+.side-status{background:none;border:0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);border-radius:0;padding:8px 0;font-size:11px;color:var(--ink2);line-height:1.65;margin-bottom:16px}
+.side-status b{color:#111}
+.side-foot{margin-top:auto;font-size:10.5px;color:var(--ink3);line-height:1.7;border-top:1px solid var(--line2);padding-top:12px;font-style:italic}
+
+/* ---- 正文区：窄版心、书页感 ---- */
+.content{flex:1;min-width:0;max-width:none;padding:36px 30px 80px;background:#fff}
+.content::before{content:"0. Introduction and Preliminaries";display:block;max-width:625px;margin:0 auto 24px;padding-bottom:6px;border-bottom:1px solid var(--line2);font-style:italic;font-size:11.5px;color:var(--ink3);letter-spacing:.02em}
+
+/* 章节首页：右上 CHAPTER 1 + 横线 + 居中章名 + 横线 */
+.masthead{padding:0;margin:0 0 26px;border-bottom:0;text-align:center}
+.masthead .eyebrow{font-size:0;letter-spacing:.2em;color:#111;margin:0 0 0;font-weight:700;text-align:right;border-bottom:1px solid #111;padding-bottom:5px}
+.masthead .eyebrow::after{content:"CHAPTER 0";font-size:15px;letter-spacing:.2em;font-weight:700}
+.masthead h1{font-family:var(--serif);font-size:25px;font-weight:700;letter-spacing:0;line-height:1.3;margin:0 0 14px;border-bottom:1px solid #111;padding:16px 0 12px}
+.masthead .meta{color:var(--ink2);font-size:12px;font-style:italic;margin:0 0 4px}
+.notice{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;margin:0 0 22px;font-size:11.5px;color:var(--ink2);line-height:1.75}
+.notice b{color:#111;font-weight:700}
+.stats{display:none}
+
+/* 小节标题（原版：左对齐粗体、无横线）；习题标题（带 style）上加横线 */
+.sec{scroll-margin-top:24px;margin:30px 0 14px;display:block;padding:0;border-bottom:0}
+.sec::after{content:"";display:block;clear:both}
+.sec .num{display:none}
+.sec h2{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:0;margin:0;display:inline}
+.tag{font-size:11px;padding:0;border:0;border-radius:0;margin:2px 0 0;color:var(--ink3);background:none;white-space:nowrap;float:right;font-style:italic;font-weight:400}
+.sec[style]{border-top:1px solid #111;padding-top:9px}
+
+/* 正文段落：首行缩进；分组标题 A./B./C./D. 不缩进 */
+.content > p{text-indent:1.6em;margin:0 0 10px}
+.content > p:has(> b:first-child){text-indent:0;font-size:14.5px;margin:14px 0 6px}
+.content > p:has(> b:first-child) b{font-weight:700}
+p.sub{font-size:12px;color:var(--ink2);font-style:italic;text-indent:0;margin:-2px 0 16px}
+#sec1 + p{text-indent:0}
+#sec1 + p::first-letter{float:left;font-family:var(--serif);font-size:48px;line-height:.86;font-weight:700;color:#111;padding:3px 7px 0 0}
+b,strong{font-weight:700}
+i,em{font-style:italic}
+
+/* 定义 / 事实 / 例：原版为行内粗体标签，无框无底色 */
+.box{background:none;border:0;border-radius:0;padding:0;margin:14px 0}
+.box .k{display:inline;font-size:inherit;font-weight:700;letter-spacing:0;color:#111;margin:0}
+.box .k::after{content:"　"}
+.box > p:first-of-type{display:inline}
+.box p{font-size:15px;color:#111}
+.box .mathd{margin:10px 0}
+.box p:last-child{margin-bottom:0}
+
+/* 数学式：居中显示式 / 行内式，用数学字体（本机字体，不外链） */
+.m{font-family:var(--math);font-size:14.5px;letter-spacing:0;color:#111;white-space:nowrap;font-style:normal}
+.mathd{text-align:center;margin:14px 0;padding:2px 0;font-size:15px;color:#111;overflow-x:auto;font-family:var(--math)}
+.mathd .m{font-size:15px}
+code{font-family:var(--math);font-size:13.5px;background:none;padding:0;border-radius:0;color:#111}
+
+/* 习题：原版为两栏、数字加句点、无分隔线；例内列表仍单栏 */
+.lst{counter-reset:q;list-style:none;padding:0;margin:0 0 12px}
+.lst li{position:relative;padding:3px 0 3px 26px;border-bottom:0;font-size:14px;color:#111;line-height:1.55;break-inside:avoid}
+.lst li::before{counter-increment:q;content:counter(q) ".";position:absolute;left:0;top:3px;font-size:13.5px;color:#111;font-variant-numeric:tabular-nums;font-family:var(--serif)}
+.lst li .m{font-size:14px}
+.content > ol.lst{columns:2;column-gap:34px;margin:0 0 16px}
+.content > ol.lst li{font-size:13.5px;padding:3px 0 3px 24px}
+
+/* 图注：居中「图 1.1. …」，无虚线框 */
+.fig{border:0;border-radius:0;padding:6px 0 10px;text-align:center;color:var(--ink2);font-size:12.5px;line-height:1.7;margin:12px 0 16px}
+.fig b{color:#111;font-weight:700;font-size:13px}
+.fig::before{content:"";display:block;width:64px;height:1px;background:var(--line2);margin:0 auto 8px}
+
+/* 表格 / 提示框：细线、无圆角无底色 */
+.table-wrap{overflow-x:auto;border:0;border-radius:0;background:none}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:0}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:12px;font-weight:700;letter-spacing:0;color:#111;background:none;border-bottom:1px solid #111}
+tr:last-child td{border-bottom:none}
+td b{font-weight:700;color:#111}
+.callout{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.callout b{color:#111}
+.alert{background:none;border:0;border-top:1px solid #111;border-bottom:1px solid #111;border-radius:0;padding:10px 0;margin-bottom:20px;font-size:13px;color:var(--ink2);line-height:1.8}
+.alert b{color:#111;font-weight:700}
+
+/* 页脚小字 */
+.foot{margin-top:40px;padding-top:10px;border-top:1px solid var(--line2);color:var(--ink3);font-size:11px;line-height:1.8;font-style:italic}
+.foot code{font-size:11px}
+.foot i{font-style:italic}
+
+/* 回顶按钮：素净 */
+.to-top{border:1px solid var(--line);border-radius:0;background:#fff;color:#111;font-family:var(--serif);font-size:11.5px}
+.to-top:hover{border-color:#111;background:#f2f2f2}
+.to-top:focus-visible{outline:2px solid #111;outline-offset:2px}
+
+/* 版心居中：用 !important 压过 `.content > p` 等更高特异性的 margin 简写 */
+.content > *{max-width:625px;margin-left:auto !important;margin-right:auto !important}
+
+/* ---- 窄屏：沿用模板的横向导航，但保持书版字体 ---- */
+@media (max-width:900px){
+  .layout{flex-direction:column;max-width:100%}
+  .sidebar{position:static;width:100%;height:auto;flex:none;border-right:none;border-bottom:1px solid var(--line2);padding:14px 16px}
+  .brand{margin-bottom:10px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:2px}
+  .nav a{border-left:none;border-bottom:2px solid transparent;border-radius:0}
+  .nav a.on{border-left:none;border-bottom-color:#111}
+  .side-rule,.side-block,.side-status,.side-foot{display:none}
+  .content{padding:24px 18px 60px;max-width:none}
+  .content::before{margin-bottom:18px}
+  .content > *{max-width:100%}
+  .content > ol.lst{columns:1}
+  .masthead h1{font-size:22px}
+  .stats{display:none}
+  .sec{scroll-margin-top:16px}
+}
+
+/* ---- 打印：隐藏侧栏，纸页化 ---- */
+@media print{
+  @page{margin:20mm 18mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.6}
+  .sidebar,.to-top,.to-top.show{display:none!important}
+  .layout{display:block;max-width:none}
+  .content{padding:0;max-width:none}
+  .content > *{max-width:none}
+  .content::before{border-bottom:1px solid #999;margin-bottom:14px}
+  .masthead h1{font-size:18pt}
+  .sec,.box,.lst li,.fig,.table-wrap{break-inside:avoid}
+  .content > ol.lst{columns:2}
+  .toolbar,button,.pick{display:none!important}
+}
+
+
+/* ============================================================
+   DMOI 专属体例（探究式教材）
+   ============================================================ */
+/* 探究活动 / Try it / By the way：细线上下框，行内粗体标签 */
+.act{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0 14px;margin:16px 0 20px}
+.act > .k{display:block;font-weight:700;font-size:14px;letter-spacing:0;margin:0 0 6px}
+.act > .k::after{content:""}
+.act p{text-indent:0;margin:6px 0;font-size:14.5px}
+.act .lead{font-size:12.5px;font-style:italic;color:var(--ink2);margin:0 0 10px}
+.act ol.lst{columns:1;counter-reset:q;margin:0}
+.act ol.lst li{padding-left:26px;font-size:14px;line-height:1.7}
+.act ol.lst li::before{content:counter(q) "."}
+.aside{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:9px 0;margin:14px 0;font-size:14px}
+.aside b{font-weight:700}
+.aside p{text-indent:0;margin:4px 0}
+/* 小节 / 子节标题 */
+.sec h2{font-size:17px}
+.subsec{font-family:var(--serif);font-size:15px;font-weight:700;margin:24px 0 8px;max-width:625px;text-indent:0}
+.subsec .n{font-variant-numeric:tabular-nums;margin-right:10px}
+/* 节目标 Objectives */
+.obj{counter-reset:q;margin:0 0 18px}
+.obj .k{font-weight:700;font-size:14.5px;text-indent:0;margin:0 0 6px}
+.obj ol.lst{columns:1}
+.obj ol.lst li{font-size:14px;line-height:1.7}
+/* 例 / 定义：行内粗体标签 */
+.box{margin:16px 0}
+.box .k::after{content:"　"}
+.box > p:first-of-type{display:inline}
+/* 阅读问题 / 习题：编号列表 */
+.qh{font-weight:700;font-size:14.5px;text-indent:0;margin:20px 0 8px}
+.ol-num{counter-reset:q;list-style:none;padding:0;margin:0 0 14px}
+.ol-num li{position:relative;padding:3px 0 3px 26px;font-size:14px;line-height:1.7}
+.ol-num li::before{counter-increment:q;content:counter(q) ".";position:absolute;left:0;top:3px;font-size:13.5px;font-variant-numeric:tabular-nums}
+/* 脚注 */
+.fn{border-top:1px solid var(--line2);margin-top:26px;padding-top:8px;font-size:12px;color:var(--ink2)}
+.fn p{text-indent:0;margin:4px 0}
+.fn .n{font-weight:700;color:#111}
+/* 图形替代：文字描述 + 页码 */
+.fig{text-align:left;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:9px 0;margin:12px 0}
+.fig::before{display:none}
+.fig b{font-size:13px}
+/* 表格：数列项表 */
+table.tbl-seq{width:auto;min-width:0;font-size:14px;margin:12px 0}
+table.tbl-seq th,table.tbl-seq td{border:1px solid var(--line2);padding:4px 14px;text-align:center;font-family:var(--math)}
+/* 术语表 */
+table.tbl-term{font-size:13.5px}
+table.tbl-term td:first-child{width:38%;font-family:var(--math);font-style:italic}
+table.tbl-term td:nth-child(2){width:30%}
+
+
+/* ---- 1.1 节新增体例 ---- */
+.center-quote{text-align:center;font-style:italic;margin:12px auto;max-width:560px;text-indent:0}
+.opts{margin:6px 0 10px 26px}
+.opts p{text-indent:0;margin:3px 0;font-size:13.8px;line-height:1.62}
+.truths{display:flex;flex-wrap:wrap;gap:12px 18px;justify-content:center;margin:14px 0 8px}
+.truths table{width:auto;min-width:0;border-collapse:collapse;font-size:13px}
+.truths th,.truths td{border:1px solid var(--line2);padding:3px 10px;text-align:center;font-family:var(--math)}
+.truths th{background:none;border-bottom:1px solid #111;font-weight:700}
+.fnmark{font-size:.72em;vertical-align:super;line-height:0;color:#111}
+table.tbl-match td:first-child{width:50%;font-family:var(--math)}
+table.tbl-grid{width:auto;min-width:0;margin:12px 0;border-collapse:collapse}
+table.tbl-grid th,table.tbl-grid td{border:1px solid var(--line2);padding:4px 14px;text-align:center;font-family:var(--math);font-weight:400}
+table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
+
+
+/* ---- 1.4 节新增体例 ---- */
+.qed{display:block;text-align:right;font-size:13px;line-height:1;margin:-6px 0 10px;color:#111}
+.box .qed{margin:-2px 0 2px}
+table.tbl-style{width:auto;min-width:0;margin:14px 0;border-collapse:collapse;font-size:13.8px}
+table.tbl-style th,table.tbl-style td{border:1px solid var(--line2);padding:6px 16px;text-align:left;vertical-align:top}
+table.tbl-style th{background:none;border-bottom:1px solid #111;font-weight:700}
+table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
+
+
+/* ============================================================
+   2026-12-15 分册版：页眉章号 / 分册导航 / 翻页 / 总目录
+   ============================================================ */
+body[data-ch="index"] .masthead .eyebrow::after{content:"CONTENTS"}
+body[data-ch="all"]   .masthead .eyebrow::after{content:"FULL TEXT"}
+body[data-ch="0"]     .masthead .eyebrow::after{content:"CHAPTER 0"}
+body[data-ch="1"]     .masthead .eyebrow::after{content:"CHAPTER 1"}
+body[data-ch="2"]     .masthead .eyebrow::after{content:"CHAPTER 2"}
+body[data-ch="apx"]   .masthead .eyebrow::after{content:"APPENDIX"}
+
+/* 版心页眉随分册切换（原为第 0 章硬编码） */
+body[data-ch="0"]     .content::before{content:"0. Introduction and Preliminaries"}
+body[data-ch="1"]     .content::before{content:"1. Logic and Proofs"}
+body[data-ch="2"]     .content::before{content:"2. Graph Theory"}
+body[data-ch="apx"]   .content::before{content:"Appendix"}
+body[data-ch="index"] .content::before{content:"Contents  ·  全书目录"}
+
+.notice a{color:#111;text-decoration:underline;text-underline-offset:2px}
+.nav a.home{font-weight:700;color:#111;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px}
+.nav a.cur{font-weight:700;color:#111;text-decoration:underline;text-underline-offset:3px}
+.nav a.cur span{color:#111}
+
+.pager{display:flex;align-items:center;gap:14px;margin:38px 0 8px;padding:11px 0;border-top:1px solid #111;border-bottom:1px solid var(--line2);font-family:var(--serif);font-size:12.5px}
+.pager a{flex:1;text-decoration:none;color:var(--ink2)}
+.pager a:hover{color:#111;text-decoration:underline}
+.pager .prev{text-align:left}
+.pager .mid{flex:0 0 auto;text-align:center;color:#111;font-weight:700}
+.pager .next{text-align:right}
+
+.toc-grp{margin:0 0 20px}
+.toc-h{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #111;padding:0 0 5px;margin:0 0 6px;font-family:var(--serif);font-size:15px;font-weight:700}
+.toc-h a{text-decoration:none;color:#111}
+.toc-h a:hover{text-decoration:underline}
+.toc-h span{font-size:10.5px;font-weight:400;font-style:italic;color:var(--ink3)}
+.toc-list{display:flex;flex-direction:column}
+.toc-list a{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#111;font-size:13.5px;padding:4px 0;border-bottom:1px solid var(--line2)}
+.toc-list a:last-child{border-bottom:0}
+.toc-list a:hover{text-decoration:underline}
+.toc-list .n{flex:0 0 34px;font-family:var(--serif);font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.toc-list .t{flex:1}
+.toc-list .p{flex:0 0 auto;font-size:11.5px;font-style:italic;color:var(--ink3);font-variant-numeric:tabular-nums}
+.toc-list.files a{font-size:12.5px;gap:8px}
+.toc-list.files .t{flex:0 0 168px;font-family:var(--math)}
+.toc-list.files .d{flex:1;font-size:12px;color:var(--ink2)}
+.toc-list.files .p{font-style:normal;font-size:11.5px}
+@media (max-width:900px){
+  .toc-list.files .t{flex:0 0 auto}
+  .toc-list.files .d{display:none}
+  .pager{flex-wrap:wrap;font-size:11.5px}
+}
+@media print{.pager{display:none!important}}
+/* ============================================================
+   2026-12-15 排版调整层
+/* ============================================================
+   2026-12-15 排版调整层（restyle.py 注入，位于 dmoi.css 之后）
+   字体 / 段落 / 可视化：黑白书页风 + 轻量语义色
+   ============================================================ */
+:root{
+  /* 字体栈：CJK 优先清晰衬线；拉丁与数学用经典字体，全部本机可用 */
+  /* 2026-12-15 改为全无衬线阅读栈：正文/标题/界面统一 Noto Sans SC，数学保留数学字体 */
+  --serif:"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB","Segoe UI",Arial,sans-serif;
+  --sans:"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --math:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;
+  --ui:"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --ink:#161616; --ink2:#2F2F2F; --ink3:#666;
+  --rule:#B5B5B5; --tint:#F4F4F2; --tint2:#EAEAE7;
+}
+html{font-size:16px;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+body{background:#FFF;color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.95;word-break:normal;letter-spacing:.012em;font-feature-settings:"kern" 1,"liga" 1;-webkit-text-size-adjust:100%}
+.content{max-width:none;padding-top:42px}
+
+/* ---------- 正文段落 ---------- */
+/* 固定中文书页排版：首行缩进 2em + 段间不留空（不再提供切换按钮）。
+   仅段首/标题后/盒子后/列表后的第一段不缩进。 */
+.content > p{font-size:16px;line-height:1.98;margin:0 0 2px;text-indent:2em;letter-spacing:.012em}
+.content > p + p{margin-top:0}
+.content > p:has(> b:first-child){margin-top:16px;font-size:16px;line-height:1.98}
+.content p b{font-weight:700}
+.content > p:first-child,
+.sec + p,
+.subsec + p,
+.box + p,
+.act + p,
+.aside + p,
+.table-wrap + p,
+.mathd + p,
+ol + p,
+ul + p{text-indent:0}
+.content > p:has(> b:first-child){text-indent:0;margin-top:14px}
+.content > p:has(> b:first-child) + p{text-indent:2em}
+
+/* ---------- 标题层级 ---------- */
+.sec h2{font-size:19px;font-weight:700;letter-spacing:.02em;border-bottom:1px solid var(--ink);padding-bottom:6px;display:block;margin-top:34px}
+.sec{margin:26px 0 16px;display:block}
+.sec .tag{float:right;font-size:11px;color:var(--ink3);font-style:italic;margin-top:8px}
+.subsec{font-size:15.5px;font-weight:700;letter-spacing:.02em;margin:26px 0 10px;border-left:3px solid var(--ink);padding-left:10px;line-height:1.5}
+.subsec .n{font-family:var(--math);font-size:.92em;margin-right:4px}
+.masthead h1{font-size:28px;letter-spacing:.04em}
+.masthead .eyebrow::after{font-size:13px;letter-spacing:.28em}
+
+/* ---------- 探究活动 / 动手试一试：左侧竖线 + 小标签 ---------- */
+.act{border:0;border-left:3px solid var(--ink);padding:2px 0 2px 18px;margin:20px 0 22px}
+.act > .k{font-size:13px;letter-spacing:.06em;margin:0 0 8px;text-transform:none}
+.act p{font-size:15.6px;line-height:1.9;margin:6px 0}
+.act .lead{font-size:12.5px;padding:6px 10px;border-left:2px solid var(--rule);background:var(--tint);margin:8px 0}
+
+/* ---------- 定义 / 事实 / 例：轻底色 + 左竖线，行内标签保留 ---------- */
+.box{background:var(--tint);border-left:3px solid var(--ink);padding:12px 16px 12px 16px;margin:16px 0;border-radius:0}
+.box .k{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;margin:0 0 4px;float:none}
+.box .k::after{content:""}
+.box > p:first-of-type{display:block;margin-top:0}
+.box p{font-size:15.4px;line-height:1.88;margin:5px 0;text-indent:0}
+.box p + p{text-indent:2em}
+.box p:has(> b:first-child){text-indent:0}
+
+/* ---------- 顺便一说 / 提醒 ---------- */
+.aside{border:0;border-left:2px solid var(--rule);background:none;padding:8px 0 8px 14px;margin:14px 0;font-size:14.6px;color:var(--ink2)}
+.aside b:first-child{font-size:13px;color:var(--ink)}
+.callout,.alert{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:9px 0;font-size:14px;color:var(--ink2);line-height:1.85}
+
+/* ---------- 清单 / 编号列表 ---------- */
+.ol-num li, .content ol li, .content ul li{line-height:1.85;margin-bottom:5px;font-size:15.2px}
+.ol-num{counter-reset:n;list-style:none;margin:0 0 12px;padding-left:0}
+.ol-num li{position:relative;padding-left:26px}
+.ol-num li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:0;width:18px;text-align:center;font-family:var(--math);font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums;line-height:1.9}
+.content > ol.lst{columns:2;column-gap:32px;font-size:14.6px}
+
+/* ---------- 数学式：上标不撑行高，行内更顺 ---------- */
+.m{font-size:.96em;line-height:1.5}
+.m sub,.m sup{line-height:0}
+sub,.sup{font-size:.72em;line-height:1;position:relative;vertical-align:baseline}
+sub{bottom:-.26em}
+sup{top:-.46em}
+.mathd{margin:16px 0;font-size:16.5px;line-height:1.5;color:#111}
+.mathd .m{font-size:1em;white-space:normal}
+
+/* ---------- 表格：可读性 ---------- */
+table{font-size:14.4px;line-height:1.75;border-collapse:collapse}
+th{font-size:12.5px;letter-spacing:.04em;padding:8px 12px;border-bottom:1px solid var(--ink)}
+td{padding:7px 12px;border-bottom:1px solid var(--tint2);vertical-align:top}
+tr:nth-child(even) td{background:#FCFCFB}
+.table-wrap{border:1px solid var(--tint2);padding:2px 0;margin:14px 0}
+table.tbl-style,table.tbl-grid,table.tbl-seq{font-size:14.2px}
+table.tbl-style td:first-child{padding-left:12px}
+
+/* ---------- 图注 / 脚注 / 证明结束符 ---------- */
+.fig{font-size:13.6px;line-height:1.85;color:var(--ink2);padding:10px 0;border-top:1px solid var(--tint2);border-bottom:1px solid var(--tint2)}
+.fig b{font-size:13px}
+.fn{font-size:12.6px;line-height:1.85}
+.fnmark{font-size:.68em;vertical-align:super;line-height:0;margin:0 1px}
+.qed{font-size:12px;color:var(--ink3);letter-spacing:-.08em}
+
+/* ---------- 可视化增强 1：阅读问题 → 交互清单 ---------- */
+.rq{list-style:none;counter-reset:rq;margin:14px 0 18px;padding:0}
+.rq > li{position:relative;padding:10px 14px 10px 44px;border:1px solid var(--tint2);border-radius:0;margin:8px 0;background:#fff;line-height:1.85;font-size:15px;cursor:pointer;transition:background .15s,border-color .15s}
+.rq > li::before{counter-increment:rq;content:counter(rq);position:absolute;left:12px;top:10px;width:22px;height:22px;border:1px solid var(--ink);border-radius:50%;text-align:center;font-family:var(--math);font-size:12px;line-height:20px;color:var(--ink);background:#fff}
+.rq > li::after{content:"";position:absolute;left:15px;top:14px;width:14px;height:8px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg);opacity:0;transition:opacity .15s}
+.rq > li:hover{border-color:var(--rule);background:var(--tint)}
+.rq > li.done{color:var(--ink3)}
+.rq > li.done::before{background:var(--ink)}
+.rq > li.done::after{opacity:1}
+.rq > li.done{background:var(--tint)}
+.rq > li.done .rq-x{text-decoration:line-through;text-decoration-color:var(--rule);text-decoration-thickness:1px}
+.rq-hint{font-size:12px;color:var(--ink3);font-style:italic;margin:-6px 0 10px}
+
+/* ---------- 可视化增强 2：定义/定理/例 标签徽记色（单色体系，仅深浅区分） ---------- */
+.box .k{display:inline-block;padding:0 6px 0 0}
+.box:has(.k:contains("定义")){border-left-color:#111}
+.box:has(.k:contains("定理")){border-left-color:#333}
+.box:has(.k:contains("例")){border-left-color:#555;background:#FAFAF8}
+.box:has(.k:contains("事实")){border-left-color:#777}
+.box:has(.k:contains("注")){border-left-color:#999;background:none}
+
+/* ---------- 可视化增强 3：探究式页面 small caps / 侧栏 ---------- */
+.brand .t{font-size:15px;letter-spacing:.06em}
+.nav a{font-size:13px;padding:6px 4px}
+.nav a.on{font-weight:700}
+.side-block .row{font-size:12px}
+@media (max-width:900px){
+  .content{padding:22px 16px 76px}
+  .content > p{font-size:15.4px}
+  .sec h2{font-size:18px}
+  .content > ol.lst{columns:1}
+}
+@media print{
+  body{font-size:10.6pt;line-height:1.62}
+  .content > p{text-indent:2em;margin:0 0 3px}
+  .box{background:#fff;border-left:2px solid #000;padding-left:10px}
+  .act{border-left:2px solid #000}
+  .rq > li{cursor:default}
+}
+
+
+/* ============================================================
+   2026-12-15 布局优化：版心自适应 / 侧栏可折叠 / 紧凑留白
+   ============================================================ */
+/* 尺寸变量：全部由视口推导，任意分辨率下都不出现固定版心 */
+:root{
+  --shell:min(96vw,1400px);        /* 外壳最大宽度 */
+  --measure:clamp(680px,62vw,880px); /* 阅读宽度：随视口流动，680–880px 之间 */
+  --side-w:clamp(188px,15vw,232px); /* 侧栏宽度随视口 188–232px 流动 */
+  --side-w-collapsed:52px;
+}
+.layout{max-width:var(--shell);width:100%;margin:0 auto}
+.sidebar{flex:0 0 var(--side-w);width:var(--side-w)}
+.content{padding:clamp(16px,2.4vw,32px) clamp(16px,2.8vw,48px) 76px}
+.content > *{max-width:var(--measure);margin-left:0 !important;margin-right:auto !important}
+.content::before{max-width:var(--measure);margin:0 0 16px}
+.masthead{margin:0 0 18px}
+.masthead h1{font-size:clamp(21px,2.1vw,27px);padding:12px 0 10px;margin:0 0 10px}
+.notice{padding:8px 0;margin:0 0 16px;font-size:11.5px}
+.sec{margin:22px 0 12px}
+.sec h2{margin-top:24px;padding-bottom:5px}
+.subsec{margin:20px 0 8px}
+.box{margin:14px 0;padding:11px clamp(12px,1.4vw,17px)}
+.act{margin:16px 0 18px;padding:2px 0 2px 16px}
+
+/* 侧栏可折叠：默认展开；点击按钮收起为窄轨，只留图标竖条 */
+.sidebar{transition:width .18s ease,padding .18s ease,flex-basis .18s ease;overflow-x:hidden}
+.side-toggle{display:flex;align-items:center;gap:6px;width:100%;margin:0 0 10px;padding:5px 8px;border:1px solid var(--line2);
+  background:#fff;color:var(--ink2);font:inherit;font-size:11.5px;cursor:pointer;text-align:left;border-radius:0}
+.side-toggle:hover{border-color:var(--ink);color:#111;background:var(--tint)}
+.side-toggle .ic{display:inline-block;width:10px;height:10px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .18s;flex:0 0 auto}
+body.side-collapsed .side-toggle .ic{transform:rotate(-135deg)}
+body.side-collapsed .sidebar{flex:0 0 var(--side-w-collapsed);width:var(--side-w-collapsed);padding:16px 8px}
+body.side-collapsed .sidebar .brand,
+body.side-collapsed .sidebar .nav-label,
+body.side-collapsed .sidebar .nav,
+body.side-collapsed .sidebar .side-rule,
+body.side-collapsed .sidebar .side-block,
+body.side-collapsed .sidebar .side-status,
+body.side-collapsed .sidebar .side-foot{display:none}
+body.side-collapsed .sidebar{display:flex;flex-direction:column;justify-content:flex-start}
+body.side-collapsed .side-toggle{width:36px;height:32px;padding:0;justify-content:center;margin-bottom:12px}
+body.side-collapsed .side-toggle .lbl{display:none}
+body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px;letter-spacing:.12em;color:var(--ink3);
+  writing-mode:vertical-rl;margin:6px auto 0;font-weight:700}
+/* ---- 自适应断点：大屏 / 中屏 / 平板 / 手机 ---- */
+/* 超宽屏：内容仍左贴侧栏，右侧留白自然增长，不强行拉满 */
+@media (min-width:1600px){
+  :root{--measure:880px}
+  .content{padding-left:clamp(32px,3vw,64px)}
+}
+/* 中屏：侧栏与版心同步收窄 */
+@media (max-width:1240px){
+  :root{--measure:clamp(640px,68vw,760px);--side-w:200px}
+}
+/* 平板竖屏 / 小笔记本：侧栏转顶部横向 */
+@media (max-width:900px){
+  :root{--measure:100%;--side-w:100%}
+  .layout{max-width:100%}
+  .content{padding:20px clamp(14px,3.4vw,26px) 76px}
+  .content > *{max-width:100%}
+  .content::before{max-width:none}
+  .side-toggle{display:none}
+  body.side-collapsed .sidebar{width:100%;flex:none;padding:14px 16px}
+  body.side-collapsed .sidebar .brand,
+  body.side-collapsed .sidebar .nav-label,
+  body.side-collapsed .sidebar .nav{display:block}
+  body.side-collapsed .sidebar::before{display:none}
+}
+/* 手机：进一步压缩字号与间距 */
+@media (max-width:600px){
+  body{font-size:15.5px}
+  .content{padding:16px clamp(12px,4vw,20px) 64px}
+  .masthead h1{font-size:20px;padding:10px 0 8px}
+  .sec h2{font-size:17px;margin-top:20px}
+  .box{padding:10px 12px;margin:12px 0}
+  .act{padding-left:12px}
+  .content > ol.lst{columns:1}
+}
+/* 打印 */
+@media print{.side-toggle{display:none!important}}
+
+/* 译本说明：从「一大段」拆成小段 + 编号条目，便于扫读 */
+.intro p{margin:0 0 10px;font-size:15.4px;line-height:1.9;text-indent:0}
+.intro p.lead-b{margin:18px 0 8px;font-weight:700;font-size:15px;border-left:3px solid var(--ink);padding-left:10px}
+.intro ol{margin:8px 0 14px;padding:0 0 0 4px;list-style:none;counter-reset:ic}
+.intro ol li{position:relative;padding:5px 0 5px 30px;font-size:15px;line-height:1.85;counter-increment:ic}
+.intro ol li::before{content:counter(ic);position:absolute;left:0;top:7px;width:20px;height:20px;border:1px solid var(--ink);border-radius:50%;
+  text-align:center;font-size:11px;line-height:18px;font-family:var(--sans);color:var(--ink);background:#fff}
+.intro .scope{display:grid;grid-template-columns:1fr;gap:0;margin:10px 0 14px;border-top:1px solid var(--ink)}
+.intro .scope .row{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--tint2);padding:7px 0;font-size:14.6px;line-height:1.8}
+.intro .scope .ch{flex:0 0 176px;font-weight:700}
+.intro .scope .ch small{display:block;font-weight:400;font-size:11px;color:var(--ink3)}
+.intro .scope .sec{flex:1;color:var(--ink2)}
+.intro .scope .pg{flex:0 0 auto;font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:900px){.intro .scope .row{flex-wrap:wrap}.intro .scope .ch{flex:0 0 100%}}
+
+
+</style>
+</head>
+<body data-ch="index">
+<div class="layout">
+
+<aside class="sidebar">
+<button type="button" class="side-toggle" id="sideToggle" aria-label="折叠目录" title="折叠 / 展开目录"><i class="ic"></i><span class="lbl">目录</span></button>
+<div class="brand"><div class="sq"></div><div><div class="t">离散数学开放导论</div><div class="s">中文译本 · 第 4 版</div></div></div>
+<div class="nav-label">站点</div>
+<nav class="nav">
+<a href="index.html" class="home">总目录 · 全书</a>
+<a href="#sec0" class="on"><span>00</span>译本说明</a>
+<a href="#toc"><span>目</span>全书目录</a>
+<a href="#files"><span>目</span>分册与文件</a>
+</nav>
+<div class="nav-label" style="margin-top:14px">全书分册</div>
+<nav class="nav">
+<a href="DMOI_第0章_导论与预备.html"><span>0</span>第 0 章 导论与预备</a>
+<a href="DMOI_第1章_逻辑与证明.html"><span>1</span>第 1 章 逻辑与证明</a>
+<a href="DMOI_第2章_图论.html"><span>2</span>第 2 章 图论</a>
+<a href="DMOI_附录_术语与许可.html"><span>附</span>附录 术语、实测与许可</a>
+<a href="DMOI_合订本_全文.html"><span>合</span>合订本（全文）</a>
+</nav>
+<div class="side-rule"></div>
+<div class="side-block">
+<div class="k">概况</div>
+<div class="row"><span>原书</span><b>第 4 版</b></div>
+<div class="row"><span>作者</span><b>O. Levin</b></div>
+<div class="row"><span>已译页</span><b>188</b></div>
+<div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
+<div class="row"><span>状态</span><b>阶段 2</b></div>
+</div>
+<div class="side-status">阶段 2：第 1 章「逻辑与证明」与第 2 章「图论」已全部译完，累计 188 页；下一批进入第 3 章计数。</div>
+<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–209<br>非官方译本 · 按章分册 · 零外链</div>
+</aside>
+
+<main class="content">
+
+<header class="masthead">
+<div class="eyebrow"></div>
+<h1>离散数学开放导论 · 中文译本</h1>
+<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　第 0 章至第 2 章（原书 p21–31、p33–209）</p>
+</header>
+
+<div class="notice"><b>非官方中文译本。</b>本译本依据 Oscar Levin《Discrete Mathematics: An Open Introduction》第 4 版（CC BY-NC-SA 4.0）译出，非官方版本，仅供学习与非商业使用；译本以 CC BY-NC-SA 4.0 发布。详见<a href="DMOI_附录_术语与许可.html#license">许可说明</a>。</div>
+
+<div class="sec" id="sec0"><span class="num">00</span><h2>译本说明</h2><span class="tag">阶段 2 · 累计 188 页</span></div>
+<div class="intro">
+<p class="lead-b">范围</p>
+<p>第 0 章「导论与预备」全部两节；第 1 章「逻辑与证明」1.1–1.6 全部六节；第 2 章「图论」2.1–2.8 全部八节，共 188 页（原书 p21–31、p33–209；p32、p210 为空白页）。正文、探究活动、学习目标、预习活动、例题、阅读问题、练习题与补充习题全译，章节号、子节号、定义与例题号、题号与原书一致，便于逐字对照。</p>
+<p class="lead-b">译本体例</p>
+<ol>
+<li><b>Investigate!</b>（探究活动）、<b>Try it</b>（动手试一试）、<b>By the way...</b>（顺便一说）、<b>Reading Questions</b>（阅读问题）、<b>Practice Problems</b>（练习题）、<b>Additional Exercises</b>（补充习题）均以原书的行内粗体标签呈现；定义、注、例沿用「行内粗体标签＋正文」的书页样式，不使用卡片框。</li>
+<li>原书插图按约定以文字描述加页码替代，不复制受版权保护的图；真值表、邻接表、邻接矩阵、双行记号、词汇表、冲突表与配色表按原书数据重排为可离线阅读的表格，抽取中丢失列对齐的矩阵只给文字描述、不臆造数据；原书网上版折叠的提示与答案不在本译本范围内，后续按第 8 批统一处理。</li>
+<li>数学符号优先用本机字体直排（<span class="m">ℕ, ∈, ⊆, &lt;, ≥, ≠, ∞, ∅, ∀, ∃, ∧, ∨, →, ↔, ¬</span>），上下标用 HTML 上下标标签，斜体字母用无衬线斜体；不使用外部字体、CDN 或脚本。按章拆分为若干分册，每册均为可离线双击打开的零外链单文件 HTML，另备全文合订本（<code>DMOI_合订本_全文.html</code>）。</li>
+</ol>
+<p class="lead-b">全书范围与对应分册</p>
+<div class="scope">
+<div class="row"><div class="ch">第 0 章　导论与预备<small><a href="DMOI_第0章_导论与预备.html">DMOI_第0章_导论与预备.html</a></small></div><div class="sec">0.1 什么是离散数学？　0.2 离散结构</div><div class="pg">p21–31</div></div>
+<div class="row"><div class="ch">第 1 章　逻辑与证明<small><a href="DMOI_第1章_逻辑与证明.html">DMOI_第1章_逻辑与证明.html</a></small></div><div class="sec">1.1 数学命题　1.2 蕴涵　1.3 逻辑规则　1.4 证明　1.5 离散结构证明　1.6 本章小结</div><div class="pg">p33–118</div></div>
+<div class="row"><div class="ch">第 2 章　图论<small><a href="DMOI_第2章_图论.html">DMOI_第2章_图论.html</a></small></div><div class="sec">2.1 问题与定义　2.2 树　2.3 平面图　2.4 欧拉迹与回路　2.5 着色　2.6 关系与图　2.7 二部图匹配　2.8 本章小结</div><div class="pg">p119–209</div></div>
+</div>
+</div>
+
+<div class="sec" id="toc"><h2>全书目录</h2><span class="tag">已译 188 页 · 3 章 16 节</span></div>
+<div class="toc-grp">
+<div class="toc-h"><a href="DMOI_第0章_导论与预备.html">第 0 章　导论与预备</a><span>分册</span></div>
+<div class="toc-list">
+<a href="DMOI_第0章_导论与预备.html#sec01"><span class="n">0.1</span><span class="t">什么是离散数学？</span><span class="p">p21–24</span></a>
+<a href="DMOI_第0章_导论与预备.html#sec02"><span class="n">0.2</span><span class="t">离散结构</span><span class="p">p25–31</span></a>
+</div></div>
+<div class="toc-grp">
+<div class="toc-h"><a href="DMOI_第1章_逻辑与证明.html">第 1 章　逻辑与证明</a><span>分册</span></div>
+<div class="toc-list">
+<a href="DMOI_第1章_逻辑与证明.html#sec11"><span class="n">1.1</span><span class="t">数学命题</span><span class="p">p33–49</span></a>
+<a href="DMOI_第1章_逻辑与证明.html#sec12"><span class="n">1.2</span><span class="t">蕴涵</span><span class="p">p50–63</span></a>
+<a href="DMOI_第1章_逻辑与证明.html#sec13"><span class="n">1.3</span><span class="t">逻辑规则</span><span class="p">p64–81</span></a>
+<a href="DMOI_第1章_逻辑与证明.html#sec14"><span class="n">1.4</span><span class="t">证明</span><span class="p">p82–102</span></a>
+<a href="DMOI_第1章_逻辑与证明.html#sec15"><span class="n">1.5</span><span class="t">关于离散结构的证明</span><span class="p">p103–115</span></a>
+<a href="DMOI_第1章_逻辑与证明.html#sec16"><span class="n">1.6</span><span class="t">本章小结</span><span class="p">p116–118</span></a>
+</div></div>
+<div class="toc-grp">
+<div class="toc-h"><a href="DMOI_第2章_图论.html">第 2 章　图论</a><span>分册</span></div>
+<div class="toc-list">
+<a href="DMOI_第2章_图论.html#sec21"><span class="n">2.1</span><span class="t">问题与定义</span><span class="p">p119–136</span></a>
+<a href="DMOI_第2章_图论.html#sec22"><span class="n">2.2</span><span class="t">树</span><span class="p">p137–148</span></a>
+<a href="DMOI_第2章_图论.html#sec23"><span class="n">2.3</span><span class="t">平面图</span><span class="p">p149–160</span></a>
+<a href="DMOI_第2章_图论.html#sec24"><span class="n">2.4</span><span class="t">欧拉迹与欧拉回路</span><span class="p">p161–169</span></a>
+<a href="DMOI_第2章_图论.html#sec25"><span class="n">2.5</span><span class="t">着色</span><span class="p">p170–182</span></a>
+<a href="DMOI_第2章_图论.html#sec26"><span class="n">2.6</span><span class="t">关系与图</span><span class="p">p183–200</span></a>
+<a href="DMOI_第2章_图论.html#sec27"><span class="n">2.7</span><span class="t">二部图中的匹配</span><span class="p">p201–205</span></a>
+<a href="DMOI_第2章_图论.html#sec28"><span class="n">2.8</span><span class="t">本章小结</span><span class="p">p206–209</span></a>
+</div></div>
+<div class="toc-grp">
+<div class="toc-h"><a href="DMOI_附录_术语与许可.html">附录</a><span>分册</span></div>
+<div class="toc-list">
+<a href="DMOI_附录_术语与许可.html#terms"><span class="n">附</span><span class="t">术语对照表</span><span class="p">附录</span></a>
+<a href="DMOI_附录_术语与许可.html#measure"><span class="n">附</span><span class="t">工作量实测</span><span class="p">附录</span></a>
+<a href="DMOI_附录_术语与许可.html#license"><span class="n">附</span><span class="t">许可说明</span><span class="p">附录</span></a>
+</div></div>
+
+<div class="sec" id="files"><h2>分册与文件</h2><span class="tag">按章分册 · 零外链</span></div>
+<p>正文按章拆为独立 HTML，每册自带该章目录与滚动高亮，册首册尾可前后翻页；各文件均内联完整样式与脚本，双击即可离线阅读。合订本保留全部内容，便于全文检索与打印。</p>
+<div class="toc-grp"><div class="toc-list files">
+<a href="index.html"><span class="t">index.html</span><span class="d">总目录页：译本说明、全书目录、分册索引</span><span class="p">—</span></a>
+<a href="DMOI_第0章_导论与预备.html"><span class="t">DMOI_第0章_导论与预备.html</span><span class="d">第 0 章 导论与预备（0.1–0.2）</span><span class="p">73 KB</span></a>
+<a href="DMOI_第1章_逻辑与证明.html"><span class="t">DMOI_第1章_逻辑与证明.html</span><span class="d">第 1 章 逻辑与证明（1.1–1.6）</span><span class="p">275 KB</span></a>
+<a href="DMOI_第2章_图论.html"><span class="t">DMOI_第2章_图论.html</span><span class="d">第 2 章 图论（2.1–2.8）</span><span class="p">255 KB</span></a>
+<a href="DMOI_附录_术语与许可.html"><span class="t">DMOI_附录_术语与许可.html</span><span class="d">附录：术语对照表、工作量实测、许可说明</span><span class="p">81 KB</span></a>
+<a href="DMOI_合订本_全文.html"><span class="t">DMOI_合订本_全文.html</span><span class="d">合订本：全部内容，离线全文阅读 / 打印</span><span class="p">548 KB</span></a>
+</div></div>
+
+<div class="pager">
+<a class="prev" href="index.html">← 返回总目录</a>
+<a class="mid" href="index.html">总目录</a>
+<a class="next" href="DMOI_第0章_导论与预备.html">下一册　第 0 章 导论与预备 →</a>
+</div>
+
+<div class="foot">本页为全书总目录；正文与附录见各分册，全文见合订本　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　按章分册 HTML，零外部依赖</div>
+
+</main>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部" onclick="goTop()">
+<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M6 2L2.5 5.5M6 2L9.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>回到顶部</span>
+</button>
+
+<script>
+function goTop(){
+  window.scrollTo({top:0,behavior:'smooth'});
+  var links=document.querySelectorAll('.nav a[href^="#"]');
+  links.forEach(function(a){a.classList.remove('on');});
+  if(links.length){links[0].classList.add('on');}
+}
+function initTop(){
+  var btn=document.getElementById('toTop');
+  function sync(){ if(window.scrollY>380){btn.classList.add('show');}else{btn.classList.remove('show');} }
+  window.addEventListener('scroll',sync,{passive:true});
+  sync();
+}
+function initNav(){
+  var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var secs=[].slice.call(document.querySelectorAll('.sec[id]'));
+  if(!('IntersectionObserver' in window))return;
+  var ob=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);}); }
+    });
+  },{rootMargin:'-2% 0px -84% 0px',threshold:0});
+  secs.forEach(function(s){ob.observe(s);});
+}
+initNav();
+initTop();
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var secs=[].slice.call(document.querySelectorAll('.sec[id]'));
+  var t=null;
+  function fix(){
+    var best=null,bd=1e9;
+    secs.forEach(function(s){
+      var d=Math.abs(s.getBoundingClientRect().top-30);
+      if(bd>d){bd=d;best=s;}
+    });
+    if(best){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+best.id);});}
+  }
+  window.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(fix,180);},{passive:true});
+})();
+function initRq(){
+  document.querySelectorAll('.rq > li').forEach(function(li){
+    li.setAttribute('role','checkbox');
+    li.setAttribute('tabindex','0');
+    li.setAttribute('aria-checked','false');
+    function t(){
+      var on=li.classList.toggle('done');
+      li.setAttribute('aria-checked',on?'true':'false');
+      var x=li.querySelector('.rq-x');
+      if(!x){
+        x=document.createElement('span'); x.className='rq-x';
+        while(li.firstChild){x.appendChild(li.firstChild);}
+        li.appendChild(x);
+      }
+    }
+    li.addEventListener('click',t);
+    li.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();t();}});
+  });
+}
+initRq();
+function initSideToggle(){
+  var b=document.getElementById('sideToggle');
+  if(!b){return;}
+  var KEY='dmoi-side';
+  var saved=null;
+  try{saved=localStorage.getItem(KEY);}catch(e){}
+  if(saved==='1'){
+    document.body.classList.add('side-collapsed');
+    b.setAttribute('aria-label','展开目录');
+    b.setAttribute('title','展开目录');
+  }
+  b.addEventListener('click',function(){
+    var c=document.body.classList.toggle('side-collapsed');
+    b.setAttribute('aria-label',c?'展开目录':'折叠目录');
+    b.setAttribute('title',c?'展开目录':'折叠目录');
+    try{localStorage.setItem(KEY,c?'1':'0');}catch(e){}
+    try{window.dispatchEvent(new Event('resize'));}catch(e){}
+  });
+}
+initSideToggle();
+</script>
+</body>
+</html>

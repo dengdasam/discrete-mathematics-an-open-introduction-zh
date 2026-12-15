@@ -1,0 +1,2601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 2 章 图论 · DMOI 中文译本</title>
+<!--
+  双栏文档站主题模板（2026-11-10 用户指定，后续生成 HTML 优先套用）
+  用法：复制本文件 → 改 <title>、brand、nav 章节、右侧内容 → 保持 CSS 与末尾 JS 不动。
+  组件齐全：章节锚点+滚动高亮 / 数据卡 / 条目卡 / 路径代码块 / 表格 / 折叠区 / 命令块 / 提示块 / 回到顶部。
+  若需要「勾选条目 → 批量生成含备份的命令」，参考成品 注册表失效项扫描清单.html 的 JS。
+  配色/排版不要改：冷调低饱和、全无衬线、单主色、细边框、无渐变无阴影。
+-->
+<style>
+:root{
+  --bg:#F7F9FA; --paper:#FFFFFF; --ink:#22272B; --ink2:#66727B; --ink3:#94A0A8;
+  --line:#E2E7EB; --line2:#EDF0F3; --code:#F5F7F9;
+  --accent:#3B5A6A; --accent-soft:#EAF0F3; --accent-line:#C9D6DE;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.72;-webkit-font-smoothing:antialiased}
+.layout{display:flex;align-items:flex-start;max-width:1320px;margin:0 auto;min-height:100vh}
+
+.sidebar{position:sticky;top:0;flex:0 0 238px;width:238px;height:100vh;overflow-y:auto;background:var(--paper);border-right:1px solid var(--line);padding:26px 18px 22px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:26px}
+.brand .sq{width:22px;height:22px;border-radius:5px;background:var(--accent);flex:0 0 auto}
+.brand .t{font-size:13px;font-weight:600;letter-spacing:-.01em}
+.brand .s{font-size:11px;color:var(--ink3)}
+.nav-label{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink3);margin:0 0 9px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--ink2);font-size:12.5px;padding:7px 9px;border-radius:5px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.nav a span{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.nav a:hover{background:var(--accent-soft);color:var(--accent)}
+.nav a.on{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.nav a.on span{color:var(--accent)}
+.side-rule{height:1px;background:var(--line);margin:22px 0 18px}
+.side-block{margin-bottom:20px}
+.side-block .k{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink3);margin-bottom:8px}
+.side-block .row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);padding:3px 0}
+.side-block .row b{font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.side-status{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:9px 11px;font-size:11.5px;color:var(--accent);line-height:1.6;margin-bottom:18px}
+.side-foot{margin-top:auto;font-size:11px;color:var(--ink3);line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+
+.content{flex:1;min-width:0;max-width:960px;padding:38px 40px 76px}
+.masthead{padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--accent);margin-bottom:11px}
+h1{font-family:var(--sans);font-size:29px;font-weight:600;letter-spacing:-.025em;line-height:1.3;margin:0 0 9px}
+.masthead .meta{color:var(--ink2);font-size:12.5px;margin:0}
+
+.notice{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:14px 17px;margin-bottom:24px;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.notice b{color:var(--accent);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:26px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 15px 15px}
+.stat .n{font-family:var(--sans);font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-.035em;color:var(--ink)}
+.stat .l{color:var(--ink2);font-size:11.5px;margin-top:4px}
+
+.toolbar{position:sticky;top:12px;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-bottom:26px}
+.toolbar .lead{font-size:12.5px;color:var(--ink2)}
+.toolbar .lead b{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--accent);margin:0 3px}
+.toolbar .spacer{flex:1}
+
+.sec{scroll-margin-top:76px;margin:36px 0 14px;display:flex;align-items:center;gap:11px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.sec .num{font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.08em;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sec h2{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:-.015em;margin:0}
+.tag{font-size:11px;padding:2px 9px;border:1px solid var(--line);border-radius:5px;margin-left:auto;color:var(--ink2);background:var(--paper);white-space:nowrap}
+
+.item{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 19px 17px;margin-bottom:10px;transition:background .15s,border-color .15s}
+.item.picked{background:#F8FAFB;border-color:var(--accent-line)}
+.item h3{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0 0 9px}
+.item h3 .idx{font-size:11px;font-weight:600;color:var(--ink3);margin-right:10px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.item.picked h3 .idx{color:var(--accent)}
+.note{color:var(--ink3);font-size:11.5px;font-weight:400}
+.path{display:block;font-family:var(--mono);font-size:11.5px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-radius:5px;padding:6px 10px;margin:7px 0;word-break:break-all;color:#4B555C}
+.why{color:var(--ink2);font-size:12.5px;margin:9px 0 12px}
+code{font-family:var(--mono);font-size:11.5px;background:var(--code);padding:1px 5px;border-radius:3px;color:#4B555C}
+.cmdrow{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding-top:11px;border-top:1px solid var(--line2)}
+.pick{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);cursor:pointer;user-select:none;margin-right:auto}
+.pick input{accent-color:var(--accent);width:14px;height:14px;cursor:pointer}
+button{font:inherit;font-size:11.5px;letter-spacing:.01em;padding:5px 12px;border:1px solid var(--line);background:transparent;border-radius:5px;cursor:pointer;color:var(--ink2);transition:all .15s}
+button:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{border-color:var(--accent);color:var(--accent)}
+button.primary:hover:not(:disabled){background:var(--accent);color:#fff}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--ink2);background:#F7F9FA}
+tr:last-child td{border-bottom:none}
+td b{font-weight:600;color:var(--ink)}
+
+details{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:0 18px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;font-size:13px;font-weight:500;padding:13px 0;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:17px;font-family:var(--mono);color:var(--ink3);font-size:14px}
+details[open] summary::before{content:"−"}
+details[open] summary{border-bottom:1px solid var(--line2)}
+details ul{margin:12px 0 14px;padding-left:22px;color:var(--ink2);font-size:12.5px}
+details li{margin-bottom:6px}
+
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:15px 17px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:#4B555C;margin:0 0 14px}
+.callout{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 17px;font-size:12.5px;color:var(--ink2)}
+.callout b{color:var(--accent)}
+
+.foot{margin-top:42px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink3);font-size:11.5px;line-height:1.8}
+.foot code{font-size:11px}
+
+.to-top{position:fixed;right:26px;bottom:26px;z-index:20;display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--accent);font-size:11.5px;letter-spacing:.01em;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s,border-color .15s,background .15s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{border-color:var(--accent);background:var(--accent-soft)}
+.to-top svg{width:12px;height:12px;display:block;flex:0 0 auto}
+.to-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){.to-top{right:14px;bottom:14px}}
+
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{position:static;width:100%;height:auto;flex:none;border-right:none;border-bottom:1px solid var(--line);padding:16px 18px}
+  .brand{margin-bottom:14px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px}
+  .nav a{border-left:none;border-bottom:2px solid transparent;border-radius:4px}
+  .nav a.on{border-left:none;border-bottom-color:var(--accent)}
+  .side-rule,.side-block,.side-status,.side-foot{display:none}
+  .content{padding:26px 18px 60px;max-width:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .sec{scroll-margin-top:70px}
+  h1{font-size:25px}
+}
+@media print{
+  body{background:#fff}.sidebar{display:none}.content{padding:0;max-width:none}
+  .toolbar,button,.pick{display:none!important}
+  .item,details,.stat,.table-wrap{break-inside:avoid}
+}
+
+/* ============================================================
+   DMOI 中文译本原书风覆盖层
+   目标：贴近原版 PDF（LaTeX/Computer Modern 书页）——纯黑白、衬线、
+   窄版心、行内粗体标签、两栏习题、章节首页、首字下沉、页眉页脚。
+   注入位置在模板样式块结束标签之前，故同名规则后置覆盖；模板 CSS/JS 不动。
+   ============================================================ */
+:root{
+  --bg:#FFFFFF; --paper:#FFFFFF; --ink:#111111; --ink2:#333333; --ink3:#666666;
+  --line:#999999; --line2:#CCCCCC; --code:#FFFFFF;
+  --accent:#111111; --accent-soft:#F2F2F2; --accent-line:#999999;
+  --sans:"Times New Roman","SimSun","Songti SC","Noto Serif CJK SC",Georgia,serif;
+  --serif:"Times New Roman","SimSun","Songti SC","Noto Serif CJK SC",Georgia,serif;
+  --math:"Cambria Math","STIX Two Math","Segoe UI Symbol","Times New Roman",serif;
+  --mono:"Cambria Math","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.layout{display:flex;align-items:flex-start;max-width:1120px;margin:0 auto;min-height:100vh;background:#fff}
+
+/* ---- 侧栏：素净黑白，像书前附页 ---- */
+.sidebar{position:sticky;top:0;flex:0 0 214px;width:214px;height:100vh;overflow-y:auto;background:#fff;border-right:1px solid var(--line2);padding:30px 16px 22px;display:flex;flex-direction:column;font-family:var(--serif)}
+.brand{display:block;gap:0;margin-bottom:22px}
+.brand .sq{display:none}
+.brand .t{font-size:14px;font-weight:700;letter-spacing:0}
+.brand .s{font-size:11px;color:var(--ink3);font-style:italic;margin-top:3px}
+.nav-label{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--ink3);margin:0 0 8px;text-transform:uppercase}
+.nav{display:flex;flex-direction:column;gap:0}
+.nav a{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--ink2);font-size:12.5px;padding:5px 4px;border-radius:0;border-left:2px solid transparent;transition:none}
+.nav a span{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:0}
+.nav a:hover{background:none;color:#000;text-decoration:underline}
+.nav a.on{background:none;color:#000;border-left-color:#111;font-weight:700}
+.nav a.on span{color:#111}
+.side-rule{height:1px;background:var(--line2);margin:20px 0 16px}
+.side-block{margin-bottom:18px}
+.side-block .k{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--ink3);margin-bottom:6px}
+.side-block .row{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink2);padding:2px 0}
+.side-block .row b{font-weight:700;color:#111;font-variant-numeric:tabular-nums}
+.side-status{background:none;border:0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);border-radius:0;padding:8px 0;font-size:11px;color:var(--ink2);line-height:1.65;margin-bottom:16px}
+.side-status b{color:#111}
+.side-foot{margin-top:auto;font-size:10.5px;color:var(--ink3);line-height:1.7;border-top:1px solid var(--line2);padding-top:12px;font-style:italic}
+
+/* ---- 正文区：窄版心、书页感 ---- */
+.content{flex:1;min-width:0;max-width:none;padding:36px 30px 80px;background:#fff}
+.content::before{content:"0. Introduction and Preliminaries";display:block;max-width:625px;margin:0 auto 24px;padding-bottom:6px;border-bottom:1px solid var(--line2);font-style:italic;font-size:11.5px;color:var(--ink3);letter-spacing:.02em}
+
+/* 章节首页：右上 CHAPTER 1 + 横线 + 居中章名 + 横线 */
+.masthead{padding:0;margin:0 0 26px;border-bottom:0;text-align:center}
+.masthead .eyebrow{font-size:0;letter-spacing:.2em;color:#111;margin:0 0 0;font-weight:700;text-align:right;border-bottom:1px solid #111;padding-bottom:5px}
+.masthead .eyebrow::after{content:"CHAPTER 0";font-size:15px;letter-spacing:.2em;font-weight:700}
+.masthead h1{font-family:var(--serif);font-size:25px;font-weight:700;letter-spacing:0;line-height:1.3;margin:0 0 14px;border-bottom:1px solid #111;padding:16px 0 12px}
+.masthead .meta{color:var(--ink2);font-size:12px;font-style:italic;margin:0 0 4px}
+.notice{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;margin:0 0 22px;font-size:11.5px;color:var(--ink2);line-height:1.75}
+.notice b{color:#111;font-weight:700}
+.stats{display:none}
+
+/* 小节标题（原版：左对齐粗体、无横线）；习题标题（带 style）上加横线 */
+.sec{scroll-margin-top:24px;margin:30px 0 14px;display:block;padding:0;border-bottom:0}
+.sec::after{content:"";display:block;clear:both}
+.sec .num{display:none}
+.sec h2{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:0;margin:0;display:inline}
+.tag{font-size:11px;padding:0;border:0;border-radius:0;margin:2px 0 0;color:var(--ink3);background:none;white-space:nowrap;float:right;font-style:italic;font-weight:400}
+.sec[style]{border-top:1px solid #111;padding-top:9px}
+
+/* 正文段落：首行缩进；分组标题 A./B./C./D. 不缩进 */
+.content > p{text-indent:1.6em;margin:0 0 10px}
+.content > p:has(> b:first-child){text-indent:0;font-size:14.5px;margin:14px 0 6px}
+.content > p:has(> b:first-child) b{font-weight:700}
+p.sub{font-size:12px;color:var(--ink2);font-style:italic;text-indent:0;margin:-2px 0 16px}
+#sec1 + p{text-indent:0}
+#sec1 + p::first-letter{float:left;font-family:var(--serif);font-size:48px;line-height:.86;font-weight:700;color:#111;padding:3px 7px 0 0}
+b,strong{font-weight:700}
+i,em{font-style:italic}
+
+/* 定义 / 事实 / 例：原版为行内粗体标签，无框无底色 */
+.box{background:none;border:0;border-radius:0;padding:0;margin:14px 0}
+.box .k{display:inline;font-size:inherit;font-weight:700;letter-spacing:0;color:#111;margin:0}
+.box .k::after{content:"　"}
+.box > p:first-of-type{display:inline}
+.box p{font-size:15px;color:#111}
+.box .mathd{margin:10px 0}
+.box p:last-child{margin-bottom:0}
+
+/* 数学式：居中显示式 / 行内式，用数学字体（本机字体，不外链） */
+.m{font-family:var(--math);font-size:14.5px;letter-spacing:0;color:#111;white-space:nowrap;font-style:normal}
+.mathd{text-align:center;margin:14px 0;padding:2px 0;font-size:15px;color:#111;overflow-x:auto;font-family:var(--math)}
+.mathd .m{font-size:15px}
+code{font-family:var(--math);font-size:13.5px;background:none;padding:0;border-radius:0;color:#111}
+
+/* 习题：原版为两栏、数字加句点、无分隔线；例内列表仍单栏 */
+.lst{counter-reset:q;list-style:none;padding:0;margin:0 0 12px}
+.lst li{position:relative;padding:3px 0 3px 26px;border-bottom:0;font-size:14px;color:#111;line-height:1.55;break-inside:avoid}
+.lst li::before{counter-increment:q;content:counter(q) ".";position:absolute;left:0;top:3px;font-size:13.5px;color:#111;font-variant-numeric:tabular-nums;font-family:var(--serif)}
+.lst li .m{font-size:14px}
+.content > ol.lst{columns:2;column-gap:34px;margin:0 0 16px}
+.content > ol.lst li{font-size:13.5px;padding:3px 0 3px 24px}
+
+/* 图注：居中「图 1.1. …」，无虚线框 */
+.fig{border:0;border-radius:0;padding:6px 0 10px;text-align:center;color:var(--ink2);font-size:12.5px;line-height:1.7;margin:12px 0 16px}
+.fig b{color:#111;font-weight:700;font-size:13px}
+.fig::before{content:"";display:block;width:64px;height:1px;background:var(--line2);margin:0 auto 8px}
+
+/* 表格 / 提示框：细线、无圆角无底色 */
+.table-wrap{overflow-x:auto;border:0;border-radius:0;background:none}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:0}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:12px;font-weight:700;letter-spacing:0;color:#111;background:none;border-bottom:1px solid #111}
+tr:last-child td{border-bottom:none}
+td b{font-weight:700;color:#111}
+.callout{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.callout b{color:#111}
+.alert{background:none;border:0;border-top:1px solid #111;border-bottom:1px solid #111;border-radius:0;padding:10px 0;margin-bottom:20px;font-size:13px;color:var(--ink2);line-height:1.8}
+.alert b{color:#111;font-weight:700}
+
+/* 页脚小字 */
+.foot{margin-top:40px;padding-top:10px;border-top:1px solid var(--line2);color:var(--ink3);font-size:11px;line-height:1.8;font-style:italic}
+.foot code{font-size:11px}
+.foot i{font-style:italic}
+
+/* 回顶按钮：素净 */
+.to-top{border:1px solid var(--line);border-radius:0;background:#fff;color:#111;font-family:var(--serif);font-size:11.5px}
+.to-top:hover{border-color:#111;background:#f2f2f2}
+.to-top:focus-visible{outline:2px solid #111;outline-offset:2px}
+
+/* 版心居中：用 !important 压过 `.content > p` 等更高特异性的 margin 简写 */
+.content > *{max-width:625px;margin-left:auto !important;margin-right:auto !important}
+
+/* ---- 窄屏：沿用模板的横向导航，但保持书版字体 ---- */
+@media (max-width:900px){
+  .layout{flex-direction:column;max-width:100%}
+  .sidebar{position:static;width:100%;height:auto;flex:none;border-right:none;border-bottom:1px solid var(--line2);padding:14px 16px}
+  .brand{margin-bottom:10px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:2px}
+  .nav a{border-left:none;border-bottom:2px solid transparent;border-radius:0}
+  .nav a.on{border-left:none;border-bottom-color:#111}
+  .side-rule,.side-block,.side-status,.side-foot{display:none}
+  .content{padding:24px 18px 60px;max-width:none}
+  .content::before{margin-bottom:18px}
+  .content > *{max-width:100%}
+  .content > ol.lst{columns:1}
+  .masthead h1{font-size:22px}
+  .stats{display:none}
+  .sec{scroll-margin-top:16px}
+}
+
+/* ---- 打印：隐藏侧栏，纸页化 ---- */
+@media print{
+  @page{margin:20mm 18mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.6}
+  .sidebar,.to-top,.to-top.show{display:none!important}
+  .layout{display:block;max-width:none}
+  .content{padding:0;max-width:none}
+  .content > *{max-width:none}
+  .content::before{border-bottom:1px solid #999;margin-bottom:14px}
+  .masthead h1{font-size:18pt}
+  .sec,.box,.lst li,.fig,.table-wrap{break-inside:avoid}
+  .content > ol.lst{columns:2}
+  .toolbar,button,.pick{display:none!important}
+}
+
+
+/* ============================================================
+   DMOI 专属体例（探究式教材）
+   ============================================================ */
+/* 探究活动 / Try it / By the way：细线上下框，行内粗体标签 */
+.act{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0 14px;margin:16px 0 20px}
+.act > .k{display:block;font-weight:700;font-size:14px;letter-spacing:0;margin:0 0 6px}
+.act > .k::after{content:""}
+.act p{text-indent:0;margin:6px 0;font-size:14.5px}
+.act .lead{font-size:12.5px;font-style:italic;color:var(--ink2);margin:0 0 10px}
+.act ol.lst{columns:1;counter-reset:q;margin:0}
+.act ol.lst li{padding-left:26px;font-size:14px;line-height:1.7}
+.act ol.lst li::before{content:counter(q) "."}
+.aside{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:9px 0;margin:14px 0;font-size:14px}
+.aside b{font-weight:700}
+.aside p{text-indent:0;margin:4px 0}
+/* 小节 / 子节标题 */
+.sec h2{font-size:17px}
+.subsec{font-family:var(--serif);font-size:15px;font-weight:700;margin:24px 0 8px;max-width:625px;text-indent:0}
+.subsec .n{font-variant-numeric:tabular-nums;margin-right:10px}
+/* 节目标 Objectives */
+.obj{counter-reset:q;margin:0 0 18px}
+.obj .k{font-weight:700;font-size:14.5px;text-indent:0;margin:0 0 6px}
+.obj ol.lst{columns:1}
+.obj ol.lst li{font-size:14px;line-height:1.7}
+/* 例 / 定义：行内粗体标签 */
+.box{margin:16px 0}
+.box .k::after{content:"　"}
+.box > p:first-of-type{display:inline}
+/* 阅读问题 / 习题：编号列表 */
+.qh{font-weight:700;font-size:14.5px;text-indent:0;margin:20px 0 8px}
+.ol-num{counter-reset:q;list-style:none;padding:0;margin:0 0 14px}
+.ol-num li{position:relative;padding:3px 0 3px 26px;font-size:14px;line-height:1.7}
+.ol-num li::before{counter-increment:q;content:counter(q) ".";position:absolute;left:0;top:3px;font-size:13.5px;font-variant-numeric:tabular-nums}
+/* 脚注 */
+.fn{border-top:1px solid var(--line2);margin-top:26px;padding-top:8px;font-size:12px;color:var(--ink2)}
+.fn p{text-indent:0;margin:4px 0}
+.fn .n{font-weight:700;color:#111}
+/* 图形替代：文字描述 + 页码 */
+.fig{text-align:left;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:9px 0;margin:12px 0}
+.fig::before{display:none}
+.fig b{font-size:13px}
+/* 表格：数列项表 */
+table.tbl-seq{width:auto;min-width:0;font-size:14px;margin:12px 0}
+table.tbl-seq th,table.tbl-seq td{border:1px solid var(--line2);padding:4px 14px;text-align:center;font-family:var(--math)}
+/* 术语表 */
+table.tbl-term{font-size:13.5px}
+table.tbl-term td:first-child{width:38%;font-family:var(--math);font-style:italic}
+table.tbl-term td:nth-child(2){width:30%}
+
+
+/* ---- 1.1 节新增体例 ---- */
+.center-quote{text-align:center;font-style:italic;margin:12px auto;max-width:560px;text-indent:0}
+.opts{margin:6px 0 10px 26px}
+.opts p{text-indent:0;margin:3px 0;font-size:13.8px;line-height:1.62}
+.truths{display:flex;flex-wrap:wrap;gap:12px 18px;justify-content:center;margin:14px 0 8px}
+.truths table{width:auto;min-width:0;border-collapse:collapse;font-size:13px}
+.truths th,.truths td{border:1px solid var(--line2);padding:3px 10px;text-align:center;font-family:var(--math)}
+.truths th{background:none;border-bottom:1px solid #111;font-weight:700}
+.fnmark{font-size:.72em;vertical-align:super;line-height:0;color:#111}
+table.tbl-match td:first-child{width:50%;font-family:var(--math)}
+table.tbl-grid{width:auto;min-width:0;margin:12px 0;border-collapse:collapse}
+table.tbl-grid th,table.tbl-grid td{border:1px solid var(--line2);padding:4px 14px;text-align:center;font-family:var(--math);font-weight:400}
+table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
+
+
+/* ---- 1.4 节新增体例 ---- */
+.qed{display:block;text-align:right;font-size:13px;line-height:1;margin:-6px 0 10px;color:#111}
+.box .qed{margin:-2px 0 2px}
+table.tbl-style{width:auto;min-width:0;margin:14px 0;border-collapse:collapse;font-size:13.8px}
+table.tbl-style th,table.tbl-style td{border:1px solid var(--line2);padding:6px 16px;text-align:left;vertical-align:top}
+table.tbl-style th{background:none;border-bottom:1px solid #111;font-weight:700}
+table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
+
+
+/* ============================================================
+   2026-12-15 分册版：页眉章号 / 分册导航 / 翻页 / 总目录
+   ============================================================ */
+body[data-ch="index"] .masthead .eyebrow::after{content:"CONTENTS"}
+body[data-ch="all"]   .masthead .eyebrow::after{content:"FULL TEXT"}
+body[data-ch="0"]     .masthead .eyebrow::after{content:"CHAPTER 0"}
+body[data-ch="1"]     .masthead .eyebrow::after{content:"CHAPTER 1"}
+body[data-ch="2"]     .masthead .eyebrow::after{content:"CHAPTER 2"}
+body[data-ch="apx"]   .masthead .eyebrow::after{content:"APPENDIX"}
+
+/* 版心页眉随分册切换（原为第 0 章硬编码） */
+body[data-ch="0"]     .content::before{content:"0. Introduction and Preliminaries"}
+body[data-ch="1"]     .content::before{content:"1. Logic and Proofs"}
+body[data-ch="2"]     .content::before{content:"2. Graph Theory"}
+body[data-ch="apx"]   .content::before{content:"Appendix"}
+body[data-ch="index"] .content::before{content:"Contents  ·  全书目录"}
+
+.notice a{color:#111;text-decoration:underline;text-underline-offset:2px}
+.nav a.home{font-weight:700;color:#111;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px}
+.nav a.cur{font-weight:700;color:#111;text-decoration:underline;text-underline-offset:3px}
+.nav a.cur span{color:#111}
+
+.pager{display:flex;align-items:center;gap:14px;margin:38px 0 8px;padding:11px 0;border-top:1px solid #111;border-bottom:1px solid var(--line2);font-family:var(--serif);font-size:12.5px}
+.pager a{flex:1;text-decoration:none;color:var(--ink2)}
+.pager a:hover{color:#111;text-decoration:underline}
+.pager .prev{text-align:left}
+.pager .mid{flex:0 0 auto;text-align:center;color:#111;font-weight:700}
+.pager .next{text-align:right}
+
+.toc-grp{margin:0 0 20px}
+.toc-h{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #111;padding:0 0 5px;margin:0 0 6px;font-family:var(--serif);font-size:15px;font-weight:700}
+.toc-h a{text-decoration:none;color:#111}
+.toc-h a:hover{text-decoration:underline}
+.toc-h span{font-size:10.5px;font-weight:400;font-style:italic;color:var(--ink3)}
+.toc-list{display:flex;flex-direction:column}
+.toc-list a{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#111;font-size:13.5px;padding:4px 0;border-bottom:1px solid var(--line2)}
+.toc-list a:last-child{border-bottom:0}
+.toc-list a:hover{text-decoration:underline}
+.toc-list .n{flex:0 0 34px;font-family:var(--serif);font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.toc-list .t{flex:1}
+.toc-list .p{flex:0 0 auto;font-size:11.5px;font-style:italic;color:var(--ink3);font-variant-numeric:tabular-nums}
+.toc-list.files a{font-size:12.5px;gap:8px}
+.toc-list.files .t{flex:0 0 168px;font-family:var(--math)}
+.toc-list.files .d{flex:1;font-size:12px;color:var(--ink2)}
+.toc-list.files .p{font-style:normal;font-size:11.5px}
+@media (max-width:900px){
+  .toc-list.files .t{flex:0 0 auto}
+  .toc-list.files .d{display:none}
+  .pager{flex-wrap:wrap;font-size:11.5px}
+}
+@media print{.pager{display:none!important}}
+/* ============================================================
+   2026-12-15 排版调整层
+/* ============================================================
+   2026-12-15 排版调整层（restyle.py 注入，位于 dmoi.css 之后）
+   字体 / 段落 / 可视化：黑白书页风 + 轻量语义色
+   ============================================================ */
+:root{
+  /* 字体栈：CJK 优先清晰衬线；拉丁与数学用经典字体，全部本机可用 */
+  /* 2026-12-15 改为全无衬线阅读栈：正文/标题/界面统一 Noto Sans SC，数学保留数学字体 */
+  --serif:"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB","Segoe UI",Arial,sans-serif;
+  --sans:"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --math:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;
+  --ui:"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --ink:#161616; --ink2:#2F2F2F; --ink3:#666;
+  --rule:#B5B5B5; --tint:#F4F4F2; --tint2:#EAEAE7;
+}
+html{font-size:16px;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+body{background:#FFF;color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.95;word-break:normal;letter-spacing:.012em;font-feature-settings:"kern" 1,"liga" 1;-webkit-text-size-adjust:100%}
+.content{max-width:none;padding-top:42px}
+
+/* ---------- 正文段落 ---------- */
+/* 固定中文书页排版：首行缩进 2em + 段间不留空（不再提供切换按钮）。
+   仅段首/标题后/盒子后/列表后的第一段不缩进。 */
+.content > p{font-size:16px;line-height:1.98;margin:0 0 2px;text-indent:2em;letter-spacing:.012em}
+.content > p + p{margin-top:0}
+.content > p:has(> b:first-child){margin-top:16px;font-size:16px;line-height:1.98}
+.content p b{font-weight:700}
+.content > p:first-child,
+.sec + p,
+.subsec + p,
+.box + p,
+.act + p,
+.aside + p,
+.table-wrap + p,
+.mathd + p,
+ol + p,
+ul + p{text-indent:0}
+.content > p:has(> b:first-child){text-indent:0;margin-top:14px}
+.content > p:has(> b:first-child) + p{text-indent:2em}
+
+/* ---------- 标题层级 ---------- */
+.sec h2{font-size:19px;font-weight:700;letter-spacing:.02em;border-bottom:1px solid var(--ink);padding-bottom:6px;display:block;margin-top:34px}
+.sec{margin:26px 0 16px;display:block}
+.sec .tag{float:right;font-size:11px;color:var(--ink3);font-style:italic;margin-top:8px}
+.subsec{font-size:15.5px;font-weight:700;letter-spacing:.02em;margin:26px 0 10px;border-left:3px solid var(--ink);padding-left:10px;line-height:1.5}
+.subsec .n{font-family:var(--math);font-size:.92em;margin-right:4px}
+.masthead h1{font-size:28px;letter-spacing:.04em}
+.masthead .eyebrow::after{font-size:13px;letter-spacing:.28em}
+
+/* ---------- 探究活动 / 动手试一试：左侧竖线 + 小标签 ---------- */
+.act{border:0;border-left:3px solid var(--ink);padding:2px 0 2px 18px;margin:20px 0 22px}
+.act > .k{font-size:13px;letter-spacing:.06em;margin:0 0 8px;text-transform:none}
+.act p{font-size:15.6px;line-height:1.9;margin:6px 0}
+.act .lead{font-size:12.5px;padding:6px 10px;border-left:2px solid var(--rule);background:var(--tint);margin:8px 0}
+
+/* ---------- 定义 / 事实 / 例：轻底色 + 左竖线，行内标签保留 ---------- */
+.box{background:var(--tint);border-left:3px solid var(--ink);padding:12px 16px 12px 16px;margin:16px 0;border-radius:0}
+.box .k{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;margin:0 0 4px;float:none}
+.box .k::after{content:""}
+.box > p:first-of-type{display:block;margin-top:0}
+.box p{font-size:15.4px;line-height:1.88;margin:5px 0;text-indent:0}
+.box p + p{text-indent:2em}
+.box p:has(> b:first-child){text-indent:0}
+
+/* ---------- 顺便一说 / 提醒 ---------- */
+.aside{border:0;border-left:2px solid var(--rule);background:none;padding:8px 0 8px 14px;margin:14px 0;font-size:14.6px;color:var(--ink2)}
+.aside b:first-child{font-size:13px;color:var(--ink)}
+.callout,.alert{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:9px 0;font-size:14px;color:var(--ink2);line-height:1.85}
+
+/* ---------- 清单 / 编号列表 ---------- */
+.ol-num li, .content ol li, .content ul li{line-height:1.85;margin-bottom:5px;font-size:15.2px}
+.ol-num{counter-reset:n;list-style:none;margin:0 0 12px;padding-left:0}
+.ol-num li{position:relative;padding-left:26px}
+.ol-num li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:0;width:18px;text-align:center;font-family:var(--math);font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums;line-height:1.9}
+.content > ol.lst{columns:2;column-gap:32px;font-size:14.6px}
+
+/* ---------- 数学式：上标不撑行高，行内更顺 ---------- */
+.m{font-size:.96em;line-height:1.5}
+.m sub,.m sup{line-height:0}
+sub,.sup{font-size:.72em;line-height:1;position:relative;vertical-align:baseline}
+sub{bottom:-.26em}
+sup{top:-.46em}
+.mathd{margin:16px 0;font-size:16.5px;line-height:1.5;color:#111}
+.mathd .m{font-size:1em;white-space:normal}
+
+/* ---------- 表格：可读性 ---------- */
+table{font-size:14.4px;line-height:1.75;border-collapse:collapse}
+th{font-size:12.5px;letter-spacing:.04em;padding:8px 12px;border-bottom:1px solid var(--ink)}
+td{padding:7px 12px;border-bottom:1px solid var(--tint2);vertical-align:top}
+tr:nth-child(even) td{background:#FCFCFB}
+.table-wrap{border:1px solid var(--tint2);padding:2px 0;margin:14px 0}
+table.tbl-style,table.tbl-grid,table.tbl-seq{font-size:14.2px}
+table.tbl-style td:first-child{padding-left:12px}
+
+/* ---------- 图注 / 脚注 / 证明结束符 ---------- */
+.fig{font-size:13.6px;line-height:1.85;color:var(--ink2);padding:10px 0;border-top:1px solid var(--tint2);border-bottom:1px solid var(--tint2)}
+.fig b{font-size:13px}
+.fn{font-size:12.6px;line-height:1.85}
+.fnmark{font-size:.68em;vertical-align:super;line-height:0;margin:0 1px}
+.qed{font-size:12px;color:var(--ink3);letter-spacing:-.08em}
+
+/* ---------- 可视化增强 1：阅读问题 → 交互清单 ---------- */
+.rq{list-style:none;counter-reset:rq;margin:14px 0 18px;padding:0}
+.rq > li{position:relative;padding:10px 14px 10px 44px;border:1px solid var(--tint2);border-radius:0;margin:8px 0;background:#fff;line-height:1.85;font-size:15px;cursor:pointer;transition:background .15s,border-color .15s}
+.rq > li::before{counter-increment:rq;content:counter(rq);position:absolute;left:12px;top:10px;width:22px;height:22px;border:1px solid var(--ink);border-radius:50%;text-align:center;font-family:var(--math);font-size:12px;line-height:20px;color:var(--ink);background:#fff}
+.rq > li::after{content:"";position:absolute;left:15px;top:14px;width:14px;height:8px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg);opacity:0;transition:opacity .15s}
+.rq > li:hover{border-color:var(--rule);background:var(--tint)}
+.rq > li.done{color:var(--ink3)}
+.rq > li.done::before{background:var(--ink)}
+.rq > li.done::after{opacity:1}
+.rq > li.done{background:var(--tint)}
+.rq > li.done .rq-x{text-decoration:line-through;text-decoration-color:var(--rule);text-decoration-thickness:1px}
+.rq-hint{font-size:12px;color:var(--ink3);font-style:italic;margin:-6px 0 10px}
+
+/* ---------- 可视化增强 2：定义/定理/例 标签徽记色（单色体系，仅深浅区分） ---------- */
+.box .k{display:inline-block;padding:0 6px 0 0}
+.box:has(.k:contains("定义")){border-left-color:#111}
+.box:has(.k:contains("定理")){border-left-color:#333}
+.box:has(.k:contains("例")){border-left-color:#555;background:#FAFAF8}
+.box:has(.k:contains("事实")){border-left-color:#777}
+.box:has(.k:contains("注")){border-left-color:#999;background:none}
+
+/* ---------- 可视化增强 3：探究式页面 small caps / 侧栏 ---------- */
+.brand .t{font-size:15px;letter-spacing:.06em}
+.nav a{font-size:13px;padding:6px 4px}
+.nav a.on{font-weight:700}
+.side-block .row{font-size:12px}
+@media (max-width:900px){
+  .content{padding:22px 16px 76px}
+  .content > p{font-size:15.4px}
+  .sec h2{font-size:18px}
+  .content > ol.lst{columns:1}
+}
+@media print{
+  body{font-size:10.6pt;line-height:1.62}
+  .content > p{text-indent:2em;margin:0 0 3px}
+  .box{background:#fff;border-left:2px solid #000;padding-left:10px}
+  .act{border-left:2px solid #000}
+  .rq > li{cursor:default}
+}
+
+
+/* ============================================================
+   2026-12-15 布局优化：版心自适应 / 侧栏可折叠 / 紧凑留白
+   ============================================================ */
+/* 尺寸变量：全部由视口推导，任意分辨率下都不出现固定版心 */
+:root{
+  --shell:min(96vw,1400px);        /* 外壳最大宽度 */
+  --measure:clamp(680px,62vw,880px); /* 阅读宽度：随视口流动，680–880px 之间 */
+  --side-w:clamp(188px,15vw,232px); /* 侧栏宽度随视口 188–232px 流动 */
+  --side-w-collapsed:52px;
+}
+.layout{max-width:var(--shell);width:100%;margin:0 auto}
+.sidebar{flex:0 0 var(--side-w);width:var(--side-w)}
+.content{padding:clamp(16px,2.4vw,32px) clamp(16px,2.8vw,48px) 76px}
+.content > *{max-width:var(--measure);margin-left:0 !important;margin-right:auto !important}
+.content::before{max-width:var(--measure);margin:0 0 16px}
+.masthead{margin:0 0 18px}
+.masthead h1{font-size:clamp(21px,2.1vw,27px);padding:12px 0 10px;margin:0 0 10px}
+.notice{padding:8px 0;margin:0 0 16px;font-size:11.5px}
+.sec{margin:22px 0 12px}
+.sec h2{margin-top:24px;padding-bottom:5px}
+.subsec{margin:20px 0 8px}
+.box{margin:14px 0;padding:11px clamp(12px,1.4vw,17px)}
+.act{margin:16px 0 18px;padding:2px 0 2px 16px}
+
+/* 侧栏可折叠：默认展开；点击按钮收起为窄轨，只留图标竖条 */
+.sidebar{transition:width .18s ease,padding .18s ease,flex-basis .18s ease;overflow-x:hidden}
+.side-toggle{display:flex;align-items:center;gap:6px;width:100%;margin:0 0 10px;padding:5px 8px;border:1px solid var(--line2);
+  background:#fff;color:var(--ink2);font:inherit;font-size:11.5px;cursor:pointer;text-align:left;border-radius:0}
+.side-toggle:hover{border-color:var(--ink);color:#111;background:var(--tint)}
+.side-toggle .ic{display:inline-block;width:10px;height:10px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .18s;flex:0 0 auto}
+body.side-collapsed .side-toggle .ic{transform:rotate(-135deg)}
+body.side-collapsed .sidebar{flex:0 0 var(--side-w-collapsed);width:var(--side-w-collapsed);padding:16px 8px}
+body.side-collapsed .sidebar .brand,
+body.side-collapsed .sidebar .nav-label,
+body.side-collapsed .sidebar .nav,
+body.side-collapsed .sidebar .side-rule,
+body.side-collapsed .sidebar .side-block,
+body.side-collapsed .sidebar .side-status,
+body.side-collapsed .sidebar .side-foot{display:none}
+body.side-collapsed .sidebar{display:flex;flex-direction:column;justify-content:flex-start}
+body.side-collapsed .side-toggle{width:36px;height:32px;padding:0;justify-content:center;margin-bottom:12px}
+body.side-collapsed .side-toggle .lbl{display:none}
+body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px;letter-spacing:.12em;color:var(--ink3);
+  writing-mode:vertical-rl;margin:6px auto 0;font-weight:700}
+/* ---- 自适应断点：大屏 / 中屏 / 平板 / 手机 ---- */
+/* 超宽屏：内容仍左贴侧栏，右侧留白自然增长，不强行拉满 */
+@media (min-width:1600px){
+  :root{--measure:880px}
+  .content{padding-left:clamp(32px,3vw,64px)}
+}
+/* 中屏：侧栏与版心同步收窄 */
+@media (max-width:1240px){
+  :root{--measure:clamp(640px,68vw,760px);--side-w:200px}
+}
+/* 平板竖屏 / 小笔记本：侧栏转顶部横向 */
+@media (max-width:900px){
+  :root{--measure:100%;--side-w:100%}
+  .layout{max-width:100%}
+  .content{padding:20px clamp(14px,3.4vw,26px) 76px}
+  .content > *{max-width:100%}
+  .content::before{max-width:none}
+  .side-toggle{display:none}
+  body.side-collapsed .sidebar{width:100%;flex:none;padding:14px 16px}
+  body.side-collapsed .sidebar .brand,
+  body.side-collapsed .sidebar .nav-label,
+  body.side-collapsed .sidebar .nav{display:block}
+  body.side-collapsed .sidebar::before{display:none}
+}
+/* 手机：进一步压缩字号与间距 */
+@media (max-width:600px){
+  body{font-size:15.5px}
+  .content{padding:16px clamp(12px,4vw,20px) 64px}
+  .masthead h1{font-size:20px;padding:10px 0 8px}
+  .sec h2{font-size:17px;margin-top:20px}
+  .box{padding:10px 12px;margin:12px 0}
+  .act{padding-left:12px}
+  .content > ol.lst{columns:1}
+}
+/* 打印 */
+@media print{.side-toggle{display:none!important}}
+
+
+</style>
+</head>
+<body data-ch="2">
+<div class="layout">
+
+<aside class="sidebar">
+<button type="button" class="side-toggle" id="sideToggle" aria-label="折叠目录" title="折叠 / 展开目录"><i class="ic"></i><span class="lbl">目录</span></button>
+<div class="brand"><div class="sq"></div><div><div class="t">离散数学开放导论</div><div class="s">中文译本 · 第 4 版</div></div></div>
+<div class="nav-label">站点</div>
+<nav class="nav">
+<a href="index.html" class="home">总目录 · 全书</a>
+<a href="#sec21" class="on"><span>2.1</span>问题与定义</a>
+<a href="#sec22"><span>2.2</span>树</a>
+<a href="#sec23"><span>2.3</span>平面图</a>
+<a href="#sec24"><span>2.4</span>欧拉迹与欧拉回路</a>
+<a href="#sec25"><span>2.5</span>着色</a>
+<a href="#sec26"><span>2.6</span>关系与图</a>
+<a href="#sec27"><span>2.7</span>二部图中的匹配</a>
+<a href="#sec28"><span>2.8</span>本章小结</a>
+</nav>
+<div class="nav-label" style="margin-top:14px">全书分册</div>
+<nav class="nav">
+<a href="DMOI_第0章_导论与预备.html"><span>0</span>第 0 章 导论与预备</a>
+<a href="DMOI_第1章_逻辑与证明.html"><span>1</span>第 1 章 逻辑与证明</a>
+<a href="DMOI_第2章_图论.html" class="cur"><span>2</span>第 2 章 图论</a>
+<a href="DMOI_附录_术语与许可.html"><span>附</span>附录 术语、实测与许可</a>
+<a href="DMOI_合订本_全文.html"><span>合</span>合订本（全文）</a>
+</nav>
+<div class="side-rule"></div>
+<div class="side-block">
+<div class="k">概况</div>
+<div class="row"><span>原书</span><b>第 4 版</b></div>
+<div class="row"><span>作者</span><b>O. Levin</b></div>
+<div class="row"><span>已译页</span><b>188</b></div>
+<div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
+<div class="row"><span>状态</span><b>阶段 2</b></div>
+</div>
+<div class="side-status">阶段 2：第 1 章「逻辑与证明」与第 2 章「图论」已全部译完，累计 188 页；下一批进入第 3 章计数。</div>
+<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–209<br>非官方译本 · 按章分册 · 零外链</div>
+</aside>
+
+<main class="content">
+
+<header class="masthead">
+<div class="eyebrow"></div>
+<h1>第 2 章　图论</h1>
+<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　原书 p119–209</p>
+</header>
+
+<div class="notice"><b>非官方中文译本。</b>本译本依据 Oscar Levin《Discrete Mathematics: An Open Introduction》第 4 版（CC BY-NC-SA 4.0）译出，非官方版本，仅供学习与非商业使用；译本以 CC BY-NC-SA 4.0 发布。详见<a href="DMOI_附录_术语与许可.html#license">许可说明</a>。</div>
+<div class="sec" id="sec21"><span class="num">2.1</span><h2>问题与定义</h2><span class="tag">原书 p119–136</span></div>
+
+<p>图论作为数学的一个分支，出现至今不过很短的时间；第一本图论专著出版距今不到一百年。虽然与我们今天所称的图论相关的第一个问题可以追溯到 1735 年，但真正让这门学科显示出实用价值的，是计算机的问世。这门学科兼具朴素的美与出人意料的深度：图论许多主要领域几乎不需要任何数学预备知识就能理解，然而该领域的新研究每年仍产出数以百计的同行评议论文。</p>
+
+<p>本章我们将只探讨其中少数几种用法：如何用图及其性质来解决计算机科学、数学以及几乎所有应用科学里出现的问题。</p>
+
+<div class="subsec"><span class="n">2.1</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>用图论的语言描述图的性质。</li>
+<li>运用图的多种表示方式。</li>
+<li>用握手引理回答关于图、以及图所代表的问题的提问。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">2.1.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>在欧拉的时代，普鲁士的哥尼斯堡城中有一条河，河中有两座岛。两座岛与河岸之间由七座桥相连（如下图）。这些桥非常漂亮，逢休息日，城里人会在桥上散步消磨时光。</p>
+<p>日子久了，一个问题冒了出来：能否规划一次散步，使每座桥恰好经过一次、且仅经过一次？欧拉回答了这个问题。你呢？</p>
+<p class="lead">原书 p120 有哥尼斯堡七桥的地图插图，本译本按约定以文字描述替代，不复制原图。</p>
+</div>
+
+<p>图论是数学中相对年轻的一个领域，最早由鼎鼎大名的数学家莱昂哈德·欧拉（Leonhard Euler）在 1735 年研究。此后它发展成几乎每个科学分支都在使用的强大工具，如今仍是数学研究中活跃的领域。</p>
+
+<p>上面这个问题史称<b>哥尼斯堡七桥问题</b>，正是最初催生图论的那个问题。再来看一个「不一样」的问题：下面画着四个点，点与点之间由若干条线连着。能否一笔把每条线恰好描过一次（不许抬笔，起点和终点都要落在点上）？</p>
+
+<p>这两个问题之间有明显的联系：点线图中任何一条路径，都恰好对应哥尼斯堡诸桥上的一条路径。像这种点线图就叫作<b>图</b>（graph，严格说上面那张是<b>多重图</b>）。图由一组叫作<b>顶点</b>（vertex）的点和连接这些点的、叫作<b>边</b>（edge）的线组成。两个顶点被一条边连接时，我们说它们<b>相邻</b>（adjacent）。</p>
+
+<p>看图而不看河流、岛屿、桥梁的图画，好处在于我们手里现在有了一个可以研究的数学对象。我们把桥那幅图里「重要」的部分提炼了出来：岛有多大、桥用什么造的、河里有没有鳄鱼，全都无关紧要；要紧的只是哪块陆地与哪块陆地相连、连了几次。这正是欧拉的伟大洞见。</p>
+
+<p>我们会在 2.4 节回到「在图中找路径」这个问题。本节先探讨用图来表示（或说建模）现实问题的各种方式，顺带引入本章其余部分要用到的一些基本定义、术语与记号。</p>
+
+<div class="subsec"><span class="n">2.1.1</span>预习活动</div>
+
+<p>为了对图、以及我们想对图提出的那类问题有个感觉，先来考察四个图的例子：<span class="m"><i>G</i><sub>1</sub></span>、<span class="m"><i>G</i><sub>2</sub></span> 以通常的点线图画出；<span class="m"><i>G</i><sub>3</sub></span> 以邻接表给出；<span class="m"><i>G</i><sub>4</sub></span> 以邻接矩阵给出（原书 p121）。</p>
+
+<div class="fig"><b>图 <span class="m"><i>G</i><sub>3</sub></span> 的邻接表</b>（原书 p121）：每个顶点后列出与它相邻的全部顶点。</div>
+
+<table class="tbl-grid">
+<tr><th>顶点</th><th>相邻于</th></tr>
+<tr><td><i>a</i></td><td><i>b</i>, <i>c</i></td></tr>
+<tr><td><i>b</i></td><td><i>a</i>, <i>f</i></td></tr>
+<tr><td><i>c</i></td><td><i>a</i>, <i>d</i>, <i>e</i></td></tr>
+<tr><td><i>d</i></td><td><i>c</i>, <i>e</i>, <i>f</i></td></tr>
+<tr><td><i>e</i></td><td><i>c</i>, <i>d</i></td></tr>
+<tr><td><i>f</i></td><td><i>b</i>, <i>d</i></td></tr>
+</table>
+
+<div class="fig"><b>图 <span class="m"><i>G</i><sub>4</sub></span> 的邻接矩阵</b>（原书 p121）：行与列对应顶点，两顶点相邻则填 1，否则填 0。原书矩阵各行的顺序为 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i></span>，此处按文本抽取顺序列出，答题时以原书图为准。</div>
+
+<p>在回答下面的问题之前，先把这几个图画成更传统的表示形式，可能会有帮助。</p>
+
+<ol class="ol-num">
+<li><b>数顶点和边。</b>先数一数每个图各有多少个顶点、多少条边。</li>
+<li><b>度序列。</b>我们把与某个顶点关联的边的条数（也就是从该顶点「伸出」的边的条数）叫作该顶点的<b>度</b>（degree）。把图中所有顶点的度按不增顺序排成一个列表，称为该图的<b>度序列</b>（degree sequence）。求出每个图的度序列。</li>
+<li><b>路径与圈。</b>我们常常关心图中顶点之间的路径。若任意一对顶点之间都存在路径，就称这个图是<b>连通的</b>（connected）。有时存在一条从某顶点出发、最终又回到自身的路径，称之为<b>圈</b>（cycle）。
+<div class="opts">
+<p>(a) 哪些图是连通的？</p>
+<p>(b) 哪些图含有圈？</p>
+<p>(c) 连通且不含圈的图叫作<b>树</b>。对每个图，要删去多少条边才能把它变成一棵树？（若它本来就是树，答案为 0。）</p>
+</div></li>
+<li><b>边的交叉。</b>哪些图可以画成没有任何两条边相交的样子？</li>
+<li><b>顶点着色。</b>设给图的每个顶点染色，要求相邻顶点总得到不同颜色。做到这一点所需的最少颜色数称为该图的<b>色数</b>（chromatic number）。求出每个图的色数。</li>
+</ol>
+
+<div class="aside"><b>注：</b>如果这些图表示的是人与人之间的朋友关系，那么色数告诉我们的就是：想把所有人分成若干组、使得同组的人彼此还不是朋友，最少需要多少组。</div>
+
+<div class="subsec"><span class="n">2.1.2</span>什么是图？</div>
+
+<p>动手研究图之前，得先就「图是什么」达成一致。虽然我们几乎总把图想成图画（由线连起来的点），但这种想法其实相当含糊：线必须是直的吗？线的长短、点的大小要紧吗？同一对点之间能不能有两条线？一条线能不能连三个点？</p>
+
+<p>数学里避免含糊的办法，是给出具体而严格的定义。拟出好定义并不容易，却极其重要：定义是约定的起点，数学中一切真理都从这里出发。「存在没有边的图吗？」——要回答，就得翻定义看这是否可能。</p>
+
+<p>我们希望定义精确、无歧义，同时又得与研究对象的直觉相符，还得有用。当然可以把图定义成「六条腿的哺乳动物」，但那无助于解决任何关于桥的问题。下面是（如今）标准的图的定义。</p>
+
+<div class="box"><div class="k">定义 2.1.2　图</div>
+<p><b>图</b>是一个有序对 <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>，由一个非空集合 <span class="m"><i>V</i></span>（称为<b>顶点</b>集）与 <span class="m"><i>V</i></span> 的二元子集所成之集 <span class="m"><i>E</i></span>（称为<b>边</b>集）组成。</p>
+</div>
+
+<p>奇怪。定义里压根没提点或线。按这个定义，一个图可以是</p>
+
+<div class="center-quote"><span class="m">({<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}, {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>b</i>, <i>c</i>}, {<i>b</i>, <i>d</i>}, {<i>c</i>, <i>d</i>}})</span>。</div>
+
+<p>这里是一个有四个顶点（字母 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i></span>）和五条边（数对 <span class="m">{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>b</i>, <i>c</i>}, {<i>b</i>, <i>d</i>}, {<i>c</i>, <i>d</i>}</span>）的图。</p>
+
+<p>盯着集合、还有二元子集的集合看，很难在脑中处理，所以我们常把这些集合画成一个表示：每个顶点画一个点，当且仅当两个顶点构成边集里某个二元子集时，就用一条线把两个点连起来。于是上面描述的图可以这样画：</p>
+
+<div class="fig"><b>四个顶点 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i></span> 的点线图</b>（原书 p123）：边为 <span class="m">{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>b</i>, <i>c</i>}, {<i>b</i>, <i>d</i>}, {<i>c</i>, <i>d</i>}</span>。原书随后还给出同一图的另外两种画法，说明位置摆放不影响图本身。</div>
+
+<p>「两个图相同」到底是什么意思，得小心。有了定义，这其实很简单：顶点集相等吗？边集相等吗？集合相等是什么意思我们清楚，而图不过是一对特殊类型的集合而已。</p>
+
+<div class="box"><div class="k">例 2.1.3</div>
+<p>下面两个图相等吗？</p>
+<p><span class="m"><i>G</i><sub>1</sub> = ({<i>a</i>, <i>b</i>, <i>c</i>}, {{<i>a</i>, <i>b</i>}, {<i>b</i>, <i>c</i>}})</span>；<span class="m"><i>G</i><sub>2</sub> = ({<i>a</i>, <i>b</i>, <i>c</i>}, {{<i>a</i>, <i>c</i>}, {<i>c</i>, <i>b</i>}})</span>。</p>
+<p><b>解：</b>不相等。两图顶点集相等，这是个好开头；两图也都有两条边。第一个图的边是 <span class="m">{<i>a</i>, <i>b</i>}</span> 与 <span class="m">{<i>b</i>, <i>c</i>}</span>，第二个图的边是 <span class="m">{<i>a</i>, <i>c</i>}</span> 与 <span class="m">{<i>c</i>, <i>b</i>}</span>。当然 <span class="m">{<i>b</i>, <i>c</i>} = {<i>c</i>, <i>b</i>}</span>，问题不在这儿；问题在于 <span class="m">{<i>a</i>, <i>b</i>} ≠ {<i>a</i>, <i>c</i>}</span>。既然两图的边集（作为集合）不相等，两图（作为图）就不相等。</p>
+</div>
+
+<p>即便两个图不相等，它们也可能「基本一样」。上例的两个图可以画成（原书 p124 的两幅点线图）。基本一样（但未必相等）的图称为<b>同构的</b>（isomorphic）。先看一个简短的例子，随后再给出这个术语的精确定义。</p>
+
+<div class="box"><div class="k">例 2.1.4</div>
+<p>考察两个图：<span class="m"><i>G</i><sub>1</sub> = (<i>V</i><sub>1</sub>, <i>E</i><sub>1</sub>)</span>，其中 <span class="m"><i>V</i><sub>1</sub> = {<i>a</i>, <i>b</i>, <i>c</i>}</span>、<span class="m"><i>E</i><sub>1</sub> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>b</i>, <i>c</i>}}</span>；<span class="m"><i>G</i><sub>2</sub> = (<i>V</i><sub>2</sub>, <i>E</i><sub>2</sub>)</span>，其中 <span class="m"><i>V</i><sub>2</sub> = {<i>u</i>, <i>v</i>, <i>w</i>}</span>、<span class="m"><i>E</i><sub>2</sub> = {{<i>u</i>, <i>v</i>}, {<i>u</i>, <i>w</i>}, {<i>v</i>, <i>w</i>}}</span>。这两个图相同吗？</p>
+<p><b>解：</b>两图<b>不</b>相等。只要注意到 <span class="m"><i>V</i><sub>1</sub> ≠ <i>V</i><sub>2</sub></span> 就够了，因为 <span class="m"><i>a</i> ∈ <i>V</i><sub>1</sub></span> 而 <span class="m"><i>a</i> ∉ <i>V</i><sub>2</sub></span>。不过，两个图都由三个顶点组成，且每一对顶点之间都有边相连（原书 p124 给出两幅三角形画法）。显然我们会想说这两个图基本一样：它们虽不相等，却是同构的。把其中一个图的顶点重新命名，就得到第二个图。</p>
+</div>
+
+<p>直观地说，两图同构，就是它们基本一样；更贴切地说，除了顶点名字之外都一样。为把「重命名顶点」这个概念说精确，给出如下定义。</p>
+
+<div class="box"><div class="k">定义 2.1.5</div>
+<p>两个图 <span class="m"><i>G</i><sub>1</sub></span> 与 <span class="m"><i>G</i><sub>2</sub></span> 之间的一个<b>同构</b>（isomorphism）是两图顶点之间的一个双射 <span class="m"><i>f</i> : <i>V</i><sub>1</sub> → <i>V</i><sub>2</sub></span>，使得 <span class="m">{<i>a</i>, <i>b</i>}</span> 是 <span class="m"><i>G</i><sub>1</sub></span> 中的边，当且仅当 <span class="m">{<i>f</i>(<i>a</i>), <i>f</i>(<i>b</i>)}</span> 是 <span class="m"><i>G</i><sub>2</sub></span> 中的边。</p>
+<p>若两图之间存在同构，就称它们<b>同构</b>，此时记作 <span class="m"><i>G</i><sub>1</sub> ≅ <i>G</i><sub>2</sub></span>。</p>
+</div>
+
+<p>同构不过是一个给顶点改名的函数。它必须是双射，好让每个顶点都得到一个新名字；这些改了名的顶点之间有边相连，当且仅当它们用旧名字时有边相连。</p>
+
+<div class="box"><div class="k">例 2.1.6</div>
+<p>判定 <span class="m"><i>G</i><sub>1</sub> = (<i>V</i><sub>1</sub>, <i>E</i><sub>1</sub>)</span> 与 <span class="m"><i>G</i><sub>2</sub> = (<i>V</i><sub>2</sub>, <i>E</i><sub>2</sub>)</span> 是相等还是同构：</p>
+<p><span class="m"><i>V</i><sub>1</sub> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}</span>，<span class="m"><i>E</i><sub>1</sub> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>a</i>, <i>d</i>}, {<i>c</i>, <i>d</i>}}</span>；<span class="m"><i>V</i><sub>2</sub> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}</span>，<span class="m"><i>E</i><sub>2</sub> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>b</i>, <i>c</i>}, {<i>c</i>, <i>d</i>}}</span>。</p>
+<p><b>解：</b>两图<b>不</b>相等，因为 <span class="m">{<i>a</i>, <i>d</i>} ∈ <i>E</i><sub>1</sub></span> 而 <span class="m">{<i>a</i>, <i>d</i>} ∉ <i>E</i><sub>2</sub></span>。不过两图的顶点数、边数都相同，所以它们可能同构（多数情况下这条件还不够，但是个好开头）。</p>
+<p>试着造一个同构：令 <span class="m"><i>f</i>(<i>a</i>) = <i>b</i>, <i>f</i>(<i>b</i>) = <i>c</i>, <i>f</i>(<i>c</i>) = <i>d</i>, <i>f</i>(<i>d</i>) = <i>a</i></span>。这确实是双射，但要确认它是同构，还得看它是否保持边的关系。在 <span class="m"><i>G</i><sub>1</sub></span> 里顶点 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 有边相连；在 <span class="m"><i>G</i><sub>2</sub></span> 里 <span class="m"><i>f</i>(<i>a</i>) = <i>b</i></span> 与 <span class="m"><i>f</i>(<i>b</i>) = <i>c</i></span> 也有边相连。目前顺利，但另外三条边还得检查。<span class="m"><i>G</i><sub>1</sub></span> 中的边 <span class="m">{<i>a</i>, <i>c</i>}</span> 对应 <span class="m">{<i>f</i>(<i>a</i>), <i>f</i>(<i>c</i>)} = {<i>b</i>, <i>d</i>}</span>，麻烦来了：<span class="m"><i>G</i><sub>2</sub></span> 里 <span class="m"><i>b</i></span> 与 <span class="m"><i>d</i></span> 之间没有边。所以 <span class="m"><i>f</i></span> <b>不是</b>同构。</p>
+<p>但不必绝望：<span class="m"><i>f</i></span> 不是同构，不代表压根不存在同构，可以再试一次。这时候把两图画出来看看该怎么配对会很有帮助（原书 p125 两幅图）。另一种做法是观察：在 <span class="m"><i>G</i><sub>1</sub></span> 里顶点 <span class="m"><i>a</i></span> 与其余每个顶点都相邻；<span class="m"><i>G</i><sub>2</sub></span> 里也有具备此性质的顶点，即 <span class="m"><i>c</i></span>。于是先定义 <span class="m"><i>g</i>(<i>a</i>) = <i>c</i></span> 来构造双射 <span class="m"><i>g</i> : <i>V</i><sub>1</sub> → <i>V</i><sub>2</sub></span>。接下来 <span class="m"><i>b</i></span> 该送到哪儿？在 <span class="m"><i>G</i><sub>1</sub></span> 里顶点 <span class="m"><i>b</i></span> 只与 <span class="m"><i>a</i></span> 相邻；<span class="m"><i>G</i><sub>2</sub></span> 里恰有一个顶点也如此，即 <span class="m"><i>d</i></span>，故令 <span class="m"><i>g</i>(<i>b</i>) = <i>d</i></span>。最后两个在本例中可以自由选：令 <span class="m"><i>g</i>(<i>c</i>) = <i>b</i></span>、<span class="m"><i>g</i>(<i>d</i>) = <i>a</i></span>（对调也完全可以）。</p>
+<p>还得验证这确实是同构。它是双射无疑；剩下的只是确认边被保持。<span class="m"><i>G</i><sub>1</sub></span> 的四条边是 <span class="m">{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>a</i>, <i>d</i>}, {<i>c</i>, <i>d</i>}</span>，在所提议的同构下变为 <span class="m">{<i>g</i>(<i>a</i>), <i>g</i>(<i>b</i>)}, {<i>g</i>(<i>a</i>), <i>g</i>(<i>c</i>)}, {<i>g</i>(<i>a</i>), <i>g</i>(<i>d</i>)}, {<i>g</i>(<i>c</i>), <i>g</i>(<i>d</i>)}</span>，即 <span class="m">{<i>c</i>, <i>d</i>}, {<i>c</i>, <i>b</i>}, {<i>c</i>, <i>a</i>}, {<i>b</i>, <i>a</i>}</span>，恰好就是 <span class="m"><i>G</i><sub>2</sub></span> 的边。故 <span class="m"><i>g</i></span> 是同构，从而 <span class="m"><i>G</i><sub>1</sub> ≅ <i>G</i><sub>2</sub></span>。</p>
+</div>
+
+<p>有时我们会谈论一个带专名的图（比如 <span class="m"><i>K</i><sub><i>n</i></sub></span> 或彼得森图），或者画一个不带任何标签的图。这时我们真正指的是与该图的任一副本同构的所有图。一组彼此同构的图常称为一个<b>同构类</b>（isomorphism class）<span class="fnmark">1</span>。</p>
+
+<div class="fn"><p><span class="n">1</span> 这和几何里的情形不无相似：某个特定的三角形可以有不止一个副本。那里我们不说「同构」，而说「全等」。</p></div>
+
+<p>除了相等与同构，图与图之间还有其他我们关心的关系。例如比较下面这一对图（原书 p126）：它们肯定不同构，但可以注意到右边那个图看上去像是左边那个图的一部分——尤其是如果把它画成另一种样子。我们想说较小的图是较大图的<b>子图</b>。</p>
+
+<p>这值得给一个仔细的定义。事实上，「子图」该是什么意思，有两种都说得通的理解。</p>
+
+<div class="box"><div class="k">定义 2.1.7　子图</div>
+<p>设 <span class="m"><i>G</i>′ = (<i>V</i>′, <i>E</i>′)</span>、<span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>。若 <span class="m"><i>V</i>′ ⊆ <i>V</i></span> 且 <span class="m"><i>E</i>′ ⊆ <i>E</i></span>，则称 <span class="m"><i>G</i>′</span> 是 <span class="m"><i>G</i></span> 的<b>子图</b>，记作 <span class="m"><i>G</i>′ ⊆ <i>G</i></span>。</p>
+<p>若 <span class="m"><i>V</i>′ ⊆ <i>V</i></span>，且 <span class="m"><i>E</i></span> 中顶点仍在 <span class="m"><i>V</i>′</span> 里的每条边也是 <span class="m"><i>E</i>′</span> 中的边，则称 <span class="m"><i>G</i>′</span> 是 <span class="m"><i>G</i></span> 的<b>导出子图</b>（induced subgraph）。</p>
+</div>
+
+<p>注意每个导出子图也是普通子图，反之不然。可以把子图想成从大图里删去一些顶点和一些边所得的结果；要成为导出子图，仍可以删顶点，但此时只能删那些含被删顶点的边。</p>
+
+<div class="box"><div class="k">例 2.1.8</div>
+<p>考察四个图（原书 p127）：<span class="m"><i>G</i><sub>1</sub></span> 有顶点 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i></span>；<span class="m"><i>G</i><sub>2</sub></span>、<span class="m"><i>G</i><sub>3</sub></span>、<span class="m"><i>G</i><sub>4</sub></span> 各是含 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>f</i></span> 等顶点的点线图。</p>
+<p><b>解：</b><span class="m"><i>G</i><sub>2</sub></span> 与 <span class="m"><i>G</i><sub>3</sub></span> 都是 <span class="m"><i>G</i><sub>1</sub></span> 的子图，但只有 <span class="m"><i>G</i><sub>2</sub></span> 是导出子图：<span class="m"><i>G</i><sub>1</sub></span> 中连接 <span class="m"><i>G</i><sub>2</sub></span> 内顶点的每条边也是 <span class="m"><i>G</i><sub>2</sub></span> 的边。在 <span class="m"><i>G</i><sub>3</sub></span> 里，边 <span class="m">{<i>a</i>, <i>b</i>}</span> 属于 <span class="m"><i>E</i><sub>1</sub></span> 却不属于 <span class="m"><i>E</i><sub>3</sub></span>，尽管顶点 <span class="m"><i>a</i></span>、<span class="m"><i>b</i></span> 都在 <span class="m"><i>V</i><sub>3</sub></span> 中。</p>
+<p><span class="m"><i>G</i><sub>4</sub></span> <b>不是</b> <span class="m"><i>G</i><sub>1</sub></span> 的子图，哪怕看上去我们只是删掉了顶点 <span class="m"><i>e</i></span>。原因是 <span class="m"><i>E</i><sub>4</sub></span> 里有边 <span class="m">{<i>c</i>, <i>f</i>}</span>，而它不是 <span class="m"><i>E</i><sub>1</sub></span> 的元素，所以要求的 <span class="m"><i>E</i><sub>4</sub> ⊆ <i>E</i><sub>1</sub></span> 不成立。</p>
+</div>
+
+<p>回到一些基本的图论定义。注意上面画过的所有图都有这样的性质：没有哪一对顶点被连接一次以上，也没有哪个顶点与自己相连。这样的图有时叫<b>简单图</b>（simple），不过我们就直接叫它「图」。这是因为我们对图的定义规定：边构成顶点集的二元子集之集。记住，说一个集合把某元素包含多次是没有意义的，所以同一对顶点之间不可能有超过一条边；同样，由于每条边都必须是含两个顶点的集合，也不可能有单个顶点由一条边连到自身。</p>
+
+<p>话虽如此，有些时候我们的确要考虑重边（甚至更多重）和单边自环。例如我们为哥尼斯堡七桥问题画的那个「图」就有重边，因为确实有两座桥把某座岛与近岸相连。我们称这类对象为<b>多重图</b>（multigraph）。这个名字很贴切：<b>多重集</b>（multiset）就是允许同一元素出现多次的集合。</p>
+
+<p>上面那些图还是<b>连通的</b>：顺着某条由边组成的路径，可以从任一顶点到达任一其他顶点。不连通的图，可以想成两幅分开的图被画得很近。例如下面这个图就不连通，因为从 <span class="m"><i>a</i></span> 到 <span class="m"><i>b</i></span> 没有路径（原书 p127）。</p>
+
+<p>图中的顶点之间并不总有边。若把所有可能的边都加上，所得之图称为<b>完全图</b>（complete）。也就是说，一个图是完全的，只要每一对顶点都由一条边相连。既然一个图完全由「哪些顶点与哪些顶点相邻」决定，给定顶点数的完全图就只有一个。我们给它一个专名：<span class="m"><i>K</i><sub><i>n</i></sub></span> 是 <span class="m"><i>n</i></span> 个顶点上的完全图。</p>
+
+<p><span class="m"><i>K</i><sub><i>n</i></sub></span> 中每个顶点都与 <span class="m"><i>n</i> − 1</span> 个其他顶点相邻。我们把从给定顶点伸出的边的条数称为该顶点的<b>度</b>，所以 <span class="m"><i>K</i><sub><i>n</i></sub></span> 中每个顶点的度都是 <span class="m"><i>n</i> − 1</span>。那么 <span class="m"><i>K</i><sub><i>n</i></sub></span> 有多少条边？可能有人以为是 <span class="m"><i>n</i>(<i>n</i> − 1)</span>，因为把 <span class="m"><i>n</i> − 1</span> 条边数了 <span class="m"><i>n</i></span> 次（每个顶点一次）。但每条边关联 2 个顶点，于是每条边恰好被数了两次。故 <span class="m"><i>K</i><sub><i>n</i></sub></span> 有 <span class="m"><i>n</i>(<i>n</i> − 1)/2</span> 条边。换一种说法：有 <span class="m">C(<i>n</i>, 2)</span> 条边，因为要画一条边就得从 <span class="m"><i>n</i></span> 个顶点里选出 2 个。</p>
+
+<p>一般地，只要知道图中所有顶点的度，就能求出边数。所有顶点的度之和总是边数的两倍，因为每条边给两个顶点各添 1 度。注意这意味着：任何图中所有顶点度之和必为偶数！</p>
+
+<p>这是我们第一个关于所有图的一般性结果。它看起来无伤大雅，但我们会用它来证明各式各样的其他陈述。所以给它起个名字，正式陈述一下。</p>
+
+<div class="box"><div class="k">引理 2.1.9　握手引理</div>
+<p>在任何图中，图中各顶点的度之和总是边数的两倍。</p>
+</div>
+
+<p>握手引理<span class="fnmark">2</span>有时也叫<b>度和公式</b>，用符号可写成</p>
+
+<div class="mathd"><span class="m">∑<sub><i>v</i> ∈ <i>V</i></sub> <i>d</i>(<i>v</i>) = 2<i>e</i></span></div>
+
+<p>这里用记号 <span class="m"><i>d</i>(<i>v</i>)</span> 表示顶点 <span class="m"><i>v</i></span> 的度，用 <span class="m"><i>e</i></span> 表示边数。</p>
+
+<div class="fn"><p><span class="n">2</span> 引理（lemma）是这样一种数学陈述：它之所以重要，主要在于被用来确立别的结果。</p></div>
+
+<p>引理的一个用途是真正求出图的边数。为此必须已知该图的度序列（或者能从别的信息里找出来）：也就是图中每个顶点的度所成的列表，一般按不增顺序写。</p>
+
+<div class="box"><div class="k">例 2.1.10</div>
+<p>若一个图的度序列是 <span class="m">(4, 4, 3, 3, 3, 2, 1)</span>，它必须有多少个顶点、多少条边？</p>
+<p><b>解：</b>顶点数好求，就是序列中度的个数：7。求边数，先算度和 <span class="m">4 + 4 + 3 + 3 + 3 + 2 + 1 = 20</span>，于是边数是它的一半：10。</p>
+</div>
+
+<p>握手引理也告诉我们什么是不可能的。</p>
+
+<div class="box"><div class="k">例 2.1.11</div>
+<p>在最近一次数学研讨会上，9 位数学家互相握手致意。有没有可能每位数学家恰好与会上 7 个人握了手？</p>
+<p><b>解：</b>看上去应该可能：每位数学家各挑一个人不握手就是了。但这不可能发生。我们问的是：一个 9 个顶点的图，能否让每个顶点的度都是 7？若这样的图存在，各顶点度之和就是 <span class="m">9 · 7 = 63</span>。它会是边（握手）数的两倍，于是得到一个有 31.5 条边的图，这不可能。因此至少有一位（事实上是奇数位）数学家在会上与偶数个人握了手。</p>
+</div>
+
+<p>把上例推广，就得到下面的命题<span class="fnmark">3</span>。</p>
+
+<div class="box"><div class="k">命题 2.1.12</div>
+<p>在任何图中，度为奇数的顶点个数必为偶数。</p>
+<p><b>证明：</b>设存在一个图，其中度为奇数的顶点有奇数个。那么该图各顶点度之和就是奇数，而由握手引理知这是不可能的。</p>
+<span class="qed">■</span>
+<div class="fn"><p><span class="n">3</span> 命题（proposition）是数学中的一般性陈述，与定理类似，不过一般重要性略低。</p></div>
+</div>
+
+<p>握手引理的进一步应用留到习题里。最后再给一个定义：若图的顶点可以分成两个集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，使 <span class="m"><i>A</i></span> 中任意两个顶点不相邻、<span class="m"><i>B</i></span> 中任意两个顶点也不相邻，就称这个图是<b>二部图</b>（bipartite）。<span class="m"><i>A</i></span> 中的顶点可以与 <span class="m"><i>B</i></span> 中部分或全部顶点相邻。若 <span class="m"><i>A</i></span> 中每个顶点都与 <span class="m"><i>B</i></span> 中所有顶点相邻，则该图是<b>完全二部图</b>，也有专名：<span class="m"><i>K</i><sub><i>m</i>,<i>n</i></sub></span>，其中 <span class="m">|<i>A</i>| = <i>m</i></span>、<span class="m">|<i>B</i>| = <i>n</i></span>。</p>
+
+<div class="subsec"><span class="n">2.1.2</span>有专名的图</div>
+
+<p>有些图比别的图更常用，于是有了专名。</p>
+
+<table class="tbl-match">
+<tr><td><span class="m"><i>K</i><sub><i>n</i></sub></span></td><td><span class="m"><i>n</i></span> 个顶点上的完全图</td></tr>
+<tr><td><span class="m"><i>K</i><sub><i>m</i>,<i>n</i></sub></span></td><td>两部分分别为 <span class="m"><i>m</i></span>、<span class="m"><i>n</i></span> 个顶点的完全二部图</td></tr>
+<tr><td><span class="m"><i>C</i><sub><i>n</i></sub></span></td><td><span class="m"><i>n</i></span> 个顶点上的圈，就是一个大环</td></tr>
+<tr><td><span class="m"><i>P</i><sub><i>n</i></sub></span></td><td><span class="m"><i>n</i> + 1</span> 个顶点上的路径（故有 <span class="m"><i>n</i></span> 条边），就是一条长链</td></tr>
+</table>
+
+<div class="fig"><b>四种有专名的图</b>（原书 p130）：<span class="m"><i>K</i><sub>5</sub></span>、<span class="m"><i>K</i><sub>2,3</sub></span>、<span class="m"><i>C</i><sub>6</sub></span>、<span class="m"><i>P</i><sub>5</sub></span> 的点线图，按约定以文字描述替代，不复制原图。</div>
+
+<div class="subsec"><span class="n">2.1.2</span>图论定义一览</div>
+
+<p>图论里要记的定义很多。下面把已经用过、以及很快会碰到的术语列成一份词汇表（原书 p130–131）。</p>
+
+<table class="tbl-style">
+<tr><th>术语</th><th>含义</th></tr>
+<tr><td>图（Graph）</td><td>一组顶点，其中某些由边相连。更精确地说，是一对集合 <span class="m"><i>V</i></span> 与 <span class="m"><i>E</i></span>，<span class="m"><i>V</i></span> 为顶点集，<span class="m"><i>E</i></span> 为 <span class="m"><i>V</i></span> 的二元子集之集。</td></tr>
+<tr><td>相邻（Adjacent）</td><td>两个顶点若由一条边相连，则二者相邻；两条边若共有一个顶点，则二者相邻。</td></tr>
+<tr><td>二部图</td><td>可以把顶点分成两个不相交集合、且同一集合内任意两顶点之间没有边的图。</td></tr>
+<tr><td>完全二部图</td><td>第一集合中每个顶点都与第二集合中每个顶点相邻的二部图。</td></tr>
+<tr><td>完全图</td><td>每一对顶点都相邻的图。</td></tr>
+<tr><td>连通（Connected）</td><td>若从任一顶点到任一其他顶点都有路径，则图连通。</td></tr>
+<tr><td>色数</td><td>图的正常顶点着色所需的最少颜色数。</td></tr>
+<tr><td>圈（Cycle）</td><td>起止于同一顶点、但不含其他重复顶点的路径（见下）。</td></tr>
+<tr><td>顶点的度</td><td>与一个顶点关联的边的条数。</td></tr>
+<tr><td>欧拉迹</td><td>每条边恰好用一次的游走。</td></tr>
+<tr><td>欧拉回路</td><td>起止于同一顶点的欧拉迹。</td></tr>
+<tr><td>多重图</td><td>与图类似，但两个顶点之间可以有多条边，也可以有单边自环（从顶点到自身的边）。</td></tr>
+<tr><td>路径（Path）</td><td>不重复任何顶点（或边）的游走，或许除首尾外。若路径起止于同一顶点，就称为圈。</td></tr>
+<tr><td>可平面图</td><td>可以（在平面上）画成没有任何边相交的图。</td></tr>
+<tr><td>子图（Subgraph）</td><td>若 <span class="m"><i>H</i></span> 的每个顶点与每条边也是 <span class="m"><i>G</i></span> 的顶点或边，则称 <span class="m"><i>H</i></span> 是 <span class="m"><i>G</i></span> 的子图。若 <span class="m"><i>H</i></span> 的每个顶点都是 <span class="m"><i>G</i></span> 的顶点，且 <span class="m"><i>H</i></span> 中每对顶点在 <span class="m"><i>H</i></span> 中相邻当且仅当它们在 <span class="m"><i>G</i></span> 中相邻，则称 <span class="m"><i>H</i></span> 是 <span class="m"><i>G</i></span> 的导出子图。</td></tr>
+<tr><td>树（Tree）</td><td>连通且无圈的图。（若去掉「连通」这一要求，这样的图称为<b>森林</b>。）树中度为 1 的顶点称为<b>叶</b>。</td></tr>
+<tr><td>顶点着色</td><td>给图的每个顶点指定颜色。若相邻顶点总被染成不同颜色，则称该顶点着色是<b>正常的</b>。</td></tr>
+<tr><td>游走（Walk）</td><td>一个顶点序列，其中（序列里）相邻的顶点（在图中）相邻。不重复边的游走称为<b>迹</b>（trail），而不重复顶点（或许除首尾外）的迹称为<b>路径</b>。</td></tr>
+</table>
+
+<div class="subsec"><span class="n">2.1.3</span>阅读问题</div>
+
+<ol class="rq">
+<li>是否不止存在一个有 5 个顶点、6 条边的图？说明这个问题本身是什么意思，以及你会怎么回答。</li>
+<li>若一个图有 10 个顶点，每个顶点的度都是 4，它有多少条边？</li>
+<li>读完本节你有什么问题？至少写一个关于本节内容、让你好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">2.1.4</span>练习题</div>
+
+<ol class="ol-num">
+<li>考虑下面的图 <span class="m"><i>G</i></span>（原书 p131，顶点 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>, <i>g</i></span>）。下列哪个图与 <span class="m"><i>G</i></span> 同构？把所有符合的都选上。
+<div class="fig"><b>三个候选图</b>（原书 p132）：候选 1 顶点标签为 <span class="m"><i>a</i> … <i>g</i></span>；候选 2 为 <span class="m"><i>x</i>, <i>y</i>, <i>z</i>, <i>w</i>, <i>u</i>, <i>v</i>, <i>t</i></span>；候选 3 为 <span class="m"><i>t</i>, <i>u</i>, <i>v</i>, <i>w</i>, <i>x</i>, <i>y</i>, <i>z</i></span>。按约定以文字描述替代，不复制原图。</div>
+</li>
+<li>下列哪几个图彼此同构？（原书 p132 给出 (a)–(d) 四幅点线图，顶点标签均为 <span class="m"><i>a</i> … <i>g</i></span>。）</li>
+<li>图 <span class="m"><i>G</i><sub>1</sub></span> 有 8 个顶点，度全为 6。<span class="m"><i>G</i><sub>1</sub></span> 有多少条边？图 <span class="m"><i>G</i><sub>2</sub></span> 有 7 个顶点，度全为 <span class="m"><i>k</i></span>，且有 7 条边，<span class="m"><i>k</i></span> 是多少？图 <span class="m"><i>G</i><sub>3</sub></span> 所有顶点的度都是 4，且有 16 条边，它有多少个顶点？</li>
+<li>设一个图的度序列为 <span class="m">(8, 7, 7, 6, 6, 6, 5, 4, 4, 3)</span>。这个图必须有多少条边？</li>
+<li>
+<div class="opts">
+<p>(a) 使 <span class="m"><i>P</i><sub><i>n</i></sub></span> 是 <span class="m"><i>K</i><sub>5</sub></span> 的子图，最大的 <span class="m"><i>n</i></span> 是多少？</p>
+<p>(b) 使 <span class="m"><i>C</i><sub><i>n</i></sub></span> 是 <span class="m"><i>K</i><sub>5</sub></span> 的子图，最大的 <span class="m"><i>n</i></span> 是多少？</p>
+<p>(c) 使 <span class="m"><i>P</i><sub><i>n</i></sub></span> 是 <span class="m"><i>K</i><sub>5</sub></span> 的导出子图，最大的 <span class="m"><i>n</i></span> 是多少？</p>
+<p>(d) 使 <span class="m"><i>C</i><sub><i>n</i></sub></span> 是 <span class="m"><i>K</i><sub>5</sub></span> 的导出子图，最大的 <span class="m"><i>n</i></span> 是多少？</p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">2.1.5</span>补充习题</div>
+
+<ol class="ol-num">
+<li>若 10 个人彼此都握了手，一共发生了多少次握手？这个问题与图论有什么关系？</li>
+<li>在 5 个人组成的人群里，有没有可能每个人都恰好与组中 2 个人是朋友？那恰好与 3 个人是朋友呢？</li>
+<li>两个不同（不同构）的图能否有相同的顶点数和相同的边数？若两图各顶点的度也相同（例如两图都有度为 1, 2, 2, 3, 4 的顶点）呢？画出两个这样的图，或解释为什么不可能。</li>
+<li>下面两个图相等吗？同构吗？若同构，给出同构；若否，说明原因。
+<div class="opts">
+<p>图 1：<span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}</span>，<span class="m"><i>E</i> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>a</i>, <i>e</i>}, {<i>b</i>, <i>d</i>}, {<i>b</i>, <i>e</i>}, {<i>c</i>, <i>d</i>}}</span>。</p>
+<p>图 2：原书 p133 的点线图，顶点标签为 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i></span>，按约定以文字描述替代，不复制原图。</p>
+</div>
+</li>
+<li>考虑下面两个图：
+<div class="opts">
+<p><span class="m"><i>G</i><sub>1</sub></span>：<span class="m"><i>V</i><sub>1</sub> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>, <i>g</i>}</span>，<span class="m"><i>E</i><sub>1</sub> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>d</i>}, {<i>b</i>, <i>c</i>}, {<i>b</i>, <i>d</i>}, {<i>b</i>, <i>e</i>}, {<i>b</i>, <i>f</i>}, {<i>c</i>, <i>g</i>}, {<i>d</i>, <i>e</i>}, {<i>e</i>, <i>f</i>}, {<i>f</i>, <i>g</i>}}</span>。</p>
+<p><span class="m"><i>G</i><sub>2</sub></span>：<span class="m"><i>V</i><sub>2</sub> = {<i>v</i><sub>1</sub>, <i>v</i><sub>2</sub>, <i>v</i><sub>3</sub>, <i>v</i><sub>4</sub>, <i>v</i><sub>5</sub>, <i>v</i><sub>6</sub>, <i>v</i><sub>7</sub>}</span>，<span class="m"><i>E</i><sub>2</sub> = {{<i>v</i><sub>1</sub>, <i>v</i><sub>4</sub>}, {<i>v</i><sub>1</sub>, <i>v</i><sub>5</sub>}, {<i>v</i><sub>1</sub>, <i>v</i><sub>7</sub>}, {<i>v</i><sub>2</sub>, <i>v</i><sub>3</sub>}, {<i>v</i><sub>2</sub>, <i>v</i><sub>6</sub>}, {<i>v</i><sub>3</sub>, <i>v</i><sub>5</sub>}, {<i>v</i><sub>3</sub>, <i>v</i><sub>7</sub>}, {<i>v</i><sub>4</sub>, <i>v</i><sub>5</sub>}, {<i>v</i><sub>5</sub>, <i>v</i><sub>6</sub>}, {<i>v</i><sub>5</sub>, <i>v</i><sub>7</sub>}}</span>。</p>
+</div>
+<p>设 <span class="m"><i>f</i> : <i>G</i><sub>1</sub> → <i>G</i><sub>2</sub></span> 是把图 1 的顶点送到图 2 顶点的函数，由下表给出：</p>
+<table class="tbl-grid">
+<tr><th><i>x</i></th><td><i>a</i></td><td><i>b</i></td><td><i>c</i></td><td><i>d</i></td><td><i>e</i></td><td><i>f</i></td><td><i>g</i></td></tr>
+<tr><th><i>f</i>(<i>x</i>)</th><td><i>v</i><sub>4</sub></td><td><i>v</i><sub>5</sub></td><td><i>v</i><sub>1</sub></td><td><i>v</i><sub>6</sub></td><td><i>v</i><sub>2</sub></td><td><i>v</i><sub>3</sub></td><td><i>v</i><sub>7</sub></td></tr>
+</table>
+<div class="opts">
+<p>1. <span class="m"><i>f</i></span> 是否定义了图 1 与图 2 之间的同构？</p>
+<p>2. 定义一个新函数 <span class="m"><i>g</i></span>（<span class="m"><i>g</i> ≠ <i>f</i></span>），使它给出图 1 与图 2 之间的同构。</p>
+<p>3. 原书 p133 下方所画的图是否与图 1、图 2 同构？说明理由。</p>
+</div>
+</li>
+<li>10 个顶点的图最多可能有多少条边？10 个顶点的二部图最多多少条？10 个顶点的树最多多少条？</li>
+<li>下面哪些图是二部图？说明你的理由（原书 p133 的一组点线图，按约定以文字描述替代，不复制原图）。</li>
+<li>对哪些 <span class="m"><i>n</i> ≥ 3</span>，图 <span class="m"><i>C</i><sub><i>n</i></sub></span> 是二部图？</li>
+</ol>
+
+<ol class="ol-num" style="counter-reset:q 8">
+<li>对下列每一条，试着给出两个具有所给性质的不同无标签图，或解释为什么做不到。
+<div class="opts">
+<p>1. 两棵不同的树，顶点数相同、边数也相同。树是连通且无圈的图。</p>
+<p>2. 两个不同的图，有 8 个顶点、度全为 2。</p>
+<p>3. 两个不同的图，有 5 个顶点、度全为 4。</p>
+<p>4. 两个不同的图，有 5 个顶点、度全为 3。</p>
+</div>
+</li>
+<li>判断下列关于子图的陈述是真还是假。真的用一两句话简要说明理由；假的给出反例。
+<div class="opts">
+<p>1. 完全图的任何子图也是完全的。</p>
+<p>2. 完全图的任何导出子图也是完全的。</p>
+<p>3. 二部图的任何子图也是二部图。</p>
+<p>4. 树的任何子图也是树。</p>
+</div>
+</li>
+<li>我们常用集合论来定义图论概念。例如给定图 <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span> 与顶点 <span class="m"><i>v</i> ∈ <i>V</i></span>，定义
+<div class="mathd"><span class="m"><i>N</i>(<i>v</i>) = {<i>u</i> ∈ <i>V</i> : {<i>v</i>, <i>u</i>} ∈ <i>E</i>}</span></div>
+并定义 <span class="m"><i>N</i>[<i>v</i>] = <i>N</i>(<i>v</i>) ∪ {<i>v</i>}</span>。本题的目标是弄清这一切是什么意思。
+<div class="opts">
+<p>1. 设 <span class="m"><i>G</i></span> 的顶点与边为 <span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>}</span>，<span class="m"><i>E</i> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>e</i>}, {<i>b</i>, <i>c</i>}, {<i>b</i>, <i>e</i>}, {<i>c</i>, <i>d</i>}, {<i>c</i>, <i>f</i>}, {<i>d</i>, <i>f</i>}, {<i>e</i>, <i>f</i>}}</span>。求 <span class="m"><i>N</i>(<i>a</i>)</span>、<span class="m"><i>N</i>[<i>a</i>]</span>、<span class="m"><i>N</i>(<i>c</i>)</span> 与 <span class="m"><i>N</i>[<i>c</i>]</span>。</p>
+<p>2. 对 (a) 中的图，<span class="m">|<i>N</i>(<i>v</i>)|</span> 与 <span class="m">|<i>N</i>[<i>v</i>]|</span>（这些集合的大小）最大、最小可能值各是多少？说明理由。</p>
+<p>3. 举一个图 <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span> 的例子（大概与上面那个不同），使得对某个 <span class="m"><i>v</i> ∈ <i>V</i></span> 有 <span class="m"><i>N</i>[<i>v</i>] = <i>V</i></span>。是否存在一个图，使对所有 <span class="m"><i>v</i> ∈ <i>V</i></span> 都有 <span class="m"><i>N</i>[<i>v</i>] = <i>V</i></span>？说明理由。</p>
+<p>4. 举一个图 <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span> 的例子，使对某个 <span class="m"><i>v</i> ∈ <i>V</i></span> 有 <span class="m"><i>N</i>(<i>v</i>) = ∅</span>。是否也存在这样的图，使得对另一个 <span class="m"><i>u</i> ∈ <i>V</i></span> 还有 <span class="m"><i>N</i>[<i>u</i>] = <i>V</i></span>？说明理由。</p>
+<p>5. 用语言描述 <span class="m"><i>N</i>(<i>v</i>)</span> 与 <span class="m"><i>N</i>[<i>v</i>]</span> 一般是什么意思。</p>
+</div>
+</li>
+<li>图是表示集合中元素之间关系的一种方式：顶点 <span class="m"><i>x</i></span> 与 <span class="m"><i>y</i></span> 之间的一条边告诉我们 <span class="m"><i>x</i></span> 与 <span class="m"><i>y</i></span> 有关系（可记作 <span class="m"><i>x</i> ∼ <i>y</i></span>）。不过并非所有关系都能用图表示。对下面描述的每种关系，要么画出图，要么解释为什么该关系不能用图表示。
+<div class="opts">
+<p>1. 集合 <span class="m"><i>V</i> = {1, 2, …, 9}</span>，关系 <span class="m"><i>x</i> ∼ <i>y</i></span> 指 <span class="m"><i>x</i> − <i>y</i></span> 是 3 的非零倍数。</p>
+<p>2. 集合 <span class="m"><i>V</i> = {1, 2, …, 9}</span>，关系 <span class="m"><i>x</i> ∼ <i>y</i></span> 指 <span class="m"><i>y</i></span> 是 <span class="m"><i>x</i></span> 的倍数。</p>
+<p>3. 集合 <span class="m"><i>V</i> = {1, 2, …, 9}</span>，关系 <span class="m"><i>x</i> ∼ <i>y</i></span> 指 <span class="m">0 &lt; |<i>x</i> − <i>y</i>| &lt; 3</span>。</p>
+</div>
+</li>
+<li>考虑有 <span class="m"><i>n</i></span> 个顶点的图。记住，图不必连通。
+<div class="opts">
+<p>1. 一个图必须有多少条边，才能保证至少有一个顶点的度大于等于 2？证明你的答案。</p>
+<p>2. 一个图必须有多少条边，才能保证所有顶点的度都大于等于 2？证明你的答案。</p>
+</div>
+</li>
+<li>证明：任何至少有两个顶点的图，必有两个度数相同的顶点。</li>
+<li>设 <span class="m"><i>G</i></span> 是有 <span class="m"><i>n</i> &gt; 1</span> 个顶点、<span class="m"><i>n</i> − 1</span> 条边的连通图。证明 <span class="m"><i>G</i></span> 有一个度为 1 的顶点。</li>
+<li>下面哪些（如果有）图是相同的？（原书 p135 上方一组无标签图；其后又给出三组带标签的点线图，标签分别为 <span class="m"><i>a</i> … <i>f</i></span>、<span class="m"><i>a</i>, <i>c</i>, <i>e</i>, <i>b</i>, <i>d</i>, <i>f</i></span> 与 <span class="m"><i>v</i><sub>1</sub> … <i>v</i><sub>6</sub></span>。）</li>
+</ol>
+
+<p>以上所有图形其实都只是图的<b>画法</b>。图本身是由两个集合 <span class="m"><i>V</i></span> 与 <span class="m"><i>E</i></span> 构成的抽象数学对象，其中 <span class="m"><i>E</i></span> 是 <span class="m"><i>V</i></span> 的二元子集之集。那么下面两个图相同还是不同？</p>
+
+<div class="opts">
+<p>图 1：<span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}</span>，<span class="m"><i>E</i> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>a</i>, <i>d</i>}, {<i>a</i>, <i>e</i>}, {<i>b</i>, <i>c</i>}, {<i>d</i>, <i>e</i>}}</span>。</p>
+<p>图 2：<span class="m"><i>V</i> = {<i>v</i><sub>1</sub>, <i>v</i><sub>2</sub>, <i>v</i><sub>3</sub>, <i>v</i><sub>4</sub>, <i>v</i><sub>5</sub>}</span>，<span class="m"><i>E</i> = {{<i>v</i><sub>1</sub>, <i>v</i><sub>3</sub>}, {<i>v</i><sub>1</sub>, <i>v</i><sub>5</sub>}, {<i>v</i><sub>2</sub>, <i>v</i><sub>4</sub>}, {<i>v</i><sub>2</sub>, <i>v</i><sub>5</sub>}, {<i>v</i><sub>3</sub>, <i>v</i><sub>5</sub>}, {<i>v</i><sub>4</sub>, <i>v</i><sub>5</sub>}}</span>。</p>
+</div>
+
+<div class="sec" id="sec22"><span class="num">2.2</span><h2>树</h2><span class="tag">原书 p137–148</span></div>
+
+<div class="subsec"><span class="n">2.2</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>证明关于树的基本事实。</li>
+<li>用关于树的定理解决问题。</li>
+<li>识别并构造生成树。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">2.2.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>考虑下面画出的图（原书 p137 的一幅点线图，按约定以文字描述替代，不复制原图）。</p>
+<ol class="ol-num">
+<li>找出一个边数最少、仍连通且包含所有顶点的子图。</li>
+<li>找出一个边数最多、却不含任何圈的子图。</li>
+<li>上面两个例子里的边数，你注意到什么？这是巧合吗？</li>
+</ol>
+</div>
+
+<p>研究图论有一个非常有用也很常见的思路：把注意力限定在某一类特定的图上。比方说，你可以试着彻底弄懂完全图、或只弄懂二部图，而不去试图理解一般的图。我们现在要做的正是这件事——看树。希望到本节结束时，我们既对这一类图有更好的理解，也明白它为什么重要到值得单列一节。</p>
+
+<div class="box"><div class="k">定义 2.2.2　树与森林</div>
+<p><b>树</b>是连通且不含圈的图<span class="fnmark">a</span>。</p>
+<p><b>森林</b>是不含圈的图。注意这意味着：连通的森林就是树。</p>
+<div class="fn"><p><span class="n">a</span> 这一定义有时也表述为「树是无环（acyclic）连通图」；「无环」不过是「不含圈」的漂亮说法。</p></div>
+</div>
+
+<p>上面的定义与你对「哪些图该叫树」的直觉相符吗？试着想几个树的例子，确认它们满足定义。有一点要记住：图论里研究的树，与你在别的学科里见到的树虽然相关，但并不完全对应。例如在人类学里你可能研究家谱，像下面这样（原书 p138 的家谱图，按约定以文字描述替代，不复制原图）：「我」连到「妈妈」「爸爸」，再各自连到「外祖母／外祖父」与「祖母／祖父」。</p>
+
+<p>目前为止都还好；但你的祖父母（大概）没有血缘关系，可只要往上追得足够远，他们很可能有某个共同祖先。如果你沿着这棵树从「你」追到那位共同祖先，再顺着另一位祖父母往下走，就会得到一个圈，于是这个图就不是树了。你可能还见过所谓的<b>决策树</b>（例如判断级数收敛还是发散的算法流程）。这类树有时也含圈，因为某个节点的判断可能把你带回前面某一步。</p>
+
+<p>上面两种「树」的例子还有另一个值得一提的特点：树中顶点有明确的次序。树的定义并不包含这层附加结构，不过我们可以通过考虑<b>有根树</b>来加上它——只需指定一个顶点作为<b>根</b>。本节后面会详细讨论这类树。</p>
+
+<p>本节将探讨树的一些基本性质，这同时也是练习「写关于图的证明」的极好入门。我们还会考虑一种特殊的树，叫<b>生成树</b>，即包含某个连通图全部顶点的树。最后简要看一下有根树。</p>
+
+<div class="subsec"><span class="n">2.2.1</span>预习活动</div>
+
+<ol class="ol-num">
+<li>拿出一张纸，画 8 个顶点围成一圈。我们要按一些要求给这个图加边。
+<div class="opts">
+<p>(a) 先加上尽可能少的边，使得到的图连通（即任意一对顶点之间必须有路径；路径当然可以用不止一条边）。你画的图里有多少条边？</p>
+<p>(b) 你得到的图是树吗？</p>
+<p>(c) 现在从空图重新开始。这一次加上尽可能多的边，使得到的图不含任何圈。你画的图里有多少条边？</p>
+<p>(d) 你得到的图是树吗？</p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">2.2.2</span>树的性质</div>
+
+<p>我们想真正弄懂树，就得发现树的性质：是什么让它们特别、它们又特别在哪里。树是连通且无圈的图，除此之外还能说点什么吗？最好能找到图成为树的其他<b>等价条件</b>：也就是想知道，有没有哪些图论性质是所有树都具备、甚至只有树才具备。</p>
+
+<p>为了感受一下我们能说些什么，来看三个关于树的命题。它们同时也示范了适用于一般图的重要证明技法，只不过对树来说稍容易些。</p>
+
+<p>第一个命题给出了树的另一种定义，也就是图成为树的充要条件。</p>
+
+<div class="box"><div class="k">命题 2.2.3</div>
+<p>图 <span class="m"><i>T</i></span> 是树，当且仅当 <span class="m"><i>T</i></span> 中每一对不同的顶点之间都存在唯一的路径。</p>
+<p><b>证明：</b>这是一个「当且仅当」陈述，所以要证两个蕴涵。先证：若 <span class="m"><i>T</i></span> 是树，则每一对不同顶点之间有唯一路径。</p>
+<p>设 <span class="m"><i>T</i></span> 是树，取两个不同顶点 <span class="m"><i>u</i></span> 与 <span class="m"><i>v</i></span>（若 <span class="m"><i>T</i></span> 只有一个顶点，结论自动成立）。要说明 <span class="m"><i>u</i></span> 与 <span class="m"><i>v</i></span> 之间有唯一路径，得证两件事：存在一条路径，且不存在不止一条路径。第一件是自动的：<span class="m"><i>T</i></span> 是树，故连通，任意一对顶点之间都有路径。</p>
+<p>为证路径唯一，假设 <span class="m"><i>u</i></span> 与 <span class="m"><i>v</i></span> 之间有两条路径，导出矛盾。两条路径开头可能相同，但既然不同，就存在某个最先出现的顶点 <span class="m"><i>u</i>′</span>，此后两条路径分道扬镳。然而两条路径都以 <span class="m"><i>v</i></span> 为终点，所以在 <span class="m"><i>u</i>′</span> 之后必有某个最先重新共有的顶点，记作 <span class="m"><i>v</i>′</span>。现在看从 <span class="m"><i>u</i>′</span> 到 <span class="m"><i>v</i>′</span> 的这两段路径，合起来构成一个圈，这与 <span class="m"><i>T</i></span> 是树的假设矛盾。</p>
+<p>再看逆命题：若 <span class="m"><i>T</i></span> 中每一对不同顶点之间有唯一路径，则 <span class="m"><i>T</i></span> 是树。于是假定前提：每一对不同顶点之间有唯一路径。要证 <span class="m"><i>T</i></span> 是树，得说明它连通且不含圈。</p>
+<p>前半容易：<span class="m"><i>T</i></span> 连通，因为每对顶点之间都有路径。为证 <span class="m"><i>T</i></span> 无圈，反设它含圈。取 <span class="m"><i>T</i></span> 某个圈上两个不同顶点 <span class="m"><i>u</i></span> 与 <span class="m"><i>v</i></span>。既然可以沿圈顺时针或逆时针从 <span class="m"><i>u</i></span> 到 <span class="m"><i>v</i></span>，就有两条从 <span class="m"><i>u</i></span> 到 <span class="m"><i>v</i></span> 的路径，与假设矛盾。</p>
+<p>两个方向都已确立，证明完成。</p>
+<span class="qed">■</span>
+</div>
+
+<p>把上面这个证明非常仔细地读一遍。注意两个方向都各有两部分：路径的<b>存在性</b>，与路径的<b>唯一性</b>（后者关联到「没有圈」这一事实）。在这里这两部分确实是分开的。事实上，如果只考虑无圈的图（森林），那么证明中探讨「顶点之间路径唯一性」的那些部分依然成立，哪怕顶点之间未必存在路径。</p>
+
+<p>这一观察让我们可以陈述下面的推论<span class="fnmark">4</span>。</p>
+
+<div class="box"><div class="k">推论 2.2.4</div>
+<p>图 <span class="m"><i>F</i></span> 是森林，当且仅当 <span class="m"><i>F</i></span> 中任意一对顶点之间至多有一条路径。</p>
+<div class="fn"><p><span class="n">4</span> 推论（corollary）是又一种可证明的陈述，与命题或定理类似，但直接由某个已确立的陈述（或其证明）得出。</p></div>
+</div>
+
+<p>推论我们不给证明（毕竟它本该由命题直接得出），不过习题里会请你补上一个仔细的证明作为练习。做的时候，试着用<b>逆否证明</b>而不是反证法。</p>
+
+<p>第二个命题告诉我们：所有树都有叶，即度为 1 的顶点。</p>
+
+<div class="box"><div class="k">命题 2.2.5</div>
+<p>任何至少有两个顶点的树，都至少有两个度为 1 的顶点。</p>
+<p><b>证明：</b>用反证法。设 <span class="m"><i>T</i></span> 是至少有两个顶点的树，反设其中不存在两个度为 1 的顶点。取 <span class="m"><i>T</i></span> 中一条长度尽可能长的路径 <span class="m"><i>P</i></span>，端点记为 <span class="m"><i>u</i></span> 与 <span class="m"><i>v</i></span>。由于 <span class="m"><i>T</i></span> 没有两个度为 1 的顶点，这两个端点中至少有一个的度大于等于 2，不妨就是 <span class="m"><i>u</i></span>。我们知道 <span class="m"><i>u</i></span> 与路径 <span class="m"><i>P</i></span> 上某个顶点相邻，于是它还必须与另一个顶点相邻，记作 <span class="m"><i>u</i>′</span>。</p>
+<p><span class="m"><i>u</i>′</span> 在哪儿？它不可能是 <span class="m"><i>P</i></span> 上的顶点，否则从 <span class="m"><i>u</i></span> 到 <span class="m"><i>u</i>′</span> 就有两条不同的路径：它们之间的那条边，以及 <span class="m"><i>P</i></span> 的前一段（直到 <span class="m"><i>u</i>′</span>）。但 <span class="m"><i>u</i>′</span> 也不可能在 <span class="m"><i>P</i></span> 之外，否则从 <span class="m"><i>u</i>′</span> 到 <span class="m"><i>v</i></span> 就会有一条比 <span class="m"><i>P</i></span> 更长的路径，而 <span class="m"><i>P</i></span> 已是最长。</p>
+<p>这一矛盾证明了必存在至少两个度为 1 的顶点。事实上还能多说一点：<span class="m"><i>u</i></span> 与 <span class="m"><i>v</i></span> 的度都必须是 1。</p>
+<span class="qed">■</span>
+</div>
+
+<p>这个命题在证明关于树的陈述时相当有用，因为我们常用<b>归纳法</b>证明关于树的陈述。这一证明技法要到 4.5 节才充分讨论，眼下只需理解一点：把给定的树与更小的树作比较是有用的。要证某件事对有 <span class="m"><i>v</i></span> 个顶点的树成立，就假定它对一切有 <span class="m"><i>v</i> − 1</span> 个顶点的树成立。删去一个度为 1 的顶点便得到这棵更小的树，接下来只需说明把该顶点放回去不会坏事。</p>
+
+<p>存在恰好 7 个顶点、7 条边的树吗？试着画一个。有 7 个顶点的树能只有 5 条边吗？这些看起来画不出来，是有充分理由的。</p>
+
+<div class="box"><div class="k">命题 2.2.6</div>
+<p>设 <span class="m"><i>T</i></span> 是有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边的树，则 <span class="m"><i>e</i> = <i>v</i> − 1</span>。</p>
+</div>
+
+<p>我们要对一切可能的 <span class="m"><i>v</i> ≥ 1</span> 证明这个命题成立。注意若 <span class="m"><i>v</i> = 1</span>，则树必有 0 条边，确实 <span class="m"><i>e</i> = <i>v</i> − 1</span>。接着可以看 <span class="m"><i>v</i> = 2</span> 个顶点的树（只有一棵，有 <span class="m"><i>e</i> = 1 = <i>v</i> − 1</span> 条边），再看 <span class="m"><i>v</i> = 3</span> 的所有树，然后 <span class="m"><i>v</i> = 4</span>，如此下去——但那要花上无穷无尽的时间，字面意义上的！</p>
+
+<p>所以我们改用反证法的一个变体，叫<b>最小反例</b>（minimal criminal）。先假设命题不成立（与任何反证法的开头一样），这意味着存在某棵最小的树使命题不成立。若这个最小反例有 <span class="m"><i>v</i></span> 个顶点，那么可以担保：所有 <span class="m"><i>v</i> − 1</span> 个顶点的树都不是反例。看看具体怎么运作。</p>
+
+<div class="box"><div class="k">命题 2.2.6 的证明</div>
+<p>反设命题并非对所有树成立。取 <span class="m"><i>T</i></span> 为使命题不成立、且在所有反例中顶点数最少的一棵树，记其顶点数为 <span class="m"><i>v</i></span>。</p>
+<p>由于只有一个顶点的树有零条边，它不可能是我们的 <span class="m"><i>T</i></span>，故可设 <span class="m"><i>v</i> ≥ 2</span>。特别地，由命题 2.2.5 知 <span class="m"><i>T</i></span> 必含至少一个度为 1 的顶点，记作 <span class="m"><i>v</i><sub>0</sub></span>。</p>
+<p>设 <span class="m"><i>T</i>′</span> 是从 <span class="m"><i>T</i></span> 中删去 <span class="m"><i>v</i><sub>0</sub></span>（连同与它关联的那条边）所得的树。由于删的是叶，<span class="m"><i>T</i>′</span> 仍是树（<span class="m"><i>T</i>′</span> 中顶点对之间的唯一路径，与 <span class="m"><i>T</i></span> 中它们之间的唯一路径相同）。</p>
+<p>现在 <span class="m"><i>T</i>′</span> 有 <span class="m"><i>v</i> − 1</span> 个顶点。由于 <span class="m"><i>T</i></span> 是使命题不成立的最小树，命题对 <span class="m"><i>T</i>′</span> 成立，于是 <span class="m"><i>T</i>′</span> 的边数比顶点数少一，即有 <span class="m"><i>v</i> − 2</span> 条边。但 <span class="m"><i>T</i></span> 比 <span class="m"><i>T</i>′</span> 多一条边，故它有 <span class="m"><i>v</i> − 1</span> 条边。这与「<span class="m"><i>T</i></span> 不满足命题」的假设矛盾，证明完成。</p>
+<span class="qed">■</span>
+</div>
+
+<div class="subsec"><span class="n">2.2.3</span>生成树</div>
+
+<p>树的长处之一，是给我们提供了几种简单的方式穿行于顶点之间。若一个连通图不是树，只要找出一个<b>是树的子图</b>，仍可以使用这些遍历算法。</p>
+
+<p>先得考虑这事有没有意义：给定任一连通图 <span class="m"><i>G</i></span>，一定存在一棵是树的子图吗？其实这太容易了：取 <span class="m"><i>G</i></span> 的单个顶点就行。若想用这个子图告诉我们如何访问所有顶点，就会希望子图包含全部顶点，这样的树叫作<b>生成树</b>。</p>
+
+<div class="box"><div class="k">定义 2.2.7</div>
+<p>给定连通图 <span class="m"><i>G</i></span>，<span class="m"><i>G</i></span> 的<b>生成树</b>是 <span class="m"><i>G</i></span> 的一个子图，它是树且包含 <span class="m"><i>G</i></span> 的所有顶点。</p>
+</div>
+
+<div class="box"><div class="k">定理 2.2.8</div>
+<p>每个连通图都有生成树。</p>
+</div>
+
+<p>怎么知道？我们可以给出一个找生成树的算法！从连通图 <span class="m"><i>G</i></span> 出发。若 <span class="m"><i>G</i></span> 没有圈，它本身已是树，完事。若有圈，取圈上任意一条边 <span class="m"><i>e</i></span>，考虑新图 <span class="m"><i>G</i><sub>1</sub> = <i>G</i> − <i>e</i></span>（即删去 <span class="m"><i>e</i></span> 所得的图）。这个图仍然连通：因为 <span class="m"><i>e</i></span> 属于某个圈，它所关联的两个顶点之间原本至少有两条路径。现在重复：若 <span class="m"><i>G</i><sub>1</sub></span> 无圈，完事；否则定义 <span class="m"><i>G</i><sub>2</sub></span> 为 <span class="m"><i>G</i><sub>1</sub> − <i>e</i><sub>1</sub></span>，其中 <span class="m"><i>e</i><sub>1</sub></span> 是 <span class="m"><i>G</i><sub>1</sub></span> 某个圈上的边。如此继续。这个过程必定终止，因为可删的边只有有限条。结果是一棵树，又由于从未删去任何顶点，它就是一棵生成树。</p>
+
+<p>这绝不是找生成树的唯一算法。也可以从空图出发，逐条加入属于 <span class="m"><i>G</i></span> 的边，只要加入后不产生圈即可。先加哪些边你有若干选择：可以总加与已加入的边相邻的一条边（当然得在第一条之后），也可以按别的次序加。最后得到哪棵生成树，取决于这些选择。</p>
+
+<div class="box"><div class="k">例 2.2.9</div>
+<p>找出下面这个图的两棵不同的生成树（原书 p142 的点线图，按约定以文字描述替代，不复制原图）。</p>
+<p><b>解：</b>原书 p143 给出两棵生成树的画法，按约定以文字描述替代，不复制原图。</p>
+</div>
+
+<p>虽然不打算详细展开，但这些算法通常用在<b>赋权图</b>上：每条边都被赋予某个权或代价，目标是找出总权最小的生成树，这样的树称为<b>最小生成树</b>。求最小生成树用的基本还是上面那套算法，只是选边要加时总挑最小的（或删边时总挑最大的）<span class="fnmark">5</span>。</p>
+
+<div class="fn"><p><span class="n">5</span> 若总加与已加入的边相邻的最小边，你就是在做普里姆（Prim）算法；若总加整张图中最小的边，就是在按克鲁斯卡尔（Kruskal）算法走。</p></div>
+
+<div class="subsec"><span class="n">2.2.4</span>有根树</div>
+
+<p>到目前为止，我们只把树看成一类特殊的图。不过给树添上额外结构常常有助于解题。数据的组织方式往往就像一棵树。举例说，<b>这本书</b>就有树结构：为书本身画一个顶点，再为每一章画一个顶点连到书的顶点，在每章下面为每一节画一个顶点连到它所属的章。这样得到的图不会有任何圈，它是一棵树，却带有清晰的层次——若不把「书的顶点」认作「顶端」，这层层次就不存在。</p>
+
+<p>只要指定树中某一个顶点为<b>根</b>，其余每个顶点就能由它相对根的位置来刻画。之所以行得通，是因为树中任意两顶点之间有唯一路径：从任一顶点出发，回到根的方式恰好只有一种。这也让我们能描述有根树中不同顶点之间如何关联。</p>
+
+<p>若两个顶点相邻，就说其中一个是另一个的<b>父节点</b>（parent），后者称为前者的<b>子节点</b>（child）。两者之中，父节点是离根更近的那个。因此树的根是父节点，却不是任何顶点的子节点（它在这点上独一无二：所有非根顶点恰有一个父节点）。</p>
+
+<p>不出所料，某顶点的子节点的子节点称为该顶点的<b>孙节点</b>（grandchild，而它是<b>祖节点</b> grandparent）。更一般地，若 <span class="m"><i>u</i></span> 是从 <span class="m"><i>v</i></span> 到根的路径上的一个顶点，就称 <span class="m"><i>v</i></span> 是 <span class="m"><i>u</i></span> 的<b>后代</b>（descendent）；此时称 <span class="m"><i>u</i></span> 是 <span class="m"><i>v</i></span> 的<b>祖先</b>（ancestor）。</p>
+
+<p>对大多数树（事实上除「以路径一端为根」的路径之外都是如此），会存在这样的顶点对：谁也不是谁的后代。我们可以称它们为堂亲或兄弟。事实上，若 <span class="m"><i>u</i></span> 与 <span class="m"><i>v</i></span> 有同一个父节点，就称它们是<b>兄弟</b>（siblings）。注意兄弟从不相邻（看得出为什么吗？）。</p>
+
+<div class="box"><div class="k">例 2.2.10</div>
+<p>考虑下面这棵树（原书 p144 的点线图，顶点标签 <span class="m"><i>a</i> … <i>i</i></span>，按约定以文字描述替代，不复制原图）。</p>
+<p><b>解：</b>若指定顶点 <span class="m"><i>f</i></span> 为根，则 <span class="m"><i>e</i>, <i>h</i>, <i>i</i></span> 是 <span class="m"><i>f</i></span> 的子节点，彼此互为兄弟。此外还能说：<span class="m"><i>a</i></span> 是 <span class="m"><i>c</i></span> 的子节点，也是 <span class="m"><i>f</i></span> 的后代；顶点 <span class="m"><i>g</i></span> 是 <span class="m"><i>f</i></span> 的后代，其实是 <span class="m"><i>f</i></span> 的孙节点；<span class="m"><i>g</i></span> 与 <span class="m"><i>d</i></span> 是兄弟，因为它们的父节点同为 <span class="m"><i>e</i></span>。</p>
+<p>注意换一个顶点作根会怎样。若以 <span class="m"><i>a</i></span> 为根，它唯一的子节点是 <span class="m"><i>c</i></span>，而 <span class="m"><i>c</i></span> 也只有一个子节点 <span class="m"><i>e</i></span>；于是 <span class="m"><i>f</i></span> 成了 <span class="m"><i>e</i></span> 的子节点（而不是反过来），<span class="m"><i>f</i></span> 成了 <span class="m"><i>a</i></span> 的后代而非祖先；<span class="m"><i>f</i></span> 与 <span class="m"><i>g</i></span> 现在成了兄弟。</p>
+</div>
+
+<p>这一套花哨的用语，帮我们描述如何在树中导航。按某种次序遍历树、访问每个顶点，是许多算法的关键一步。即便树没有根，我们也总能任选一个顶点作根，把它变成有根树。下面举个例子说明这样做为何有用。</p>
+
+<div class="box"><div class="k">例 2.2.11</div>
+<p>说明为什么每棵树都是二部图。</p>
+<p><b>解：</b>要证一个图是二部图，得把顶点分成两个集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，使同一集合内任意两顶点不相邻。下面这个算法正做到这一点。</p>
+<p>任选一个顶点作为根，把它放入集合 <span class="m"><i>A</i></span>。再把根的所有子节点放入 <span class="m"><i>B</i></span>。这些子节点彼此不相邻（它们是兄弟），所以目前没问题。接着把 <span class="m"><i>B</i></span> 中每个顶点的每个子节点（即根的所有孙节点）放入 <span class="m"><i>A</i></span>。如此继续，每「一代」在 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 之间交替，直到所有顶点都分到某个集合。也就是说，一个顶点属于 <span class="m"><i>B</i></span> 当且仅当它是 <span class="m"><i>A</i></span> 中某顶点的子节点。</p>
+</div>
+
+<p>上例中划分树的关键，是知道下一个该把哪个顶点分到集合里。我们选择先访问同一代的所有顶点，再访问下一代的任何顶点，这通常叫<b>广度优先搜索</b>（breadth-first search；之所以叫「搜索」，是因为遍历树时常是在找具备某些性质的顶点）。</p>
+
+<p>相对地，也可以按不同的次序划分这棵树：从根开始放入 <span class="m"><i>A</i></span>；然后找根的一个子节点放入 <span class="m"><i>B</i></span>；再找该顶点的一个子节点放入 <span class="m"><i>A</i></span>，再找它的子节点放入 <span class="m"><i>B</i></span>，如此继续。走到没有子节点的顶点时，退回到它的父节点，看父节点是否还有别的子节点。也就是尽可能快地远离根，再回溯到能继续向前的点。这叫<b>深度优先搜索</b>（depth-first search）。</p>
+
+<p>这些算法式的说明可以充当「每棵树都是二部图」的证明，不过要证算法正确还得费些功夫。习题里会要求用归纳法给出另一种证明：所有树都是二部图。</p>
+
+<div class="subsec"><span class="n">2.2.5</span>阅读问题</div>
+
+<ol class="rq">
+<li>设 <span class="m"><i>T</i></span> 是有 10 个顶点的树。下列哪些陈述对 <span class="m"><i>T</i></span> 必然为真？把所有符合的都选上。
+<div class="opts">
+<p>A. <span class="m"><i>T</i></span> 中每对顶点之间有唯一路径。</p>
+<p>B. 若从 <span class="m"><i>T</i></span> 中删去任意一条边，所得之图不连通。</p>
+<p>C. 若在 <span class="m"><i>T</i></span> 中任意两个（原本不相邻的）顶点之间加一条边，所得之图含圈。</p>
+<p>D. <span class="m"><i>T</i></span> 恰有两个度为 1 的顶点。</p>
+</div>
+</li>
+<li>若一棵树有 20 个顶点，它有多少条边？</li>
+<li>读完本节你有什么问题？至少写一个关于本节内容、让你好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">2.2.6</span>练习题</div>
+
+<ol class="ol-num">
+<li>判断下列陈述的真假。
+<div class="opts">
+<p>1. 每棵树都是二部图。</p>
+<p>2. 每个二部图都是树。</p>
+<p>3. 存在边数多于顶点数的森林。</p>
+<p>4. 存在有 6 个顶点、6 条边的树。</p>
+<p>5. 每棵有 7 个顶点的树都有相同的边数。</p>
+</div>
+</li>
+<li>一个森林有 30 个顶点、21 条边。这个图有多少个连通分量？</li>
+<li>一个有 22 个顶点的连通图含 29 条边。在不知道具体是哪个图的情况下，要得到一棵生成树，最少、最多各需删去多少条边？
+<div class="opts">
+<p>最少需删边数：</p>
+<p>最多需删边数：</p>
+</div>
+</li>
+<li>一棵树的平均度为 1.992（即把各顶点的度求和再除以顶点数，得 1.992）。这棵树有多少个顶点？</li>
+<li>一棵树含若干片叶（度为 1 的顶点）和四个非叶顶点，这四个非叶顶点的度分别是 8、6、5、3。这棵树有多少片叶？
+<div class="opts">
+<p>可能的叶数最小值：</p>
+<p>可能的叶数最大值：</p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">2.2.7</span>补充习题</div>
+
+<ol class="ol-num">
+<li>下列哪些图是树？
+<div class="opts">
+<p>1. <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>，<span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}</span>，<span class="m"><i>E</i> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>e</i>}, {<i>b</i>, <i>c</i>}, {<i>c</i>, <i>d</i>}, {<i>d</i>, <i>e</i>}}</span>。</p>
+<p>2. <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>，<span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}</span>，<span class="m"><i>E</i> = {{<i>a</i>, <i>b</i>}, {<i>b</i>, <i>c</i>}, {<i>c</i>, <i>d</i>}, {<i>d</i>, <i>e</i>}}</span>。</p>
+<p>3. <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>，<span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}</span>，<span class="m"><i>E</i> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>a</i>, <i>d</i>}, {<i>a</i>, <i>e</i>}}</span>。</p>
+<p>4. <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>，<span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}</span>，<span class="m"><i>E</i> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>d</i>, <i>e</i>}}</span>。</p>
+</div>
+</li>
+<li>对下列每个度序列，判定它<b>必定总是</b>、<b>必定从不</b>、还是<b>可能</b>是某棵树的度序列。记住，度序列按不增顺序列出图中所有顶点的度（与顶点关联的边数）。
+<div class="opts">
+<p>1. <span class="m">(4, 1, 1, 1, 1)</span></p>
+<p>2. <span class="m">(3, 3, 2, 1, 1)</span></p>
+<p>3. <span class="m">(2, 2, 2, 1, 1)</span></p>
+<p>4. <span class="m">(4, 4, 3, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1)</span></p>
+</div>
+</li>
+<li>对下列每个度序列，判定它<b>必定总是</b>、<b>必定从不</b>、还是<b>可能</b>是某棵树的度序列，并说明理由。
+<div class="opts">
+<p>1. <span class="m">(3, 3, 2, 2, 2)</span></p>
+<p>2. <span class="m">(3, 2, 2, 1, 1, 1)</span></p>
+<p>3. <span class="m">(3, 3, 3, 1, 1, 1)</span></p>
+<p>4. <span class="m">(4, 4, 1, 1, 1, 1, 1, 1)</span></p>
+</div>
+</li>
+<li>设一个图有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边，满足 <span class="m"><i>v</i> = <i>e</i> + 1</span>。这个图一定是树吗？证明你的答案。</li>
+<li>证明：任何有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边且满足 <span class="m"><i>v</i> &gt; <i>e</i> + 1</span> 的图（不一定是树）<b>不</b>连通。</li>
+<li>若图 <span class="m"><i>G</i></span> 有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边，连通且 <span class="m"><i>v</i> &lt; <i>e</i> + 1</span>，它一定含圈吗？证明你的答案。</li>
+<li>我们把森林定义为无圈的图。
+<div class="opts">
+<p>1. 解释为什么这是个好名字，即解释为什么森林是若干棵树的并。</p>
+<p>2. 设 <span class="m"><i>F</i></span> 是由 <span class="m"><i>m</i></span> 棵树、<span class="m"><i>v</i></span> 个顶点组成的森林。<span class="m"><i>F</i></span> 有多少条边？说明理由。</p>
+<p>3. 证明：任何有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边且满足 <span class="m"><i>v</i> &lt; <i>e</i> + 1</span> 的图必含圈（即不是森林）。</p>
+</div>
+</li>
+<li>给出推论 2.2.4 的一个仔细证明：图是森林，当且仅当任意一对顶点之间至多有一条路径。两个方向都用逆否证明（不要用反证法）。</li>
+<li>用最小反例法给出一个仔细的证明：每棵树都是二部图。</li>
+<li>考虑下面画出的树（原书 p147 的点线图，顶点标签 <span class="m"><i>a</i> … <i>i</i></span>，按约定以文字描述替代，不复制原图）。
+<div class="opts">
+<p>1. 设指定顶点 <span class="m"><i>e</i></span> 为根。列出每个顶点的子节点、父节点与兄弟。除 <span class="m"><i>e</i></span> 之外还有顶点有孙节点吗？</p>
+<p>2. 设 <span class="m"><i>e</i></span> 不被选作根。所选根顶点会改变 <span class="m"><i>e</i></span> 的子节点数吗？孙节点数呢？各是多少？</p>
+<p>3. 事实上，任选树中一个顶点并设它不是根。解释为什么该顶点的子节点数与选哪个别的顶点作根无关。</p>
+<p>4. 上一条对别的树也成立吗？举一棵使它成立的不同树的例子。然后要么证明它总成立，要么举出一棵使它不成立的树。</p>
+</div>
+</li>
+<li>设 <span class="m"><i>T</i></span> 是有根树，含顶点 <span class="m"><i>u</i>, <i>v</i>, <i>w</i></span>（可能还有别的）。证明：若 <span class="m"><i>w</i></span> 同时是 <span class="m"><i>u</i></span> 与 <span class="m"><i>v</i></span> 的后代，则 <span class="m"><i>u</i></span> 是 <span class="m"><i>v</i></span> 的后代，或 <span class="m"><i>v</i></span> 是 <span class="m"><i>u</i></span> 的后代。</li>
+<li>除非本身已是树，给定的图 <span class="m"><i>G</i></span> 会有多棵生成树。这些生成树必须有多相似、或多不同？
+<div class="opts">
+<p>1. 给定图的所有生成树必须彼此同构吗？说明理由或给出反例。</p>
+<p>2. 给定图的所有生成树必须有相同的边数吗？说明理由或给出反例。</p>
+<p>3. 给定图的所有生成树必须有相同数目的叶（度为 1 的顶点）吗？说明理由或给出反例。</p>
+</div>
+</li>
+<li>找出下面这个图的全部生成树（原书 p148 的点线图，顶点标签 <span class="m"><i>a</i> … <i>f</i></span>）。一共有多少棵不同的生成树？按同构分类（即把所有生成树按彼此同构分组）后，又有多少类不同的生成树？</li>
+<li>举一个恰有 7 棵不同生成树的图的例子。注意，这些生成树中部分或全部彼此同构都是允许的。</li>
+<li>证明：每个自身不是树的连通图，都至少有三棵不同的（尽管可能彼此同构的）生成树。</li>
+<li>考虑那些<b>必须</b>出现在图的每一棵生成树中的边。每个图都必有这样的边吗？举一个恰有一条这种边的图的例子。</li>
+</ol>
+
+<div class="sec" id="sec23"><span class="num">2.3</span><h2>平面图</h2><span class="tag">原书 p149–160</span></div>
+
+<div class="subsec"><span class="n">2.3</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>区分平面图与非平面图。</li>
+<li>用欧拉公式证明某些图不可平面。</li>
+<li>把欧拉公式应用到多面体上。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">2.3.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>当一个连通图可以画成没有任何边相交时，就称它是<b>可平面的</b>（planar）。把可平面图这样画出来时，它把平面分成若干区域，称为<b>面</b>（face）。</p>
+<ol class="ol-num">
+<li>尽可能画出两个不同的可平面图，使它们的顶点数、边数、面数都相同。</li>
+<li>尽可能画出两个不同的可平面图，使顶点数与边数相同，但面数不同。</li>
+</ol>
+</div>
+
+<p>什么时候能把图画成没有任何边相交？若可以，就说这个图是<b>可平面的</b>（因为能把它画在平面上）。注意可平面的定义里有「可以」二字，这意味着一个图看上去不可平面，它仍可能是可平面的——也许换一种画法就没有边相交了。例如下面这个图是可平面的（原书 p149 的两幅点线图，按约定以文字描述替代，不复制原图），因为我们可以把它重画成另一种样子。</p>
+
+<p>两个图是同一个图，所以若一个是可平面的，另一个也必须是。不过，原来那幅画法并不是该图的一个<b>平面表示</b>。</p>
+
+<p>当可平面图被画成无边相交时，图的边与顶点把平面分成若干区域，我们把每个区域叫作一个<b>面</b>。上面那个图有 3 个面（是的，「外部」区域也算一个面）。只要画的时候没有边相交，面的数目不随画法改变，因此把面数当作可平面图的一项性质是说得通的。</p>
+
+<div class="aside"><b>警告：</b>只有当图以平面方式画出时，才谈得上去数面。例如看同一个图的两幅表示（原书 p150）：若用左边那幅去数面，你也许会说有 5 个面（含外部）；但把图改画成平面表示，就会发现其实只有 4 个面。</div>
+
+<div class="subsec"><span class="n">2.3.1</span>预习活动</div>
+
+<ol class="ol-num">
+<li><b>顶点、边与面。</b>
+<div class="opts">
+<p>(a) 画一个有 5 个顶点、5 条边的连通可平面图。你的图有多少个面（含「外部」面）？</p>
+<p>(b) 现在给图加一条边，连在两个原本不相邻的顶点之间。假定所得之图仍可平面，列出它现在的顶点数、边数与面数。</p>
+<p>(c) 再给图加一条边，这次连到一个新顶点上。假定所得之图仍可平面，列出它现在的顶点数、边数与面数。</p>
+</div>
+</li>
+<li><b>更多例子。</b>再画至少三个连通可平面图，每个至少 6 个顶点。数出每个图的顶点数 <span class="m"><i>v</i></span>、边数 <span class="m"><i>e</i></span>、面数 <span class="m"><i>f</i></span>，把数据记进表里（原书 p151 给出三列表格 <span class="m"><i>v</i>, <i>e</i>, <i>f</i></span>）。</li>
+<li><b>猜想。</b>你注意到什么规律吗？在两个不相邻顶点之间加一条边时，这些数会怎么变？加一个新顶点并把它连到已有顶点时呢？猜测一个含顶点数 <span class="m"><i>v</i></span>、边数 <span class="m"><i>e</i></span>、面数 <span class="m"><i>f</i></span> 的表达式，使它对一切连通可平面图都保持不变。那个常数是多少？
+<div class="aside"><b>提示：</b>你可能猜成像 <span class="m">(<i>v</i> + <i>e</i>)/<i>f</i></span> 这样的式子，但这不对：有一个可平面图使它等于 <span class="m">(5 + 5)/2 = 5</span>，而另一个可平面图使它等于 <span class="m">(6 + 7)/3 ≠ 5</span>。若 <span class="m"><i>v</i></span> 与 <span class="m"><i>e</i></span> 同时加 1，什么样的表达式仍保持不变？若 <span class="m"><i>e</i></span> 与 <span class="m"><i>f</i></span> 同时加 1，又是什么样？</div>
+</li>
+<li><b>立方体。</b>立方体由六个正方形组成，每个正方形与每个相邻的正方形共用一条边；立方体的顶点接合三个正方形。
+<div class="opts">
+<p>(a) 立方体有多少顶点、多少条边、多少个面？</p>
+<p>(b) 这与上面你猜的关系吻合吗？</p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">2.3.2</span>可平面图的欧拉公式</div>
+
+<p>在任何连通可平面图中，顶点数 <span class="m"><i>v</i></span>、边数 <span class="m"><i>e</i></span> 与面数 <span class="m"><i>f</i></span> 之间有一种联系，称为欧拉公式。</p>
+
+<div class="box"><div class="k">可平面图的欧拉公式</div>
+<p>对任何有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边、<span class="m"><i>f</i></span> 个面的连通可平面图，有</p>
+<div class="mathd"><span class="m"><i>v</i> − <i>e</i> + <i>f</i> = 2</span></div>
+</div>
+
+<p>欧拉公式为什么成立？让自己信服的一个办法，是一步步把可平面图画出来。从图 <span class="m"><i>P</i><sub>2</sub></span> 出发：任何连通图（除了仅有一个孤立顶点）都必含这个子图。现在通过加边、加顶点把图搭起来，每一步要么加一个新顶点、用一条新边把它连到图中（于是造出一根新的「尖刺」），要么用一条新边把图中已有的两个顶点连起来（补出一个回路）。</p>
+
+<p>这些「动作」有什么效果？加尖刺时，边数加 1、顶点数加 1、面数不变，这意味着 <span class="m"><i>v</i> − <i>e</i> + <i>f</i></span> 不变。补回路时，边数加 1、面数加 1、顶点数不变，于是 <span class="m"><i>v</i> − <i>e</i> + <i>f</i></span> 还是不变。</p>
+
+<p>既然用这两种动作的任意组合可以搭出任何图，而这么做从不改变 <span class="m"><i>v</i> − <i>e</i> + <i>f</i></span> 这个量，它对一切图就该相同。注意我们的起始图 <span class="m"><i>P</i><sub>2</sub></span> 有 <span class="m"><i>v</i> = 2, <i>e</i> = 1, <i>f</i> = 1</span>，故 <span class="m"><i>v</i> − <i>e</i> + <i>f</i> = 2</span>。</p>
+
+<p>上面勾勒的论证还不算完全严密，因为我们未经证明就假定了：所有图都能只用上述两种动作从 <span class="m"><i>P</i><sub>2</sub></span> 搭出来。为绕开这个问题，可以用最小反例论证。习题里会请你做，不过思路与这里本质相同：取一个不满足公式的<b>最小</b>连通可平面图，然后删去一条边、或一个顶点（连同它的边），得到一个满足公式的更小的连通可平面图。就像上面那些「加」的动作一样，删去一条边或一个顶点并不改变 <span class="m"><i>v</i> − <i>e</i> + <i>f</i></span> 这个量。</p>
+
+<div class="subsec"><span class="n">2.3.3</span>不可平面图</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>对完全图 <span class="m"><i>K</i><sub><i>n</i></sub></span>，我们希望就顶点数、边数、以及（若图可平面）面数说点什么。先看 <span class="m"><i>K</i><sub>3</sub></span>：</p>
+<ol class="ol-num">
+<li><span class="m"><i>K</i><sub>3</sub></span> 有多少个顶点？多少条边？</li>
+<li>若 <span class="m"><i>K</i><sub>3</sub></span> 可平面，它该有多少个面？</li>
+</ol>
+<p>对 <span class="m"><i>K</i><sub>4</sub></span>、<span class="m"><i>K</i><sub>5</sub></span> 与 <span class="m"><i>K</i><sub>23</sub></span> 重做 (1) 与 (2)。</p>
+<p>完全二部图呢？<span class="m"><i>K</i><sub>7,4</sub></span> 有多少顶点、边，以及（假如可平面）多少个面？对哪些 <span class="m"><i>m</i></span> 与 <span class="m"><i>n</i></span>，<span class="m"><i>K</i><sub><i>n</i></sub></span> 与 <span class="m"><i>K</i><sub><i>m</i>,<i>n</i></sub></span> 是可平面的？</p>
+</div>
+
+<p>并非所有图都可平面。若边太多而顶点太少，就必有一些边要相交。出现这种情况的最小图是 <span class="m"><i>K</i><sub>5</sub></span>（原书 p153 的点线图，按约定以文字描述替代，不复制原图）。试着重画使它没有边相交，很快就会陷入困境：似乎多出了一条边。事实上我们可以证明，无论怎么画，<span class="m"><i>K</i><sub>5</sub></span> 总有边相交。</p>
+
+<div class="box"><div class="k">定理 2.3.3</div>
+<p><span class="m"><i>K</i><sub>5</sub></span> 不可平面。</p>
+<p><b>证明：</b>用反证法。设 <span class="m"><i>K</i><sub>5</sub></span> 可平面，则该图必满足可平面图的欧拉公式。<span class="m"><i>K</i><sub>5</sub></span> 有 5 个顶点、10 条边，于是得</p>
+<div class="mathd"><span class="m">5 − 10 + <i>f</i> = 2</span></div>
+<p>也就是说，若把图画成没有任何边相交，就会有 <span class="m"><i>f</i> = 7</span> 个面。</p>
+<p>现在考虑每个面周围有多少条边。每个面至少由 3 条边围成。设 <span class="m"><i>B</i></span> 是图中所有面的边界总数，于是 <span class="m">3<i>f</i> ≤ <i>B</i></span>。但又有 <span class="m"><i>B</i> = 2<i>e</i></span>，因为每条边恰好被用作两次边界。合起来得到</p>
+<div class="mathd"><span class="m">3<i>f</i> ≤ 2<i>e</i></span></div>
+<p>可这不可能：我们已经定出 <span class="m"><i>f</i> = 7</span>、<span class="m"><i>e</i> = 10</span>，而 <span class="m">21 ≤ 20</span> 不成立。矛盾，故 <span class="m"><i>K</i><sub>5</sub></span> 事实上不可平面。</p>
+<span class="qed">■</span>
+</div>
+
+<p>另一个最简单的不可平面图是 <span class="m"><i>K</i><sub>3,3</sub></span>（原书 p153 的点线图，按约定以文字描述替代，不复制原图）。证明 <span class="m"><i>K</i><sub>3,3</sub></span> 不可平面，就回答了经典的「三座房子与三种公用设施」谜题：不可能在不让线相交的前提下，把三座房子各自连到三种公用设施上。</p>
+
+<div class="box"><div class="k">定理 2.3.4</div>
+<p><span class="m"><i>K</i><sub>3,3</sub></span> 不可平面。</p>
+<p><b>证明：</b>仍用反证法。设 <span class="m"><i>K</i><sub>3,3</sub></span> 可平面。由欧拉公式，因 <span class="m"><i>v</i> = 6</span>、<span class="m"><i>e</i> = 9</span>、<span class="m">6 − 9 + <i>f</i> = 2</span>，会有 5 个面。</p>
+<p>这 5 个面周围共有多少条边界？设为 <span class="m"><i>B</i></span>。每条边被用作两次边界，故 <span class="m"><i>B</i> = 2<i>e</i></span>；又因每个面由 4 条或更多边界围成，有 <span class="m"><i>B</i> ≥ 4<i>f</i></span>。之所以如此，是因为 <span class="m"><i>K</i><sub>3,3</sub></span> 是二部图，不含任何 3 条边构成的圈。于是</p>
+<div class="mathd"><span class="m">4<i>f</i> ≤ 2<i>e</i></span></div>
+<p>可这就等于说 <span class="m">20 ≤ 18</span>，显然为假。故 <span class="m"><i>K</i><sub>3,3</sub></span> 不可平面。</p>
+<span class="qed">■</span>
+</div>
+
+<p>留意这两个证明的异同。二者都是反证法，都先用欧拉公式推出（假定的）面数，再依据「每个面周围有多少条边」找出面数与边数之间的关系——区别仅在这一处：<span class="m"><i>K</i><sub>5</sub></span> 的证明里得到 <span class="m">3<i>f</i> ≤ 2<i>e</i></span>，<span class="m"><i>K</i><sub>3,3</sub></span> 的证明里得到 <span class="m">4<i>f</i> ≤ 2<i>e</i></span>。<span class="m"><i>f</i></span> 的系数是关键，它是「围住任一面所需边数的最小值」。若若干条边围住一个面，这些边就构成一个圈，所以这个数就是图中最小圈的大小。</p>
+
+<p>一般地，设 <span class="m"><i>g</i></span> 是图中最小圈的大小（<span class="m"><i>g</i></span> 取自 girth「围长」，正是这个术语），则对任何可平面图都有 <span class="m"><i>gf</i> ≤ 2<i>e</i></span>。当它与欧拉公式相抵触时，就能断定该图不可能可平面<span class="fnmark">6</span>。</p>
+
+<div class="fn"><p><span class="n">6</span> 注意出于技术原因，无圈图（森林）的围长定义为无穷大；这种情形下我们当然没有 <span class="m"><i>gf</i> ≤ 2<i>e</i></span>，尽管所有树都是可平面的。</p></div>
+
+<div class="subsec"><span class="n">2.3.4</span>多面体</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>立方体是凸多面体的一例。它有 6 个全等的正方形作面、8 个顶点、12 条边。立方体是<b>正多面体</b>（也叫柏拉图立体），因为每个面都是全等的正多边形，且每个顶点接合相同数目的面。</p>
+<p>恰有另外四种正多面体：正四面体、正八面体、正十二面体与正二十面体，分别有 4、8、12、20 个面。它们各有多少顶点、多少条边？</p>
+</div>
+
+<p>几何学是你可能听过「顶点」「棱」「面」这些词的另一个数学领域。多面体是由平的多边形面在棱与顶点处拼合而成的几何立体。我们尤其关心<b>凸</b>多面体，意思是连接多面体内部任意两点的线段必须完全落在多面体内部<span class="fnmark">7</span>。</p>
+
+<div class="fn"><p><span class="n">7</span> 「凸」的另一种定义是：任意两个面所成的内角必须小于 180 度。</p></div>
+
+<p>注意 <span class="m">8 − 12 + 6 = 2</span>，立方体的顶点、棱、面满足可平面图的欧拉公式。这并非巧合：把立方体的顶点与棱投影到平面上，就能把立方体表示成一个可平面图（原书 p155 给出这样一幅投影图，按约定以文字描述替代，不复制原图）。</p>
+
+<p>事实上，每个凸多面体都能投影到平面上而不让棱相交。设想把多面体放进一个球里，球心放一盏灯：多面体的棱与顶点会在球的内壁上投下影子。然后在某个投影面的中央把球剪开一个洞，把球「撑开」摊平在平面上，被戳破的那个面就成了可平面图的「外部」面。</p>
+
+<p>要点在于：我们可以把关于图（尤其是可平面图）的知识用到凸多面体上。既然每个凸多面体都能表示成可平面图，可平面图的欧拉公式对一切凸多面体也就成立。同样，我们在别的语境里用于图的推理方式也能搬到凸多面体上。例如我们知道，不存在 11 个顶点且每顶点度都为 3 的凸多面体，因为那样会有 <span class="m">33/2</span> 条棱。</p>
+
+<div class="box"><div class="k">例 2.3.6</div>
+<p>存在由 3 个三角形和 6 个五边形构成的凸多面体吗？那么由 3 个三角形、6 个五边形和 5 个七边形（7 边多边形）构成的呢？</p>
+<p><b>解：</b>这样的多面体该有多少条棱？对第一个设想的多面体，三角形共贡献 9 条棱，五边形共贡献 30 条。但这样把每条棱数了两次（每条棱恰好邻接两个面），于是得 <span class="m">39/2</span> 条棱，不可能。故不存在这样的多面体。</p>
+<p>第二个多面体没有这个障碍：七边形额外贡献的 35 条棱使总数为 <span class="m">74/2 = 37</span> 条棱，目前顺利。那么这个设想中的多面体有多少个顶点？可用欧拉公式：共有 14 个面，于是 <span class="m"><i>v</i> − 37 + 14 = 2</span>，即 <span class="m"><i>v</i> = 25</span>。但现在再用顶点去数一次棱：每个顶点的度至少为 3（即每个顶点至少接合三个面，因为所有多边形的内角都必须小于 180°），所以各顶点的度之和至少是 75。度和必须恰好等于棱数的两倍，这就说明棱数严格多于 37 条，又矛盾了。同样不存在这样的多面体。</p>
+</div>
+
+<p>作为可平面图这一应用的收尾，来看正多面体。我们说过只有五种，怎么知道这是真的？可以用图论来证明。</p>
+
+<div class="box"><div class="k">定理 2.3.7</div>
+<p>恰有五种正多面体。</p>
+<p><b>证明：</b>回想正多面体所有面都是全等的正多边形，且每个顶点的度相同。按正多边形的类型分四种情形讨论。</p>
+<p><b>情形 1：每个面是三角形。</b>设面数为 <span class="m"><i>f</i></span>，则有 <span class="m">3<i>f</i>/2</span> 条棱。用欧拉公式，<span class="m"><i>v</i> − 3<i>f</i>/2 + <i>f</i> = 2</span>，故 <span class="m"><i>v</i> = 2 + <i>f</i>/2</span>。设每个顶点的度同为 <span class="m"><i>k</i></span>，则棱数也可写成 <span class="m"><i>kv</i>/2</span>。合起来得</p>
+<div class="mathd"><span class="m"><i>e</i> = 3<i>f</i>/2 = <i>k</i>(2 + <i>f</i>/2)/2</span></div>
+<p>即</p>
+<div class="mathd"><span class="m"><i>k</i> = 6<i>f</i>/(4 + <i>f</i>)</span></div>
+<p><span class="m"><i>k</i></span> 与 <span class="m"><i>f</i></span> 都必须是正整数。注意 <span class="m">6<i>f</i>/(4 + <i>f</i>)</span> 对正的 <span class="m"><i>f</i></span> 是递增函数，且上界为水平渐近线 <span class="m"><i>k</i> = 6</span>。因此 <span class="m"><i>k</i></span> 只可能取 3、4、5，而三者都能实现：取 <span class="m"><i>k</i> = 3</span> 需 <span class="m"><i>f</i> = 4</span>（正四面体）；<span class="m"><i>k</i> = 4</span> 取 <span class="m"><i>f</i> = 8</span>（正八面体）；<span class="m"><i>k</i> = 5</span> 取 <span class="m"><i>f</i> = 20</span>（正二十面体）。故以三角形为面的正多面体恰有三种。</p>
+<p><b>情形 2：每个面是正方形。</b>此时 <span class="m"><i>e</i> = 4<i>f</i>/2 = 2<i>f</i></span>。由欧拉公式得 <span class="m"><i>v</i> = 2 + <i>f</i></span>；再用各顶点的度 <span class="m"><i>k</i></span> 数棱，得</p>
+<div class="mathd"><span class="m"><i>e</i> = 2<i>f</i> = <i>k</i>(2 + <i>f</i>)/2</span></div>
+<p>解出 <span class="m"><i>k</i></span>：</p>
+<div class="mathd"><span class="m"><i>k</i> = 4<i>f</i>/(2 + <i>f</i>) = 8<i>f</i>/(4 + 2<i>f</i>)</span></div>
+<p>这仍是递增函数，但这次水平渐近线在 <span class="m"><i>k</i> = 4</span>，故 <span class="m"><i>k</i></span> 唯一可能取 3。由此得 6 个面，正是立方体。以正方形为面的正多面体只有一种。</p>
+<p><b>情形 3：每个面是五边形。</b>照上面同样计算，得 <span class="m"><i>e</i> = 5<i>f</i>/2</span>，故 <span class="m"><i>v</i> = 2 + 3<i>f</i>/2</span>。于是</p>
+<div class="mathd"><span class="m"><i>e</i> = 5<i>f</i>/2 = <i>k</i>(2 + 3<i>f</i>/2)/2</span></div>
+<p>即</p>
+<div class="mathd"><span class="m"><i>k</i> = 10<i>f</i>/(4 + 3<i>f</i>)</span></div>
+<p>此时水平渐近线在 <span class="m">10/3</span>，小于 4，所以只能指望 <span class="m"><i>k</i> = 3</span>。取 12 个五边形即可做到，得到正十二面体。以五边形为面的正多面体只有这一种。</p>
+<p><b>情形 4：每个面是 <span class="m"><i>n</i></span> 边形，<span class="m"><i>n</i> ≥ 6</span>。</b>按同样步骤可推出</p>
+<div class="mathd"><span class="m"><i>k</i> = 2<i>nf</i>/(4 + (<i>n</i> − 2)<i>f</i>)</span></div>
+<p>它递增地趋于水平渐近线 <span class="m">2<i>n</i>/(<i>n</i> − 2)</span>。当 <span class="m"><i>n</i> = 6</span> 时该渐近线在 <span class="m"><i>k</i> = 3</span>，更大的 <span class="m"><i>n</i></span> 只会给出更小的渐近线。因此不存在面大于五边形的正多面体<span class="fnmark">8</span>。</p>
+<span class="qed">■</span>
+<div class="fn"><p><span class="n">8</span> 注意可以用六边形铺满平面，那是一个无限可平面图，每个顶点的度为 3；这无穷多个六边形正对应 <span class="m"><i>f</i> → ∞</span> 使 <span class="m"><i>k</i> = 3</span> 的极限。</p></div>
+</div>
+
+<div class="subsec"><span class="n">2.3.5</span>阅读问题</div>
+
+<ol class="rq">
+<li>下面所示的图可平面吗？说明理由（原书 p157 的点线图，按约定以文字描述替代，不复制原图）。</li>
+<li>设你画了一个有 10 个顶点、14 条边的图，且没有任何边相交。你的图可能有多少个面？说明你的答案。</li>
+<li>读完本节你有什么问题？至少写一个关于本节内容、让你好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">2.3.6</span>练习题</div>
+
+<ol class="ol-num">
+<li>判断下列陈述的真假。
+<div class="opts">
+<p>1. <span class="m"><i>K</i><sub>7</sub></span> 可平面</p>
+<p>2. <span class="m"><i>K</i><sub>6</sub></span> 不可平面</p>
+<p>3. <span class="m"><i>K</i><sub>5</sub></span> 可平面</p>
+<p>4. <span class="m"><i>K</i><sub>3,3</sub></span> 可平面</p>
+<p>5. <span class="m"><i>K</i><sub>4,4</sub></span> 不可平面</p>
+<p>6. <span class="m"><i>K</i><sub>4,5</sub></span> 可平面</p>
+<p>7. <span class="m"><i>K</i><sub>3,10</sub></span> 不可平面</p>
+<p>8. <span class="m"><i>K</i><sub>2,5</sub></span> 不可平面</p>
+</div>
+</li>
+<li>设 <span class="m"><i>G</i></span> 是连通可平面图，有 15 条边、6 个面。<span class="m"><i>G</i></span> 有多少个顶点？</li>
+<li>设一个连通图有 14 个顶点，每个顶点的度都是 4。
+<div class="opts">
+<p>a. 这个图有多少条边？</p>
+<p>b. 若该图可平面，它会有多少个面？</p>
+</div>
+</li>
+<li>来证 <span class="m"><i>K</i><sub>11</sub></span> 不可平面：
+<div class="opts">
+<p>首先，<span class="m"><i>K</i><sub>11</sub></span> 有多少顶点、多少条边？</p>
+<p>若假定 <span class="m"><i>K</i><sub>11</sub></span> 可平面，它会有多少个面？</p>
+<p>然而，由于每个面至少由 <span class="m">___</span> 条边围成，且每条边恰好邻接 <span class="m">___</span> 个面，我们能得到面数的一个上界。</p>
+<p>按这条思路，面数最多可能是多少？<span class="m"><i>f</i> ≤ ___</span>。</p>
+<p>这就产生矛盾，故 <span class="m"><i>K</i><sub>11</sub></span> 不可平面。证毕。</p>
+</div>
+<div class="aside">译注：以上 <span class="m">___</span> 为原书网上版的交互填空位，此处保留空格供读者自填，不代为补全。</div>
+</li>
+<li>设图可平面但不连通，且有 7 个连通分量。画出足够多的例子，推出这种情形下欧拉公式的一个变体：<span class="m"><i>v</i> − <i>e</i> + <i>f</i> = ___</span>。</li>
+</ol>
+
+<div class="subsec"><span class="n">2.3.7</span>补充习题</div>
+
+<ol class="ol-num">
+<li>一个可平面图能否有 6 个顶点、10 条边、5 个面？说明理由。</li>
+<li>图 <span class="m"><i>G</i></span> 有 6 个顶点，度分别为 <span class="m">2, 2, 3, 4, 4, 5</span>。<span class="m"><i>G</i></span> 有多少条边？<span class="m"><i>G</i></span> 可能可平面吗？若可以，它会有多少个面？若不可以，说明理由。</li>
+<li>一个有 7 个顶点、10 条边的连通图，能否画成没有边相交、并产生 4 个面？说明理由。</li>
+<li>一个有 10 个顶点、若干条边的图，能否成为连通可平面图？说明理由（原书 p158 该题边数处为交互填空，此处按原样保留题意）。</li>
+<li>是否存在面数为奇数、且每个顶点度都为 6 的连通可平面图？证明你的答案。</li>
+<li>我在想一个含 12 个面的多面体：其中 7 个是三角形、4 个是四边形。该多面体有 11 个顶点（含围绕「神秘面」的那些）。最后一个面有多少条边？</li>
+<li>考虑几个经典多面体。
+<div class="opts">
+<p>1. 正八面体是由 8 个等边三角形组成的正多面体（看起来像两个金字塔底对底粘起来）。画出正八面体的可平面图表示。正八面体（以及你的图）有多少顶点、棱、面？</p>
+<p>2. 传统足球的图案是截角二十面体的（球面投影），由 12 个正五边形和 20 个正六边形组成，且没有两个五边形相邻（所以每个五边形的边只与六边形共用）。截角二十面体有多少顶点、棱、面？说明你是怎么得出的。附加题：画出截角二十面体的可平面图表示。</p>
+<p>3. 你的「朋友」声称他用 2 个三角形、2 个正方形、6 个五边形和 5 个八边形拼出了一个凸多面体。证明他在说谎。提示：凸多面体的每个顶点必须至少接合三个面。</p>
+</div>
+</li>
+<li>用最小反例论证证明欧拉公式，其中「最小」指边数最少。</li>
+<li>用最小反例论证证明欧拉公式，其中「最小」指顶点数最少。</li>
+<li>欧拉公式 <span class="m"><i>v</i> − <i>e</i> + <i>f</i> = 2</span> 对一切连通可平面图成立。若图不连通呢？设一个可平面图有两个连通分量，此时 <span class="m"><i>v</i> − <i>e</i> + <i>f</i></span> 是多少？若有 <span class="m"><i>k</i></span> 个连通分量呢？</li>
+<li>证明彼得森图（原书 p159 的点线图，按约定以文字描述替代，不复制原图）不可平面。</li>
+<li>证明：任何有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边的可平面图满足 <span class="m"><i>e</i> ≤ 3<i>v</i> − 6</span>。</li>
+<li>证明：任何可平面图必有一个度不超过 5 的顶点。</li>
+<li>给出一个仔细的证明：下面这个图不可平面（原书 p159 的点线图，按约定以文字描述替代，不复制原图）。</li>
+<li>解释为什么不能用补充习题 2.3.7.14 那类证明，来证明下面这个图不可平面（原书 p160 的点线图，按约定以文字描述替代，不复制原图）。然后说明你又如何知道它确实不可平面。</li>
+</ol>
+
+<div class="sec" id="sec24"><span class="num">2.4</span><h2>欧拉迹与欧拉回路</h2><span class="tag">原书 p161–169</span></div>
+
+<div class="subsec"><span class="n">2.4</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>判断一个图或多重图是否有欧拉迹或欧拉回路。</li>
+<li>说明「图存在欧拉迹的必要条件」为什么是必要的。</li>
+<li>区分欧拉迹与哈密顿路径，并判断给定问题更适合用哪一个。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">2.4.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>一只蜘蛛停在一个八面体（有八个三角形面的多面体）的某个面上。它想沿着这个立体从一个面爬到另一个面，使每条棱恰好经过一次。这可能做到吗？如果可以，怎么走？</p>
+<p class="lead">原书 p161 有八面体与蜘蛛的插图，本译本按约定以文字描述替代，不复制原图。</p>
+</div>
+
+<p>如果从一个顶点出发，沿着边走到别的顶点，我们就造出了图中的一条<b>游走</b>（walk）。说精确些，图中的游走是一个顶点序列，序列中每个顶点都与它前、后的顶点相邻。若这条游走恰好把每条边走过一次，就称它为<b>欧拉迹</b>（Euler trail，也叫欧拉游走 Euler walk 或欧拉路径 Euler path）。如果此外起点与终点相同（也就是说每条边恰好走过一次后又回到出发处），这条游走就叫作<b>欧拉回路</b>（Euler circuit，也叫欧拉环游 Euler tour）。当然，若图不连通，就别指望能找到这样的迹或回路了。本节余下部分一律假定所讨论的图都是连通的。</p>
+
+<p>哥尼斯堡七桥问题其实问的就是欧拉迹是否存在。存在一条恰好经过每座桥一次的路线，当且仅当下面这个多重图有欧拉迹（原书 p161 的哥尼斯堡桥多重图，按约定以文字描述替代，不复制原图）。</p>
+
+<p>这个图足够小，我们大可以把所有不重复用边的游走逐一检查一遍，从而确信它不存在欧拉迹（更不用说欧拉回路了）。对于确实有欧拉迹的小图，找出一条通常也不难。我们的目标是找到一种快捷办法，即便图很大，也能判断它是否有欧拉迹或欧拉回路。</p>
+
+<div class="subsec"><span class="n">2.4.1</span>预习活动</div>
+
+<p>下面六个图（原书 p162，标为 <span class="m"><i>G</i><sub>1</sub></span> 至 <span class="m"><i>G</i><sub>6</sub></span> 的六幅点线图，按约定以文字描述替代，不复制原图）中，哪些有欧拉迹？哪些有欧拉回路？</p>
+
+<ol class="ol-num">
+<li>写出上面各图的度序列。度序列与欧拉迹或欧拉回路的存在性之间，可能有什么联系？</li>
+</ol>
+
+<ol class="ol-num" style="counter-reset:q 1">
+<li>写下欧拉迹或欧拉回路的一个办法，是按顺序列出各条边。每条边都是一对顶点，为了标明我们沿这条边行进的方向，可以把它写成有序对而不是集合。例如考察下面这个图：
+<div class="fig"><b>示例图</b>（原书 p163）：顶点 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i></span> 依次排成一条链，边为 <span class="m"><i>ab</i>, <i>bc</i>, <i>cd</i></span>。按约定以文字描述替代，不复制原图。</div>
+<p>可以写出两条欧拉迹：</p>
+<div class="center-quote"><span class="m">(<i>a</i>, <i>b</i>), (<i>b</i>, <i>c</i>), (<i>c</i>, <i>d</i>)</span>　或　<span class="m">(<i>d</i>, <i>c</i>), (<i>c</i>, <i>b</i>), (<i>b</i>, <i>a</i>)</span>。</div>
+<div class="opts">
+<p>(a) 为下面的图写出一条欧拉迹（原书 p163，顶点 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i></span>）。对每个顶点，写出它的度，以及它在你的边表里出现的次数。</p>
+<p>(b) 设一个图的度序列是 <span class="m">(4, 2, 2, 2, 2)</span>，且它有欧拉迹。度为 4 的那个顶点的名字，会在你的边表里出现多少次？</p>
+<p>(c) 设一个图的欧拉迹已写成边的列表。若某顶点在表里恰好出现 3 次，你能得出什么结论？选出所有可能为真的选项。</p>
+</div>
+<p class="lead">原书网上版在此处给出若干可选答案供勾选，第 4 版 PDF 未印出选项，本译本按约定保留题干并加译注，不臆造选项。</p>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">2.4.2</span>欧拉迹的条件</div>
+
+<p>要保证一个图没有欧拉回路，一个办法是给它加一根「尖刺」——一个度为 1 的顶点。</p>
+
+<div class="fig"><b>带尖刺的图</b>（原书 p163）：一个三角形，其中一个顶点 <span class="m"><i>a</i></span> 上另接出一条边通向一个度为 1 的端点。按约定以文字描述替代，不复制原图。</div>
+
+<p>顶点 <span class="m"><i>a</i></span> 的度是 1（原文如此；按图意应为尖刺端点），试着造欧拉回路，你会发现自己会卡在这个顶点上：这是个死胡同。也就是说，除非你从这里出发。可那样又没法回来，所以欧拉回路是没指望了。不过欧拉迹倒是有的：它从 <span class="m"><i>a</i></span> 出发，绕三角形一圈，最后停在度为 3 的那个顶点上。</p>
+
+<p>只要存在任何一个奇度顶点，就会碰到同样的问题。</p>
+
+<p>若你从这样的顶点出发，就不可能再回到它（在把每条边恰好走过一次之后）。用掉一条边离开起点后，这个顶点上还剩偶数条边发出：其中一半可以用来回到该顶点，另一半用来离开。于是你回来、又离开；回来、又离开。要用完所有边，唯一的办法是最后用一条边<b>离开</b>该顶点。另一方面，若有一个奇度顶点，而你不在那里开始这条迹，那么你最终会卡在那个顶点上：这条迹会成对地使用该顶点关联的边，一条进来、再一条出去。到最后这些边会用到只剩一条，而那条只能用来进来，没有边可以再离开了。</p>
+
+<p>上面这番话的意思是：若一个图有欧拉迹，且有两个奇度顶点，则欧拉迹必须从其中一个奇度顶点出发、在另一个结束。这种情形下，其余每个顶点的度都必须是偶数，因为到达这些顶点所需要的边数，与离开它们所需要的边数得一样多。那欧拉回路又怎么谈呢？图里不能有任何奇度顶点，因为欧拉迹必须在那里开始或结束，但不能两者都是。于是，一个图要有欧拉回路，所有顶点的度都得是偶数。</p>
+
+<p>反过来也成立：若一个图的所有顶点度都是偶数，则它有欧拉回路；若恰有两个奇度顶点，则它有欧拉迹。证明这一点有点棘手，但基本想法是：你永远不会卡住，因为每个顶点上每有一条「进来」的边，就有一条「出去」的边。如果你试着造欧拉迹时漏掉了一些边，总能利用先前漏掉的那些边「拼接」进一条回路。</p>
+
+<div class="box"><div class="k">欧拉迹与欧拉回路</div>
+<p>一个图有欧拉回路，<b>当且仅当</b>每个顶点的度都是偶数。</p>
+<p>一个图有欧拉迹，<b>当且仅当</b>至多有两个顶点的度是奇数。</p>
+</div>
+
+<p>哥尼斯堡七桥图的四个顶点度全为奇数，因此图中不存在欧拉迹。于是镇上的人没办法把每座桥恰好经过一次。</p>
+
+<div class="subsec"><span class="n">2.4.3</span>哈密顿路径</div>
+
+<p>假设你想用另一种方式游览哥尼斯堡：每块陆地（两座岛与两岸）恰好到访一次。这是做得到的。用图论的语言说，我们问的是：是否存在一条恰好经过每个顶点一次的路径。这样的路径叫作<b>哈密顿路径</b>（Hamilton path，或 Hamiltonian path）。我们还可以考虑<b>哈密顿圈</b>（Hamilton cycle），即起点与终点相同的哈密顿路径。</p>
+
+<div class="box"><div class="k">例 2.4.2</div>
+<p>判断下面两个图是否有哈密顿路径（原书 p165 的两幅点线图，按约定以文字描述替代，不复制原图）。</p>
+<p><b>解：</b>左边那个图有哈密顿路径（其实有很多条不同的），原书 p165 用加粗描出的路径给出一例。右边那个图没有哈密顿路径：你必须到访每一个「外围」顶点，可你一走进其中某一个，就卡住了。注意这个图也没有欧拉迹，尽管确实存在有欧拉迹却没有哈密顿路径的图。</p>
+</div>
+
+<p>看起来找哈密顿路径该更容易一些，因为图的边往往比顶点多，需要满足的条件也就更少。可到底是不是这样，没人知道。目前<b>没有</b>已知的简易判别法能判断一个图是否有哈密顿路径。图小的时候这不成问题，但随着图的规模变大，检查是否存在哈密顿路径就越来越难。事实上，就我们所知，这是一个计算机一般性地解起来过于困难的问题——它是一个 <b>NP 完全</b>（NP-complete）问题的例子。</p>
+
+<div class="subsec"><span class="n">2.4.4</span>阅读问题</div>
+
+<ol class="rq">
+<li>是否存在有欧拉回路却没有欧拉迹的图？解释你的答案。</li>
+<li>树能有欧拉迹吗？树能有欧拉回路吗？解释你的答案。</li>
+<li>读完本节你有什么问题？至少写一个关于本节内容、让你好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">2.4.5</span>练习题</div>
+
+<ol class="ol-num">
+<li>在下面的图中找一条欧拉迹（原书 p166，顶点 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>, <i>g</i></span> 的点线图，按约定以文字描述替代，不复制原图）。</li>
+<li>下面哪些图有欧拉回路？若有，把它找出来（原书 p166 给出 (a)–(c) 三幅点线图，顶点标签均为 <span class="m"><i>a</i></span> 至 <span class="m"><i>i</i></span>）。</li>
+<li>判断下列图哪些有欧拉回路或欧拉迹。
+<div class="opts">
+<p>1. <span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>}</span>，<span class="m"><i>E</i> = {<i>ab</i>, <i>af</i>, <i>bc</i>, <i>cd</i>, <i>ce</i>, <i>cf</i>, <i>de</i>, <i>ef</i>}</span>。</p>
+<p>2. 由如下邻接表给出的图：</p>
+</div>
+<table class="tbl-grid">
+<tr><th>顶点</th><th>相邻于</th></tr>
+<tr><td><i>u</i></td><td><i>v</i>, <i>w</i>, <i>y</i>, <i>z</i></td></tr>
+<tr><td><i>v</i></td><td><i>u</i>, <i>w</i>, <i>x</i>, <i>y</i></td></tr>
+<tr><td><i>w</i></td><td><i>u</i>, <i>v</i>, <i>x</i>, <i>z</i></td></tr>
+<tr><td><i>x</i></td><td><i>v</i>, <i>w</i>, <i>y</i>, <i>z</i></td></tr>
+<tr><td><i>y</i></td><td><i>u</i>, <i>v</i>, <i>x</i>, <i>z</i></td></tr>
+<tr><td><i>z</i></td><td><i>u</i>, <i>w</i>, <i>x</i>, <i>y</i></td></tr>
+</table>
+<p>3. 由如下邻接矩阵给出的图（原书 p166 的 6 × 6 零一矩阵，按原书数据重排为离线表格）：</p>
+<table class="tbl-grid">
+<tr><th></th><th><i>a</i></th><th><i>b</i></th><th><i>c</i></th><th><i>d</i></th><th><i>e</i></th><th><i>f</i></th></tr>
+<tr><th><i>a</i></th><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><th><i>b</i></th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><th><i>c</i></th><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><th><i>d</i></th><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><th><i>e</i></th><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><th><i>f</i></th><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+</table>
+</li>
+<li>给下面的图加一条边（连在一对原本不相邻的顶点之间），使它拥有欧拉迹，然后找出这条欧拉迹（原书 p167，顶点 <span class="m"><i>a</i></span> 至 <span class="m"><i>f</i></span> 的点线图）。</li>
+</ol>
+
+<div class="subsec"><span class="n">2.4.6</span>补充习题</div>
+
+<ol class="ol-num">
+<li>你和朋友们想开车游历美国西南部，要走过下面九个州，并遵守一条相当古怪的规矩：相邻两州之间的每条边界必须恰好穿过一次（例如科罗拉多与犹他之间的边界要恰好穿过一次）。能办到吗？若能，公路旅行从哪儿出发有没有讲究？图论里的哪个事实解决了这个问题？（原书 p167 给出西南九州的地图，按约定以文字描述替代，不复制原图。）</li>
+<li>下列图中哪些含欧拉迹？哪些含欧拉回路？
+<div class="opts">
+<p>1. <span class="m"><i>K</i><sub>4</sub></span>　　2. <span class="m"><i>K</i><sub>5</sub></span>　　3. <span class="m"><i>K</i><sub>5,7</sub></span>　　4. <span class="m"><i>K</i><sub>2,7</sub></span>　　5. <span class="m"><i>C</i><sub>7</sub></span>　　6. <span class="m"><i>P</i><sub>7</sub></span></p>
+</div>
+</li>
+<li>老鼠爱德华（Edward A. Mouse）刚盖好自己的新家，平面图如下（原书 p167 的户型图，按约定以文字描述替代，不复制原图）。
+<div class="opts">
+<p>1. 爱德华想带一位老鼠女士参观他的新窝。他们能否把每一道门恰好穿过一次？若能，参观必须从哪间房开始、在哪间房结束？说明。</p>
+<p>2. 能否把这房子每间房恰好到访一次（不要求走遍每一道门）？说明。</p>
+<p>3. 过了几个「鼠年」，爱德华决定改建，想在现有房间之间加几道新门。当然，他不能往房子外墙上开门。能否让每个房间都有奇数道门？说明。</p>
+</div>
+</li>
+<li><span class="m"><i>n</i></span> 取何值时，图 <span class="m"><i>K</i><sub><i>n</i></sub></span> 含欧拉回路？说明。</li>
+<li><span class="m"><i>m</i></span> 与 <span class="m"><i>n</i></span> 取何值时，图 <span class="m"><i>K</i><sub><i>m</i>,<i>n</i></sub></span> 含欧拉迹？含欧拉回路？说明。</li>
+<li><span class="m"><i>n</i></span> 取何值时，<span class="m"><i>K</i><sub><i>n</i></sub></span> 含哈密顿路径？含哈密顿圈？说明。</li>
+<li><span class="m"><i>m</i></span> 与 <span class="m"><i>n</i></span> 取何值时，图 <span class="m"><i>K</i><sub><i>m</i>,<i>n</i></sub></span> 含哈密顿路径？含哈密顿圈？说明。</li>
+<li>一位造桥师傅来到哥尼斯堡，想添几座桥，使得把每座桥恰好走过一次成为可能。他得建多少座桥？</li>
+<li>下面是一群学生之间朋友关系的图（每个顶点是一个学生，每条边是一段友谊，原书 p168 的点线图按约定以文字描述替代，不复制原图）。能否让这些学生围坐一张圆桌，使每个学生都坐在两个朋友之间？这个问题与「迹」有什么关系？</li>
+<li>桌上摆着 8 张多米诺骨牌，如下图所示（原书 p168 的骨牌图，按约定以文字描述替代，不复制原图）。若把它们排成一整行，使任意相邻两侧的数字相同，那么两端两个数字之和会是多少？</li>
+<li>关于「一个图是否有哈密顿路径」，我们能从顶点度上说点什么吗？
+<div class="opts">
+<p>1. 设一个图有哈密顿路径。这个图最多能有多少个度为 1 的顶点？解释你的答案为什么正确。</p>
+<p>2. 找出一个没有哈密顿路径、却没有任何度为 1 的顶点的图。解释你的例子为什么成立。</p>
+</div>
+</li>
+<li>考察下面这个图（原书 p169 的点线图，按约定以文字描述替代，不复制原图）。
+<div class="opts">
+<p>1. 找一条哈密顿路径。你的路径能延长成哈密顿圈吗？</p>
+<p>2. 这个图是二部图吗？若是，两个「部分」各有多少顶点？</p>
+<p>3. 用 (b) 的答案证明这个图没有哈密顿圈。</p>
+<p>4. 设二部图 <span class="m"><i>G</i></span> 的其中一部分比另一部分至少多两个顶点。证明 <span class="m"><i>G</i></span> 没有哈密顿路径。</p>
+</div>
+</li>
+</ol>
+
+<div class="sec" id="sec25"><span class="num">2.5</span><h2>着色</h2><span class="tag">原书 p170–182</span></div>
+
+<div class="subsec"><span class="n">2.5</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>求出一个图的色数。</li>
+<li>求出一个图的色指数。</li>
+<li>判断解决特定问题时用色数还是色指数更合适。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">2.5.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>虚构国度欧拉里亚（Euleria）的制图师已经画好了境内各个公国的边界。为了让地图好看，他们想给每个区域上色：相邻区域必须颜色不同，但相隔很远的两个区域用同一种颜色完全没问题。制图师最少能用几种颜色完成这件事？</p>
+<p class="lead">原书 p170 有欧拉里亚公国地图，本译本按约定以文字描述替代，不复制原图。</p>
+</div>
+
+<p>图论里最出名的问题，大概就是给地图上色。给定任意一幅国家、州、县之类的地图，要给地图上每个区域上色、使相邻区域颜色不同，需要多少种颜色？</p>
+
+<p>实际做地图的人通常用七种左右的颜色。一方面，他们要求水域用特定颜色；另一方面，颜色多，找出一种合格的上色方案也容易些。我们想知道的是：是否存在一套更小的色板，对<b>任意</b>地图都够用。</p>
+
+<p>这跟图论有什么关系？只要在每个区域中心放一个顶点（比如放在各州首府），再在两个州共享边界时把对应顶点连起来，就得到一个图。给地图的区域上色，就对应给这个图的顶点上色。既然相邻区域不能同色，我们的图里相邻的顶点就不能同色。</p>
+
+<p>一般地，给定任意图 <span class="m"><i>G</i></span>，给顶点上色（不出所料）就叫<b>顶点着色</b>（vertex coloring）。若这个顶点着色满足「相邻顶点颜色不同」，就称它是<b>正常的</b>（proper）。每个图都有正常的顶点着色——例如给每个顶点各涂一种不同颜色即可。但往往能做得更好。得到正常顶点着色所需的最少颜色数，称为该图的<b>色数</b>（chromatic number），记作 <span class="m">χ(<i>G</i>)</span>。</p>
+
+<p>本节的目标，是看看图着色能用来解决哪些问题，并理解图着色的一些基本性质。</p>
+
+<div class="subsec"><span class="n">2.5.1</span>预习活动</div>
+
+<p>对下面每个图（原书 p172，六个无标签点线图，按约定以文字描述替代，不复制原图）：</p>
+
+<ol class="ol-num">
+<li>用若干种颜色找出一种正常的顶点着色。也就是说，颜色数随意，但要让任意一对相邻顶点都不同色。</li>
+<li>找出正常地给顶点着色所需的最少颜色数。这就是该图的色数。想清楚你凭什么断定自己的答案是对的。</li>
+<li>能否推广？对某些特定类型的图，你能就色数得出什么结论吗？</li>
+</ol>
+
+<div class="subsec"><span class="n">2.5.2</span>给顶点着色</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>数学系打算下学期开 10 门课。有些课不能安排在同一时间（也许是同一位教授讲授，也许是毕业班必修）。各门课的冲突如下（原书 p173 的对照表，按原书数据重排为离线表格）：</p>
+<table class="tbl-grid">
+<tr><th>课程</th><th>与之冲突</th></tr>
+<tr><td><i>A</i></td><td><i>D</i>, <i>I</i></td></tr>
+<tr><td><i>B</i></td><td><i>D</i>, <i>I</i>, <i>J</i></td></tr>
+<tr><td><i>C</i></td><td><i>E</i>, <i>F</i>, <i>I</i></td></tr>
+<tr><td><i>D</i></td><td><i>A</i>, <i>B</i>, <i>F</i></td></tr>
+<tr><td><i>E</i></td><td><i>C</i>, <i>H</i>, <i>I</i></td></tr>
+<tr><td><i>F</i></td><td><i>C</i>, <i>D</i>, <i>I</i></td></tr>
+<tr><td><i>G</i></td><td><i>J</i></td></tr>
+<tr><td><i>H</i></td><td><i>E</i>, <i>I</i>, <i>J</i></td></tr>
+<tr><td><i>I</i></td><td><i>A</i>, <i>B</i>, <i>C</i>, <i>E</i>, <i>F</i>, <i>H</i></td></tr>
+<tr><td><i>J</i></td><td><i>B</i>, <i>G</i>, <i>H</i></td></tr>
+</table>
+<p>教完这些课需要多少个不同的时段（哪些课该安排在同一时段）？更要紧的是，我们怎样用图着色来回答这个问题？</p>
+</div>
+
+<p>要对色数有感觉，最好的办法就是亲自动手给一些图上色。</p>
+
+<div class="box"><div class="k">例 2.5.3</div>
+<p>求下面各图的色数（原书 p173 的三幅点线图，按约定以文字描述替代，不复制原图）。</p>
+<p><b>解：</b>左边那个图是 <span class="m"><i>K</i><sub>6</sub></span>。正常着色的唯一办法是给每个顶点各涂一种颜色（因为每个顶点都与其余所有顶点相邻），所以色数是 6。</p>
+<p>中间那个图只用 3 种颜色（红、蓝、绿）就能正常着色，例如原书 p174 给出的标号 <span class="m">R, B, G, R, G, B</span>。只用两种颜色是做不到的，因为存在三个两两相邻的顶点（即一个三角形）。所以色数是 3。</p>
+<p>右边那个图就是 <span class="m"><i>K</i><sub>2,3</sub></span>。和所有二部图一样，它的色数是 2：把上排顶点涂红、下排顶点涂蓝即可。</p>
+</div>
+
+<p>看起来色数可以要多大有多大。<span class="m"><i>K</i><sub><i>n</i></sub></span> 的色数是 <span class="m"><i>n</i></span>，这不该让人意外。那么最初那个地图上色问题怎么可能有答案呢？既然图的色数能任意大，似乎给任意地图上色所需的颜色数就没有上界了。可上界<b>确实</b>存在。</p>
+
+<p>关键观察是：对任意 <span class="m"><i>n</i></span>，确实存在色数为 <span class="m"><i>n</i></span> 的图，但只有一部分图会作为地图的表示出现。把地图转成图时，顶点之间的边对应国家之间的边界，所以你总能把顶点连起来而使边不相交。换句话说，表示地图的图全都是<b>可平面的</b>！于是问题变成：可平面图的最大色数是多少？</p>
+
+<p>答案就是图论中最著名的定理：</p>
+
+<div class="box"><div class="k">定理 2.5.4　四色定理</div>
+<p>若 <span class="m"><i>G</i></span> 是可平面图，则 <span class="m"><i>G</i></span> 的色数不超过 4。因此任意地图都能用 4 种或更少的颜色正常着色。</p>
+</div>
+
+<p>我们不会证明这个定理。真的。尽管定理陈述和理解起来都很容易，证明却不容易。事实上，目前仍没有已知的「简易」证明。现有的最好证明仍需要强大的计算机去检验一组由 633 个可约构型构成的不可避免集。思路是：每个图必定含有这些可约构型之一（这一事实同样要由计算机检验），而可约构型确实可以用 4 种或更少的颜色着色。</p>
+
+<p>制图当然不是图着色的唯一用途。很多情形里，你都想把手头的对象分组，使相关的对象不落在同一组。比如安全地存放化学品：为避免爆炸，某些化学品对不能放在同一间屋里。给一个图着色（顶点表示化学品，边表示潜在的不良相互作用），就能确定存放这些化学品所需的最少房间数。</p>
+
+<p>再举一例：</p>
+
+<div class="box"><div class="k">例 2.5.5</div>
+<p>广播电台以特定频率发射信号。可选频率数量有限，因此全国范围内许多电台使用同一频率。之所以行得通，是因为这些电台相距足够远、信号不会互相干扰；没有哪台收音机能同时收到它们。</p>
+<p>假设要在一片目前没有电台的地区新设 10 家电台。距离近到足以造成干扰的电台对记录在下表中。这些电台最少能用多少个频率？</p>
+<div class="fig"><b>电台干扰表</b>（原书 p175 的 10 × 10 零一矩阵，以 <span class="m">x</span> 标出相互干扰的电台对；PDF 文本抽取只保留了每行 <span class="m">x</span> 的个数（依次为 4, 2, 5, 4, 2, 5, 4, 2, 3, 5），未保留列对齐，故本译本不臆造具体台名，按约定以文字描述替代，不复制原表。</div>
+<p><b>解：</b>把问题表示成图：顶点是电台，两电台近到足以互相干扰时连一条边。我们要求的是这个图的色数。涂同一种颜色的顶点，代表可以使用同一频率的电台。</p>
+<p>这个图的色数是 5。原书 p175 右侧给出一种正常的 5-着色，其标注顺序与颜色如下（按原书数据重排为离线表格）：</p>
+<table class="tbl-grid">
+<tr><th>电台</th><th>KQEA</th><th>KQEC</th><th>KQEB</th><th>KQED</th><th>KQEE</th><th>KQEI</th><th>KQEJ</th><th>KQEF</th><th>KQEG</th><th>KQEH</th></tr>
+<tr><th>颜色</th><td>R</td><td>B</td><td>G</td><td>B</td><td>G</td><td>B</td><td>P</td><td>G</td><td>Y</td><td>R</td></tr>
+</table>
+<p>注意这个图含有一份完全图 <span class="m"><i>K</i><sub>5</sub></span> 的拷贝，因此少于 5 种颜色是不可能的。</p>
+</div>
+
+<p>上例色数为 5，但这并不是四色定理 2.5.4 的反例，因为表示电台的那个图不可平面。要是能有快捷办法求出（可能不可平面的）图的色数就好了。结果是：是否存在计算色数的高效算法，目前没人知道。</p>
+
+<p>虽然未必能轻松求出一个图的精确色数，我们却常常能给出色数的一个合理范围。换句话说，可以给出色数的上界与下界。</p>
+
+<p>这并不难：对每个图 <span class="m"><i>G</i></span>，其色数至少是 1，至多是 <span class="m"><i>G</i></span> 的顶点数。</p>
+
+<p>什么？你想要更好的界？那你走运了。图中的一个<b>团</b>（clique）是一组两两相邻的顶点。换句话说，大小为 <span class="m"><i>n</i></span> 的团就是一份完全图 <span class="m"><i>K</i><sub><i>n</i></sub></span> 的拷贝。我们把图的<b>团数</b>（clique number）定义为使图含大小为 <span class="m"><i>n</i></span> 的团的最大 <span class="m"><i>n</i></span>。任何大小为 <span class="m"><i>n</i></span> 的团都不可能用少于 <span class="m"><i>n</i></span> 种颜色着色，于是得到一个漂亮的下界：</p>
+
+<div class="box"><div class="k">定理 2.5.6</div>
+<p>图 <span class="m"><i>G</i></span> 的色数不小于 <span class="m"><i>G</i></span> 的团数。</p>
+</div>
+
+<p>有些时候 <span class="m"><i>G</i></span> 的色数恰好等于团数。这类图有个专门名字，叫做<b>完美图</b>（perfect）。若知道一个图是完美的，求色数就只是找最大团而已。<span class="fnmark">9</span> 不过，并非所有图都完美。</p>
+
+<p>至于上界，可以通过考察顶点的度来改进「顶点数」这个粗糙的界。设 <span class="m">Δ(<i>G</i>)</span> 为图 <span class="m"><i>G</i></span> 中顶点的最大度。对色数上界的一个合理猜测是 <span class="m">χ(<i>G</i>) ≤ Δ(<i>G</i>) + 1</span>。为什么合理？从任一顶点出发，它连同它的全部邻居总能用 <span class="m">Δ(<i>G</i>) + 1</span> 种颜色着色，因为这个集合里至多就 <span class="m">Δ(<i>G</i>) + 1</span> 个顶点。接着向外铺开！在任何时刻，取一个已着色的顶点，它的邻居有的已着色、有的没有。但无论如何，这个顶点和它的邻居全都可以涂成互不相同的颜色，因为邻居至多 <span class="m">Δ(<i>G</i>)</span> 个，再加上正在考察的这一个顶点。</p>
+
+<p>事实上，确实存在使 <span class="m">χ(<i>G</i>) = Δ(<i>G</i>) + 1</span> 成立的图。对任意 <span class="m"><i>n</i></span>，完全图 <span class="m"><i>K</i><sub><i>n</i></sub></span> 的色数是 <span class="m"><i>n</i></span>，但 <span class="m">Δ(<i>K</i><sub><i>n</i></sub>) = <i>n</i> − 1</span>（因为每个顶点都与其余每个顶点相邻）。此外，任何奇圈的色数都是 3，而圈中每个顶点的度是 2。结果表明，取到等号的只有这两类例子，这个结论称为 <b>Brooks 定理</b>。</p>
+
+<div class="fn"><p><span class="n">9</span> 有若干特殊图类可以证明是完美的。其中一类是<b>弦图</b>（chordal graph），其性质是：图中每个圈都含一条弦——连接圈上两个在圈中不相邻的顶点的边。</p></div>
+
+<div class="box"><div class="k">定理 2.5.7　Brooks 定理</div>
+<p>任意图 <span class="m"><i>G</i></span> 都满足 <span class="m">χ(<i>G</i>) ≤ Δ(<i>G</i>)</span>，除非 <span class="m"><i>G</i></span> 是完全图或奇圈；在后两种情形下 <span class="m">χ(<i>G</i>) = Δ(<i>G</i>) + 1</span>。</p>
+</div>
+
+<p>这个定理的证明复杂到我们这里不打算给出（不过习题里会请你证明一个特例）。爱冒险的读者不妨找一本图论专著，看看证明该定理的思路提示。</p>
+
+<div class="subsec"><span class="n">2.5.3</span>给边着色</div>
+
+<p>图的色数讲的是给顶点着色，但我们也可以问给边着色。和顶点着色一样，可以要求相邻的边颜色不同。这里说两条边相邻，是指它们关联于同一个顶点。正常地给图 <span class="m"><i>G</i></span> 的边着色所需的最少颜色数，称为 <span class="m"><i>G</i></span> 的<b>色指数</b>（chromatic index），记作 <span class="m">χ′(<i>G</i>)</span>。</p>
+
+<div class="box"><div class="k">例 2.5.8</div>
+<p>六位朋友决定用一个下午下国际象棋，每两人之间下一局。棋具管够，但谁也不想同时下不止一局。每局用一小时（多亏他们手边的棋钟）。这项比赛要持续多少小时？</p>
+<p><b>解：</b>用顶点表示每位棋手，两人对局时在对应顶点间连边。这里得到的是图 <span class="m"><i>K</i><sub>6</sub></span>（原书 p177 的点线图，按约定以文字描述替代，不复制原图）。</p>
+<p>我们必须给边着色，每种颜色代表一个不同的小时。由于关联于同一顶点的不同边颜色不同，不会有哪位棋手在同一时刻下两局（两条边）。所以我们需要知道 <span class="m"><i>K</i><sub>6</sub></span> 的色指数。</p>
+<p>注意 <span class="m">χ′(<i>K</i><sub>6</sub>) ≥ 5</span> 是确定的，因为存在度为 5 的顶点。结果表明 5 种颜色就够了（不妨自己去找一种这样的着色）。因此朋友们要下 5 个小时。</p>
+</div>
+
+<p>有意思的是，若上例中有一位朋友离开，剩下 5 位棋手仍需要 5 小时：<span class="m"><i>K</i><sub>5</sub></span> 的色指数也是 5。</p>
+
+<p>一般地，关于色指数能说些什么？当然有 <span class="m">χ′(<i>G</i>) ≥ Δ(<i>G</i>)</span>。但它能比这高出多少呢？只能高出一点点。</p>
+
+<div class="box"><div class="k">定理 2.5.9　Vizing 定理</div>
+<p>对任意图 <span class="m"><i>G</i></span>，色指数 <span class="m">χ′(<i>G</i>)</span> 等于 <span class="m">Δ(<i>G</i>)</span> 或 <span class="m">Δ(<i>G</i>) + 1</span>。</p>
+</div>
+
+<p>初看之下，这个定理让色指数显得没那么有意思。然而，判断一个图属于哪种情形并不总容易。满足 <span class="m">χ′(<i>G</i>) = Δ(<i>G</i>)</span> 的图称为<b>第一类</b>（class 1），其余称为<b>第二类</b>（class 2）。二部图总满足 <span class="m">χ′(<i>G</i>) = Δ(<i>G</i>)</span>，因而是第一类（这由 König 于 1916 年证明，比 Vizing 在 1964 年证明其定理早了几十年）。1965 年 Vizing 证明了所有 <span class="m">Δ(<i>G</i>) ≥ 8</span> 的可平面图都是第一类，但对 <span class="m">2 ≤ Δ(<i>G</i>) ≤ 5</span> 的可平面图并不都成立。Vizing 猜想所有 <span class="m">Δ(<i>G</i>) = 6</span> 或 <span class="m">Δ(<i>G</i>) = 7</span> 的可平面图都是第一类；<span class="m">Δ(<i>G</i>) = 7</span> 的情形由 Sanders 与 Zhao 于 2001 年证明；<span class="m">Δ(<i>G</i>) = 6</span> 的情形至今仍是开放问题。</p>
+
+<div class="aside"><b>拉姆齐理论。</b>还有一种很有意思的给边着色的思路，与我们迄今讨论的截然不同：假如把图的每条边涂成红色或蓝色，能不能避免出现（比如说）单色三角形（全红或全蓝的三角形）？对某些图，答案当然是可以。试试对 <span class="m"><i>K</i><sub>4</sub></span> 做做看。<span class="m"><i>K</i><sub>5</sub></span> 呢？<span class="m"><i>K</i><sub>6</sub></span> 呢？我们能走到多远？</div>
+
+<p>上面这个问题不太难，也是个有趣的练习。还可以用各种方式把问题推广：假如有三种颜色呢？假如要避开的是别的图呢？出人意料的是，人们对这些问题所知极少。例如，我们知道用三种颜色时要走到 <span class="m"><i>K</i><sub>17</sub></span> 才能强制出现单色三角形，但用更多颜色时到底要多大，没人知道。类似地，用两种颜色时 <span class="m"><i>K</i><sub>18</sub></span> 是能强制出现单色 <span class="m"><i>K</i><sub>4</sub></span> 拷贝的最小图，而强制出现单色 <span class="m"><i>K</i><sub>5</sub></span> 的最佳结果只是一个范围，介于 <span class="m"><i>K</i><sub>43</sub></span> 与 <span class="m"><i>K</i><sub>49</sub></span> 之间。如果你对这类问题感兴趣，图论中这个领域叫作<b>拉姆齐理论</b>（Ramsey theory），不妨去查一查。</p>
+
+<div class="subsec"><span class="n">2.5.4</span>阅读问题</div>
+
+<ol class="rq">
+<li>判断真假：若一个图含有度为 5 的顶点，则该图的色数至少是 5。解释。</li>
+<li>用你自己的话说明色数与色指数的区别。</li>
+<li>读完本节你有什么问题？至少写一个关于本节内容、让你好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">2.5.5</span>练习题</div>
+
+<ol class="ol-num">
+<li>下面每个问题都可以通过求某个图的色数或色指数来解决。对每题说明：要解决该问题，应当给图的顶点还是给边找一种正常着色。<b>注：</b>你多半没有足够信息真的把题解出来，这没关系，只要原则上说清这是边着色还是顶点着色的应用即可。
+<div class="opts">
+<p>1. 斯内普教授要把魔药原料放进尽可能少的柜子里，但有些原料不能放在同一个柜子中，因为它们可能发生危险的相互作用。需要多少个柜子？</p>
+<p>2. 在一场速配活动里，每人都要与另一人交谈 5 分钟再换下一位。活动必须持续多久？</p>
+<p>3. 五名学生将在招聘会上与四家公司进行实习面试。面试需要多少个时段？</p>
+<p>4. 数学系想在春假期间安排统一的、整天的期中考试，但显然同时修两门课的学生，这两门课的考试得排在不同日子（而且这是该方案唯一的问题）。考试需要多少天？</p>
+</div>
+</li>
+<li>下列各图的色数是多少？<span class="m"><i>P</i><sub>13</sub></span>、<span class="m"><i>C</i><sub>4</sub></span>、<span class="m"><i>C</i><sub>13</sub></span>、<span class="m"><i>K</i><sub>6,8</sub></span>、<span class="m"><i>K</i><sub>7</sub></span>。</li>
+<li>下列各图的色指数是多少？<span class="m"><i>P</i><sub>14</sub></span>、<span class="m"><i>C</i><sub>12</sub></span>、<span class="m"><i>C</i><sub>5</sub></span>、<span class="m"><i>K</i><sub>4,9</sub></span>、<span class="m"><i>K</i><sub>8</sub></span>。</li>
+<li>下列陈述涉及图的色数 <span class="m">χ(<i>G</i>)</span> 与色指数 <span class="m">χ′(<i>G</i>)</span>，用 <span class="m">Δ(<i>G</i>)</span> 表示 <span class="m"><i>G</i></span> 的最大度。判断各陈述的真假。
+<div class="opts">
+<p>1. 若一个图含有度为 6 的顶点，则该图的色指数至少是 6。</p>
+<p>2. <span class="m">χ′(<i>G</i>) ≥ Δ(<i>G</i>)</span>。</p>
+<p>3. 任意可平面图的色指数不超过 4。</p>
+<p>4. 对任意圈，色指数等于色数。</p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">2.5.6</span>补充习题</div>
+
+<ol class="ol-num">
+<li>正常地给 <span class="m"><i>K</i><sub>4,5</sub></span> 的顶点着色，最少需要几种颜色？也就是说，求这个图的色数。</li>
+<li>画一个色数为 6 的图（即需要 6 种颜色才能正常给顶点着色）。你的图可以是可平面的吗？解释。</li>
+<li>求下列各图的色数（原书 p180 给出若干幅点线图，按约定以文字描述替代，不复制原图）。</li>
+<li>一群 10 位朋友决定去林间小木屋（那里当然不会出任何事）。不巧的是，其中不少人过去约会过，如今还有点尴尬。为了到小木屋，他们需要分坐若干辆车，而约会过的两人不能同车。
+<div class="opts">
+<p>(a) 若所有恋爱关系都严格是异性恋，最少需要多少辆车？用一个图表示这种情形的一例。你得到的是哪一类图？</p>
+<p>(b) 由于其中不少人约会过，同性别的朋友之间也有冲突，列于下表。现在他们最少能开多少辆「无冲突」的车去小木屋？（原书 p180 的对照表，按原书数据重排为离线表格）</p>
+</div>
+<table class="tbl-grid">
+<tr><th>朋友</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th></tr>
+<tr><th>冲突</th><td>CFI</td><td>J</td><td>AEF</td><td>H</td><td>CFG</td><td>ACEGI</td><td>EFI</td><td>D</td><td>AFG</td><td>B</td></tr>
+</table>
+</li>
+<li>给一个立方体的顶点着色、使任意两个相邻顶点颜色不同，最少能用几种颜色？</li>
+<li>证明任何树的色数都是 2。回顾一下，树是连通且无圈的图。
+<div class="opts">
+<p>(a) 考察下面这棵树（原书 p180 的树图，按约定以文字描述替代，不复制原图）。若把最左边的顶点涂红，它的邻居该涂什么？邻居的邻居又该涂什么？描述一个用两种颜色给这棵树上色的步骤。</p>
+<p>(b) 若把同样的步骤用在一个圈上，你总能只用两种颜色给它着色吗？</p>
+<p>(c) 证明 (a) 中的步骤对任意树都成立。</p>
+<p>(d) 现在换一种证明，这次用归纳法证明每棵树的色数都是 2。</p>
+</div>
+</li>
+<li>下面两个问题都能用图着色解决。对每题，用一个图表示该情形，说明应当给顶点还是给边着色以及为什么，再用着色把题解出来。
+<div class="opts">
+<p>(a) 你的魁地奇联赛有 5 支队伍。下周要办一场锦标赛，每队与其余每队各赛一场。每队每天至多打一场，但一天里有充裕时间进行多场比赛。锦标赛最少可以安排在多少天内？</p>
+<p>(b) 数学俱乐部的 10 名成员要开车去邻州参加数学会议。然而其中一些学生过去约会过，如今还有点尴尬。每名学生列出自己拒绝同车的其他学生，冲突记录在下表（原书 p181，按原书数据重排为离线表格）。俱乐部最少需要多少辆车才能成行？不必担心座位不够，只要避开冲突即可。</p>
+</div>
+<table class="tbl-grid">
+<tr><th>学生</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th></tr>
+<tr><th>冲突</th><td>BEJ</td><td>ADG</td><td>HJ</td><td>BF</td><td>AI</td><td>DJ</td><td>B</td><td>CI</td><td>EHJ</td><td>ACFI</td></tr>
+</table>
+</li>
+<li>证明<b>六色定理</b>：每个可平面图的色数不超过 6。不要假定四色定理（它的证明要难得多），但可以假定「每个可平面图都含一个度至多为 5 的顶点」这一事实。</li>
+<li>并非所有图都完美。举出一个色数为 4、却不含 <span class="m"><i>K</i><sub>4</sub></span> 拷贝的图的例子。也就是说，不应存在 4 个两两相邻的顶点。</li>
+<li>求下面这个图的色数，并证明你的答案正确（原书 p181 的点线图，按约定以文字描述替代，不复制原图）。</li>
+<li>证明：任何连通图 <span class="m"><i>G</i></span>，只要含有至少一个度小于 <span class="m">Δ(<i>G</i>)</span>（<span class="m"><i>G</i></span> 中所有顶点的最大度）的顶点，其色数就不超过 <span class="m">Δ(<i>G</i>)</span>。</li>
+<li>你有一套磁性字母贴（26 个字母各一个），要把它们装进盒子里。出于显而易见的原因，你不想把两个连续的字母放进同一个盒子。最少需要多少个盒子（假设盒子能装下任意多字母）？</li>
+<li>设把一个图的每条边涂成红色或蓝色（不要求相邻边颜色不同）。图必须满足什么条件，才能保证存在某个顶点关联于三条同色的边？证明你的答案。</li>
+<li>证明：若把 <span class="m"><i>K</i><sub>6</sub></span> 的每条边涂成红色或蓝色，必定出现一个单色三角形（全红或全蓝的三角形）。</li>
+</ol>
+
+<div class="sec" id="sec26"><span class="num">2.6</span><h2>关系与图</h2><span class="tag">原书 p183–200</span></div>
+
+<div class="subsec"><span class="n">2.6</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>解释图与关系之间的联系。</li>
+<li>判断一个关系是否自反、对称或传递。</li>
+<li>用等价关系划分一个集合，并用一个划分定义等价关系。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">2.6.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>考察下面三个转盘（原书 p183 的三幅转盘图，按约定以文字描述替代，不复制原图）：转盘 <span class="m"><i>A</i></span> 上数字为 2、4、9；转盘 <span class="m"><i>B</i></span> 上为 1、6、8；转盘 <span class="m"><i>C</i></span> 上为 3、5、7。</p>
+<p>若你和一位朋友各选一个不同的转盘并转动它们，可以考虑九种可能的结果。例如 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 之间的结果是</p>
+<p><span class="m">(2, 1), (2, 6), (2, 8), (4, 1), (4, 6), (4, 8), (9, 1), (9, 6), (9, 8)</span>。</p>
+<p>这提示转盘 <span class="m"><i>A</i></span> 会在九次中赢五次。把其余转盘组合也比一比。哪个转盘最好？</p>
+</div>
+
+<p>本节要探讨图的一种推广，叫作<b>关系</b>（relation）。我们会看到关系怎样用图表示、图又怎样用来表示关系，还会考察关系可能具有的一些性质，以及怎样用这些性质把关系分成不同类型。</p>
+
+<div class="subsec"><span class="n">2.6.1</span>预习活动</div>
+
+<p>在同一个月里，有些日子比另一些更相像。例如，3 号更像 24 号，而不那么像 15 号。这到底是什么意思？我们从两个角度来体会这一点。</p>
+
+<ol class="ol-num">
+<li>若两个数（介于 1 与 31 之间）之差是 7 的倍数，就说它们<b>有关系</b>，记作 <span class="m"><i>a</i> ∼ <i>b</i></span>。例如 <span class="m">3 ∼ 24</span>，因为 <span class="m">24 − 3 = 3 · 7</span>；但 <span class="m">3 ≁ 15</span>，因为 <span class="m">15 − 3 = 12</span> 不是 7 的倍数。
+<div class="opts">
+<p>(a) 下列哪些成立？也就是说，按上面的定义，下列哪些数对有关系？</p>
+<p>□ <span class="m">4 ∼ 14</span>　□ <span class="m">7 ∼ 14</span>　□ <span class="m">10 ∼ 17</span>　□ <span class="m">17 ∼ 24</span>　□ <span class="m">10 ∼ 24</span>　□ <span class="m">20 ∼ 10</span>　□ <span class="m">31 ∼ 3</span>　□ <span class="m">25 ∼ 25</span></p>
+<p>(b) 关于此处的 <span class="m">∼</span> 关系，下列哪些陈述为真？</p>
+<p>□ 对每个数 <span class="m"><i>a</i></span> 都有 <span class="m"><i>a</i> ∼ <i>a</i></span>　□ 对任何数 <span class="m"><i>a</i></span> 都有 <span class="m"><i>a</i> ≁ <i>a</i></span>　□ 对任意 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i> ∼ <i>b</i></span> 则 <span class="m"><i>b</i> ∼ <i>a</i></span>　□ 对任意 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i> ∼ <i>b</i></span> 且 <span class="m"><i>b</i> ∼ <i>a</i></span> 则 <span class="m"><i>a</i> = <i>b</i></span>　□ 对任意 <span class="m"><i>a</i></span>、<span class="m"><i>b</i></span> 与 <span class="m"><i>c</i></span>，若 <span class="m"><i>a</i> ∼ <i>b</i></span> 且 <span class="m"><i>b</i> ∼ <i>c</i></span> 则 <span class="m"><i>a</i> ∼ <i>c</i></span></p>
+<p>(c) 用 <span class="m">[<i>a</i>]</span> 表示与 <span class="m"><i>a</i></span> 有关系的全体数之集。例如 <span class="m">[7] = {7, 14, 21, 28}</span>。求出 <span class="m">[1]</span>、<span class="m">[2]</span>、<span class="m">[3]</span>、<span class="m">[4]</span>、<span class="m">[5]</span>、<span class="m">[6]</span>。上面这些集合 <span class="m">[<i>a</i>]</span> 中，有哪个数出现在不止一个集合里吗？</p>
+</div>
+</li>
+<li>把一个 7 的倍数除以 7，会得到一个整数。把别的数除以 7，结果可以写成小数，也可以写成商和余数。例如 <span class="m">19 ÷ 7</span> 商 2 余 5，因为可以写成 <span class="m">19 = 2 · 7 + 5</span>。余数也叫<b>模数</b>（modulus）。在 python（以及许多别的语言）里，取模运算符写作 <code>%</code>。例如 <span class="m">19 % 7</span> 是 5。拿几个数试试看。
+<div class="opts">
+<p>(a) 找出 1 到 31 之间所有模 7 余 5 的数 <span class="m"><i>a</i></span>，即所有满足 <span class="m"><i>a</i> % 7 = 5</span> 的 <span class="m"><i>a</i></span>。</p>
+<p>(b) 由于取模是个函数，每个数除以 7 都恰有一个模数。这意味着模数把 1 到 31 的数<b>划分</b>开了：每个数恰好属于「具有某个特定模数」的某一个集合。模数 5 的那个集合我们已经找到。把其余集合找出来：<span class="m"><i>a</i> % 7 = 0</span>、<span class="m">= 1</span>、<span class="m">= 2</span>、<span class="m">= 3</span>、<span class="m">= 4</span>、<span class="m">= 6</span>。</p>
+<p>(c) 可以用模数在 1 到 31 的数上定义一个关系：若 <span class="m"><i>a</i> % 7 = <i>b</i> % 7</span>，就说 <span class="m"><i>a</i> ∼ <i>b</i></span>。换句话说，两个数有关系，当且仅当它们属于上面那个划分里的同一个集合。下列哪些成立？即按这个模数关系，下列哪些数对有关系？</p>
+<p>□ <span class="m">4 ∼ 14</span>　□ <span class="m">7 ∼ 14</span>　□ <span class="m">10 ∼ 17</span>　□ <span class="m">17 ∼ 24</span>　□ <span class="m">10 ∼ 24</span>　□ <span class="m">20 ∼ 10</span>　□ <span class="m">31 ∼ 3</span>　□ <span class="m">25 ∼ 25</span></p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">2.6.2</span>一般的关系</div>
+
+<p>图是表示「不同对象以某些方式相互关联」的一种手段。我们已经见过用图表示哪些人是朋友、哪些课时间冲突、哪些电台近到不能用同一频率。不过，并非所有「相互关联」的方式都能用图表示。本节要考虑更一般的概念——<b>关系</b>，并看看它们与图有什么联系。</p>
+
+<p>来看一个例子：学生与课程之间「某学生在某门课里」（在某一学期）的关系。这是两个不同集合（学生与课程）之间的关系。若用图来描绘这个关系，图会是二部的，因为两个学生之间从不相关联，两门课程之间也从不相关联。</p>
+
+<p>图其实就是一组顶点加一组边：<span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>；集合 <span class="m"><i>E</i></span> 的每个元素都是 <span class="m"><i>V</i></span> 的一个二元子集。若想突出图的二部性，可以把 <span class="m"><i>V</i></span> 拆成两个集合，写成 <span class="m"><i>G</i> = ((<i>A</i>, <i>B</i>), <i>E</i>)</span>。在这个记号下，要让图是二部的，我们希望每条边都是形如 <span class="m">(<i>a</i>, <i>b</i>)</span> 的对，其中 <span class="m"><i>a</i></span> 是 <span class="m"><i>A</i></span> 的元素、<span class="m"><i>b</i></span> 是 <span class="m"><i>B</i></span> 的元素。换句话说，每条边都是 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的<b>笛卡尔积</b>的一个元素，笛卡尔积写作</p>
+
+<div class="mathd"><span class="m"><i>A</i> × <i>B</i> = {(<i>a</i>, <i>b</i>) : <i>a</i> ∈ <i>A</i>, <i>b</i> ∈ <i>B</i>}</span></div>
+
+<p>（另一种说法是：<span class="m"><i>A</i> × <i>B</i></span> 是「由 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的元素构成的所有有序对之集」。）</p>
+
+<div class="box"><div class="k">注 2.6.2</div>
+<p>这里有一处微妙之处应当点出：我们所描述的二部图，其实带有从 <span class="m"><i>A</i></span> 指向 <span class="m"><i>B</i></span> 的<b>有向边</b>，因为我们考虑的是有序对。而我们对图的定义把边当作顶点的二元子集，子集是无序的。只要 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是不相交的集合，这里就不会有混淆；但我们会遇到 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 有公共元素、却仍要关心顺序的关系。稍后再谈。</p>
+</div>
+
+<p>这个例子恰好说明了一般的<b>二元关系</b>是什么。下面是严格定义。</p>
+
+<div class="box"><div class="k">定义 2.6.3</div>
+<p><b>二元关系</b>是一个有序对之集。若这些有序对是 <span class="m"><i>A</i> × <i>B</i></span> 的子集，就说该二元关系是集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 上的关系；若这些有序对是 <span class="m"><i>A</i> × <i>A</i></span> 的子集，就说该二元关系是集合 <span class="m"><i>A</i></span> 上的关系。</p>
+</div>
+
+<p>注意 <span class="m"><i>A</i> × <i>A</i></span> 就是两个坐标都取自 <span class="m"><i>A</i></span> 的所有有序对之集。</p>
+
+<div class="box"><div class="k">例 2.6.4</div>
+<p>设 <span class="m"><i>A</i></span> 是学生之集、<span class="m"><i>B</i></span> 是课程之集。<span class="m"><i>A</i> = {Al, Bob, Cat, Dirk, Eva}</span>，<span class="m"><i>B</i> = {Calculus, Discrete, Statistics}</span>。除 Dirk 外所有人都修微积分，Bob 与 Eva 修离散数学，Al、Cat 与 Dirk 修统计学。</p>
+<p>可以定义 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 之间「正在修读」的关系 <span class="m"><i>T</i></span>：某学生与某门课满足该关系，当且仅当该学生正在修这门课。把这个关系写成 <span class="m"><i>A</i> × <i>B</i></span> 的子集，并画出它的二部图。</p>
+<p><b>解：</b>要精确写出这个关系，只需给出有序对之集：</p>
+<div class="center-quote"><span class="m"><i>T</i> = {(Al, Calculus), (Al, Statistics), (Bob, Calculus), (Bob, Discrete),<br>(Cat, Calculus), (Cat, Statistics), (Dirk, Statistics), (Eva, Calculus), (Eva, Discrete)}</span>。</div>
+<p>可以把这个关系画成二部图（原书 p187 的二部图，上排为 Al、Bob、Cat、Dirk、Eva，下排为 Calc、Disc、Stat，按约定以文字描述替代，不复制原图）。</p>
+</div>
+
+<div class="box"><div class="k">例 2.6.5</div>
+<p>考察集合 <span class="m"><i>A</i> = {1, 2, 3, 4, 5, 6}</span> 上「是……的倍数」的关系 <span class="m"><i>M</i></span>。把它写成有序对之集。这个关系构成一个图吗？</p>
+<p><b>解：</b>先想清楚哪些元素应当有关系、哪些不应当。我们知道 6 是 2 的倍数，所以关系对 <span class="m">(6, 2)</span> 成立；但 6 不是 4 的倍数，所以 <span class="m">(6, 4)</span> 不满足该关系。更精确地说，<span class="m">(6, 2) ∈ <i>M</i></span> 而 <span class="m">(6, 4) ∉ <i>M</i></span>。</p>
+<p>把 <span class="m"><i>M</i></span> 的元素全部列出：</p>
+<div class="center-quote"><span class="m"><i>M</i> = {(1, 1), (2, 1), (2, 2), (3, 1), (3, 3), (4, 1), (4, 2), (4, 4),<br>(5, 1), (5, 5), (6, 1), (6, 2), (6, 3), (6, 6)}</span>。</div>
+<p>这个关系不是图，理由有二：第一，元素与自身有关系；第二，关系中元素的次序不对称（例如 6 与 2 有关系，但 2 与 6 没有）。</p>
+<p>不过，我们仍能画出类似图的东西来说明这个关系（原书 p188 的有向多重图，顶点 1 至 6，按约定以文字描述替代，不复制原图）：既然关系的方向要紧，就会有有向边——单这一点就构成<b>有向图</b>。又由于顶点可以有指向自身的边，这个结构要叫作<b>多重图</b>，所以该关系可以看作一个<b>有向多重图</b>。</p>
+</div>
+
+<p>集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 上的二元关系 <span class="m"><i>R</i></span> 总可以「反过来」，得到 <span class="m"><i>B</i></span> 与 <span class="m"><i>A</i></span> 上的关系。也就是说，<span class="m"><i>R</i></span> 说明 <span class="m"><i>A</i></span> 中的事物怎样与 <span class="m"><i>B</i></span> 中的事物相关联；而 <span class="m"><i>B</i></span> 中的那些事物，只是以逆（反向）的方式与 <span class="m"><i>A</i></span> 中的事物相关联。我们把这个新关系称为 <span class="m"><i>R</i></span> 的<b>逆关系</b>。</p>
+
+<div class="box"><div class="k">定义 2.6.6</div>
+<p>给定二元关系 <span class="m"><i>R</i></span>，定义 <span class="m"><i>R</i></span> 的逆 <span class="m"><i>R</i><sup>−1</sup></span> 为集合</p>
+<div class="mathd"><span class="m"><i>R</i><sup>−1</sup> = {(<i>b</i>, <i>a</i>) : (<i>a</i>, <i>b</i>) ∈ <i>R</i>}</span>。</div>
+</div>
+
+<p>例 2.6.4 中的关系 <span class="m"><i>T</i></span> 表示某学生在某门课里；逆关系 <span class="m"><i>T</i><sup>−1</sup></span> 则表示某门课里有某位学生。例如 <span class="m">(Calculus, Al)</span> 是 <span class="m"><i>T</i><sup>−1</sup></span> 的元素。从图形上看不会有任何差别，只不过我们可以把课程之集放在上面、学生放在下面。</p>
+
+<p>例 2.6.5 的关系 <span class="m"><i>M</i></span> 给出（例如）6 是 2 的倍数，因为 <span class="m">(6, 2) ∈ <i>M</i></span>。对逆关系有 <span class="m">(2, 6) ∈ <i>M</i><sup>−1</sup></span>，意思是 2 是 6 的因数。这个例子里我们把关系表示成了有向多重图；逆关系的图看上去完全一样，只是所有箭头都指向相反方向。</p>
+
+<p>另一种造出新关系的办法是把两个关系复合起来。假设除了例 2.6.4 的「正在修读」关系外，再定义一个「由……讲授」的关系，把每门课与它的教师配对。也许 X 教授教微积分。既然 Al 在修微积分、微积分由 X 教授讲授，我们就能推出：Al 在修 X 教授的一门课。</p>
+
+<div class="box"><div class="k">定义 2.6.7</div>
+<p>设 <span class="m"><i>R</i></span> 是从集合 <span class="m"><i>A</i></span> 到 <span class="m"><i>B</i></span> 的关系，<span class="m"><i>S</i></span> 是从 <span class="m"><i>B</i></span> 到 <span class="m"><i>C</i></span> 的关系。<span class="m"><i>R</i></span> 与 <span class="m"><i>S</i></span> 的<b>复合</b>是</p>
+<div class="mathd"><span class="m"><i>S</i> ∘ <i>R</i> = {(<i>a</i>, <i>c</i>) ∈ <i>A</i> × <i>C</i> : (<i>a</i>, <i>b</i>) ∈ <i>R</i> 且 (<i>b</i>, <i>c</i>) ∈ <i>S</i>，对某个 <i>b</i> ∈ <i>B</i>}</span>。</div>
+</div>
+
+<p>注意两个关系的书写次序：是 <span class="m"><i>S</i> ∘ <i>R</i></span>，不是 <span class="m"><i>R</i> ∘ <i>S</i></span>。这样做（看起来或许有点反着来）的理由，是它与函数复合的通常记号一致。事实上，函数不过是一类特殊的关系！</p>
+
+<div class="box"><div class="k">例 2.6.8</div>
+<p>写出关系 <span class="m"><i>P</i> ∘ <i>T</i></span>，其中 <span class="m"><i>T</i></span> 来自例 2.6.4，而</p>
+<div class="center-quote"><span class="m"><i>P</i> = {(Calculus, Prof X), (Discrete, Prof L), (Statistics, Prof X), (Statistics, Prof S)}</span>。</div>
+<p>注意这里说的是统计学课程由 X 教授与 S 教授合教。</p>
+<p><b>解：</b>所求关系是学生与教授之间的关系。可以从 <span class="m"><i>T</i></span> 的每个元素出发，经由 <span class="m"><i>P</i></span> 顺着课程延伸到教授。例如从 Cat 出发，注意到 <span class="m">(Cat, Calculus) ∈ <i>T</i></span>；再看微积分经由 <span class="m"><i>P</i></span> 与什么相关联：<span class="m">(Calculus, Prof X) ∈ <i>P</i></span>。于是把两者接起来，得到 <span class="m">(Cat, Prof X) ∈ <i>P</i> ∘ <i>T</i></span>。</p>
+<p>另一种做法是干脆考察哪些「学生—教授」对由一门共同的课连起来。<span class="m">(Al, Prof L)</span> 该是复合的元素吗？不该，因为没有任何一门课既被 Al 修读、又由 L 教授讲授。另一方面，可以断定 <span class="m">(Al, Prof X) ∈ <i>P</i> ∘ <i>T</i></span>，因为存在共同课程。事实上，共同课程可以是微积分，也可以是统计学（中间的共同步骤有多少都不要紧，只要至少有一个）。</p>
+<p>完整的关系是：</p>
+<div class="center-quote"><span class="m"><i>P</i> ∘ <i>T</i> = {(Al, Prof X), (Al, Prof S), (Bob, Prof X), (Bob, Prof L),<br>(Cat, Prof X), (Cat, Prof S), (Dirk, Prof X), (Dirk, Prof S),<br>(Eva, Prof X), (Eva, Prof L)}</span>。</div>
+</div>
+
+<p>把一个关系与它的逆复合时，常常会出现有意思的事。你也许在微积分或代数里见过类似的情形：<span class="m"><i>f</i>(<i>x</i>) = <i>e</i><sup><i>x</i></sup></span> 有反函数 <span class="m"><i>f</i><sup>−1</sup>(<i>x</i>) = ln(<i>x</i>)</span>，而我们知道 <span class="m"><i>f</i>(<i>f</i><sup>−1</sup>(<i>x</i>)) = <i>e</i><sup>ln(<i>x</i>)</sup> = <i>x</i></span>。但函数只是「每个输入恰有一个输出」的关系，所以与逆复合只给出恒等函数，或许并不令人意外。当输入可以有多个输出、输出也可以有多个输入时，我们就会得到更丰富的东西。</p>
+
+<div class="box"><div class="k">例 2.6.9</div>
+<p>描述关系 <span class="m"><i>T</i><sup>−1</sup> ∘ <i>T</i></span>（用我们熟悉的例 2.6.4 中的 <span class="m"><i>T</i></span>）。这告诉了我们关于学生与课程的什么信息？</p>
+<p><b>解：</b>沿着关系走，可以先说 Al 在微积分里，而微积分被 Al 修读，所以 Al 与 Al 有关系。但微积分也被 Bob 修读，于是 Al 又与 Bob 有关系。Bob 与 Al 也有关系吗？有，因为 Bob 在修微积分，而微积分被 Al 修读。</p>
+<p>这个复合告诉我们：哪些学生对至少有一门共同的课。几乎是所有学生对，只有 Dirk 与 Bob 或 Eva 没有关系，因为他们不修统计学，而那是他唯一修的课。</p>
+<p>与其把这个关系写出来（它几乎就是整个 <span class="m"><i>A</i> × <i>A</i></span>），不如给出它的图表示（原书 p190 的有向多重图，顶点 Al、Bob、Cat、Dirk、Eva，按约定以文字描述替代，不复制原图）。这里虽画成有向多重图，但双向都有的箭头意味着其实只画一个多重图就够了。</p>
+</div>
+
+<div class="subsec"><span class="n">2.6.3</span>关系的性质</div>
+
+<p>从现在起，我们只考虑单个集合上的关系（即从一个集合到它自身）。为理解这类关系，来看一个关系可能具有、也可能不具有的若干基本性质。</p>
+
+<div class="box"><div class="k">定义 2.6.10　自反、对称与传递</div>
+<p>设 <span class="m"><i>R</i></span> 是集合 <span class="m"><i>A</i></span> 上的关系。我们说：</p>
+<p>若对所有 <span class="m"><i>a</i> ∈ <i>A</i></span> 都有 <span class="m">(<i>a</i>, <i>a</i>) ∈ <i>R</i></span>，则 <span class="m"><i>R</i></span> 是<b>自反的</b>（reflexive）。</p>
+<p>若对所有 <span class="m"><i>a</i>, <i>b</i> ∈ <i>A</i></span>，由 <span class="m">(<i>a</i>, <i>b</i>) ∈ <i>R</i></span> 可得 <span class="m">(<i>b</i>, <i>a</i>) ∈ <i>R</i></span>，则 <span class="m"><i>R</i></span> 是<b>对称的</b>（symmetric）。</p>
+<p>若对所有 <span class="m"><i>a</i>, <i>b</i>, <i>c</i> ∈ <i>A</i></span>，由 <span class="m">(<i>a</i>, <i>b</i>) ∈ <i>R</i></span> 且 <span class="m">(<i>b</i>, <i>c</i>) ∈ <i>R</i></span> 可得 <span class="m">(<i>a</i>, <i>c</i>) ∈ <i>R</i></span>，则 <span class="m"><i>R</i></span> 是<b>传递的</b>（transitive）。</p>
+</div>
+
+<p>我们逐条仔细考察这些性质。往下读时，拿几个集合上关系的标准例子作参照会很有帮助。这里考虑的多数关系会用<b>中缀记号</b>书写，也就是把关系符号放在它所关联的两个对象之间。例如「小于」关系几乎总写成 <span class="m">2 &lt; 6</span>，而不写成 <span class="m">(2, 6) ∈ &lt;</span>。</p>
+
+<div class="box"><div class="k">例 2.6.11　自反的与非自反的关系</div>
+<p>关系是自反的，指每个元素都与自身有关系。下面是自反的关系：</p>
+<p>• 任意数集上的「小于等于」关系。<span class="m">3 ≤ 3</span> 成立吗？更要紧的是，是否每个数都不大于它自身？既然答案是肯定的，这个关系自反。</p>
+<p>• 「相差不超过 3」关系：两数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 满足该关系，当 <span class="m">|<i>a</i> − <i>b</i>| ≤ 3</span>。要证它自反，只需注意 <span class="m">|<i>a</i> − <i>a</i>| = 0 ≤ 3</span>。</p>
+<p>• 例 2.6.5 的「是……的倍数」关系。注意这个关系的有向多重图在每个顶点上都有环。</p>
+<p>而下面这些关系不是自反的：</p>
+<p>• 「和为零」关系：两数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 满足该关系，当 <span class="m"><i>a</i> + <i>b</i> = 0</span>。注意虽然 <span class="m">0 + 0 = 0</span>，所以 <span class="m">(0, 0)</span> 是该关系的元素，但其余每个数都不与自身有关系。</p>
+<p>• 任何由图描述的关系。记住，图不能有绕回单个顶点的边，所以图的边关系不是自反的（多重图则可以自反，也可以不自反）。</p>
+</div>
+
+<p>若没有元素与自身有关系（如图的边关系），就称该关系是<b>反自反的</b>（irreflexive）。当然，有些关系既不自反也不反自反。</p>
+
+<p>检查一个关系是否自反相对容易。另外两条性质是用蕴涵表述的，因此稍微复杂一点。</p>
+
+<div class="box"><div class="k">例 2.6.12　对称的与非对称的关系</div>
+<p>本质上，对称的关系就是「两个方向都成立」的关系。说精确些：若 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 有关系，则 <span class="m"><i>b</i></span> 也与 <span class="m"><i>a</i></span> 有关系。</p>
+<p>下列关系是对称的：</p>
+<p>• 「相差不超过 3」关系：若 <span class="m">|<i>a</i> − <i>b</i>| ≤ 3</span>，则 <span class="m">|<i>b</i> − <i>a</i>| ≤ 3</span>。</p>
+<p>• 「和为零」关系：若 <span class="m"><i>a</i> + <i>b</i> = 0</span>，则当然 <span class="m"><i>b</i> + <i>a</i> = 0</span>。</p>
+<p>• 对任意图，边关系都是对称的。当然，对有向图这通常不成立。</p>
+<p>另一方面，下列关系不是对称的：</p>
+<p>• <span class="m">≤</span> 不对称。要证一个关系不对称，只需找到某对 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，使 <span class="m"><i>a</i> ≤ <i>b</i></span> 但 <span class="m"><i>b</i> ≤ <i>a</i></span> 不成立。<span class="m">3 ≤ 4</span>，但 <span class="m">4 ≤ 3</span> 不成立。证毕。</p>
+<p>• 「是……的倍数」关系不对称。6 是 2 的倍数，但 2 不是 6 的倍数。</p>
+</div>
+
+<p>不对称的关系其实可能是<b>反对称的</b>（antisymmetric），意思是：<span class="m">(<i>a</i>, <i>b</i>)</span> 与 <span class="m">(<i>b</i>, <i>a</i>)</span> 同时属于该关系的唯一情形是 <span class="m"><i>a</i> = <i>b</i></span>。注意也存在既不对称也不反对称的关系。用逆关系的语言说：一个关系对称，当且仅当它等于自己的逆。</p>
+
+<div class="box"><div class="k">例 2.6.13　传递的与非传递的关系</div>
+<p>若 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 有关系、<span class="m"><i>b</i></span> 与 <span class="m"><i>c</i></span> 有关系，是否意味着 <span class="m"><i>a</i></span> 与 <span class="m"><i>c</i></span> 有关系？若无论 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span> 取什么这都成立，就称该关系是传递的。</p>
+<p>下面是一些传递的关系：</p>
+<p>• <span class="m">≤</span>。设 <span class="m"><i>a</i> ≤ <i>b</i></span> 且 <span class="m"><i>b</i> ≤ <i>c</i></span>，则显然 <span class="m"><i>a</i> ≤ <i>c</i></span>。</p>
+<p>• 「是……的倍数」关系。这个适合拿来写一段证明：设 <span class="m"><i>a</i></span> 是 <span class="m"><i>b</i></span> 的倍数、<span class="m"><i>b</i></span> 是 <span class="m"><i>c</i></span> 的倍数。则对某个整数 <span class="m"><i>k</i></span> 有 <span class="m"><i>a</i> = <i>bk</i></span>，对某个整数 <span class="m"><i>j</i></span> 有 <span class="m"><i>b</i> = <i>cj</i></span>。代入得 <span class="m"><i>a</i> = <i>cjk</i></span>，所以 <span class="m"><i>a</i></span> 是 <span class="m"><i>c</i></span> 的倍数。</p>
+<p>然而，下面这些关系不是传递的：</p>
+<p>• 「相差不超过 3」关系不传递。只需找到三个不满足条件的数就行。1、3、5 怎么样？1 与 3 相差不超过 3，3 与 5 相差不超过 3，但 <span class="m">|1 − 5| = 4</span>，所以关系对 <span class="m">(1, 5)</span> 不成立。</p>
+<p>• 「和为零」关系不传递。注意我们从未声称 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span> 必须是不同的数。取 <span class="m"><i>a</i> = 5</span>、<span class="m"><i>b</i> = −5</span>、<span class="m"><i>c</i> = 5</span>。则 <span class="m"><i>a</i> + <i>b</i> = 0</span> 且 <span class="m"><i>b</i> + <i>c</i> = 0</span>，故关系对 <span class="m">(<i>a</i>, <i>b</i>)</span> 与 <span class="m">(<i>b</i>, <i>c</i>)</span> 成立。但 <span class="m"><i>a</i> + <i>c</i> = 10</span>，所以关系对 <span class="m">(<i>a</i>, <i>c</i>)</span> 不成立。</p>
+</div>
+
+<p>图的边关系可能传递，也可能不传递。若一个图的边关系是传递的，这个图会是什么样子？</p>
+
+<div class="subsec"><span class="n">2.6.4</span>等价关系</div>
+
+<p>现在做一件数学里很典型的事：看看最常见的那类关系具有哪些性质，然后把同样具有这些性质的其他关系归为特定一类。</p>
+
+<p>我们最熟悉的关系是<b>相等</b>。相等关系具有哪些性质？当然，一切都等于自身，所以相等自反；若 <span class="m"><i>a</i> = <i>b</i></span> 则 <span class="m"><i>b</i> = <i>a</i></span>，所以相等对称；若 <span class="m"><i>a</i> = <i>b</i></span> 且 <span class="m"><i>b</i> = <i>c</i></span> 则 <span class="m"><i>a</i> = <i>c</i></span>，所以相等传递。</p>
+
+<p>还有哪些关系既自反、又对称、又传递？恰好就是那些行为像相等一样的关系。我们称这类关系为<b>等价关系</b>。</p>
+
+<div class="box"><div class="k">定义 2.6.14　等价关系</div>
+<p>自反、对称且传递的关系称为<b>等价关系</b>（equivalence relation）。</p>
+</div>
+
+<div class="box"><div class="k">注 2.6.15</div>
+<p>另一类仿照经典关系建立的关系类型是<b>偏序</b>（partial order）：自反、反对称且传递，就像「小于等于」那样。也许你已经注意到，子集关系 <span class="m">⊆</span> 给人的感觉很像 <span class="m">≤</span>；这是因为 <span class="m">⊆</span> 也是偏序。上面见过的「是……的倍数」关系同样是偏序。</p>
+<p>关于偏序、以及被它们所偏序的集合（称为<b>偏序集</b>或 PoSet），有不少有趣的话可说，留待以后。</p>
+</div>
+
+<p>本节迄今考虑的例子里没有一个是等价关系，但等价关系在数学中无处不在。正因太过常见，人们很容易忽略它其实还值得专门说点什么。来看几个例子。</p>
+
+<div class="box"><div class="k">例 2.6.16</div>
+<p>证明关系 <span class="m">≡<sub>2</sub></span> 是等价关系：两个整数满足该关系，当它们的差为偶数。也就是说，<span class="m"><i>a</i> ≡<sub>2</sub> <i>b</i></span> 当且仅当对某个整数 <span class="m"><i>k</i></span> 有 <span class="m"><i>b</i> − <i>a</i> = 2<i>k</i></span>。</p>
+<p><b>解：</b>只需逐一检验三项所需性质。</p>
+<p>1. <span class="m">≡<sub>2</sub></span> 自反：对任意整数 <span class="m"><i>a</i></span>，有 <span class="m"><i>a</i> − <i>a</i> = 0</span>，而 <span class="m">0 = 2<i>k</i></span>（取 <span class="m"><i>k</i> = 0</span>），所以 <span class="m"><i>a</i> ≡<sub>2</sub> <i>a</i></span>。</p>
+<p>2. <span class="m">≡<sub>2</sub></span> 对称：固定任意整数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，设 <span class="m"><i>a</i> ≡<sub>2</sub> <i>b</i></span>，即对某个整数 <span class="m"><i>k</i></span> 有 <span class="m"><i>b</i> − <i>a</i> = 2<i>k</i></span>。那 <span class="m"><i>a</i> − <i>b</i></span> 呢？有 <span class="m"><i>a</i> − <i>b</i> = 2(−<i>k</i>)</span>，而 <span class="m">−<i>k</i></span> 是整数，故 <span class="m"><i>b</i> ≡<sub>2</sub> <i>a</i></span>。</p>
+<p>3. <span class="m">≡<sub>2</sub></span> 传递：固定任意整数 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span>，设 <span class="m"><i>a</i> ≡<sub>2</sub> <i>b</i></span> 且 <span class="m"><i>b</i> ≡<sub>2</sub> <i>c</i></span>，即对某些整数 <span class="m"><i>k</i></span> 与 <span class="m"><i>j</i></span> 有 <span class="m"><i>b</i> − <i>a</i> = 2<i>k</i></span>、<span class="m"><i>c</i> − <i>b</i> = 2<i>j</i></span>。那 <span class="m"><i>c</i> − <i>a</i></span> 呢？</p>
+<div class="mathd"><span class="m"><i>c</i> − <i>a</i> = (<i>c</i> − <i>b</i>) + (<i>b</i> − <i>a</i>) = 2<i>k</i> + 2<i>j</i> = 2(<i>k</i> + <i>j</i>)</span>。</div>
+<p>由于 <span class="m"><i>k</i> + <i>j</i></span> 是整数，可见 <span class="m"><i>a</i> ≡<sub>2</sub> <i>c</i></span>，正是所需。</p>
+</div>
+
+<div class="box"><div class="k">例 2.6.17</div>
+<p>若两个图有相同的度序列，就称它们「度序列等价」。这是等价关系吗？</p>
+<p><b>解：</b>是。显然每个图与自身有相同的度序列，所以关系自反。若 <span class="m"><i>G</i><sub>1</sub></span> 与 <span class="m"><i>G</i><sub>2</sub></span> 有相同的度序列，则 <span class="m"><i>G</i><sub>2</sub></span> 与 <span class="m"><i>G</i><sub>1</sub></span> 也有相同的度序列，所以关系对称<span class="fnmark">†</span>。最后，若 <span class="m"><i>G</i><sub>1</sub></span> 与 <span class="m"><i>G</i><sub>2</sub></span> 度序列相同、<span class="m"><i>G</i><sub>2</sub></span> 又与 <span class="m"><i>G</i><sub>3</sub></span> 度序列相同，则三者度序列都相同，故 <span class="m"><i>G</i><sub>1</sub></span> 与 <span class="m"><i>G</i><sub>3</sub></span> 度序列相同（即关系传递）。</p>
+<div class="fn"><p><span class="n">†</span> 译注：原书第 4 版此处误作「所以关系传递」（the relation is transitive），按论证内容应为「对称」，本译本按正确结论译出并加注。</p></div>
+</div>
+
+<p>这个例子几乎明显得过头了。原因在于：我们说两个东西有关系，是因为它们的某个定义良好的性质相等，而相等本就满足等价关系的各项性质。接下来的目标是把这层意思说清楚，看清这恰恰就是给出等价关系的原因。</p>
+
+<div class="subsec"><span class="n">2.6.5</span>等价类与划分</div>
+
+<p>给定任意关系 <span class="m"><i>R</i></span>，都可以考察与某个特定元素有关系的那些元素之集。对「正在修读」关系，可以问 Al 在修哪些课（即与 Al 有关系的课程）；对「是……的倍数」关系，可以问 6 是哪些数的倍数。研究关系的一种办法，就是研究每个元素所对应的「与之相关的事物之集」。</p>
+
+<div class="box"><div class="k">定义 2.6.18</div>
+<p>设 <span class="m"><i>R</i></span> 是集合 <span class="m"><i>A</i></span> 上的关系，<span class="m"><i>a</i></span> 是 <span class="m"><i>A</i></span> 的元素。<span class="m"><i>a</i></span> 的<b>关系类</b>（relation class），记作 <span class="m">[<i>a</i>]</span>，是使 <span class="m">(<i>a</i>, <i>b</i>) ∈ <i>R</i></span> 的全体元素 <span class="m"><i>b</i></span> 之集（即由 <span class="m"><i>R</i></span> 与 <span class="m"><i>a</i></span> 有关系的那些 <span class="m"><i>b</i></span>）。也就是</p>
+<div class="mathd"><span class="m">[<i>a</i>] = {<i>b</i> ∈ <i>A</i> : (<i>a</i>, <i>b</i>) ∈ <i>R</i>}</span>。</div>
+<p>当 <span class="m"><i>R</i></span> 是等价关系时，把关系类叫作<b>等价类</b>（equivalence class）。</p>
+</div>
+
+<div class="box"><div class="k">例 2.6.19</div>
+<p>求集合 <span class="m"><i>A</i> = {1, 2, 3, 4, 5, 6}</span> 上「是……的倍数」关系的各个关系类。</p>
+<p><b>解：</b>每个元素都有一个关系类，所以共有六个。它们是：</p>
+<div class="center-quote"><span class="m">[1] = {1}　[2] = {1, 2}　[3] = {1, 3}<br>[4] = {1, 2, 4}　[5] = {1, 5}　[6] = {1, 2, 3, 6}</span>。</div>
+<p>例如，求 <span class="m">[4]</span> 的办法是考察所有满足该关系的对 <span class="m">(4, <i>b</i>)</span>：4 是 1、2、4 的倍数，所以这些就是 <span class="m"><i>b</i></span> 可能取的值。</p>
+<p>回头看例 2.6.5 解答中画出的这个关系的有向多重图。关系类是什么？它们无非就是每个顶点的邻居（这里「邻居」指沿箭头的正确方向所能到达者）。</p>
+</div>
+
+<div class="box"><div class="k">例 2.6.20</div>
+<p>求整数集上 <span class="m">≡<sub>2</sub></span> 关系的各个等价类。</p>
+<p><b>解：</b>糟了！我们的集合是无限的，那岂不是有无穷多个关系类？好吧，赶紧开始……</p>
+<p>哪些数与 1 有关系？记住，要找与 1 之差为 2 的倍数的整数。3 肯定算，5 也算，7 也算，还有 −1、−3，以及……所有奇数？对，因为任意两个奇数之差都是偶数。同理，任意两个偶数之差也是偶数，所以 2 的等价类会包含所有偶数。目前我们有：</p>
+<div class="center-quote"><span class="m">[1] = {… , −3, −1, 1, 3, 5, …}<br>[2] = {… , −4, −2, 2, 4, 6, …}</span>。</div>
+<p>其实我觉得已经做完了。<span class="m">[3], [4], [5]</span> 等等虽然都是完全合法的等价类，但与 3 有关系的元素，恰好就是与 1 有关系的元素，因为 <span class="m">1 ≡<sub>2</sub> 3</span>。这正是因为关系传递！若 <span class="m">3 ≡<sub>2</sub> <i>b</i></span>，就知道 <span class="m">1 ≡<sub>2</sub> <i>b</i></span>。</p>
+<p>于是恰好有两个等价类。每个整数恰好属于这两个等价类之一，而任何整数的等价类，恰好就是它所属的那一类。</p>
+</div>
+
+<p>仔细对比上面两个例子。对「是……的倍数」关系（它<b>不是</b>等价关系），有些元素属于不止一个（不同的）关系类。但对 <span class="m">≡<sub>2</sub></span>（它是等价关系），每个元素恰好属于一个等价类。这并非偶然。为说清这一点，我们定义一个新术语。</p>
+
+<div class="box"><div class="k">定义 2.6.21</div>
+<p>给定非空集合 <span class="m"><i>A</i></span>，<span class="m"><i>A</i></span> 的一个<b>划分</b>（partition）是由 <span class="m"><i>A</i></span> 的非空子集组成的集合 <span class="m"><i>P</i></span>，使得 <span class="m"><i>A</i></span> 的每个元素恰好属于 <span class="m"><i>P</i></span> 的一个元素。</p>
+</div>
+
+<p>这个定义里夹着不少符号和集合，其实并不复杂：划分就是把一个集合拆成若干互不相交、又覆盖整个集合的子集。子集互不相交，意思是没有任何元素出现在不止一个子集中；子集覆盖集合，意思是每个元素至少属于一个子集。</p>
+
+<div class="box"><div class="k">例 2.6.22</div>
+<p>给出集合 <span class="m"><i>A</i> = {1, 2, 3, 4, 5}</span> 的几种不同划分。</p>
+<p><b>解：</b>选择太多了！一种选择是 <span class="m"><i>P</i><sub>1</sub> = {{1, 2, 3}, {4, 5}}</span>，这是把 <span class="m"><i>A</i></span> 划分成两个子集。另一个划分：<span class="m"><i>P</i><sub>2</sub> = {{1}, {2}, {3}, {4}, {5}}</span>。再一个：<span class="m"><i>P</i><sub>3</sub> = {{1, 3, 5}, {2, 4}}</span>，恰好是按奇数与偶数划分。还有<b>平凡划分</b>：<span class="m"><i>P</i><sub>4</sub> = {{1, 2, 3, 4, 5}}</span>。注意：那是集合 <span class="m"><i>P</i><sub>4</sub></span> 里面的<b>一个</b>集合。</p>
+</div>
+
+<p>把划分的元素想成子集有时有点绕，因为划分本身是集合，而「集合的集合」说起来费劲。我们有时把划分称作一个<b>族</b>（collection），把划分的每个元素称作<b>部分</b>（part）或<b>块</b>（block）。</p>
+
+<p>现在讲核心想法：对任何等价关系，其等价类构成一个划分；对任何划分，都可以定义「在同一个子集中」的关系，而它必是等价关系。我们已经看到 <span class="m">≡<sub>2</sub></span> 的等价类构成一个划分。下面走另一个方向。</p>
+
+<div class="box"><div class="k">例 2.6.23</div>
+<p>由划分 <span class="m"><i>P</i> = {{1, 4}, {2, 3, 5}}</span> 在集合 <span class="m"><i>A</i> = {1, 2, 3, 4, 5}</span> 上定义一个等价关系 <span class="m">∼</span>。</p>
+<p><b>解：</b>规定 <span class="m"><i>A</i></span> 的两个元素等价，当它们属于 <span class="m"><i>P</i></span> 的同一个元素。即 <span class="m">1 ∼ 4</span> 且 <span class="m">4 ∼ 1</span>，以及 <span class="m">2 ∼ 3, 2 ∼ 5, 3 ∼ 5, 3 ∼ 2, 5 ∼ 2, 5 ∼ 3</span>。等等，还有 <span class="m">1 ∼ 1, 2 ∼ 2</span> 等等，因为每个数与自身都在同一个子集里。</p>
+<p>一眼就能看出这个关系自反、对称且传递，所以它是等价关系。</p>
+</div>
+
+<div class="box"><div class="k">定理 2.6.24</div>
+<p>给定集合 <span class="m"><i>A</i></span> 上的任意等价关系 <span class="m"><i>R</i></span>，其等价类构成 <span class="m"><i>A</i></span> 的一个划分。</p>
+<p>给定集合 <span class="m"><i>A</i></span> 的任意划分 <span class="m"><i>P</i> = {<i>B</i><sub>1</sub>, <i>B</i><sub>2</sub>, …}</span>，由「<span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 属于 <span class="m"><i>P</i></span> 的同一个块时 <span class="m"><i>a</i> ≡<sub><i>P</i></sub> <i>b</i></span>」所定义的关系 <span class="m">≡<sub><i>P</i></sub></span> 是等价关系。</p>
+<p>更进一步：由划分所成等价关系的等价类，恰好就是原来的划分；而由其等价类的划分所构造出的等价关系，恰好就是原来的等价关系。</p>
+</div>
+
+<div class="subsec"><span class="n">2.6.6</span>阅读问题</div>
+
+<ol class="rq">
+<li>考察整数上的关系 <span class="m"><i>R</i></span>：<span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 满足该关系，当且仅当 <span class="m"><i>b</i> − <i>a</i> ≥ 4</span>。例如 <span class="m">(2, 7) ∈ <i>R</i></span> 而 <span class="m">(8, 6) ∉ <i>R</i></span>。<span class="m"><i>R</i></span> 具有下列哪些关系性质？
+<div class="opts">
+<p>A. <span class="m"><i>R</i></span> 自反。　B. <span class="m"><i>R</i></span> 反自反。　C. <span class="m"><i>R</i></span> 对称。　D. <span class="m"><i>R</i></span> 反对称。　E. <span class="m"><i>R</i></span> 传递。</p>
+</div>
+</li>
+<li>并非所有图都有传递的边关系。但有没有一些图有？若有，给出一个例子并解释它为什么传递；若没有，解释为什么。</li>
+<li>读完本节你有什么问题？至少提一个关于本节内容、让你好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">2.6.7</span>练习题</div>
+
+<ol class="ol-num">
+<li>下列整数上的关系中，哪些是自反的？
+<div class="opts">
+<p>1. <span class="m"><i>x</i> ∼ <i>y</i></span> 当且仅当 <span class="m"><i>x</i> + <i>y</i></span> 为奇数。　2. 当且仅当 <span class="m"><i>x</i> + <i>y</i></span> 为正。　3. 当且仅当 <span class="m"><i>xy</i> ≥ 0</span>。　4. 当且仅当 <span class="m"><i>xy</i></span> 为正。　5. 当且仅当 <span class="m"><i>y</i> − <i>x</i></span> 是 10 的倍数。</p>
+</div>
+</li>
+<li>下列整数上的关系中，哪些是对称的？（五条关系同上题。）</li>
+<li>下列整数上的关系中，哪些是传递的？（五条关系同上题。）</li>
+<li>在 <span class="m">{1, 2, 3, 4}</span> 上定义关系 <span class="m"><i>R</i><sub>1</sub>, … , <i>R</i><sub>6</sub></span>：
+<div class="opts">
+<p>1. <span class="m"><i>R</i><sub>1</sub> = {(2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (3, 4)}</span></p>
+<p>2. <span class="m"><i>R</i><sub>2</sub> = {(1, 1), (1, 2), (2, 1), (2, 2), (3, 3), (4, 4)}</span></p>
+<p>3. <span class="m"><i>R</i><sub>3</sub> = {(2, 4), (4, 2)}</span></p>
+<p>4. <span class="m"><i>R</i><sub>4</sub> = {(1, 2), (2, 3), (3, 4)}</span></p>
+<p>5. <span class="m"><i>R</i><sub>5</sub> = {(1, 1), (2, 2), (3, 3), (4, 4)}</span></p>
+<p>6. <span class="m"><i>R</i><sub>6</sub> = {(1, 3), (1, 4), (2, 3), (2, 4), (3, 1), (3, 4)}</span></p>
+</div>
+<p>对每个关系，判断它是否自反、反自反、对称、反对称、传递。</p>
+</li>
+<li>对「所有人之集」上的下列关系，判断它是否自反、反自反、对称、反对称、传递：
+<div class="opts">
+<p>1. <span class="m"><i>a</i> ∼ <i>b</i></span> 当且仅当 <span class="m"><i>a</i></span> 比 <span class="m"><i>b</i></span> 年长。　2. 当且仅当 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 有共同的祖父母。　3. 当且仅当 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 名字相同。　4. 当且仅当 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 同一天出生。</p>
+</div>
+</li>
+<li>对所有整数之集上的下列关系，判断它是否自反、反自反、对称、反对称、传递：
+<div class="opts">
+<p>1. <span class="m"><i>x</i> ∼ <i>y</i></span> 当且仅当 <span class="m"><i>x</i> + <i>y</i> = 0</span>。　2. 当且仅当 <span class="m"><i>x</i> − <i>y</i></span> 是整数。　3. 当且仅当 <span class="m"><i>x</i> = 2<i>y</i></span>。　4. 当且仅当 <span class="m"><i>xy</i> &gt; 1</span>。</p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">2.6.8</span>补充习题</div>
+
+<ol class="ol-num">
+<li>考察集合 <span class="m">{1, 2, … , 8}</span> 上的关系 <span class="m">&gt;</span>。
+<div class="opts">
+<p>(a) 画出关系 <span class="m">&gt;</span> 的有向图。</p>
+<p>(b) 画出逆关系 <span class="m">&gt;<sup>−1</sup></span> 的有向图。</p>
+<p>(c) <span class="m">&gt;</span> 的逆关系与关系 <span class="m">≤</span> 相同吗？解释。</p>
+</div>
+</li>
+<li>判断真假：对集合 <span class="m"><i>A</i></span> 上的任意关系 <span class="m"><i>R</i></span>，<span class="m"><i>R</i><sup>−1</sup></span> 对称当且仅当 <span class="m"><i>R</i></span> 对称。说明你的答案。</li>
+<li>判断真假：对集合 <span class="m"><i>A</i></span> 上的任意关系 <span class="m"><i>R</i></span>，<span class="m"><i>R</i></span> 与其逆的复合 <span class="m"><i>R</i> ∘ <i>R</i><sup>−1</sup></span> 总是自反的。说明你的答案。</li>
+<li>若可能，找出集合 <span class="m">{1, 2, 3, 4}</span> 上一个自反、对称但不传递的关系的例子。若存在，画出该关系的有向多重图并列出定义它的有序对。解释你的答案。</li>
+<li>若可能，找出集合 <span class="m">{1, 2, 3, 4}</span> 上一个自反、传递但不对称的关系的例子。若存在，画出该关系的有向多重图并列出定义它的有序对。解释你的答案。</li>
+<li>若可能，找出集合 <span class="m">{1, 2, 3, 4}</span> 上一个对称、传递但不自反的关系的例子。若存在，画出该关系的有向多重图并列出定义它的有序对。解释你的答案。</li>
+<li>下面这段论证要证明「任何对称且传递的关系必自反」，它错在哪里？
+<div class="aside"><p>设 <span class="m"><i>R</i></span> 是集合 <span class="m"><i>A</i></span> 上对称且传递的关系。由于 <span class="m"><i>R</i></span> 对称，若 <span class="m"><i>aRb</i></span>，则 <span class="m"><i>bRa</i></span> 成立。由于 <span class="m"><i>R</i></span> 传递，若 <span class="m"><i>aRb</i></span> 且 <span class="m"><i>bRa</i></span>，则 <span class="m"><i>aRb</i></span> 成立。既然这对所有元素 <span class="m"><i>a</i></span> 都成立，就有 <span class="m"><i>aRa</i></span> 对 <span class="m"><i>A</i></span> 中所有 <span class="m"><i>a</i></span> 成立，故 <span class="m"><i>R</i></span> 自反。</p></div>
+</li>
+<li>设 <span class="m"><i>R</i></span> 是集合 <span class="m"><i>A</i> = {1, 2, … , 6}</span> 上的等价关系。<span class="m"><i>R</i></span> 的有向多重图可能长什么样？至少给出两个不同的 <span class="m"><i>R</i></span> 及其图来说明你的答案。</li>
+<li>考察集合 <span class="m"><i>A</i> = {1, 2, 3, 4, 5}</span> 上由 <span class="m"><i>R</i> = {(1, 2), (2, 3), (3, 4), (4, 5), (5, 1), (2, 1), (3, 1), (4, 1), (5, 1)}</span> 定义的关系。<span class="m"><i>R</i></span> 是等价关系吗？说明你的答案。无论答案如何，各关系类 <span class="m">[<i>a</i>]</span>（<span class="m"><i>a</i> ∈ <i>A</i></span>）长什么样？你能仅凭这些信息判断 <span class="m"><i>R</i></span> 是否等价关系吗？</li>
+<li>考察一个学生之集上描述友谊的「独行侠」关系：它只在学生与其自身之间成立（即没有任何人除自己以外还与别人是朋友）。这是等价关系吗？说明你的答案。若是，等价类长什么样？</li>
+</ol>
+
+<div class="sec" id="sec27"><span class="num">2.7</span><h2>二部图中的匹配</h2><span class="tag">原书 p201–205</span></div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>给定二部图，<b>匹配</b>（matching）是边的一个子集，使得每个顶点恰好属于其中一条边。本次活动的目标，是找出「二部图何时有匹配」的若干判别准则。</p>
+<p>下面这个图含匹配吗？若有，找出一个（原书 p201 的二部图，按约定以文字描述替代，不复制原图）。</p>
+<p>并非所有二部图都有匹配。尽可能多地画出<b>本质上不同</b>的、没有匹配的二部图的例子。你的目标是找出「图存在完美匹配」的所有可能障碍。</p>
+<p>写下图有匹配的<b>必要条件</b>（即填空：若图有匹配，则　　　　）。然后问自己这些条件是否充分（若　　　　，是否就真的有匹配？）。</p>
+<p class="lead">原书 p201 的填空为网上版交互控件，PDF 未印出待填文字，本译本按约定保留空格并加译注。</p>
+</div>
+
+<p>我们再用一个图论问题的例子作结，以展示这门学科的多样与广博。</p>
+
+<p>设有一个二部图 <span class="m"><i>G</i></span>。它由两个顶点集 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 以及若干条把 <span class="m"><i>A</i></span> 中某些顶点连到 <span class="m"><i>B</i></span> 中某些顶点的边组成（当然，同在 <span class="m"><i>A</i></span> 内或同在 <span class="m"><i>B</i></span> 内的两个顶点之间没有边）。<span class="m"><i>A</i></span> 的一个<b>匹配</b>是边的一个子集，使得 <span class="m"><i>A</i></span> 的每个顶点恰好属于该子集中的一条边，且 <span class="m"><i>B</i></span> 中没有顶点属于该子集中不止一条边。实践中我们假定 <span class="m">|<i>A</i>| = |<i>B</i>|</span>（两集合顶点数相同），于是这就等于说图中每个顶点恰好属于匹配中的一条边。<span class="fnmark">10</span></p>
+
+<p>给点背景或许更好懂。把 <span class="m"><i>A</i></span> 中的顶点想成班上的学生，<span class="m"><i>B</i></span> 中的顶点想成报告题目。若学生 <span class="m"><i>a</i> ∈ <i>A</i></span> 愿意讲题目 <span class="m"><i>b</i> ∈ <i>B</i></span>，就在两者之间连一条边。当然，有些学生会想讲不止一个题目，于是他们的顶点度大于 1。作为老师，你想给每位学生分配一个各不相同的题目。因此你要找的是 <span class="m"><i>A</i></span> 的一个匹配：选出边的一个子集，使每位学生恰好配到一个题目，且没有题目配给两位学生。<span class="fnmark">11</span></p>
+
+<div class="fn"><p><span class="n">10</span> 我们这里称为「匹配」的东西，有时叫作<b>完美匹配</b>（perfect matching）或<b>完全匹配</b>（complete matching）。这是因为考察不完美的匹配也很有意思，我们称那些为<b>部分匹配</b>（partial matching）。</p></div>
+
+<div class="fn"><p><span class="n">11</span> 匹配的标准例子过去是「婚姻问题」：<span class="m"><i>A</i></span> 由镇上的男子组成，<span class="m"><i>B</i></span> 由女子组成，一条边表示双方都认可的婚事。于是匹配表示镇上长者把全镇人配对成婚、且不允许重婚的一种方式。出于政治正确的考虑，我们选用了一个更合时宜的背景。<span class="fnmark">†</span></p><p><span class="n">†</span> 译注：原书第 4 版此脚注跨 p201–p202 两页排版，本译本已合并为一条完整脚注。</p></div>
+
+<p>问题是：二部图何时含有 <span class="m"><i>A</i></span> 的匹配？为着手回答，先考虑有哪些情况会阻止图含有匹配。这未必能直接告诉我们「有匹配」的条件，但至少是个开始。</p>
+
+<p><span class="m"><i>G</i></span> 没有匹配的一种情形，是 <span class="m"><i>A</i></span> 中存在不与 <span class="m"><i>B</i></span> 中任何顶点相邻的顶点（即度为 0）。还有呢？假如两位学生都喜欢同一个题目、且都不喜欢别的呢？那么把这个题目分给第一位学生之后，第二位学生就没有可喜欢的题目了，这很像第二位学生度为 0 的情形。又假如三位学生合起来只喜欢两个题目呢？同样，给一位学生分掉一个题目后，就化归为前面「两位学生只喜欢一个题目」的情形。可以照这样不断加入更多学生。</p>
+
+<p>讲到这里应当清楚了：若存在一组 <span class="m"><i>n</i></span> 位学生，他们合起来喜欢的题目不超过 <span class="m"><i>n</i> − 1</span> 个，则匹配不可能存在。这对任意 <span class="m"><i>n</i></span> 的取值、任意一组 <span class="m"><i>n</i></span> 位学生都成立。</p>
+
+<p>把它说得更「图论」一些：设 <span class="m"><i>S</i> ⊆ <i>A</i></span> 是一个顶点之集。定义 <span class="m"><i>N</i>(<i>S</i>)</span> 为 <span class="m"><i>S</i></span> 中各顶点的全体邻居之集。也就是说，<span class="m"><i>N</i>(<i>S</i>)</span> 包含所有与 <span class="m"><i>S</i></span> 中至少一个顶点相邻的顶点（都在 <span class="m"><i>B</i></span> 里）。（在「学生／题目」图中，<span class="m"><i>N</i>(<i>S</i>)</span> 就是 <span class="m"><i>S</i></span> 中学生所喜欢的题目之集。）上面的讨论可总结如下：</p>
+
+<div class="box"><div class="k">匹配条件</div>
+<p>若二部图 <span class="m"><i>G</i> = {<i>A</i>, <i>B</i>}</span> 有 <span class="m"><i>A</i></span> 的匹配，则对所有 <span class="m"><i>S</i> ⊆ <i>A</i></span> 都有</p>
+<div class="mathd"><span class="m">|<i>N</i>(<i>S</i>)| ≥ |<i>S</i>|</span>。</div>
+</div>
+
+<p>反过来成立吗？设 <span class="m"><i>G</i></span> 对所有 <span class="m"><i>S</i> ⊆ <i>A</i></span> 都满足匹配条件 <span class="m">|<i>N</i>(<i>S</i>)| ≥ |<i>S</i>|</span>（每个顶点集的邻居数至少和该集合的顶点数一样多）。这是否意味着存在匹配？出人意料，答案是肯定的。那个显然的必要条件同时也是充分的。<span class="fnmark">12</span> 这是 Philip Hall 于 1935 年首次证明的定理。<span class="fnmark">13</span></p>
+
+<div class="box"><div class="k">定理 2.7.2　Hall 婚姻定理</div>
+<p>设 <span class="m"><i>G</i></span> 是顶点集为 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的二部图。则 <span class="m"><i>G</i></span> 有 <span class="m"><i>A</i></span> 的匹配，当且仅当对所有 <span class="m"><i>S</i> ⊆ <i>A</i></span> 都有</p>
+<div class="mathd"><span class="m">|<i>N</i>(<i>S</i>)| ≥ |<i>S</i>|</span>。</div>
+</div>
+
+<p>这个定理有相当多种不同的证明——随便上网搜一下就能找到入手处。</p>
+
+<div class="fn"><p><span class="n">12</span> 这在图论里时有发生：只要能避开那些显然的反例，往往就能得到你想要的结果。</p></div>
+
+<div class="fn"><p><span class="n">13</span> 该定理还有一个无限版本，由 Marshal Hall, Jr. 证明。不过名字相同只是巧合，两位 Hall 并无亲属关系。</p></div>
+
+<p>除了用于婚姻与学生报告题目之外，匹配的应用遍地都是。最后举这样一个例子。</p>
+
+<div class="box"><div class="k">例 2.7.3</div>
+<p>把 52 张普通扑克牌发成 13 堆、每堆 4 张。证明：总可以从每堆各选一张，恰好凑齐 13 种牌面值 A、2、3、…、10、J、Q、K 各一张。</p>
+<p><b>解：</b>直接做很难，但可以借助匹配条件。构造一个图 <span class="m"><i>G</i></span>：集合 <span class="m"><i>A</i></span> 中有 13 个顶点，各代表 13 种牌面值之一；集合 <span class="m"><i>B</i></span> 中也有 13 个顶点，各代表 13 堆之一。若面值为 <span class="m"><i>a</i> ∈ <i>A</i></span> 的某张牌在堆 <span class="m"><i>b</i> ∈ <i>B</i></span> 里，就在两者之间连边。注意我们要找的正是 <span class="m"><i>A</i></span> 的一个匹配：每种面值都要在各堆中恰好被找到一次。</p>
+<p>只要匹配条件成立，就有匹配。给定任意一组牌面值（一个集合 <span class="m"><i>S</i> ⊆ <i>A</i></span>），必须证明 <span class="m">|<i>N</i>(<i>S</i>)| ≥ |<i>S</i>|</span>。也就是说，含有这些面值的堆数，至少不少于不同面值的个数。</p>
+<p>可万一不是呢？设 <span class="m">|<i>S</i>| = <i>k</i></span>。若 <span class="m">|<i>N</i>(<i>S</i>)| &lt; <i>k</i></span>，则这些堆里总共不到 <span class="m">4<i>k</i></span> 张不同的牌（因为每堆 4 张）。但具有这 <span class="m"><i>k</i></span> 种不同面值的牌共有 <span class="m">4<i>k</i></span> 张，所以其中至少有一张必在别的堆里，矛盾。于是匹配条件成立，从而存在匹配，正是所需。</p>
+</div>
+
+<div class="subsec"><span class="n">2.7</span>习题</div>
+
+<ol class="ol-num">
+<li>找出下面各二部图的一个匹配，或解释为什么不存在匹配（原书 p203 的两幅二部图，按约定以文字描述替代，不复制原图）。</li>
+<li>没有匹配的二部图仍可能有<b>部分匹配</b>。这里指边的一个集合，其中没有顶点属于不止一条边（但可以不属于任何边）。每个（至少有一条边的）二部图都有部分匹配，于是可以在图中寻找<b>最大的</b>部分匹配。</li>
+</ol>
+
+<p>你那位「朋友」声称她已经为下面这个图找到了最大的部分匹配（她的匹配用粗线标出，原书 p204 的二部图，按约定以文字描述替代，不复制原图）。她解释说：不能再添任何边了，因为所有未被她的部分匹配用上的边都连着已匹配的顶点。她说得对吗？</p>
+
+<ol class="ol-num" style="counter-reset:q 2">
+<li>判断一个部分匹配是否<b>极大</b>的一种办法，是构造一条<b>交错路</b>（alternating path）。它是由相邻边构成的序列，在「属于匹配的边」与「不属于匹配的边」之间交替（同一条边不得使用两次）。若一条交错路以不属于匹配的边开始、并以不属于匹配的边结束，就称它为<b>增广路</b>（augmenting path）。
+<div class="opts">
+<p>1. 为你朋友那个图的部分匹配找出尽可能长的交错路。它是增广路吗？这会怎样帮你找到更大的匹配？</p>
+<p>2. 为下面这个部分匹配找出尽可能长的交错路（原书 p204 的二部图，按约定以文字描述替代，不复制原图）。存在增广路吗？这个部分匹配是该图中最大的吗？</p>
+</div>
+</li>
+<li>维斯特洛最富有的两大家族决定以联姻结盟。第一家
+有 10 个儿子，第二家有 10 个女儿，两家孩子的年龄一一对应。为免失礼，两家坚持每个孩子必须与同岁、或比自己小一岁、或比自己大一岁的人成婚。事实上，表示「双方认可的婚事」的图长这个样子（原书 p204 的二部图，按约定以文字描述替代，不复制原图）。</li>
+</ol>
+
+<p>问题是：能把全部 20 个孩子都配成婚的、不同的可接受联姻方案有多少种？</p>
+
+<div class="opts">
+<p>1. 若坚持恰有 6 个男孩娶的女孩不与自己同岁，有多少种联姻方案？</p>
+<p>2. 能否把上一问的答案推广，从而得出联姻方案的总数？</p>
+<p>3. 你怎么知道自己是对的？换一种方式数数试试。看看规模更小的家庭，得出一个数列。</p>
+<p>4. 能给出一个符合这个问题的递推关系吗？</p>
+</div>
+
+<ol class="ol-num" style="counter-reset:q 4">
+<li>若顶点集 <span class="m"><i>A</i> ⊆ <i>V</i></span> 使图的每条边都关联于覆盖中的某个顶点，就称 <span class="m"><i>A</i></span> 是<b>点覆盖</b>（vertex cover）（即点覆盖盖住了边）。由于 <span class="m"><i>V</i></span> 本身就是一个点覆盖，每个图都有点覆盖。有意思的问题是找<b>最小点覆盖</b>，即用尽可能少的顶点。
+<div class="opts">
+<p>1. 设你已经有了图的一个匹配。怎样用它得到一个最小点覆盖？你的办法总有效吗？</p>
+<p>2. 设你已经有了图的一个最小点覆盖。怎样用它得到一个部分匹配？你的办法总有效吗？</p>
+<p>3. 图中最小点覆盖的大小与最大部分匹配的大小之间有什么关系？</p>
+</div>
+</li>
+<li>匹配的许多应用里用二部图是合适的。不过你也许会想：有没有办法在一般图中找匹配？
+<div class="opts">
+<p>1. <span class="m"><i>n</i></span> 取何值时完全图 <span class="m"><i>K</i><sub><i>n</i></sub></span> 有匹配？</p>
+<p>2. 证明：若一个图有匹配，则 <span class="m">|<i>V</i>|</span> 为偶数。</p>
+<p>3. 反过来成立吗？也就是说，所有 <span class="m">|<i>V</i>|</span> 为偶数的图都有匹配吗？</p>
+<p>4. 若还要求匹配条件呢？证明或否证：一个有偶数个顶点的图，若对所有 <span class="m"><i>S</i> ⊆ <i>V</i></span> 都满足 <span class="m">|<i>N</i>(<i>S</i>)| ≥ |<i>S</i>|</span>，则它有匹配。</p>
+</div>
+</li>
+</ol>
+
+<div class="sec" id="sec28"><span class="num">2.8</span><h2>本章小结</h2><span class="tag">原书 p206–210</span></div>
+
+<p>希望本章已让你对图论课题的丰富多样、以及这些研究为何有趣有了些感觉。值得考察的有意思的领域还有很多，而且这份清单一直在变长：图论是数学研究中一个活跃的领域。</p>
+
+<p>图论之所以如此丰厚，一个原因是它处理的是一个极为根本的概念：任意一对对象，要么有关系，要么没有关系。「对象」是什么、「有关系」是什么意思，随情境而变，这就使图论在科学及数学其他领域里有大量应用。对象可以是国家，两国若共享边界就有关系；对象可以是陆地，两块陆地之间若有桥就有关系；对象可以是网站，两个网站之间若有从一个指向另一个的链接就有关系。或者我们可以完全抽象：对象是顶点，两顶点之间若有边就有关系。</p>
+
+<p>我们对图提出什么问题取决于应用，但往往会引向更深刻、更一般、更抽象、本身就值得研究的问题。下面是本章考虑过的几类问题的简要回顾：</p>
+
+<ol class="ol-num">
+<li>能否把图画在平面上而边不相交？若能，这样的画法把平面分成多少个区域？</li>
+<li>能否用很少几种颜色给图的顶点着色，使有关系的顶点颜色不同？需要多少种颜色？</li>
+<li>能否不抬笔就把图的每条边恰好描过一次？图还可能有哪些别的「路径」？</li>
+<li>能否找到具有特定性质的子图？例如，一个（二部）图何时含有一个「每个顶点只与另一个顶点有关系」的子图？</li>
+</ol>
+
+<p>不出所料，这些问题彼此常常相关。例如，图可平面时其色数不可能大于 4；图是否有欧拉迹，取决于每个顶点与多少个顶点相邻（以及这些数是否总为偶数）；就连二部图中匹配的存在性，也可以用路径来证明。</p>
+
+<div class="subsec"><span class="n">2.8</span>章末复习</div>
+
+<ol class="ol-num">
+<li>下面哪些（如果有的话）图是相同的？哪些不同？解释（原书 p206 的若干幅点线图，按约定以文字描述替代，不复制原图）。</li>
+<li>上题各图中哪些含欧拉迹或欧拉回路？哪些图是可平面的？</li>
+<li>画一个有欧拉回路但不可平面的图。</li>
+<li>画一个既没有欧拉迹、又不可平面的图。</li>
+<li>考察图 <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>，其中 <span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>, <i>g</i>}</span>，<span class="m"><i>E</i> = {<i>ab</i>, <i>ac</i>, <i>af</i>, <i>bg</i>, <i>cd</i>, <i>ce</i>}</span>（这里用的是边的简写：例如 <span class="m"><i>ab</i></span> 其实表示 <span class="m">{<i>a</i>, <i>b</i>}</span>）。
+<div class="opts">
+<p>1. <span class="m"><i>G</i></span> 与 <span class="m"><i>G</i>′ = (<i>V</i>′, <i>E</i>′)</span> 同构吗？其中 <span class="m"><i>V</i>′ = {<i>t</i>, <i>u</i>, <i>v</i>, <i>w</i>, <i>x</i>, <i>y</i>, <i>z</i>}</span>，<span class="m"><i>E</i>′ = {<i>tz</i>, <i>uv</i>, <i>uy</i>, <i>uz</i>, <i>vw</i>, <i>vx</i>}</span>。若同构，给出该同构；若不同构，说明你怎么知道。</p>
+<p>2. 找出一个有 7 个顶点、6 条边且与 <span class="m"><i>G</i></span> <b>不</b>同构的图 <span class="m"><i>G</i>′′</span>，或解释为什么做不到。</p>
+<p>3. 写出 <span class="m"><i>G</i></span> 的度序列，即把各顶点的度按递减顺序写出。</p>
+<p>4. 找出一个与 <span class="m"><i>G</i></span> 度序列相同、连通、却与 <span class="m"><i>G</i></span> 不同构的图 <span class="m"><i>G</i>′′′</span>，或解释为什么做不到。</p>
+<p>5. <span class="m"><i>G</i></span> 是哪一类图？它是完全图吗？二部图？树？圈？路径？轮图？</p>
+<p>6. <span class="m"><i>G</i></span> 可平面吗？</p>
+<p>7. <span class="m"><i>G</i></span> 的色数是多少？解释。</p>
+<p>8. <span class="m"><i>G</i></span> 有欧拉迹或欧拉回路吗？解释。</p>
+</div>
+</li>
+<li>若一个图有 10 个顶点、10 条边且含欧拉回路，它一定可平面吗？它会有多少个面？</li>
+<li>设 <span class="m"><i>G</i></span> 是有 <span class="m"><i>n</i></span> 个顶点、每个顶点度都为 5 的图。
+<div class="opts">
+<p>1. <span class="m"><i>n</i></span> 取哪些值时这说得通？</p>
+<p>2. <span class="m"><i>n</i></span> 取哪些值时该图有欧拉迹？</p>
+<p>3. 使该图可能可平面的最小 <span class="m"><i>n</i></span> 是多少？（有点难）</p>
+</div>
+</li>
+<li>在一场学校舞会上，6 个女孩与 4 个男孩轮流（结对）共舞。
+<div class="opts">
+<p>1. 若每个女孩都与每个男孩跳一次，共有多少对舞伴跳了舞？</p>
+<p>2. 若每个人都与其余每个人跳一次（不分性别），共有多少对舞伴跳了舞？</p>
+<p>3. 说明可以用哪些图来表示这些情形。</p>
+</div>
+</li>
+<li>在 <span class="m"><i>n</i></span> 个人构成的一群里，能否让每个人都与群里奇数个人是朋友？若能，关于 <span class="m"><i>n</i></span> 你能说些什么？</li>
+<li>你的朋友向你挑战：造一个由 9 个三角形和 6 个五边形组成的凸多面体。
+<div class="opts">
+<p>1. 只用这些形状能造出这样的多面体吗？解释。</p>
+<p>2. 你决定再加上一个七边形（七边多边形）。你新的凸多面体有多少个顶点？</p>
+<p>3. 假定你成功造出了这个新的 16 面多面体，能否让每个顶点都是同样数目的面的交点？能否让每个顶点交于 3 个面或 4 个面？若能，两类顶点各有多少个？</p>
+</div>
+</li>
+<li>是否存在一个凸多面体，正常给它的顶点着色需要 5 种颜色？解释。</li>
+</ol>
+
+<ol class="ol-num" style="counter-reset:q 11">
+<li>图 <span class="m"><i>K</i><sub><i>n</i>,<i>n</i></sub></span> 有多少条边？<span class="m"><i>n</i></span> 取何值时该图含欧拉回路？<span class="m"><i>n</i></span> 取何值时该图可平面？</li>
+<li>图 <span class="m"><i>G</i></span> 有 6 个顶点，度分别为 <span class="m">1, 2, 2, 3, 3, 5</span>。<span class="m"><i>G</i></span> 有多少条边？若 <span class="m"><i>G</i></span> 可平面，它有多少个面？<span class="m"><i>G</i></span> 有欧拉迹吗？</li>
+<li>正常给 <span class="m"><i>K</i><sub>7</sub></span> 的顶点着色最少需要几种颜色？根据你的答案，能对 <span class="m"><i>K</i><sub>7</sub></span> 是否可平面说点什么吗？</li>
+<li>正常给 <span class="m"><i>K</i><sub>3,4</sub></span> 的顶点着色最少需要几种颜色？根据你的答案，能对 <span class="m"><i>K</i><sub>3,4</sub></span> 是否可平面说点什么吗？</li>
+<li>证明 <span class="m"><i>K</i><sub>3,4</sub></span> 不可平面。请用欧拉公式，而不只是援引「<span class="m"><i>K</i><sub>3,3</sub></span> 不可平面」这一事实。</li>
+<li><b>十二面体</b>是由 12 个正五边形构成的正凸多面体。
+<div class="opts">
+<p>1. 设用三种颜色之一给每个五边形上色。证明必有两个相邻的五边形颜色相同。</p>
+<p>2. 若用四种颜色呢？</p>
+<p>3. 若不给十二面体、而给立方体的面上色呢？</p>
+</div>
+</li>
+<li>判断下列陈述的真假，并证明你的答案。
+<div class="opts">
+<p>1. 若两个图 <span class="m"><i>G</i><sub>1</sub></span> 与 <span class="m"><i>G</i><sub>2</sub></span> 色数相同，则它们同构。</p>
+<p>2. 若两个图 <span class="m"><i>G</i><sub>1</sub></span> 与 <span class="m"><i>G</i><sub>2</sub></span> 顶点数相同、边数相同且色数相同，则它们同构。</p>
+<p>3. 若两个图同构，则它们色数相同。</p>
+</div>
+</li>
+<li>若一个有 7 个顶点的可平面图 <span class="m"><i>G</i></span> 把平面分成 8 个区域，<span class="m"><i>G</i></span> 必须有多少条边？</li>
+<li>考察下面这个图（原书 p209 的点线图，按约定以文字描述替代，不复制原图）：
+<div class="opts">
+<p>1. 该图有欧拉迹或欧拉回路吗？解释。</p>
+<p>2. 该图可平面吗？解释。</p>
+<p>3. 该图是二部图吗？完全图？完全二部图？</p>
+<p>4. 该图的色数是多少？</p>
+</div>
+</li>
+<li>对下面每一条，说明陈述是真还是假。解释真陈述为什么真，并给假陈述举出反例。
+<div class="opts">
+<p>1. 每个二部图都可平面。</p>
+<p>2. 每个二部图的色数都是 2。</p>
+<p>3. 每个二部图都有欧拉迹。</p>
+<p>4. 二部图每个顶点的度都是偶数。</p>
+<p>5. 一个图是二部图，当且仅当所有顶点的度之和为偶数。</p>
+</div>
+</li>
+<li>考察陈述「若一个图可平面，则它有欧拉迹」。
+<div class="opts">
+<p>1. 写出该陈述的逆命题。</p>
+<p>2. 写出该陈述的逆否命题。</p>
+<p>3. 写出该陈述的否定。</p>
+<p>4. 逆否命题可能为假吗？若它为假，这告诉你什么？</p>
+<p>5. 原陈述是真还是假？证明你的答案。</p>
+<p>6. 逆命题是真还是假？证明你的答案。</p>
+</div>
+</li>
+<li>设 <span class="m"><i>G</i></span> 是有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边的连通图。用数学归纳法证明：若 <span class="m"><i>G</i></span> 恰好含一个圈（此外还有别的边与顶点），则 <span class="m"><i>v</i> = <i>e</i></span>。</li>
+</ol>
+
+<p class="lead">注：这题要你证明可平面图欧拉公式的一个特例，所以证明中不要使用该公式。</p>
+
+
+<div class="pager">
+<a class="prev" href="DMOI_第1章_逻辑与证明.html">← 上一册　第 1 章 逻辑与证明</a>
+<a class="mid" href="index.html">总目录</a>
+<a class="next" href="DMOI_附录_术语与许可.html">下一册　附录 术语、实测与许可 →</a>
+</div>
+
+<div class="foot">本册范围：第 2 章 图论 2.1–2.8 全部八节（p119–209），原书 p210 为空白页　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　按章分册 HTML，零外部依赖</div>
+
+</main>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部" onclick="goTop()">
+<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M6 2L2.5 5.5M6 2L9.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>回到顶部</span>
+</button>
+
+<script>
+function goTop(){
+  window.scrollTo({top:0,behavior:'smooth'});
+  var links=document.querySelectorAll('.nav a[href^="#"]');
+  links.forEach(function(a){a.classList.remove('on');});
+  if(links.length){links[0].classList.add('on');}
+}
+function initTop(){
+  var btn=document.getElementById('toTop');
+  function sync(){ if(window.scrollY>380){btn.classList.add('show');}else{btn.classList.remove('show');} }
+  window.addEventListener('scroll',sync,{passive:true});
+  sync();
+}
+function initNav(){
+  var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var secs=[].slice.call(document.querySelectorAll('.sec[id]'));
+  if(!('IntersectionObserver' in window))return;
+  var ob=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);}); }
+    });
+  },{rootMargin:'-2% 0px -84% 0px',threshold:0});
+  secs.forEach(function(s){ob.observe(s);});
+}
+initNav();
+initTop();
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var secs=[].slice.call(document.querySelectorAll('.sec[id]'));
+  var t=null;
+  function fix(){
+    var best=null,bd=1e9;
+    secs.forEach(function(s){
+      var d=Math.abs(s.getBoundingClientRect().top-30);
+      if(bd>d){bd=d;best=s;}
+    });
+    if(best){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+best.id);});}
+  }
+  window.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(fix,180);},{passive:true});
+})();
+function initRq(){
+  document.querySelectorAll('.rq > li').forEach(function(li){
+    li.setAttribute('role','checkbox');
+    li.setAttribute('tabindex','0');
+    li.setAttribute('aria-checked','false');
+    function t(){
+      var on=li.classList.toggle('done');
+      li.setAttribute('aria-checked',on?'true':'false');
+      var x=li.querySelector('.rq-x');
+      if(!x){
+        x=document.createElement('span'); x.className='rq-x';
+        while(li.firstChild){x.appendChild(li.firstChild);}
+        li.appendChild(x);
+      }
+    }
+    li.addEventListener('click',t);
+    li.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();t();}});
+  });
+}
+initRq();
+function initSideToggle(){
+  var b=document.getElementById('sideToggle');
+  if(!b){return;}
+  var KEY='dmoi-side';
+  var saved=null;
+  try{saved=localStorage.getItem(KEY);}catch(e){}
+  if(saved==='1'){
+    document.body.classList.add('side-collapsed');
+    b.setAttribute('aria-label','展开目录');
+    b.setAttribute('title','展开目录');
+  }
+  b.addEventListener('click',function(){
+    var c=document.body.classList.toggle('side-collapsed');
+    b.setAttribute('aria-label',c?'展开目录':'折叠目录');
+    b.setAttribute('title',c?'展开目录':'折叠目录');
+    try{localStorage.setItem(KEY,c?'1':'0');}catch(e){}
+    try{window.dispatchEvent(new Event('resize'));}catch(e){}
+  });
+}
+initSideToggle();
+</script>
+</body>
+</html>
