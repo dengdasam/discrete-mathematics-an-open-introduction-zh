@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>离散数学开放导论 · 中文译本（第 0 章 导论与预备）</title>
+<title>离散数学开放导论 · 中文译本（第 0 章 与 1.1 节）</title>
 <!--
   双栏文档站主题模板（2026-11-10 用户指定，后续生成 HTML 优先套用）
   用法：复制本文件 → 改 <title>、brand、nav 章节、右侧内容 → 保持 CSS 与末尾 JS 不动。
@@ -345,6 +345,21 @@ table.tbl-term{font-size:13.5px}
 table.tbl-term td:first-child{width:38%;font-family:var(--math);font-style:italic}
 table.tbl-term td:nth-child(2){width:30%}
 
+
+/* ---- 1.1 节新增体例 ---- */
+.center-quote{text-align:center;font-style:italic;margin:12px auto;max-width:560px;text-indent:0}
+.opts{margin:6px 0 10px 26px}
+.opts p{text-indent:0;margin:3px 0;font-size:13.8px;line-height:1.62}
+.truths{display:flex;flex-wrap:wrap;gap:12px 18px;justify-content:center;margin:14px 0 8px}
+.truths table{width:auto;min-width:0;border-collapse:collapse;font-size:13px}
+.truths th,.truths td{border:1px solid var(--line2);padding:3px 10px;text-align:center;font-family:var(--math)}
+.truths th{background:none;border-bottom:1px solid #111;font-weight:700}
+.fnmark{font-size:.72em;vertical-align:super;line-height:0;color:#111}
+table.tbl-match td:first-child{width:50%;font-family:var(--math)}
+table.tbl-grid{width:auto;min-width:0;margin:12px 0;border-collapse:collapse}
+table.tbl-grid th,table.tbl-grid td{border:1px solid var(--line2);padding:4px 14px;text-align:center;font-family:var(--math);font-weight:400}
+table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
+
 </style>
 </head>
 <body>
@@ -357,6 +372,7 @@ table.tbl-term td:nth-child(2){width:30%}
 <a href="#sec0" class="on"><span>00</span>译本说明</a>
 <a href="#sec01"><span>0.1</span>什么是离散数学</a>
 <a href="#sec02"><span>0.2</span>离散结构</a>
+<a href="#sec11"><span>1.1</span>数学命题</a>
 <a href="#terms"><span>附</span>术语对照表</a>
 <a href="#measure"><span>附</span>工作量实测</a>
 <a href="#license"><span>附</span>许可说明</a>
@@ -366,30 +382,30 @@ table.tbl-term td:nth-child(2){width:30%}
 <div class="k">概况</div>
 <div class="row"><span>原书</span><b>第 4 版</b></div>
 <div class="row"><span>作者</span><b>O. Levin</b></div>
-<div class="row"><span>已译页</span><b>11</b></div>
+<div class="row"><span>已译页</span><b>28</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
 <div class="row"><span>状态</span><b>阶段 1</b></div>
 </div>
-<div class="side-status">阶段 1 样章：第 1 批「导论与预备」全译完成，后续按章推进。</div>
-<div class="side-foot">来源：官方第 4 版 PDF p21–31<br>非官方译本 · 零外链单文件</div>
+<div class="side-status">阶段 1 样章：第 0 章与 1.1 节已全译，共 28 页；后续按章推进。</div>
+<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–49<br>非官方译本 · 零外链单文件</div>
 </aside>
 
 <main class="content">
 
 <header class="masthead">
 <h1>离散数学开放导论 · 中文译本</h1>
-<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　第 0 章 导论与预备（原书 p21–31）</p>
+<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　第 0 章 导论与预备（p21–31）＋ 第 1 章 1.1 数学命题（p33–49）</p>
 </header>
 
 <div class="notice"><b>非官方中文译本。</b>本译本依据 Oscar Levin《Discrete Mathematics: An Open Introduction》第 4 版（CC BY-NC-SA 4.0）译出，非官方版本，仅供学习与非商业使用；译本以 CC BY-NC-SA 4.0 发布。详见文末「许可说明」。</div>
 
-<div class="sec" id="sec0"><span class="num">00</span><h2>译本说明</h2><span class="tag">阶段 1 样章 · 第 1 批</span></div>
+<div class="sec" id="sec0"><span class="num">00</span><h2>译本说明</h2><span class="tag">阶段 1 样章 · 累计 28 页</span></div>
 
-<p>本批为阶段 1 样章的第一部分，覆盖原书第 0 章「导论与预备」全部两节：0.1 什么是离散数学？、0.2 离散结构，对应官方第 4 版 PDF 第 21–31 页（第 32 页为空白页）。正文、探究活动、例题、阅读问题全译，章节号、子节号、例题号、题号与原书一致，便于逐字对照。</p>
+<p>本文件为阶段 1 样章的累计成品，包含两部分：第 0 章「导论与预备」全部两节（0.1 什么是离散数学？、0.2 离散结构，原书 p21–31，p32 为空白页）；第 1 章「逻辑与证明」的 1.1 节「数学命题」（原书 p33–49）。正文、探究活动、学习目标、预习活动、例题、阅读问题、练习题与补充习题全译，章节号、子节号、定义与例题号、题号与原书一致，便于逐字对照。</p>
 
-<p>几项体例约定：<b>Investigate!</b>（探究活动）、<b>Try it</b>（动手试一试）、<b>By the way...</b>（顺便一说）、<b>Reading Questions</b>（阅读问题）均以原书的行内粗体标签呈现；原书插图按约定以文字描述加页码替代，不复制受版权保护的图；原书网上版折叠的提示与答案不在本批范围内，后续按第 8 批统一处理。</p>
+<p>几项体例约定：<b>Investigate!</b>（探究活动）、<b>Try it</b>（动手试一试）、<b>By the way...</b>（顺便一说）、<b>Reading Questions</b>（阅读问题）、<b>Practice Problems</b>（练习题）、<b>Additional Exercises</b>（补充习题）均以原书的行内粗体标签呈现；定义、注、例沿用「行内粗体标签＋正文」的书页样式，不使用卡片框。原书插图按约定以文字描述加页码替代，不复制受版权保护的图；真值表按原书数据重排为可离线阅读的表格；原书网上版折叠的提示与答案不在本文件范围内，后续按第 8 批统一处理。</p>
 
-<p>数学符号优先用本机字体直排（<span class="m">ℕ, ∈, ⊆, &lt;, ≥, ≠, ∞, ∅</span>），上下标用 HTML 上下标标签，斜体字母用衬线斜体；不使用外部字体、CDN 或脚本，全文为可离线双击打开的单文件 HTML。</p>
+<p>数学符号优先用本机字体直排（<span class="m">ℕ, ∈, ⊆, &lt;, ≥, ≠, ∞, ∅, ∀, ∃, ∧, ∨, →, ↔, ¬</span>），上下标用 HTML 上下标标签，斜体字母用衬线斜体；不使用外部字体、CDN 或脚本，全文为可离线双击打开的单文件 HTML。</p>
 
 <p>欢迎来到离散数学。如果这是你第一次接触这门学科，你大概会发现它和别的数学课很不一样。你甚至可能还不知道离散数学是什么！希望这段简短的介绍能让你对这门学科研究什么、接下来的学习会遇到些什么，先有个大概的印象。</p>
 
@@ -583,6 +599,441 @@ table.tbl-term td:nth-child(2){width:30%}
 <li>读完本节你有什么问题？至少写一个关于本节内容、你好奇想问的问题。</li>
 </ol>
 
+<div class="sec" id="sec11"><span class="num">1.1</span><h2>数学命题</h2><span class="tag">原书 p33–49 · 样章第二部分</span></div>
+
+<p>逻辑是研究<b>推论</b>（consequence）的学问。给定几个数学陈述或事实，我们希望能够从中推出某些结论。例如，我告诉你某个实值函数在区间 <span class="m">[0, 1]</span> 上连续，且 <span class="m"><i>f</i>(0) = −1</span>、<span class="m"><i>f</i>(1) = 5</span>，我们能断定 <span class="m">[0, 1]</span> 之间存在某点使函数图像穿过 <span class="m"><i>x</i></span> 轴吗？能，靠的是微积分里的介值定理。我们能断定这样的点<b>恰好只有一个</b>吗？不能。每当我们在数学里找到一个「答案」，背后其实都有一个（也许隐藏着的）论证。</p>
+
+<p>数学真正要做的是确立一般性陈述（比如介值定理），靠的是一种叫<b>证明</b>的论证：从某些给定条件（我们论证的<b>前提</b>）出发，从中找出我们所关心的结论。</p>
+
+<p>问题在于，你跟朋友争论时显然知道，不是所有论证都是好论证。坏论证就是结论并不由前提推出的论证，也就是说结论不是前提的推论。逻辑研究的正是：什么使一个论证好或坏。换句话说，逻辑致力于判定在什么情况下结论是、或不是一组前提的推论。</p>
+
+<p>1.1 节先从<b>陈述</b>开始——它是论证的积木。弄清楚什么算陈述、陈述可以采取哪些形式，是理解论证的第一步。1.2 节仔细看陈述如何组合。1.3 节看我们能发展出哪些数学工具来更好地分析这些陈述及其相互作用。最后在 1.4、1.5 节把这一切合起来，看看怎样用这些工具构造论证、证明陈述。</p>
+
+<div class="subsec"><span class="n">1.1</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>识别陈述的逻辑结构，依据各部分真值确定该陈述的真值。</li>
+<li>识别陈述中量词的使用，并依据这些量词确定陈述的真值。</li>
+<li>在自然语言陈述与逻辑符号陈述之间互译。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">1.1.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>你正穿过一片虚构的森林，遇到三只守桥的巨魔。每只巨魔要么是骑士（总说真话），要么是无赖（总说假话）。你必须正确指出每只是骑士还是无赖，他们才让你过去。每只巨魔各说了一句话：</p>
+<p><b>巨魔 1：</b>如果我是无赖，那么这里恰好有两个骑士。<br><b>巨魔 2：</b>巨魔 1 在说谎。<br><b>巨魔 3：</b>要么我们全是无赖，要么我们中至少有一个是骑士。</p>
+<p>每只巨魔各是什么？</p>
+</div>
+
+<div class="act">
+<div class="k">动手试一试 1.1.2</div>
+<p>花几分钟想想上面的探究题。如果已知巨魔 1 确实是无赖（即他的话为假），你能得出什么结论？先写下你的初步想法。</p>
+</div>
+
+<p>做数学，必须能谈论数学、写下数学。你此前的数学经验也许大多是求问题的数值答案；随着我们走向更高级、更抽象的数学，写作会在数学过程中扮演更重要的角色。事实上，数学作为一门独立的学科，其主要目标就是确立一般的数学真理。我们怎么知道这些事实（也许叫定理或命题）是真的？我们构造有效的论证，也就是<b>证明</b>，来确立陈述的真理性。这里的「论证」不是你跟妈妈晚饭吃什么意见不合时发生的那种论证，而是有严格技术定义的术语。</p>
+
+<div class="box"><div class="k">定义 1.1.3　论证</div>
+<p><b>论证</b>是一串陈述，其中最后一个叫<b>结论</b>，其余的叫<b>前提</b>。</p>
+<p>当所有前提都为真时结论必然为真，这个论证就是<b>有效的</b>（valid）。如果一个论证不有效，就是<b>无效的</b>（invalid）：所有前提都可以为真，而结论仍可能为假。</p>
+<p>一个论证是<b>可靠的</b>（sound），当且仅当它有效且所有前提都为真。一个陈述的<b>证明</b>，就是以该陈述为结论的可靠论证。</p>
+</div>
+
+<div class="aside"><b>顺便一说……</b>　我们对论证、有效论证、可靠论证的定义，与哲学中的定义完全相同；哲学是研究逻辑与推理的另一门主要学科。</div>
+
+<p>要判断我们是否已经证明了一个陈述，必须同时决定两件事：每个前提是否为真，以及论证是否有效（结论是否由前提推出）。怎么做到？</p>
+
+<div class="box"><div class="k">例 1.1.4</div>
+<p>考虑下面两个论证：</p>
+<p>如果 Edith 吃了她的蔬菜，那么她可以吃一块饼干。<br>Edith 吃了她的蔬菜。<br>∴ Edith 得到一块饼干。</p>
+<p>Florence 必须吃了她的蔬菜才能得到饼干。<br>Florence 吃了她的蔬菜。<br>∴ Florence 得到一块饼干。</p>
+<p>（符号 <span class="m">∴</span> 表示「所以」。）这两个论证有效吗？</p>
+<p><b>解：</b>你是否同意：第一个论证有效，第二个无效？我们很快会更清楚地建立其中的逻辑；但只要你的直觉认同这个判断，就已经很好了。</p>
+<p>注意两个论证看上去几乎一模一样。Edith 和 Florence 都吃了蔬菜，两种情形里吃蔬菜与饼干之间都有联系。然而我们断言：推出 Edith 得到饼干是有效的，推出 Florence 得到饼干却是无效的。差别一定在「吃蔬菜」与「得到饼干」之间的联系上。我们必须善于阅读并理解这些句子：这两句话意思相同吗？</p>
+<p>遗憾的是，日常语言里我们常常马马虎虎，你也许会想说它们等价。但注意，仅仅因为 Florence <b>必须</b>吃蔬菜才能得到饼干，我们并没有声称这么做就<b>足够</b>（比如她也许还得打扫房间）。在日常（非数学）实践中，你可能会忍不住认为这「另一个方向」是隐含的；数学里我们从来没有这种奢侈。</p>
+</div>
+
+<div class="box"><div class="k">注 1.1.5</div>
+<p>上例中的论证说明了另一点：即使你不关心数学领域人类知识的进步，学会分析论证也是有用的；即使你不想给奶奶一块饼干也一样。如果你在用数学解决别的学科的问题，仍然需要证明你的解是正确的——那你最好有一个好的论证来说明它确实正确。</p>
+</div>
+
+<p>既然论证由陈述构成，就必须约定什么才算陈述。</p>
+
+<div class="box"><div class="k">定义 1.1.6</div>
+<p><b>陈述</b>是一个或真或假的陈述句。如果论证中的句子不能为真或为假，就无法判断论证是否有效，因为有效性描述的是前提与结论的真值之间的关系。</p>
+<p>本节的目标是探索陈述可以有哪些不同的「形状」。我们会看到，较复杂的陈述可以由较简单的陈述以某种方式构造出来，而且其真值完全由各部分的真值决定。</p>
+</div>
+
+<div class="subsec"><span class="n">PREV</span>预习活动</div>
+<p>在往下读本节正文之前，先完成这个预习活动，开始思考本节要处理的问题类型。</p>
+
+<div class="act">
+<ol class="ol-num">
+<li>下面哪些句子应该算陈述？也就是说，下面哪些句子你可能声称它或真或假？把所有符合的都选上。
+<div class="opts">
+<p>A. 前 100 个正整数之和。</p>
+<p>B. 前 100 个正整数之和是多少？</p>
+<p>C. 前 100 个正整数之和是 5050。</p>
+<p>D. 前 100 个正整数之和是 5050 吗？</p>
+<p>E. 前 100 个正整数之和是 17。</p>
+</div>
+</li>
+<li>你和室友争论起来，他大言不惭地说菠萝放在披萨上和冰沙里都好吃。从逻辑的观点看，下面哪些是合理的回应？
+<div class="opts">
+<p>A. 这个陈述为假，因为尽管菠萝在冰沙里好吃，放在披萨上却不好吃。</p>
+<p>B. 这个陈述为假，因为虽然菠萝在披萨上好吃、在冰沙里也好吃，但「披萨冰沙」永远不好吃。</p>
+<p>C. 这个陈述一半为真，因为不管你怎么看披萨上的菠萝，至少大家都同意菠萝在冰沙里好吃。</p>
+<p>D. 这个陈述为假，因为凡是喜欢披萨上放菠萝的人，都不喜欢冰沙里放菠萝。</p>
+</div>
+</li>
+<li>你室友现在提出一个更离谱的主张：如果一部超级英雄电影属于漫威电影宇宙，那它就是好电影。从逻辑的观点看，下面哪些回应是合理的？
+<div class="opts">
+<p>A. 这是假的，因为有好的超级英雄电影，比如《神奇女侠》和《黑暗骑士》，它们改编自 DC 漫画，不属于漫威电影宇宙。</p>
+<p>B. 这个陈述为假，因为至少有一部属于漫威电影宇宙的超级英雄电影并不好。</p>
+<p>C. 这个陈述为假，因为举例来说，《绿灯侠》既不是漫威的，也不是好的。</p>
+<p>D. 这个陈述为真，因为超过一半的漫威电影是好的。</p>
+</div>
+</li>
+<li>你室友还是不放过那些离谱主张。现在他说：要么每只巨魔都是无赖，要么至少有一只巨魔是骑士。对此你能说什么？
+<div class="opts">
+<p>A. 对，这是真的，因为每只巨魔要么是骑士要么是无赖。若并非所有巨魔都是无赖，那么必定有某只巨魔是骑士。</p>
+<p>B. 这是假的，因为有些巨魔是骑士，另一些巨魔是无赖。</p>
+<p>C. 这个陈述为假，因为没有办法核实两种说法中哪一种成立。</p>
+<p>D. 这个陈述为假，因为没有哪只巨魔会说所有巨魔都是无赖，因为无赖总说谎。</p>
+</div>
+</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">1.1.2</span>原子陈述与分子陈述</div>
+
+<p>陈述就是或真或假的陈述句。若一个陈述不能再分成更小的陈述，就称它是<b>原子的</b>（atomic）；否则称为<b>分子的</b>（molecular）。</p>
+
+<div class="box"><div class="k">例 1.1.7</div>
+<p>下面是陈述（事实上是原子陈述）：</p>
+<div class="opts">
+<p>· 美国的电话号码有 10 位数字。</p>
+<p>· 月亮是奶酪做的。</p>
+<p>· 42 是完全平方数。</p>
+<p>· 任何大于 2 的偶数都能写成两个素数之和。</p>
+<p>· <span class="m">3 + 7 = 12</span></p>
+</div>
+<p>下面这些不是陈述：</p>
+<div class="opts">
+<p>· 你想来块蛋糕吗？</p>
+<p>· 两个平方数之和。</p>
+<p>· <span class="m">1 + 3 + 5 + 7 + ··· + 2<i>n</i> + 1</span>。</p>
+<p>· 回你房间去！</p>
+<p>· <span class="m">3 + <i>x</i> = 12</span></p>
+</div>
+<p><span class="m">3 + <i>x</i> = 12</span> 不是陈述，是因为它含有变量。取决于 <span class="m"><i>x</i></span> 是什么，这个句子或真或假，但此刻它既不真也不假。把它变成陈述的一个办法，是以某种方式指定变量的值：可以作具体代入，例如「<span class="m">3 + <i>x</i> = 12</span>，其中 <span class="m"><i>x</i> = 9</span>」，这是个真陈述；也可以用量词把自由变量「抓住」，例如「对所有 <span class="m"><i>x</i></span> 的值，<span class="m">3 + <i>x</i> = 12</span>」，这是假的。下面「量词与谓词」小节会更详细地讨论量词。</p>
+</div>
+
+<p>可以用逻辑联结词，由较简单（原子或分子）的陈述构造出更复杂的（分子）陈述。例如这是个分子陈述：</p>
+<p class="center-quote">美国的电话号码有 10 位数字，并且 42 是完全平方数。</p>
+<p>注意它可以拆成两个更小的陈述，这两个短陈述由一个「并且」连起来。我们要考虑 5 种联结词：「与」（Sam 是男人，并且 Chris 是女人）、「或」（Sam 是男人，或者 Chris 是女人）、「如果……那么……」（如果 Sam 是男人，那么 Chris 是女人）、「当且仅当」（Sam 是男人当且仅当 Chris 是女人），以及「非」（Sam 不是男人）。前四种叫<b>二元联结词</b>（因为它们连接两个陈述），「非」则是<b>一元联结词</b>（因为它只作用于一个陈述）。</p>
+
+<p>这些分子陈述当然仍是陈述，所以它们也必须或真或假。这里关键的发现是：分子陈述取哪个真值，完全由联结词的类型和各部分的真值决定。我们不需要知道各部分实际说了什么、彼此有没有实质联系，只需要知道那些部分是真还是假。</p>
+
+<p>分析逻辑联结词，只需考虑<b>命题变元</b>（有时叫语句变元），通常是字母表中间的大写字母：<span class="m"><i>P</i>, <i>Q</i>, <i>R</i>, <i>S</i>, …</span>。我们把它们看作代表（通常是原子的）陈述，但变元只能取两个值：真或假。<span class="fnmark">1</span> 逻辑联结词也有符号：<span class="m">∧, ∨, →, ↔, ¬</span>。</p>
+
+<div class="box"><div class="k">定义 1.1.8　逻辑联结词</div>
+<p>· <span class="m"><i>P</i> ∧ <i>Q</i></span> 读作「<span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span>」，称为<b>合取</b>（conjunction）。</p>
+<p>· <span class="m"><i>P</i> ∨ <i>Q</i></span> 读作「<span class="m"><i>P</i></span> 或 <span class="m"><i>Q</i></span>」，称为<b>析取</b>（disjunction）。</p>
+<p>· <span class="m"><i>P</i> → <i>Q</i></span> 读作「如果 <span class="m"><i>P</i></span> 则 <span class="m"><i>Q</i></span>」，称为<b>蕴涵</b>或<b>条件句</b>（implication / conditional）。</p>
+<p>· <span class="m"><i>P</i> ↔ <i>Q</i></span> 读作「<span class="m"><i>P</i></span> 当且仅当 <span class="m"><i>Q</i></span>」，称为<b>双条件句</b>（biconditional）。</p>
+<p>· <span class="m">¬<i>P</i></span> 读作「非 <span class="m"><i>P</i></span>」，称为<b>否定</b>（negation）。</p>
+</div>
+
+<p>一个陈述的真值由各部分的真值决定，取决于用的是哪个联结词：</p>
+
+<div class="box"><div class="k">定义 1.1.9　联结词的真值条件</div>
+<p>· <span class="m"><i>P</i> ∧ <i>Q</i></span> 为真，当且仅当 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 都为真。</p>
+<p>· <span class="m"><i>P</i> ∨ <i>Q</i></span> 为真，当且仅当 <span class="m"><i>P</i></span> 为真、或 <span class="m"><i>Q</i></span> 为真、或两者都真。</p>
+<p>· <span class="m"><i>P</i> → <i>Q</i></span> 为真，当且仅当 <span class="m"><i>P</i></span> 为假或 <span class="m"><i>Q</i></span> 为真（或两者同时成立）。</p>
+<p>· <span class="m"><i>P</i> ↔ <i>Q</i></span> 为真，当且仅当 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 同为真或同为假。</p>
+<p>· <span class="m">¬<i>P</i></span> 为真，当且仅当 <span class="m"><i>P</i></span> 为假。</p>
+</div>
+
+<p>上述每个定义都可以用一张表表示，这种表叫<b>真值表</b>：只要把各部分真值的每一种可能组合下陈述的真值列出来即可。</p>
+
+<div class="truths">
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>P</i>∧<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>F</td></tr><tr><td>F</td><td>F</td><td>F</td></tr></table>
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>P</i>∨<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>T</td></tr><tr><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>F</td></tr></table>
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>P</i>→<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>T</td></tr><tr><td>F</td><td>F</td><td>T</td></tr></table>
+<table><tr><th><i>P</i></th><th><i>Q</i></th><th><i>P</i>↔<i>Q</i></th></tr><tr><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>F</td></tr><tr><td>F</td><td>F</td><td>T</td></tr></table>
+<table><tr><th><i>P</i></th><th>¬<i>P</i></th></tr><tr><td>T</td><td>F</td></tr><tr><td>F</td><td>T</td></tr></table>
+</div>
+<div class="fig"><b>图 1.1.10　逻辑联结词的真值表</b>（译表重排；原书 p40 为五张并排小表，此处按同一数据排版）</div>
+
+<p>例如可以用 <span class="m"><i>P</i> → <i>Q</i></span> 的真值表判断「如果 5 是偶数，那么 6 是偶数」是真还是假。这里 <span class="m"><i>P</i></span> 是「5 是偶数」，<span class="m"><i>Q</i></span> 是「6 是偶数」。因为 5 不是偶数，<span class="m"><i>P</i></span> 为假；因为 6 是偶数，<span class="m"><i>Q</i></span> 为真。真值表告诉我们 <span class="m"><i>P</i> → <i>Q</i></span> 在 <span class="m"><i>P</i></span> 假、<span class="m"><i>Q</i></span> 真时为真（第 3 行），所以「如果 5 是偶数，那么 6 是偶数」为真。（如果你不喜欢这个陈述为真，先记住这个疑问，我们很快会设法化解。）</p>
+
+<p>注意对我们来说，<b>或</b>是<b>包容的或</b>（而不是有时使用的排斥或）：<span class="m"><i>P</i> ∨ <i>Q</i></span> 在 <span class="m"><i>P</i></span> 真、<span class="m"><i>Q</i></span> 真或两者都真时为真。至于其它联结词，「与」和否定都如你所料。双条件句（当且仅当）也许略显奇怪，但你应当把它理解为：陈述的两个部分等价，即它们真值相同。剩下的只有蕴涵 <span class="m"><i>P</i> → <i>Q</i></span>，它在数学里的意义与日常用法略有不同。不过蕴涵在数学中太常见、太有用了，我们必须达到运用自如的程度——这值得单独拿一节来讲（1.2 节）。</p>
+
+<div class="box"><div class="k">例 1.1.11</div>
+<p>利用联结词的真值条件，判断下面哪些陈述为真、哪些为假。</p>
+<div class="opts">
+<p>1. 17 是素数，并且 17 是奇数。</p>
+<p>2. 17 是素数，并且 18 是素数。</p>
+<p>3. 17 是素数，或者 18 是素数。</p>
+<p>4. 17 是素数，或者 19 是素数。</p>
+<p>5. 如果 17 是素数，那么 19 是素数。</p>
+<p>6. 如果 18 是素数，那么我最喜欢的数是 17。</p>
+<p>7. 17 是素数当且仅当 19 是素数。</p>
+<p>8. 17 不是素数当且仅当 19 不是素数。</p>
+</div>
+<p><b>解：</b>先约定几个事实：17 确实是素数且是奇数，18 两者都不是，19 是素数。</p>
+<div class="opts">
+<p>1. <b>真。</b>合取的两部分都真，所以整个陈述为真。</p>
+<p>2. <b>假。</b>第一部分真，第二部分假，所以整个陈述为假。</p>
+<p>3. <b>真。</b>第一部分为真，所以整个陈述为真。在析取里一旦看到一个真陈述，就可以停止检查并断言整个陈述为真。</p>
+<p>4. <b>真。</b>由于用的是包容的或，两部分都真时陈述为真。</p>
+<p>5. <b>真。</b>别担心「17 是素数」并没有一个好理由导致「19 是素数」——这不是条件句的意思。既然「那么」后面的部分为真，整个陈述就为真。</p>
+<p>6. <b>真。</b>这句话的「如果」部分为假，这就够了。我敢打赌你甚至不知道我最喜欢的数是多少，而你也不需要知道。该陈述为真。</p>
+<p>7. <b>真。</b>两部分真值相同吗？相同，都真。所以整个陈述为真。</p>
+<p>8. <b>同样为真。</b>现在两部分都为假（因为都是真陈述的否定），所以整个陈述为真。</p>
+</div>
+</div>
+
+<p>我们定义逻辑联结词及其真值的方式非常精确、技术化，而语言常常不是。学会交流数学，有一部分就是学会数学语言的文化规范，以及怎样把日常语言中的陈述翻译成这些技术性的陈述。练习会让这件事越来越容易，所以务必多跟别人谈论你正在学的数学。</p>
+
+<p>下面是几个日常语言难以翻译的例子。</p>
+
+<div class="box"><div class="k">例 1.1.12</div>
+<p>识别下列各陈述的逻辑结构。</p>
+<div class="opts">
+<p>1. 4 和 5 都是素数。</p>
+<p>2. 4 或 5 中只有一个是素数。</p>
+<p>3. 你必须每天出勤并完成作业，才能通过这门课。</p>
+<p>4. 每个数不是偶数就是奇数。</p>
+</div>
+<p><b>解：</b></p>
+<div class="opts">
+<p>1. 你是否同意这与「4 是素数，并且 5 是素数」是同一个陈述？注意不能把它写成 <span class="m"><i>P</i> ∧ <i>Q</i></span>，其中 <span class="m"><i>P</i></span> 取「4」、<span class="m"><i>Q</i></span> 取「5 是素数」。但若令 <span class="m"><i>P</i></span> 为陈述「4 是素数」，合取的两部分便都是陈述了。</p>
+<p>2. 同样，不能把「或」某一边的东西直接当作陈述。但若令 <span class="m"><i>P</i></span> 为「4 是素数」、<span class="m"><i>Q</i></span> 为「5 是素数」，就可以写成 <span class="m">(<i>P</i> ∨ <i>Q</i>) ∧ ¬(<i>P</i> ∧ <i>Q</i>)</span>：即 4 是素数或 5 是素数，且并非「4 是素数且 5 是素数」。</p>
+<p>3. 同一陈述还可以这样说：如果你通过了这门课，那么你一定每天出了勤、也完成了作业。若同意这只是把原话说得更清楚，就可以把结构画成 <span class="m"><i>P</i> → (<i>Q</i> ∧ <i>R</i>)</span>。</p>
+<p>4. 注意这与「每个数都是偶数，或者每个数都是奇数」<b>不同</b>。当然，说「3 是偶数或是奇数」等同于说「3 是偶数，或者 3 是奇数」。语言真让人困惑！</p>
+<p>我们目前还没有相应的逻辑工具，只能把这句话当作 <span class="m"><i>P</i></span> 处理，其中 <span class="m"><i>P</i></span> 是「每个数不是偶数就是奇数」这个陈述。幸运的是，这个工具马上就有了——就从现在开始。</p>
+</div>
+</div>
+
+<div class="fn">
+<p><span class="n">1</span> 在计算机编程中，这类变量叫作布尔变量。</p>
+</div>
+
+<div class="subsec"><span class="n">1.1.3</span>量词与谓词</div>
+
+<p>你知道吗：所有哺乳动物都有毛？每个整数不是偶数就是奇数？有些奇数不是素数？</p>
+
+<p>我们的目标是探索怎样用数学记号写出这类陈述，以突出它们的逻辑结构。这需要引入一种新的基本句子，叫<b>谓词</b>（predicate）：它像陈述，但含有一个自由变量。当你把那个变量换成某个具体的常量时，句子就变成了真正的陈述。可以把谓词看作对代入「占位符」变量的值作出断言。</p>
+
+<p>谓词可以通过在某些常量处求值而变成（或真或假的）陈述，也可以断言某些或所有可能的常量会使所得陈述为真或为假。这要靠<b>量词</b>来完成。</p>
+
+<div class="box"><div class="k">定义 1.1.13　量词</div>
+<p><b>全称量词</b>写作 <span class="m">∀</span>，读作「对所有」。 <b>存在量词</b>写作 <span class="m">∃</span>，读作「存在」或「对某些」。</p>
+</div>
+
+<p>写谓词的方式通常与写函数类似，只是用大写字母。例如可以用谓词 <span class="m"><i>P</i>(<i>x</i>)</span> 表示「<span class="m"><i>x</i></span> 是素数」。于是可以说 <span class="m"><i>P</i>(7)</span> 为真（因为 7 是素数），<span class="m"><i>P</i>(8)</span> 为假。或者用量词，可以（假假地）声称所有数都是素数，写作 <span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span>；也可以（真实地）声称至少存在一个素数，写作 <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span>。</p>
+
+<div class="box"><div class="k">例 1.1.14</div>
+<p>把「每个数不是偶数就是奇数」翻译成符号。</p>
+<p><b>解：</b>在动用符号之前，最好先把它改写成能体现逻辑结构的说法。这句话在断言什么？任给一个数，它或者是偶数，或者是奇数。我们并不是在说「所有数都是偶数，或者所有数都是奇数」。</p>
+<p>令 <span class="m"><i>E</i>(<i>x</i>)</span> 表示「<span class="m"><i>x</i></span> 是偶数」，<span class="m"><i>O</i>(<i>x</i>)</span> 表示「<span class="m"><i>x</i></span> 是奇数」，就可以写</p>
+<div class="mathd"><span class="m"><i>E</i>(<i>x</i>) ∨ <i>O</i>(<i>x</i>)</span></div>
+<p>表示「<span class="m"><i>x</i></span> 是偶数或 <span class="m"><i>x</i></span> 是奇数」。按这句话的说法，这对哪些 <span class="m"><i>x</i></span> 成立？全部。于是把陈述写成</p>
+<div class="mathd"><span class="m">∀<i>x</i> (<i>O</i>(<i>x</i>) ∨ <i>E</i>(<i>x</i>))</span></div>
+<p>我们加了一些括号，以强调全称量词的<b>辖域</b>包含两个谓词。注意，若把这句话误解为「或者所有数都是偶数，或者所有数都是奇数」，就会写成 <span class="m">∀<i>x</i> <i>O</i>(<i>x</i>) ∨ ∀<i>x</i> <i>E</i>(<i>x</i>)</span>，这与原句<b>不同</b>。</p>
+</div>
+
+<p>正如对命题逻辑和逻辑联结词所做的那样，应当确定一个带量词的谓词何时为真、何时为假。我们说 <span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span> 为真，如果无论用什么常量 <span class="m"><i>a</i></span> 代替 <span class="m"><i>x</i></span>，<span class="m"><i>P</i>(<i>a</i>)</span> 都为真；类似地，<span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span> 为真，如果至少存在一个值 <span class="m"><i>a</i></span> 使 <span class="m"><i>P</i>(<i>a</i>)</span> 为真。</p>
+
+<p>不过这里必须小心。考虑陈述</p>
+<div class="mathd"><span class="m">∀<i>x</i> ∃<i>y</i> (<i>y</i> &lt; <i>x</i>)</span></div>
+<p>读作「对每个 <span class="m"><i>x</i></span>，存在某个 <span class="m"><i>y</i></span> 使 <span class="m"><i>y</i> &lt; <i>x</i></span>」。注意 <span class="m">&lt;</span> 是有两个自由变量的谓词；我们选择把符号写在两个变量之间，而不是写成怪模怪样的 <span class="m"><i>L</i>(<i>y</i>, <i>x</i>)</span> 或 <span class="m">&lt;(<i>y</i>, <i>x</i>)</span>。</p>
+
+<p>这个陈述真吗？答案取决于我们的<b>论域</b>。当我们说「所有」<span class="m"><i>x</i></span> 时，指的是所有正整数、所有实数、所有大象，还是别的什么？通常这一点由陈述的上下文暗示。在离散数学里，我们几乎总是对自然数 0, 1, 2, … 作量化，这里就取自然数为论域。</p>
+
+<p>要让陈述为真，无论选哪个自然数，都必须存在一个严格更小的自然数。也许可以取 <span class="m"><i>y</i> = <i>x</i> − 1</span>？但问题来了：若 <span class="m"><i>x</i> = 0</span> 呢？那 <span class="m"><i>y</i> = −1</span>，而它（在我们的论域里）根本不是数！于是我们看到该陈述为假，因为存在一个数小于或等于所有其它数。用符号写就是</p>
+<div class="mathd"><span class="m">∃<i>x</i> ∀<i>y</i> (<i>y</i> ≥ <i>x</i>)</span></div>
+
+<p>处理量词与联结词的若干规则将在 1.3 节探讨。眼下先把重点放在把日常语言的非正式陈述翻译成更精确的逻辑语言上。这种翻译没有完美的算法，但有几条好用的经验法则。</p>
+
+<div class="box"><div class="k">每一个＿＿都是＿＿。</div>
+<p>任何形如「每个 P 类的东西都是 Q 类的东西」的陈述，都可写成 <span class="m">∀<i>x</i> (<i>P</i>(<i>x</i>) → <i>Q</i>(<i>x</i>))</span>。</p>
+<p>例：「所有哺乳动物都有毛」变成 <span class="m">∀<i>x</i> (<i>M</i>(<i>x</i>) → <i>H</i>(<i>x</i>))</span>，其中 <span class="m"><i>M</i>(<i>x</i>)</span> 表示 <span class="m"><i>x</i></span> 是哺乳动物，<span class="m"><i>H</i>(<i>x</i>)</span> 表示 <span class="m"><i>x</i></span> 有毛。</p>
+<p>要理解这一点，可以从集合的角度想想这类陈述在说什么。我们断言哺乳动物之集<b>包含于</b>（或是其<b>子集</b>）有毛之物之集。「<span class="m"><i>A</i></span> 是 <span class="m"><i>B</i></span> 的子集」的准确含义正是：<span class="m"><i>A</i></span> 的每个元素都是 <span class="m"><i>B</i></span> 的元素；这也可以表述为「若 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i></span> 的元素，则 <span class="m"><i>x</i></span> 也是 <span class="m"><i>B</i></span> 的元素」。</p>
+</div>
+
+<div class="box"><div class="k">有些＿＿是＿＿。</div>
+<p>任何形如「有些 P 类的东西是 Q 类的东西」的陈述，都可写成 <span class="m">∃<i>x</i> (<i>P</i>(<i>x</i>) ∧ <i>Q</i>(<i>x</i>))</span>。</p>
+<p>例：「有些猫会游泳」变成 <span class="m">∃<i>x</i> (<i>C</i>(<i>x</i>) ∧ <i>S</i>(<i>x</i>))</span>，其中 <span class="m"><i>C</i>(<i>x</i>)</span> 表示 <span class="m"><i>x</i></span> 是猫，<span class="m"><i>S</i>(<i>x</i>)</span> 表示 <span class="m"><i>x</i></span> 会游泳。</p>
+<p>同样，从集合的角度想会很有帮助。说有些猫会游泳，就是说有些东西既属于猫之集、又属于会游泳之物之集。这样的动物属于这两个集合的<b>交集</b>，可以描述为既属于第一个集合、又属于第二个集合。这种形式的存在陈述断言：两个集合的交集非空。</p>
+</div>
+
+<div class="aside"><b>译注</b>　上面两条法则的小标题在原书 PDF 中显示为「Every blank is blank.」与「Some blanks are blank.」，是交互填空占位未渲染的结果；此处按上下文补全为「每一个＿＿都是＿＿」「有些＿＿是＿＿」。</div>
+
+<div class="box"><div class="k">隐含量词。</div>
+<p>在数学里讲精确总是好事，但有时也可以稍微放松，只要大家约定好一套惯例。一个例子是：约定含有带自由变量谓词的句子是作为陈述来理解的，其中这些变量被全称量化。</p>
+<p>例如，你相信「如果一个图形是正方形，那它就是矩形」吗？可如果它不是陈述，这话怎么可能为真？说得更精确些，我们有两个谓词：<span class="m"><i>S</i>(<i>x</i>)</span> 表示「<span class="m"><i>x</i></span> 是正方形」，<span class="m"><i>R</i>(<i>x</i>)</span> 表示「<span class="m"><i>x</i></span> 是矩形」。我们眼前这个句子是</p>
+<div class="mathd"><span class="m"><i>S</i>(<i>x</i>) → <i>R</i>(<i>x</i>)</span></div>
+<p>它既不真也不假，因为它不是陈述。但得了吧！我们心里想的明明是下面这个陈述：</p>
+<div class="mathd"><span class="m">∀<i>x</i> (<i>S</i>(<i>x</i>) → <i>R</i>(<i>x</i>))</span></div>
+<p>这也正是我们的惯例告诉我们要考虑的。得到的陈述叫作原句的<b>全称概括</b>（universal generalization）。</p>
+</div>
+
+<div class="box"><div class="k">定义 1.1.15</div>
+<p>给定一个含自由变量的句子，它的<b>全称概括</b>是在句子开头加上足够多的全称量词，使所有自由变量都被约束后得到的陈述。</p>
+<p>类似地，我们常常对谓词与陈述的区分也马马虎虎。例如可能写「令 <span class="m"><i>P</i>(<i>n</i>)</span> 为陈述『<span class="m"><i>n</i></span> 是素数』」，严格说这并不正确。隐含的意思是：我们把 <span class="m"><i>P</i>(<i>n</i>)</span> 定义为一个谓词，对每个 <span class="m"><i>n</i></span> 它变成陈述「<span class="m"><i>n</i></span> 是素数」。</p>
+</div>
+
+<div class="subsec"><span class="n">1.1.4</span>阅读问题</div>
+
+<ol class="ol-num">
+<li>把下列每个符号陈述与它的陈述类型配对。
+<table class="tbl-match">
+<tr><td><span class="m"><i>P</i> → <i>Q</i></span></td><td><span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span>（合取）</td></tr>
+<tr><td><span class="m"><i>P</i> ∨ <i>Q</i></span></td><td>若 <span class="m"><i>P</i></span>，则 <span class="m"><i>Q</i></span>（蕴涵）</td></tr>
+<tr><td><span class="m"><i>P</i> ∧ <i>Q</i></span></td><td><span class="m"><i>P</i></span> 或 <span class="m"><i>Q</i></span>（析取）</td></tr>
+<tr><td><span class="m">¬<i>P</i></span></td><td>非 <span class="m"><i>P</i></span>（否定）</td></tr>
+</table>
+</li>
+<li>考虑句子「若 <span class="m"><i>x</i> &gt; 3</span>，则 <span class="m"><i>x</i></span> 是偶数」。下面哪些关于这个句子的说法为真？把所有符合的都选上。
+<div class="opts">
+<p>A. 这个句子是假陈述，因为它含有自由变量。</p>
+<p>B. 这个句子的全称概括是陈述。</p>
+<p>C. 如果把 10 代入 <span class="m"><i>x</i></span>，所得陈述为真。</p>
+<p>D. 无论代入哪个自然数，这个句子都变成真陈述。</p>
+</div>
+</li>
+<li>读完本节你有什么问题？至少写一个关于本节内容、你好奇想问的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">1.1.5</span>练习题</div>
+
+<ol class="ol-num">
+<li>对下面每个句子，判断它是原子陈述、分子陈述，还是根本不是陈述。
+<div class="opts">
+<p>1. 有人说末日近了，也有人说我们很快就会看到哈米吉多顿。</p>
+<p>2. 妈妈正要过来，把它放回本该在的地方。</p>
+<p>3. 学会游泳。</p>
+</div>
+</li>
+<li>把下面每个句子归类为原子陈述、分子陈述或根本不是陈述。若是分子陈述，指出它是哪一种（合取、析取、条件句、双条件句、否定）。
+<div class="opts">
+<p>1. 每个人都有可能被愚弄。</p>
+<p>2. 每个大于 1 的自然数要么是素数，要么是合数。</p>
+<p>3. 回你房间去！</p>
+<p>4. 野马队会赢下超级碗，否则我就把帽子吃了。</p>
+<p>5. 这件衬衫不是黑色的。</p>
+</div>
+</li>
+<li>判断下面每个分子陈述是真、是假，还是无法确定。假设你不知道我最喜欢的数是什么（但你知道哪些数是素数）。
+<div class="opts">
+<p>1. 如果 4 是我最喜欢的数，那么 4 + 1 是我最喜欢的数。</p>
+<p>2. 8 是我最喜欢的数，且 3 不是素数。</p>
+<p>3. 4 是我最喜欢的数，或 4 是素数。</p>
+<p>4. 如果 4 是素数，那么 2 · 4 是素数。</p>
+<p>5. 如果 3 是素数，那么 3 是我最喜欢的数。</p>
+<p>6. 8 是我最喜欢的数，且 4 不是素数。</p>
+</div>
+</li>
+<li>令 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 为谓词「人 <span class="m"><i>x</i></span> 能在时刻 <span class="m"><i>y</i></span> 被愚弄」。把每个陈述与它的符号表示配对。
+<table class="tbl-match">
+<tr><td>总有某些人能被愚弄。</td><td><span class="m">∃<i>x</i> ∀<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span></td></tr>
+<tr><td>有些时候所有人都能被愚弄。</td><td><span class="m">∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span></td></tr>
+<tr><td>每个人在某些时候都能被愚弄。</td><td><span class="m">∀<i>y</i> ∃<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span></td></tr>
+<tr><td>有些人一直都能被愚弄。</td><td><span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span></td></tr>
+</table>
+</li>
+<li>你的朋友相信你无法同时愚弄所有人。这句话的另一种说法是什么？又该怎样用符号写出来（用 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 表示「你能在时刻 <span class="m"><i>y</i></span> 愚弄 <span class="m"><i>x</i></span>」）？
+<div class="opts">
+<p>A. 在任何时候，都有某个人无法被愚弄。<span class="m">∀<i>y</i> ∃<i>x</i> ¬<i>P</i>(<i>x</i>, <i>y</i>)</span></p>
+<p>B. 在任何时候，所有人都没被愚弄。<span class="m">∀<i>y</i> ∀<i>x</i> ¬<i>P</i>(<i>x</i>, <i>y</i>)</span></p>
+<p>C. 有些时候，某个人没被愚弄。<span class="m">∃<i>y</i> ∃<i>x</i> ¬<i>P</i>(<i>x</i>, <i>y</i>)</span></p>
+<p>D. 有些时候，所有人都没被愚弄。<span class="m">∃<i>y</i> ∀<i>x</i> ¬<i>P</i>(<i>x</i>, <i>y</i>)</span></p>
+</div>
+</li>
+<li>不管你认为在不同时刻有多少人能被愚弄，若把 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 重新解释为 <span class="m"><i>x</i> &lt; <i>y</i></span>，并且只对自然数量化（于是 <span class="m">∀<i>x</i></span> 表示「对所有自然数」，<span class="m">∃<i>x</i></span> 表示「存在一个自然数」），你能得出什么结论？把所有符合的都选上。
+<div class="opts">
+<p>A. <span class="m">∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 为真。</p>
+<p>B. <span class="m">∃<i>x</i> ∀<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 为真。</p>
+<p>C. <span class="m">∀<i>y</i> ∃<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 为真。</p>
+<p>D. <span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 为真。</p>
+<p>E. 无论 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 是什么意思，我们都能断定 <span class="m">∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 与 <span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> <b>不</b>逻辑等价。</p>
+</div>
+</li>
+<li>令 <span class="m"><i>P</i>(<i>x</i>)</span> 为谓词「<span class="m">17<i>x</i> + 1</span> 是偶数」。
+<div class="opts">
+<p>(a) <span class="m"><i>P</i>(15)</span> 是真还是假？</p>
+<p>(b) 由 <span class="m"><i>P</i>(15)</span> 的真值，关于 <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span> 你能得出什么（如果有的话）？</p>
+<p>(c) 由 <span class="m"><i>P</i>(15)</span> 的真值，关于 <span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span> 你能得出什么（如果有的话）？</p>
+</div>
+</li>
+<li>令 <span class="m"><i>P</i>(<i>x</i>)</span> 为谓词「<span class="m">18<i>x</i> + 1</span> 是偶数」。
+<div class="opts">
+<p>(a) <span class="m"><i>P</i>(15)</span> 是真还是假？</p>
+<p>(b) 由 <span class="m"><i>P</i>(15)</span> 的真值，关于 <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span> 你能得出什么（如果有的话）？</p>
+<p>(c) 由 <span class="m"><i>P</i>(15)</span> 的真值，关于 <span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span> 你能得出什么（如果有的话）？</p>
+</div>
+</li>
+<li>考虑句子 <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>) → ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span>。关于这个句子我们能说些什么？把所有符合的都选上。
+<div class="opts">
+<p>A. 这个句子是陈述，因为它含有量词。</p>
+<p>B. 这个句子不是陈述，因为 <span class="m"><i>x</i></span> 和 <span class="m"><i>y</i></span> 都是自由变量。</p>
+<p>C. 这个句子不是陈述，因为 <span class="m"><i>y</i></span> 是自由变量。</p>
+<p>D. 这个句子的全称概括是陈述。</p>
+</div>
+</li>
+<li>设 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 是定义在一个很小的论域上的二元谓词，论域只有整数 1、2、3、4。对这 16 个数对，<span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 或真或假，如下表（<span class="m"><i>x</i></span> 取行，<span class="m"><i>y</i></span> 取列）。
+<table class="tbl-grid">
+<tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+<tr><th>1</th><td>T</td><td>F</td><td>F</td><td>F</td></tr>
+<tr><th>2</th><td>F</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><th>3</th><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><th>4</th><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+</table>
+<p>例如 <span class="m"><i>P</i>(1, 3)</span> 为假，正如第一行第三列的 F 所示。用该表判断下列陈述的真假。</p>
+<div class="opts">
+<p>1. <span class="m">∀<i>y</i> ∃<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span>。</p>
+<p>2. <span class="m">∃<i>x</i> ∀<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span>。</p>
+<p>3. <span class="m">∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span>。</p>
+<p>4. <span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span>。</p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">1.1.6</span>补充习题</div>
+
+<ol class="ol-num">
+<li>设 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 是两个陈述：<span class="m"><i>P</i></span>：Jack 通过了数学；<span class="m"><i>Q</i></span>：Jill 通过了数学。
+<div class="opts">
+<p>1. 把「Jack 和 Jill 都通过了数学」翻译成符号。</p>
+<p>2. 把「如果 Jack 通过了数学，那么 Jill 没通过」翻译成符号。</p>
+<p>3. 把 <span class="m"><i>P</i> ∨ <i>Q</i></span> 译成英语。</p>
+<p>4. 把 <span class="m">¬(<i>P</i> ∧ <i>Q</i>) → <i>Q</i></span> 译成英语。</p>
+<p>5. 假设你知道：如果 Jack 通过了数学，那么 Jill 也通过了。若进一步知道：<br>(a) Jill 通过了数学？<br>(b) Jill 没通过数学？<br>你分别能得出什么结论？</p>
+</div>
+</li>
+<li>翻译成符号。用 <span class="m"><i>E</i>(<i>x</i>)</span> 表示「<span class="m"><i>x</i></span> 是偶数」，用 <span class="m"><i>O</i>(<i>x</i>)</span> 表示「<span class="m"><i>x</i></span> 是奇数」。
+<div class="opts">
+<p>1. 没有数既是偶数又是奇数。</p>
+<p>2. 任何偶数加一都是奇数。</p>
+<p>3. 存在一个偶数的素数。</p>
+<p>4. 任意两个数之间都有第三个数。</p>
+<p>5. 一个数与其加一所得的数之间不存在其它数。</p>
+</div>
+</li>
+<li>对下面每个陈述，给出一个使它为真的论域，再给出一个使它为假的论域。
+<div class="opts">
+<p>1. <span class="m">∀<i>x</i> ∃<i>y</i> (<i>y</i><sup>2</sup> = <i>x</i>)</span>。</p>
+<p>2. <span class="m">∀<i>x</i> ∀<i>y</i> (<i>x</i> &lt; <i>y</i> → ∃<i>z</i> (<i>x</i> &lt; <i>z</i> &lt; <i>y</i>))</span>。</p>
+<p>3. <span class="m">∃<i>x</i> ∀<i>y</i> ∀<i>z</i> (<i>y</i> &lt; <i>z</i> → <i>y</i> ≤ <i>x</i> ≤ <i>z</i>)</span>。</p>
+</div>
+</li>
+</ol>
+
 <div class="sec" id="terms"><span class="num">附</span><h2>术语对照表</h2><span class="tag">随译随补 · 与附录符号表对齐</span></div>
 
 <p>同一术语全书不换译法。下表收录本批（第 0 章）出现的全部术语，后续各批续补，并在第 8 批与 List of Symbols 对齐。</p>
@@ -648,41 +1099,71 @@ table.tbl-term td:nth-child(2){width:30%}
 <tr><td>Practice Problems</td><td>练习题</td><td>自第 1.1 节起出现</td></tr>
 <tr><td>Additional Exercises</td><td>补充习题</td><td></td></tr>
 <tr><td>double-six domino set</td><td>双六多米诺骨牌集</td><td>0.2 节开篇活动</td></tr>
+<tr><td>logic</td><td>逻辑</td><td>第 1 章主题</td></tr>
+<tr><td>consequence</td><td>推论</td><td>逻辑研究的对象</td></tr>
+<tr><td>proof</td><td>证明</td><td>以陈述为结论的可靠论证</td></tr>
+<tr><td>argument</td><td>论证</td><td>一串陈述：前提＋结论</td></tr>
+<tr><td>premise / conclusion</td><td>前提／结论</td><td></td></tr>
+<tr><td>valid / invalid</td><td>有效的／无效的</td><td>前提全真时结论必真</td></tr>
+<tr><td>sound</td><td>可靠的</td><td>有效且前提全真</td></tr>
+<tr><td>statement</td><td>陈述</td><td>或真或假的陈述句</td></tr>
+<tr><td>atomic / molecular statement</td><td>原子陈述／分子陈述</td><td></td></tr>
+<tr><td>logical connective</td><td>逻辑联结词</td><td>∧ ∨ → ↔ ¬</td></tr>
+<tr><td>conjunction</td><td>合取</td><td>∧，「与」</td></tr>
+<tr><td>disjunction</td><td>析取</td><td>∨，「或」</td></tr>
+<tr><td>implication / conditional</td><td>蕴涵／条件句</td><td>→，「如果……则……」</td></tr>
+<tr><td>biconditional</td><td>双条件句</td><td>↔，「当且仅当」</td></tr>
+<tr><td>negation</td><td>否定</td><td>¬，「非」</td></tr>
+<tr><td>binary / unary connective</td><td>二元／一元联结词</td><td></td></tr>
+<tr><td>propositional variable</td><td>命题变元</td><td>编程中叫布尔变量</td></tr>
+<tr><td>truth table</td><td>真值表</td><td></td></tr>
+<tr><td>inclusive / exclusive or</td><td>包容的或／排斥的或</td><td>本书用包容的或</td></tr>
+<tr><td>predicate</td><td>谓词</td><td>含自由变量的类陈述句</td></tr>
+<tr><td>quantifier</td><td>量词</td><td>∀ ∃</td></tr>
+<tr><td>universal / existential quantifier</td><td>全称／存在量词</td><td></td></tr>
+<tr><td>domain of discourse</td><td>论域</td><td>量词适用范围</td></tr>
+<tr><td>universal generalization</td><td>全称概括</td><td>加全称量词使自由变量受约束</td></tr>
+<tr><td>free / bound variable</td><td>自由变量／约束变量</td><td></td></tr>
+<tr><td>scope</td><td>辖域</td><td>量词作用范围</td></tr>
+<tr><td>knight / knave</td><td>骑士／无赖</td><td>1.1 探究活动角色</td></tr>
 </table>
 </div>
 
-<div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 1 验收数据 · 第 1 批</span></div>
+<div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 1 验收数据 · 两批累计</span></div>
 
-<p>本页给出第 1 批（原书 p21–31）的规模与验收数据，作为阶段 2 按章批量的估算基线。统计口径：原文取官方第 4 版 PDF 第 21–31 页 <span class="m">get_text</span> 结果；译文正文取 <span class="m">00_head</span>、<span class="m">01_s01</span>、<span class="m">02_s02a</span>、<span class="m">03_s02b</span> 四个分片，术语表、实测页、许可说明等附录页不计入。</p>
+<p>本页给出阶段 1 两批（原书 p21–31 与 p33–49）的规模与验收数据，作为阶段 2 按章批量的估算基线。统计口径：原文取官方第 4 版 PDF 相应页的 <span class="m">get_text</span> 结果；译文正文取 <span class="m">00_head</span>、<span class="m">01_s01</span>、<span class="m">02_s02a</span>、<span class="m">03_s02b</span>、<span class="m">04a_ch1</span> 至 <span class="m">04g_additional</span> 共 11 个分片，术语表、实测页、许可说明等附录页不计入。</p>
 
 <div class="table-wrap">
 <table>
-<tr><th style="width:34%">指标</th><th style="width:22%">数值</th><th>口径 / 说明</th></tr>
-<tr><td><b>原书页数</b></td><td>11 页</td><td>p21–31；p32 为空白页</td></tr>
-<tr><td><b>原文规模</b></td><td>4,678 词 / 25,721 字符</td><td>PyMuPDF 抽取文本</td></tr>
-<tr><td><b>译文正文</b></td><td>6,258 汉字</td><td>四个正文分片；全页含附录共 7,134 汉字</td></tr>
-<tr><td><b>平均每页</b></td><td>425 词 → 569 汉字</td><td>原文词数、译文汉字数各除以 11</td></tr>
-<tr><td><b>数学片段</b></td><td>95 处</td><td>正文 <span class="m">.m</span> 行内数学；显示公式 3 处</td></tr>
-<tr><td><b>探究活动</b></td><td>3 个 / 4 道题</td><td>Investigate! 2 个、Try it 1 个；0.1 活动含 4 题</td></tr>
-<tr><td><b>例题</b></td><td>1 个</td><td>例 0.2.3</td></tr>
-<tr><td><b>阅读问题</b></td><td>5 道</td><td>0.1 节 2 道、0.2 节 3 道</td></tr>
-<tr><td><b>编号列表条目</b></td><td>17 条</td><td>分析 4 ＋ 集合写法 4 ＋ 探究题 4 ＋ 阅读问题 5</td></tr>
-<tr><td><b>图</b></td><td>2 幅</td><td>均以文字描述＋页码替代，未复制原图</td></tr>
-<tr><td><b>子节 / 术语 / 脚注</b></td><td>8 / 58 / 2</td><td>0.2.1–0.2.8；术语表；0.1 节两条脚注</td></tr>
-<tr><td><b>正式习题量</b></td><td>0 道</td><td>第 0 章无 Practice Problems / Additional Exercises；自 1.1 节起出现</td></tr>
+<tr><th style="width:30%">指标</th><th style="width:17%">第 1 批（第 0 章）</th><th style="width:18%">第 2 批（1.1 节）</th><th>累计 / 口径</th></tr>
+<tr><td><b>原书页数</b></td><td>11 页</td><td>17 页</td><td><b>28 页</b>；p32 为空白页</td></tr>
+<tr><td><b>原文规模</b></td><td>4,678 词 / 25,721 字符</td><td>5,874 词 / 32,155 字符</td><td><b>10,552 词 / 57,876 字符</b></td></tr>
+<tr><td><b>译文正文</b></td><td>6,450 汉字</td><td>7,043 汉字</td><td><b>13,493 汉字</b>；全页含附录 15,064</td></tr>
+<tr><td><b>平均每页</b></td><td>425 词 → 586 汉字</td><td>346 词 → 414 汉字</td><td><b>377 词 → 482 汉字</b></td></tr>
+<tr><td><b>数学片段</b></td><td>95 处</td><td>214 处</td><td><b>309 处</b>行内 <span class="m">.m</span>；另有显示公式 9 处（3＋6）</td></tr>
+<tr><td><b>探究活动</b></td><td>3 个</td><td>3 个</td><td><b>6 个</b>；Investigate! 2、Try it 2、预习活动 1，另含 0.1 节讨论 1</td></tr>
+<tr><td><b>定义 / 例 / 注 / 法则</b></td><td>3 个</td><td>15 个</td><td><b>18 个</b>；含定义 1.1.3／1.1.6／1.1.8／1.1.9／1.1.13／1.1.15 等</td></tr>
+<tr><td><b>阅读问题</b></td><td>5 道</td><td>3 道</td><td><b>8 道</b></td></tr>
+<tr><td><b>练习 / 补充习题</b></td><td>0 道</td><td>10 ＋ 3 道</td><td><b>13 道</b>；第 0 章无正式习题，自 1.1 节起出现</td></tr>
+<tr><td><b>预习活动题</b></td><td>0 道</td><td>4 道</td><td><b>4 道</b>；每题含 A–D 选项</td></tr>
+<tr><td><b>表格</b></td><td>2 组</td><td>4 组</td><td><b>6 组</b>；真值表 5 张小表、配对表 2、4×4 真值矩阵 1、数列表 1</td></tr>
+<tr><td><b>图</b></td><td>2 幅</td><td>1 幅</td><td><b>3 幅</b>；均以文字描述＋页码替代，未复制原图</td></tr>
+<tr><td><b>术语 / 脚注</b></td><td>58 条</td><td>27 条</td><td><b>85 条</b>术语、<b>3 条</b>脚注</td></tr>
 </table>
 </div>
+
+<p>第 1 批汉字数按更新后的译本说明页重算为 6,450（此前单批实测为 6,258），差别仅来自说明页文本扩充，不影响原书正文的翻译量。</p>
 
 <div class="qh">验收结果</div>
 <ol class="ol-num">
 <li><b>语法自检</b>：通过。0 残留 TeX 命令、0 残留 <span class="m">&#36;</span> 定界符、0 裸 <span class="m">&lt;</span>、主要块级标签开闭配对、0 外链。</li>
-<li><b>Playwright 1440px</b>：通过。文档 <span class="m">scrollWidth = 1440</span>，横向溢出节点 0，替换字符（缺字方框）0，符号为 Unicode 直排＋HTML 上下标。</li>
-<li><b>窄屏 880px</b>：通过。<span class="m">scrollWidth = clientWidth = 880</span>，侧栏转顶部横向导航。</li>
-<li><b>交互</b>：通过。点击 #sec02 后导航高亮落在 #sec02，回到顶部按钮正常显示。</li>
-<li><b>编号连续性</b>：通过。0.1／0.2 节号、0.2.1–0.2.8 子节号、例 0.2.3、阅读问题与各编号列表题号与原书一致。</li>
+<li><b>Playwright 1440px</b>：通过。文档 <span class="m">scrollWidth = 1440</span>，横向溢出节点 0，替换字符（缺字方框）0；真值表、配对表、4×4 矩阵均在版心内。</li>
+<li><b>窄屏 880px</b>：通过。侧栏转顶部横向导航，无横向滚动。</li>
+<li><b>交互</b>：通过。点击 #sec11 后导航高亮落在 #sec11，回到顶部按钮正常显示。</li>
+<li><b>编号连续性</b>：通过。0.1／0.2／1.1 节号、0.2.1–0.2.8 与 1.1.1–1.1.6 子节号、定义 1.1.3／1.1.6／1.1.8／1.1.9／1.1.13／1.1.15、例 1.1.4／1.1.7／1.1.11／1.1.12、图 1.1.10，与各编号列表题号均与原书一致。</li>
 </ol>
 
-<div class="callout"><b>耗时口径</b>：本批在单轮会话内完成，含原文抽取、术语与版式定稿、四片翻译、构建与全量校验；未逐页单独计时，故本页不虚报「每页耗时」。阶段 2 起按批记录起止时钟时间，再补每页耗时与每批习题量的对照。</div>
+<div class="callout"><b>耗时口径</b>：两批均在单轮会话内完成，含原文抽取、术语与版式定稿、分片翻译、构建与全量校验；未逐页单独计时，故本页不虚报「每页耗时」。阶段 2 起按批记录起止时钟时间，再补每页耗时与每批习题量的对照。</div>
 
 <div class="sec" id="license"><span class="num">附</span><h2>许可说明</h2><span class="tag">阶段 0 决策落地</span></div>
 
@@ -690,15 +1171,15 @@ table.tbl-term td:nth-child(2){width:30%}
 <p>Oscar Levin, <i>Discrete Mathematics: An Open Introduction</i>, 4th edition。官网 <span class="m">discrete.openmathbooks.org/dmoi4/</span>，PDF 为官方第 4 版（549 页、254 个书签）。原书以 <b>CC BY-NC-SA 4.0</b> 许可发布：允许修改与改编（含翻译），条件为署名、非商业、改编版本以兼容许可发布。第 4 版相较第 3 版新增了 NC（非商业）条款。</p></div>
 
 <div class="box"><div class="k">译本</div>
-<p>本译本为<b>非官方中文译本</b>，译者邓达善，依据上述第 4 版译出；译本以 <b>CC BY-NC-SA 4.0</b> 发布（与原许可兼容，满足 SA 条款）。允许免费复制与分发，但须保留原作者与原书署名、不得用于任何商业用途、衍生版本须采用兼容许可；不得暗示本译本为官方中文版。本批覆盖原书 p21–31，译稿随版本更新跟踪。</p></div>
+<p>本译本为<b>非官方中文译本</b>，译者邓达善，依据上述第 4 版译出；译本以 <b>CC BY-NC-SA 4.0</b> 发布（与原许可兼容，满足 SA 条款）。允许免费复制与分发，但须保留原作者与原书署名、不得用于任何商业用途、衍生版本须采用兼容许可；不得暗示本译本为官方中文版。本文件覆盖原书 p21–31 与 p33–49，译稿随版本更新跟踪。</p></div>
 
-<p>本批对插图的处置：按体例约定，原书图以文字描述加页码替代，不复制受版权保护的图；原书 PDF 不入仓库。原书网上版折叠的提示与答案不在本批范围内。</p>
+<p>本批对插图的处置：按体例约定，原书图以文字描述加页码替代，不复制受版权保护的图；原书 PDF 不入仓库。原书网上版折叠的提示与答案不在本文件范围内。</p>
 
 <p>阶段 0 两项待定事项，在阶段 1 样章中按建议默认值落地：译本拟用许可取 <b>CC BY-NC-SA 4.0</b>；版式沿用 Book of Proof 私译那套「双栏文档站模板＋黑白衬线书页风覆盖层」，并按 DMOI 的探究式体例补充 Investigate!、Try it、Objectives、阅读问题等元素。若需改用其它许可或版式，后续批次可整体调整。</p>
 
 <div class="callout"><b>边界</b>：以上为许可文本解读，不是法律意见。与 Book of Proof（CC BY-NC-<b>ND</b> 4.0，公开须书面授权）不同，DMOI 主线可以合法公开与推送 GitHub。</div>
 
-<div class="foot">离散数学开放导论 · 中文译本（非官方）　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　本批范围：第 0 章 导论与预备，原书 p21–31　|　单文件 HTML，零外部依赖</div>
+<div class="foot">离散数学开放导论 · 中文译本（非官方）　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　本文件范围：第 0 章 导论与预备（p21–31）＋ 1.1 数学命题（p33–49）　|　单文件 HTML，零外部依赖</div>
 
 </main>
 </div>
