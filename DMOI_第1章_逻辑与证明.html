@@ -378,12 +378,14 @@ body[data-ch="all"]   .masthead .eyebrow::after{content:"FULL TEXT"}
 body[data-ch="0"]     .masthead .eyebrow::after{content:"CHAPTER 0"}
 body[data-ch="1"]     .masthead .eyebrow::after{content:"CHAPTER 1"}
 body[data-ch="2"]     .masthead .eyebrow::after{content:"CHAPTER 2"}
+body[data-ch="3"]     .masthead .eyebrow::after{content:"CHAPTER 3"}
 body[data-ch="apx"]   .masthead .eyebrow::after{content:"APPENDIX"}
 
 /* 版心页眉随分册切换（原为第 0 章硬编码） */
 body[data-ch="0"]     .content::before{content:"0. Introduction and Preliminaries"}
 body[data-ch="1"]     .content::before{content:"1. Logic and Proofs"}
 body[data-ch="2"]     .content::before{content:"2. Graph Theory"}
+body[data-ch="3"]     .content::before{content:"3. Counting"}
 body[data-ch="apx"]   .content::before{content:"Appendix"}
 body[data-ch="index"] .content::before{content:"Contents  ·  全书目录"}
 
@@ -505,6 +507,20 @@ sub{bottom:-.26em}
 sup{top:-.46em}
 .mathd{margin:16px 0;font-size:16.5px;line-height:1.5;color:#111}
 .mathd .m{font-size:1em;white-space:normal}
+
+/* 帕斯卡三角形表：每行居中排布，等宽数字 */
+table.tbl-tri{width:100%;border-collapse:collapse;font-size:12.6px;line-height:1.5;font-variant-numeric:tabular-nums}
+table.tbl-tri td{text-align:center;padding:4px 5px;border:none;background:none}
+table.tbl-tri th.rowhd{text-align:right;padding:4px 8px 4px 2px;border:none;font-size:11px;color:var(--ink3);font-weight:400;font-variant-numeric:tabular-nums}
+table.tbl-tri tr:nth-child(even) td{background:none}
+@media (max-width:600px){table.tbl-tri{font-size:10.5px;line-height:1.4}table.tbl-tri td{padding:2px 2px}}
+
+/* 组合数二项式系数：上下堆叠 + 左右圆括号（如 C(n,k) 的 n 在上 k 在下） */
+.binom{display:inline-flex;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em;font-size:.94em}
+.binom::before{content:"(";font-size:1.9em;font-weight:300;line-height:1;transform:scaleX(.72);margin-right:-.05em}
+.binom::after{content:")";font-size:1.9em;font-weight:300;line-height:1;transform:scaleX(.72);margin-left:-.05em}
+.binom > span{display:flex;flex-direction:column;align-items:center;line-height:1.12}
+.binom > span > b{font-weight:400;font-size:.84em;padding:0 .18em}
 
 /* ---------- 表格：可读性 ---------- */
 table{font-size:14.4px;line-height:1.75;border-collapse:collapse}
@@ -644,6 +660,21 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 /* 打印 */
 @media print{.side-toggle{display:none!important}}
 
+/* 译本说明：从「一大段」拆成小段 + 编号条目，便于扫读 */
+.intro p{margin:0 0 10px;font-size:15.4px;line-height:1.9;text-indent:0}
+.intro p.lead-b{margin:18px 0 8px;font-weight:700;font-size:15px;border-left:3px solid var(--ink);padding-left:10px}
+.intro ol{margin:8px 0 14px;padding:0 0 0 4px;list-style:none;counter-reset:ic}
+.intro ol li{position:relative;padding:5px 0 5px 30px;font-size:15px;line-height:1.85;counter-increment:ic}
+.intro ol li::before{content:counter(ic);position:absolute;left:0;top:7px;width:20px;height:20px;border:1px solid var(--ink);border-radius:50%;
+  text-align:center;font-size:11px;line-height:18px;font-family:var(--sans);color:var(--ink);background:#fff}
+.intro .scope{display:grid;grid-template-columns:1fr;gap:0;margin:10px 0 14px;border-top:1px solid var(--ink)}
+.intro .scope .row{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--tint2);padding:7px 0;font-size:14.6px;line-height:1.8}
+.intro .scope .ch{flex:0 0 176px;font-weight:700}
+.intro .scope .ch small{display:block;font-weight:400;font-size:11px;color:var(--ink3)}
+.intro .scope .sec{flex:1;color:var(--ink2)}
+.intro .scope .pg{flex:0 0 auto;font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:900px){.intro .scope .row{flex-wrap:wrap}.intro .scope .ch{flex:0 0 100%}}
+
 
 </style>
 </head>
@@ -668,6 +699,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <a href="DMOI_第0章_导论与预备.html"><span>0</span>第 0 章 导论与预备</a>
 <a href="DMOI_第1章_逻辑与证明.html" class="cur"><span>1</span>第 1 章 逻辑与证明</a>
 <a href="DMOI_第2章_图论.html"><span>2</span>第 2 章 图论</a>
+<a href="DMOI_第3章_计数.html"><span>3</span>第 3 章 计数</a>
 <a href="DMOI_附录_术语与许可.html"><span>附</span>附录 术语、实测与许可</a>
 <a href="DMOI_合订本_全文.html"><span>合</span>合订本（全文）</a>
 </nav>
@@ -676,11 +708,11 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="k">概况</div>
 <div class="row"><span>原书</span><b>第 4 版</b></div>
 <div class="row"><span>作者</span><b>O. Levin</b></div>
-<div class="row"><span>已译页</span><b>188</b></div>
+<div class="row"><span>已译页</span><b>202</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
-<div class="row"><span>状态</span><b>阶段 2</b></div>
+<div class="row"><span>状态</span><b>阶段 2 · 第 3 章</b></div>
 </div>
-<div class="side-status">阶段 2：第 1 章「逻辑与证明」与第 2 章「图论」已全部译完，累计 188 页；下一批进入第 3 章计数。</div>
+<div class="side-status">阶段 2：第 1、2 章已全部译完；第 3 章「计数」翻译进行中（已译 3.1 节，累计 202 页）。</div>
 <div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–209<br>非官方译本 · 按章分册 · 零外链</div>
 </aside>
 
