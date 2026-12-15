@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>离散数学开放导论 · 中文译本（第 0 章、1.1、1.2 与 1.3 节）</title>
+<title>离散数学开放导论 · 中文译本（第 0 章、1.1、1.2、1.3 与 1.4 节）</title>
 <!--
   双栏文档站主题模板（2026-11-10 用户指定，后续生成 HTML 优先套用）
   用法：复制本文件 → 改 <title>、brand、nav 章节、右侧内容 → 保持 CSS 与末尾 JS 不动。
@@ -360,6 +360,15 @@ table.tbl-grid{width:auto;min-width:0;margin:12px 0;border-collapse:collapse}
 table.tbl-grid th,table.tbl-grid td{border:1px solid var(--line2);padding:4px 14px;text-align:center;font-family:var(--math);font-weight:400}
 table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
 
+
+/* ---- 1.4 节新增体例 ---- */
+.qed{display:block;text-align:right;font-size:13px;line-height:1;margin:-6px 0 10px;color:#111}
+.box .qed{margin:-2px 0 2px}
+table.tbl-style{width:auto;min-width:0;margin:14px 0;border-collapse:collapse;font-size:13.8px}
+table.tbl-style th,table.tbl-style td{border:1px solid var(--line2);padding:6px 16px;text-align:left;vertical-align:top}
+table.tbl-style th{background:none;border-bottom:1px solid #111;font-weight:700}
+table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -375,6 +384,7 @@ table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
 <a href="#sec11"><span>1.1</span>数学命题</a>
 <a href="#sec12"><span>1.2</span>蕴涵</a>
 <a href="#sec13"><span>1.3</span>逻辑规则</a>
+<a href="#sec14"><span>1.4</span>证明</a>
 <a href="#terms"><span>附</span>术语对照表</a>
 <a href="#measure"><span>附</span>工作量实测</a>
 <a href="#license"><span>附</span>许可说明</a>
@@ -384,26 +394,26 @@ table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
 <div class="k">概况</div>
 <div class="row"><span>原书</span><b>第 4 版</b></div>
 <div class="row"><span>作者</span><b>O. Levin</b></div>
-<div class="row"><span>已译页</span><b>60</b></div>
+<div class="row"><span>已译页</span><b>81</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
 <div class="row"><span>状态</span><b>阶段 2</b></div>
 </div>
-<div class="side-status">阶段 2 进行中：第 0 章、1.1、1.2 与 1.3 节已全译，共 60 页；继续推进 1.4–1.5 节与章末小结。</div>
-<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–81<br>非官方译本 · 零外链单文件</div>
+<div class="side-status">阶段 2 进行中：第 0 章、1.1、1.2、1.3 与 1.4 节已全译，共 81 页；继续推进 1.5 节与章末小结。</div>
+<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–102<br>非官方译本 · 零外链单文件</div>
 </aside>
 
 <main class="content">
 
 <header class="masthead">
 <h1>离散数学开放导论 · 中文译本</h1>
-<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　第 0 章 导论与预备（p21–31）＋ 第 1 章 1.1 数学命题（p33–49）、1.2 蕴涵（p50–63）与 1.3 逻辑规则（p64–81）</p>
+<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　第 0 章 导论与预备（p21–31）＋ 第 1 章 1.1 数学命题（p33–49）、1.2 蕴涵（p50–63）与 1.3 逻辑规则（p64–81）、1.4 证明（p82–102）</p>
 </header>
 
 <div class="notice"><b>非官方中文译本。</b>本译本依据 Oscar Levin《Discrete Mathematics: An Open Introduction》第 4 版（CC BY-NC-SA 4.0）译出，非官方版本，仅供学习与非商业使用；译本以 CC BY-NC-SA 4.0 发布。详见文末「许可说明」。</div>
 
-<div class="sec" id="sec0"><span class="num">00</span><h2>译本说明</h2><span class="tag">阶段 2 · 累计 60 页</span></div>
+<div class="sec" id="sec0"><span class="num">00</span><h2>译本说明</h2><span class="tag">阶段 2 · 累计 81 页</span></div>
 
-<p>本文件为累计成品：第 0 章「导论与预备」全部两节（0.1 什么是离散数学？、0.2 离散结构，原书 p21–31，p32 为空白页）；第 1 章「逻辑与证明」的 1.1 节「数学命题」（原书 p33–49）、1.2 节「蕴涵」（原书 p50–63）与 1.3 节「逻辑规则」（原书 p64–81）。正文、探究活动、学习目标、预习活动、例题、阅读问题、练习题与补充习题全译，章节号、子节号、定义与例题号、题号与原书一致，便于逐字对照。</p>
+<p>本文件为累计成品：第 0 章「导论与预备」全部两节（0.1 什么是离散数学？、0.2 离散结构，原书 p21–31，p32 为空白页）；第 1 章「逻辑与证明」的 1.1 节「数学命题」（原书 p33–49）、1.2 节「蕴涵」（原书 p50–63）与 1.3 节「逻辑规则」（原书 p64–81）与 1.4 节「证明」（原书 p82–102）。正文、探究活动、学习目标、预习活动、例题、阅读问题、练习题与补充习题全译，章节号、子节号、定义与例题号、题号与原书一致，便于逐字对照。</p>
 
 <p>几项体例约定：<b>Investigate!</b>（探究活动）、<b>Try it</b>（动手试一试）、<b>By the way...</b>（顺便一说）、<b>Reading Questions</b>（阅读问题）、<b>Practice Problems</b>（练习题）、<b>Additional Exercises</b>（补充习题）均以原书的行内粗体标签呈现；定义、注、例沿用「行内粗体标签＋正文」的书页样式，不使用卡片框。原书插图按约定以文字描述加页码替代，不复制受版权保护的图；真值表按原书数据重排为可离线阅读的表格；原书网上版折叠的提示与答案不在本文件范围内，后续按第 8 批统一处理。</p>
 
@@ -1845,6 +1855,535 @@ table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
 </li>
 </ol>
 
+<div class="sec" id="sec14"><span class="n">1.4</span><h2>证明</h2><span class="tag">原书 p82–102</span></div>
+
+<div class="subsec"><span class="n">1.4</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>识别直接证明、逆否证明与反证法的逻辑结构，并把它们区分开来。</li>
+<li>找出错误证明中的漏洞，并判断那是逻辑上的漏洞还是数学概念上的漏洞。</li>
+<li>运用定义、以基本证明风格证明陈述。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">1.4.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>迷你数独是一个 4 × 4 的方格阵，分成四个 2 × 2 的宫。目标是在每格中填入 1 到 4 的一个数字，使得任何一行、任何一列、任何一宫中都没有重复的数字。</p>
+<p>下面是一个简单的迷你数独题，你可以试着解一下。</p>
+<div class="fig"><b>迷你数独题面</b>（按原书数据重排；原书 p62）：第一行第 1 格为 2、第二行第 3 格为 1、第三行第 2 格为 4、第四行第 4 格为 3，其余格为空。</div>
+<p>你或许会注意到：上面这道题的解，四个外角上的数字全都不同，中间四格的数字也全都不同。</p>
+<p>本次探究活动要证明这并非巧合：设某个迷你数独题四个角（下图标 <span class="m">#</span>）上的数字全都不同，证明中间四格（下图标 <span class="m">*</span>）必然也含有互不相同的数字。</p>
+<div class="fig"><b>角格与中心格示意</b>（原书 p62）：<span class="m">#</span> 位于 r1c1、r1c4、r4c1、r4c4；<span class="m">*</span> 位于 r2c2、r2c3、r3c2、r3c3。</div>
+</div>
+
+<div class="act">
+<div class="k">Try it 1.4.2</div>
+<p>试着往一个空的迷你数独里填数字，看能否推翻探究活动中要我们证明的那条陈述。是什么挡住了你？简要说明你认为这条陈述是真还是假，以及理由。</p>
+</div>
+
+<p>凡是认为数学里没有创造性的人，显然没试过写证明。找到一种办法，让全世界相信某条陈述必然为真，是一项了不起的工程，而且往往相当有挑战性。寻找证明并没有必胜的路径。例如，1742 年夏天，一位名叫克里斯蒂安·哥德巴赫的德国数学家想知道：是否每个大于 2 的偶数都能写成两个素数之和。几个世纪过去，我们至今仍没有这个看似成立的事实的证明（计算机已验证哥德巴赫猜想对所有小于 <span class="m">4 × 10<sup>18</sup></span> 的数成立，但还没有找到对一切数都成立的证明）。</p>
+
+<p>写证明有点像一门手艺。和任何手艺一样，要做到真正出色，既需要某种灵感，也需要基本功。正如音乐家可以学正确的指法、画家可以学正确的握笔方式，我们也可以考察构造论证的正确方式。</p>
+
+<p>我们可以用两片不同却相交的透镜来看一个证明。第一片是证明的<b>逻辑结构</b>：下面要考虑的三种证明风格，差别恰恰就在逻辑结构上。第二片是证明的<b>数学内容</b>：这个证明如何体现对数学概念的理解？它是否正确使用了数学对象的定义？各定义之间如何相互作用？</p>
+
+<p>回想 1.3 节说过：永真式是必然为真的陈述，但它并不会告诉我们任何有意思的东西。类似地，如果一个证明只依赖所证陈述的逻辑形式，它也不会告诉我们任何有意思的数学内容。因此我们要考察的所有证明，都必须在逻辑结构之外，还要有若干数学概念的结合。</p>
+
+<p>本节将通过例子看逻辑结构与数学结构之间的这种相互作用如何展开。我们把逻辑结构想成证明的骨架或脚手架，看看这副骨架可以有哪些不同形状；然后看证明的数学内容如何填满骨架的细节，如何给骨头添上血肉。</p>
+
+<p>当要证的陈述看上去太显然、太熟悉时，想对证明保持严谨往往很难。我们当然想证明一些关于数的简单事实，比如两个偶数之和是偶数，但我们对数太熟悉了，反而不容易认真对待这项任务。所以我们先在一个但愿算是新鲜的场合——迷你数独——里证明一些事实。</p>
+
+<div class="subsec"><span class="n">1.4.1</span>预习活动</div>
+
+<p>考虑这条陈述：</p>
+
+<p class="center-quote">如果 <span class="m"><i>ab</i></span> 是偶数，那么 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是偶数。</p>
+
+<p>下面哪几段看起来是这条陈述的有效证明？注意：可以假定下面的代数运算都是正确的（它们确实正确）。</p>
+
+<div class="box"><div class="k">1.</div>
+<p>设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 都是奇数，即存在整数 <span class="m"><i>k</i></span> 与 <span class="m"><i>m</i></span> 使 <span class="m"><i>a</i> = 2<i>k</i> + 1</span>、<span class="m"><i>b</i> = 2<i>m</i> + 1</span>。于是</p>
+<div class="mathd"><span class="m"><i>ab</i> = (2<i>k</i> + 1)(2<i>m</i> + 1) = 4<i>km</i> + 2<i>k</i> + 2<i>m</i> + 1 = 2(2<i>km</i> + <i>k</i> + <i>m</i>) + 1</span></div>
+<p>因此 <span class="m"><i>ab</i></span> 是奇数。</p>
+</div>
+
+<div class="box"><div class="k">2.</div>
+<p>假设 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是偶数——不妨设为 <span class="m"><i>a</i></span>（<span class="m"><i>b</i></span> 为偶数的情形完全一样）。即存在整数 <span class="m"><i>k</i></span> 使 <span class="m"><i>a</i> = 2<i>k</i></span>。于是</p>
+<div class="mathd"><span class="m"><i>ab</i> = (2<i>k</i>)<i>b</i> = 2(<i>kb</i>)</span></div>
+<p>故 <span class="m"><i>ab</i></span> 是偶数。</p>
+</div>
+
+<div class="box"><div class="k">3.</div>
+<p>设 <span class="m"><i>ab</i></span> 是偶数，但 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 都是奇数。也就是说，存在整数 <span class="m"><i>n</i>, <i>k</i>, <i>j</i></span> 使 <span class="m"><i>ab</i> = 2<i>n</i></span>、<span class="m"><i>a</i> = 2<i>k</i> + 1</span>、<span class="m"><i>b</i> = 2<i>j</i> + 1</span>。于是</p>
+<div class="mathd"><span class="m">2<i>n</i> = (2<i>k</i> + 1)(2<i>j</i> + 1) = 4<i>kj</i> + 2<i>k</i> + 2<i>j</i> + 1</span></div>
+<div class="mathd"><span class="m"><i>n</i> = 2<i>kj</i> + <i>k</i> + <i>j</i> + 1/2</span></div>
+<p>但 <span class="m">2<i>kj</i> + <i>k</i> + <i>j</i></span> 是整数，这就说整数 <span class="m"><i>n</i></span> 等于一个非整数，不可能。</p>
+</div>
+
+<div class="box"><div class="k">4.</div>
+<p>设 <span class="m"><i>ab</i></span> 是偶数，即 <span class="m"><i>ab</i> = 2<i>n</i></span>；又设 <span class="m"><i>a</i></span> 是奇数，即 <span class="m"><i>a</i> = 2<i>k</i> + 1</span>。</p>
+<div class="mathd"><span class="m"><i>ab</i> = (2<i>k</i> + 1)<i>b</i>，　2<i>n</i> = 2<i>kb</i> + <i>b</i>，　2<i>n</i> − 2<i>kb</i> = <i>b</i>，　2(<i>n</i> − <i>kb</i>) = <i>b</i></span></div>
+<p>因此 <span class="m"><i>b</i></span> 必为偶数。</p>
+</div>
+
+<div class="subsec"><span class="n">1.4.2</span>直接证明</div>
+
+<p>最简单的证明风格是<b>直接证明</b>。要证明一件事，往往只需要把每样东西的含义系统地解释一遍：查看定义，仔细说明、拆解它们的含义，直到你看出结论为真。</p>
+
+<p>为说明定义在证明中的重要性，先给迷你数独下几个严谨的定义。</p>
+
+<div class="box"><div class="k">定义 1.4.3　迷你数独定义</div>
+<p>一个<b>迷你数独题</b>是部分填好的 4 × 4 方格阵，分成四个 2 × 2 的宫。每格可以为空，也可以含有 1 到 4 的一个数字。</p>
+<p>称一个迷你数独题是<b>有效的</b>，只要 1 到 4 中没有任何数字在任何一行、任何一列或任何一宫里出现一次以上。</p>
+<p>一个迷你数独题的<b>解</b>是一个有效的题面，其中没有空格，且原题中所有非空格保持不变。</p>
+<p>称一个迷你数独题<b>可解</b>，如果它恰有一个解。</p>
+</div>
+
+<p>先证明关于任何有效迷你数独题的一条有用而「显然」的事实。</p>
+
+<div class="box"><div class="k">命题 1.4.4</div>
+<p>迷你数独题的任何解中，1 到 4 的每个数字在每一行、每一列、每一宫中都恰好出现一次，总共出现四次。</p>
+<p>你会说，这不明摆着吗？这不正是有效题面的意思吗？嗯，有效且填满的题面，也就是我们说的解，对吧？好吧，也不完全是，因为有效只是说没有数字重复……这不就是一回事吗？</p>
+<p>是的！正是！说出上面这番话，就是一个直接证明。</p>
+<p><b>证明：</b>设你有一个迷你数独题的解。也就是说，你有一个 4 × 4 的方格阵，每格填入 1 到 4 的一个数字，并且它是有效的<span class="fnmark">4</span>。由于题面有效，任何行、任何列、任何宫中都没有数字重复<span class="fnmark">5</span>。一行含有四个互不重复的数，而可能的数字恰好只有四个，所以这四个数字每个都恰好出现一次。对每一行、每一列、每一宫都是如此。</p>
+<p>对每个数字，由于它在四个不同的行中各恰好出现一次，所以它恰好出现四次。证毕。</p>
+<div class="fn">
+<p><span class="n">4</span> 解的定义。</p>
+<p><span class="n">5</span> 有效（valid）的定义。</p>
+</div>
+</div>
+
+<div class="box"><div class="k">注 1.4.5</div>
+<p>除了把定义解释清楚之外，这个证明还含有一个关键的数学想法：如果从一个有四个数的集合里选出四个互不相同的数，那么四个数全都被选上了。也许你还想解释一下这为什么成立，或者直接说它是鸽巢原理的一个例子（我们很快就会讲那是什么）。解释到什么程度，取决于你的证明写给谁看。写证明时带点被害妄想是健康的。</p>
+<p>确实，在多数场合我们根本不必把上面这段证明写出来，一句「显然由定义可得」大概就够了。但眼下我们正在学怎么写证明，过于咬文嚼字反而有用，好让我们把注意力放在证明结构和运用定义的重要性上。</p>
+</div>
+
+<p>来证明关于某一道数独题的事实。</p>
+
+<div class="box"><div class="k">例 1.4.6</div>
+<p>证明：对下面迷你数独题的任何解，若该解在左上角（r1c1）有一个 2，则它在右下角（r4c4）必含一个 2。</p>
+<div class="fig"><b>题面</b>（按原书数据重排；原书 p66）：已知格为 r1c2 = 1、r1c3 = 3、r4c1 = 1、r4c3 = 3，其余为空。</div>
+<p><b>解：</b>我们并不知道这道题是否可解（事实上不可解），但要注意它目前是有效的。我们要证明的是：如果在某个具体的解里 2 位于左上角，那么这个解在右下角含有一个 2。</p>
+<p><b>证明：</b>设 <span class="m"><i>S</i></span> 是这道题的一个解，并假定 <span class="m"><i>S</i></span> 的左上角是 2。由于 <span class="m"><i>S</i></span> 是有效题面，任何行、任何列、任何宫都没有重复数字。先看第一行：这一行已经有 1、2、3，所以剩下的空格（r1c4）只能是 4。</p>
+<p>再看第 4 列（最右一列）。既然现在知道右上角是 4，这一列已经有 1、3、4，于是最后一个空格（r4c4）只能是 2。</p>
+<p>故 <span class="m"><i>S</i></span> 在右下角含有一个 2，正是我们要证的。</p>
+<span class="qed">■</span>
+</div>
+
+<p>留意上面论证的一般形式。我们要证的是一个蕴涵 <span class="m"><i>P</i> → <i>Q</i></span>：若 r1c1 有 2，则 r4c4 有 2。我们先假定 <span class="m"><i>P</i></span> 为真，由此推出某件事，再由那件事推出 <span class="m"><i>Q</i></span>。这正是蕴涵 <span class="m"><i>P</i> → <i>Q</i></span> 的直接证明的样子（<span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 之间也可以有更多步）。</p>
+
+<div class="mathd"><span class="m">假定 <i>P</i>。解释、解释……解释。因此 <i>Q</i>。</span></div>
+
+<p>还必须多考虑一点：我们常常要证的是一般性的全称陈述，形如 <span class="m">∀<i>x</i> (<i>P</i>(<i>x</i>) → <i>Q</i>(<i>x</i>))</span>。为处理量词，我们固定 <span class="m"><i>x</i></span> 的任意一个实例。上面我们说「设 <span class="m"><i>S</i></span> 是这道题的一个解」；由于除了「<span class="m"><i>P</i></span> 对 <span class="m"><i>S</i></span> 成立」之外没有对 <span class="m"><i>S</i></span> 作任何附加假定，我们称 <span class="m"><i>S</i></span> 是一个<b>任意</b>解。</p>
+
+<p>如果要证明所有正方形都是矩形，先意识到这等同于说「对任何形状，若它是正方形，则它是矩形」，用符号写就是 <span class="m">∀<i>x</i> (<i>S</i>(<i>x</i>) → <i>R</i>(<i>x</i>))</span>。我们要假定 <span class="m"><i>P</i>(<i>x</i>)</span> 为真并推出 <span class="m"><i>Q</i>(<i>x</i>)</span>。用哪个 <span class="m"><i>x</i></span>？任意一个，这样证明才能适用于所有可能的 <span class="m"><i>x</i></span>。</p>
+
+<div class="box"><div class="k">例 1.4.7</div>
+<p>证明：对任何恰有三个空格的迷你数独题，若该题有解，则它可解。</p>
+<p><b>解：</b>这显然吗？一道题有解，它就可解，对吧？完全不是！再看一遍「迷你数独定义」：一道题有解，并不意味着它<b>恰好</b>有一个解（即它可解）。不过，即便我们不觉得这需要证明，不妨再谨慎过头一点，拿它当借口来聚焦证明的逻辑结构。</p>
+<p>注意，我们要证的是：无论从哪一道迷你数独题出发，这个断言都成立。我们可以从这道题开始：</p>
+<div class="fig"><b>示例题面</b>（原书 p67 给出一道具体的 4 × 4 题面，恰有三个空格；此处按体例以文字描述替代，不复制原图）</div>
+<p>显然补全这道题只有一种方式：第一行只有一个空格，只能填一个数字；随后第 2 列与第 3 列各只有一个空格，于是也能唯一地填上。</p>
+<p>在构思证明时，看一个具体例子常常有帮助，但<b>用例子证明一般性陈述永远不是正确的证明</b>。虽然迷你数独题总共只有约 1525.8 亿道（其中多数无效，有解的更少，恰有一个空格的更少之又少），我们并不真想把所有的题都查一遍。所以改为固定一道任意的有效迷你数独题，假定它有解且恰有三个空格，由此证明只可能有一个解。</p>
+<p><b>证明：</b>设 <span class="m"><i>P</i></span> 是任意一道迷你数独题，假定它恰有三个空格，且 <span class="m"><i>S</i></span> 是它的一个解。</p>
+<p>由于 <span class="m"><i>P</i></span> 是任意的，我们不知道这三个空格如何分布：可能全在不同的行，可能有两个在同一行，也可能三个都在同一行。</p>
+<p>若所有空格都在不同的行，则每行恰有一个空格。其余三格填着三个互不相同的数字（因为题面有效），所以填这个空格只有一种选择，而这个数必定就是解 <span class="m"><i>S</i></span> 中所用的数。</p>
+<p>再考虑两个空格同行、第三个空格在另一行的情形。第三个空格所在的行已有三个互不相同的数字，所以最后一格只有一种选择，且必须与 <span class="m"><i>S</i></span> 一致。填好之后，另外两个空格必在两个不同的列，每列都已填有三个数字，且这三个数字互不相同，所以每个空格也只有一种选择。于是同样地，任何解都只能是 <span class="m"><i>S</i></span>。</p>
+<p>最后，若三个空格全在同一行，则它们必在三个不同的列。于是把「空格在不同行」时用过的论证照搬一遍、只是改用列来谈，就看出 <span class="m"><i>S</i></span> 是唯一的解。</p>
+<p>所有可能的情形都已考虑，每种情形下 <span class="m"><i>S</i></span> 都是唯一解，故 <span class="m"><i>P</i></span> 可解。</p>
+<span class="qed">■</span>
+</div>
+
+<p>直接证明当然也能用来证明数学中的陈述。</p>
+
+<div class="box"><div class="k">例 1.4.8</div>
+<p>证明：对所有整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是偶数，则 <span class="m"><i>n</i>²</span> 是偶数。</p>
+<p><b>解：</b>证明的格式是这样：设 <span class="m"><i>n</i></span> 是任意整数，假定 <span class="m"><i>n</i></span> 是偶数，解释、解释、解释，因此 <span class="m"><i>n</i>²</span> 是偶数。</p>
+<p>要填细节，就说明「<span class="m"><i>n</i></span> 是偶数」是什么意思，再看这对 <span class="m"><i>n</i>²</span> 意味着什么。这里相关的定义是：「整数 <span class="m"><i>n</i></span> 是偶数，若存在整数 <span class="m"><i>k</i></span> 使 <span class="m"><i>n</i> = 2<i>k</i></span>。」完整的证明如下。</p>
+<p><b>证明：</b>设 <span class="m"><i>n</i></span> 是任意整数，假定 <span class="m"><i>n</i></span> 是偶数，则对某个整数 <span class="m"><i>k</i></span> 有 <span class="m"><i>n</i> = 2<i>k</i></span>。于是 <span class="m"><i>n</i>² = (2<i>k</i>)² = 4<i>k</i>² = 2(2<i>k</i>²)</span>。由于 <span class="m">2<i>k</i>²</span> 是整数，<span class="m"><i>n</i>²</span> 是偶数。</p>
+<span class="qed">■</span>
+</div>
+
+<div class="box"><div class="k">例 1.4.9</div>
+<p>证明：对所有整数 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span>，若 <span class="m"><i>b</i></span> 是 <span class="m"><i>a</i></span> 的倍数且 <span class="m"><i>c</i></span> 是 <span class="m"><i>b</i></span> 的倍数，则 <span class="m"><i>c</i></span> 是 <span class="m"><i>a</i></span> 的倍数。</p>
+<p><b>解：</b>即便不太记得「是……的倍数」究竟是什么意思，我们也能把这条陈述的直接证明框架搭起来，大致是：设 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span> 是任意整数，假定 <span class="m"><i>b</i></span> 是 <span class="m"><i>a</i></span> 的倍数、<span class="m"><i>c</i></span> 是 <span class="m"><i>b</i></span> 的倍数，如此这般，因此 <span class="m"><i>c</i></span> 是 <span class="m"><i>a</i></span> 的倍数。</p>
+<p>怎样把点连起来？说出假设真正的含义，再说明为什么由此得到结论真正的含义。这里需要「<span class="m"><i>b</i></span> 是 <span class="m"><i>a</i></span> 的倍数」的定义：即存在整数 <span class="m"><i>k</i></span> 使 <span class="m"><i>b</i> = <i>ka</i></span>。我们要得到什么？得到对某个整数 <span class="m"><i>l</i></span> 有 <span class="m"><i>c</i> = <i>la</i></span>。完整证明如下。</p>
+<p><b>证明：</b>设 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span> 是整数，假定 <span class="m"><i>b</i></span> 是 <span class="m"><i>a</i></span> 的倍数、<span class="m"><i>c</i></span> 是 <span class="m"><i>b</i></span> 的倍数。于是存在整数 <span class="m"><i>k</i></span> 与 <span class="m"><i>j</i></span> 使 <span class="m"><i>b</i> = <i>ka</i></span>、<span class="m"><i>c</i> = <i>jb</i></span>。把它们合起来（代入）得到</p>
+<div class="mathd"><span class="m"><i>c</i> = <i>j</i>(<i>ka</i>) = (<i>jk</i>)<i>a</i></span></div>
+<p>而 <span class="m"><i>jk</i></span> 是整数，这就说明 <span class="m"><i>c</i></span> 是 <span class="m"><i>a</i></span> 的倍数。</p>
+<span class="qed">■</span>
+</div>
+
+<div class="subsec"><span class="n">1.4.3</span>逆否证明</div>
+
+<p>回想一下，蕴涵 <span class="m"><i>P</i> → <i>Q</i></span> 与它的逆否命题 <span class="m">¬<i>Q</i> → ¬<i>P</i></span> 逻辑等价。有大量这样的例子：陈述本身难以直接证明，它的逆否命题却很容易用直接证明证出来。逆否证明所做的就是这个——它给出蕴涵之逆否命题的一个直接证明。这足够了，因为逆否命题与原蕴涵逻辑等价。</p>
+
+<p>用逆否法证明 <span class="m"><i>P</i> → <i>Q</i></span>，其骨架大致总是这样：</p>
+
+<div class="mathd"><span class="m">假定 ¬<i>Q</i>。解释、解释……解释。因此 ¬<i>P</i>。</span></div>
+
+<p>和之前一样，若有变量和量词，就把它们取成论域中的任意元素。</p>
+
+<div class="box"><div class="k">例 1.4.10</div>
+<p>证明：若一道迷你数独题可解，则它有效。</p>
+<p><b>解：</b>记住，只要没有哪一行、哪一列、哪一宫含有重复数字，题面就是有效的；题面可解是指恰有一个解，而解是没有空格的有效题面（且不改变任何已填好的格）。</p>
+<p>若尝试直接证明，我们会从一道任意的题出发，假定它可解。然后固然可以「拿到」那个解，却需要倒推回题目最初的状态，这看起来很难。常常，当一个证明似乎要求把东西拆开时，改试逆否命题更容易。我们就这么做。</p>
+<p><b>证明：</b>设 <span class="m"><i>P</i></span> 是任意一道迷你数独题，且假定它无效。这意味着至少在某一行、某一列或某一宫里，某个数字出现了一次以上。</p>
+<p>现在设我们填好了空格、但没有改动任何已填好的格。原来含重复数字的那一行、那一列或那一宫仍会带着这个重复，因此得到的完整题面不会有效。于是 <span class="m"><i>P</i></span> 不存在解，即 <span class="m"><i>P</i></span> 不可解。</p>
+<span class="qed">■</span>
+</div>
+
+<p>我们证明了「若迷你数独题无效，则它不可解」，这正是要证陈述的逆否命题，因而就构成了对原陈述的证明。</p>
+
+<p>再来两个更「数学」的例子。</p>
+
+<div class="box"><div class="k">例 1.4.11</div>
+<p>陈述「对所有整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i>²</span> 是偶数，则 <span class="m"><i>n</i></span> 是偶数」为真吗？</p>
+<p><b>解：</b>这是例 1.4.8 中用直接证明所证陈述的逆命题。试几个例子，它看起来是真的，那就来证明它。</p>
+<p>直接证明要固定一个任意的 <span class="m"><i>n</i></span> 并假定 <span class="m"><i>n</i>²</span> 是偶数，但完全不清楚这能让我们对 <span class="m"><i>n</i></span> 得出什么结论：单凭 <span class="m"><i>n</i>² = 2<i>k</i></span> 本身，并不提示如何把 <span class="m"><i>n</i></span> 写成 2 的倍数。</p>
+<p>换个办法：写出陈述的逆否命题，得到「对所有整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是奇数，则 <span class="m"><i>n</i>²</span> 是奇数」。这看起来有希望得多。我们需要「数为奇数」的定义：整数 <span class="m"><i>n</i></span> 是奇数，若对某个整数 <span class="m"><i>k</i></span> 有 <span class="m"><i>n</i> = 2<i>k</i> + 1</span>。证明大致是：设 <span class="m"><i>n</i></span> 是任意整数，假定 <span class="m"><i>n</i></span> 不是偶数，这意味着……换句话说……而这等于说……因此 <span class="m"><i>n</i>²</span> 不是偶数。现在把细节填上。</p>
+<p><b>证明：</b>我们证逆否命题。设 <span class="m"><i>n</i></span> 是任意整数，假定 <span class="m"><i>n</i></span> 不是偶数，即为奇数，则对某个整数 <span class="m"><i>k</i></span> 有 <span class="m"><i>n</i> = 2<i>k</i> + 1</span>。于是 <span class="m"><i>n</i>² = (2<i>k</i> + 1)² = 4<i>k</i>² + 4<i>k</i> + 1 = 2(2<i>k</i>² + 2<i>k</i>) + 1</span>。由于 <span class="m">2<i>k</i>² + 2<i>k</i></span> 是整数，可见 <span class="m"><i>n</i>²</span> 是奇数，因而不是偶数。</p>
+<span class="qed">■</span>
+</div>
+
+<div class="box"><div class="k">例 1.4.12</div>
+<p>证明：对所有整数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i> + <i>b</i></span> 是奇数，则 <span class="m"><i>a</i></span> 是奇数或 <span class="m"><i>b</i></span> 是奇数。</p>
+<p><b>解：</b>直接证明的麻烦在于：只知道 <span class="m"><i>a</i> + <i>b</i></span> 的某些信息，很难把 <span class="m"><i>a</i></span> 和 <span class="m"><i>b</i></span> 拆开。反过来，若分别知道 <span class="m"><i>a</i></span> 和 <span class="m"><i>b</i></span> 的信息，把它们合起来倒可能给出关于 <span class="m"><i>a</i> + <i>b</i></span> 的信息。要证陈述的逆否命题是：对所有整数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若二者都是偶数，则 <span class="m"><i>a</i> + <i>b</i></span> 是偶数。于是证明格式如下：设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，假定二者都是偶数，如此这般，因此 <span class="m"><i>a</i> + <i>b</i></span> 是偶数。完整证明如下。</p>
+<p><b>证明：</b>设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，假定二者都是偶数，则对某些整数 <span class="m"><i>k</i></span> 与 <span class="m"><i>l</i></span> 有 <span class="m"><i>a</i> = 2<i>k</i></span>、<span class="m"><i>b</i> = 2<i>l</i></span>。于是 <span class="m"><i>a</i> + <i>b</i> = 2<i>k</i> + 2<i>l</i> = 2(<i>k</i> + <i>l</i>)</span>。由于 <span class="m"><i>k</i> + <i>l</i></span> 是整数，可见 <span class="m"><i>a</i> + <i>b</i></span> 是偶数，证毕。</p>
+<span class="qed">■</span>
+</div>
+
+<p>注意，我们「<span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 都是偶数」这一假定，正是「<span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是奇数」的否定，这里用到了德摩根律。</p>
+
+<p>直接证明与逆否证明都可用于证明蕴涵。别忘了，有些没有明写成蕴涵的陈述也能改写成蕴涵。</p>
+
+<div class="box"><div class="k">例 1.4.13</div>
+<p>考虑陈述「对每个素数 <span class="m"><i>p</i></span>，要么 <span class="m"><i>p</i> = 2</span>，要么 <span class="m"><i>p</i></span> 是奇数」。可以把它改写成「对每个素数 <span class="m"><i>p</i></span>，若 <span class="m"><i>p</i> ≠ 2</span>，则 <span class="m"><i>p</i></span> 是奇数」。现在试着证明它。</p>
+<p>用下面这条作为素数的定义：整数 <span class="m"><i>p</i> &gt; 1</span> 是<b>素数</b>，若它恰有两个因子，即 1 与 <span class="m"><i>p</i></span>。</p>
+<p><b>解：</b></p>
+<p><b>证明：</b>设 <span class="m"><i>p</i></span> 是任意一个素数，假定 <span class="m"><i>p</i></span> 不是奇数，于是 <span class="m"><i>p</i></span> 能被 2 整除。由于 <span class="m"><i>p</i></span> 是素数，它恰有两个约数，而 2 已是其中之一，所以 <span class="m"><i>p</i></span> 只能被 1 和 2 整除。因此 <span class="m"><i>p</i> = 2</span>。证毕（逆否证明）。</p>
+<span class="qed">■</span>
+</div>
+
+<div class="subsec"><span class="n">1.4.4</span>反证法</div>
+
+<p>退一步想：如果一个论证的结论为假，那意味着什么？可能的原因有两个：要么论证中的逻辑有毛病，要么至少有一个假定为假。反证法利用的是后一种可能。我们从一个单独的假定出发，构造一个有效的证明，却导出一个假的结论；唯一的可能就是这个假定为假。这个假的结论就是「矛盾」，也就是一个必然为假的陈述（严格地说是形如 <span class="m"><i>P</i> ∧ ¬<i>P</i></span> 的陈述）。</p>
+
+<p>为证明陈述 <span class="m"><i>P</i></span> 而作反证法，一般形式是：</p>
+
+<p>假定 <span class="m">¬<i>P</i></span>（即 <span class="m"><i>P</i></span> 不真）。这意味着……由此告诉我们……于是可以说……但这是矛盾的，所以 <span class="m"><i>P</i></span> 事实上必为真。</p>
+
+<p>注意，若把这种论证看成对某件事的直接证明，那它就是 <span class="m">¬<i>P</i> → </span>矛盾 的直接证明。于是我们得到了这个蕴涵的一个有效证明。一个真的蕴涵怎么会导出假的结论？回想蕴涵的真值表（图 1.2.3）：蕴涵为真而结论为假的只有第 4 行，那一行假设也为假。所以 <span class="m">¬<i>P</i></span> 为假，也就是 <span class="m"><i>P</i></span> 为真。</p>
+
+<p>一旦开始写反证法，就会觉得很自然。用一个数独证明来看看。</p>
+
+<div class="box"><div class="k">例 1.4.14</div>
+<p>证明：下面迷你数独题的任何解，都必须在右上角（r1c4）含有一个 3。</p>
+<div class="fig"><b>题面</b>（按原书数据重排；原书 p72）：已知格为 r1c1 = 2、r1c3 = 3、r3c3 = 1，其余为空。</div>
+<p><b>解：</b>证明的办法不止一种，反证法常常如此。虽然出发点总是同一个（要证结论的反面），但矛盾出现在哪里可以各不相同。</p>
+<p><b>证明：</b>设 <span class="m"><i>S</i></span> 是这道题的一个解，但假定 <span class="m"><i>S</i></span> 的右上角不是 3。那么第一行必在别处含有一个 3。它不可能在第 1 列，因为那里已有 3；不可能在第 2 列，因为那格已经填了 2；也不可能在第 3 列，因为若在，最下一行就无处放 3 了。于是第一行没有 3，这与 <span class="m"><i>S</i></span> 是解矛盾。</p>
+<p>故 <span class="m"><i>S</i></span> 的右上角必为 3。</p>
+<span class="qed">■</span>
+</div>
+
+<div class="box"><div class="k">例 1.4.15</div>
+<p>证明：下面这道数独题无解。</p>
+<div class="fig"><b>题面</b>（按原书数据重排；原书 p72）：已知格为 r1c1 = 4、r3c1 = 1、r4c4 = 4，其余为空。</div>
+<p><b>解：</b>看看这条陈述的逻辑形式：</p>
+<div class="mathd"><span class="m">¬∃<i>S</i> (<i>S</i> 是一个解)</span></div>
+<p>用量词的否定规则，这等同于</p>
+<div class="mathd"><span class="m">∀<i>S</i> (<i>S</i> 不是一个解)</span></div>
+<p>若直接证明，就得考察所有可能的解并说明它们都不有效，看起来相当有挑战性。</p>
+<p>反过来，若用反证法，就可以假定要证陈述的否定，即可以假定存在一个解。那是一个单独的、可以拿来推理解，容易处理得多。</p>
+<p><b>证明：</b>为引出矛盾，假定该题确实存在一个解。这个解必须在左下的宫里含有一个 4。但能放 4 的格子只能在第 4 行或第 1 列（或两者交界）。无论哪种情形，都与第 1 列、第 4 行已有 4 矛盾。</p>
+<span class="qed">■</span>
+</div>
+
+<p>下面是三个关于数的反证法例子。</p>
+
+<div class="box"><div class="k">例 1.4.16</div>
+<p>证明 <span class="m">√2</span> 是无理数。</p>
+<p><b>解：</b></p>
+<p><b>证明：</b>假定不然，则 <span class="m">√2</span> 等于某个分数 <span class="m"><i>a</i>/<i>b</i></span>。不失一般性，设 <span class="m"><i>a</i>/<i>b</i></span> 已是最简分数（否则就约分）。于是</p>
+<div class="mathd"><span class="m">2 = <i>a</i>²/<i>b</i>²，　2<i>b</i>² = <i>a</i>²</span></div>
+<p>因此 <span class="m"><i>a</i>²</span> 是偶数，从而 <span class="m"><i>a</i></span> 是偶数。设对某个整数 <span class="m"><i>k</i></span> 有 <span class="m"><i>a</i> = 2<i>k</i></span>，于是 <span class="m"><i>a</i>² = 4<i>k</i>²</span>。进而有</p>
+<div class="mathd"><span class="m">2<i>b</i>² = 4<i>k</i>²，　<i>b</i>² = 2<i>k</i>²</span></div>
+<p>因此 <span class="m"><i>b</i>²</span> 是偶数，从而 <span class="m"><i>b</i></span> 是偶数。既然 <span class="m"><i>a</i></span> 也是偶数，可见 <span class="m"><i>a</i>/<i>b</i></span> 不是最简分数，矛盾。故 <span class="m">√2</span> 是无理数。</p>
+<span class="qed">■</span>
+</div>
+
+<div class="box"><div class="k">例 1.4.17</div>
+<p>证明：不存在整数 <span class="m"><i>x</i></span> 与 <span class="m"><i>y</i></span> 使 <span class="m"><i>x</i>² = 4<i>y</i> + 2</span>。</p>
+<p><b>解：</b></p>
+<p><b>证明：</b>用反证法。设存在整数 <span class="m"><i>x</i></span> 与 <span class="m"><i>y</i></span> 使 <span class="m"><i>x</i>² = 4<i>y</i> + 2 = 2(2<i>y</i> + 1)</span>，于是 <span class="m"><i>x</i>²</span> 是偶数。我们已经看到这蕴含 <span class="m"><i>x</i></span> 是偶数，设对某个整数 <span class="m"><i>k</i></span> 有 <span class="m"><i>x</i> = 2<i>k</i></span>，则 <span class="m"><i>x</i>² = 4<i>k</i>²</span>。由此得到 <span class="m">2<i>k</i>² = 2<i>y</i> + 1</span>。但 <span class="m">2<i>k</i>²</span> 是偶数而 <span class="m">2<i>y</i> + 1</span> 是奇数，二者不可能相等。于是得到矛盾，故不存在整数 <span class="m"><i>x</i></span> 与 <span class="m"><i>y</i></span> 使 <span class="m"><i>x</i>² = 4<i>y</i> + 2</span>。</p>
+<span class="qed">■</span>
+</div>
+
+<div class="box"><div class="k">例 1.4.18</div>
+<p><b>鸽巢原理：</b>若多于 <span class="m"><i>n</i></span> 只鸽子飞进 <span class="m"><i>n</i></span> 个鸽巢，则至少有一个鸽巢里至少有两只鸽子。请证明它！</p>
+<p><b>解：</b></p>
+<p><b>证明：</b>与题设相反，假定每个鸽巢至多含一只鸽子，那么鸽子总数至多是 <span class="m"><i>n</i></span> 只。但我们假定有多于 <span class="m"><i>n</i></span> 只鸽子，这不可能。因此必有一个鸽巢里不止一只鸽子。</p>
+<span class="qed">■</span>
+</div>
+
+<p>虽然我们把这段证明写成反证法，但由于这里的矛盾恰好就是假设的否定，其实也可以用逆否证明。有时会出现这种情况，此时两种风格都可以用。不过也有一些例子，矛盾出现在离原陈述「很远」的地方。</p>
+
+<div class="subsec"><span class="n">1.4.5</span>证明风格小结</div>
+
+<p>我们考察了三种证明风格：直接证明、逆否证明、反证法。面对一道具体题目，判断该用哪种风格可能并不容易，也没有哪条规则总能告诉我们该怎么做。一个证明往往有多种走法，这正是数学令人兴奋的原因之一。</p>
+
+<p>写证明时一个好的起点，是分别考虑每种风格下最初的假定是什么、要寻找的结论是什么。证明有点像儿童菜单上的迷宫：有一个 START 和一个 EXIT，目标是从一头走到另一头。有时从两头同时往里走、指望在中间会合，会很有帮助。</p>
+
+<div class="box"><div class="k">证明的起点与终点</div>
+<p>要证蕴涵 <span class="m"><i>P</i> → <i>Q</i></span>：</p>
+<table class="tbl-style">
+<tr><th>风格</th><th>起点</th><th>终点</th></tr>
+<tr><td>直接</td><td>假定 <span class="m"><i>P</i></span></td><td>因此 <span class="m"><i>Q</i></span></td></tr>
+<tr><td>逆否</td><td>假定 <span class="m">¬<i>Q</i></span></td><td>因此 <span class="m">¬<i>P</i></span></td></tr>
+<tr><td>反证</td><td>假定 <span class="m">¬(<i>P</i> → <i>Q</i>)</span></td><td>……这是矛盾</td></tr>
+</table>
+</div>
+
+<p>即使要证的不是蕴涵，也可以用反证法；但如果陈述是蕴涵，那么假定 <span class="m">¬(<i>P</i> → <i>Q</i>)</span> 就非常有力。记住，蕴涵为假的唯一方式是 <span class="m"><i>P</i></span> 真而 <span class="m"><i>Q</i></span> 假，所以我们实际上假定的是 <span class="m"><i>P</i> ∧ ¬<i>Q</i></span>。啊哈！<span class="m"><i>P</i></span> 正是直接证明里的假定，<span class="m">¬<i>Q</i></span> 正是逆否证明里的假定。所以反证法就像同时做另外两种证明，然后在中间会合！</p>
+
+<p>为说明这一点，我们来证明探究活动里的那条事实：若迷你数独题四个角上的数字（下图记作 <span class="m"><i>a</i></span> 到 <span class="m"><i>d</i></span>）全都不同，则中间四格（下图记作 <span class="m">*</span>）在任一解中也必然含有互不相同的数字。</p>
+
+<div class="fig"><b>角格与中心格示意</b>（原书 p74–76）：<span class="m"><i>a</i></span> 在 r1c1、<span class="m"><i>b</i></span> 在 r1c4、<span class="m"><i>c</i></span> 在 r4c1、<span class="m"><i>d</i></span> 在 r4c4；<span class="m">*</span> 在中心四格 r2c2、r2c3、r3c2、r3c3。</div>
+
+<p>下面给出三个证明：先直接证明，再逆否证明，最后反证法。</p>
+
+<div class="box"><div class="k">证明（直接）</div>
+<p>设 <span class="m"><i>P</i></span> 是一道四角数字互不相同的数独题：左上角 <span class="m"><i>a</i></span>、右上角 <span class="m"><i>b</i></span>、左下角 <span class="m"><i>c</i></span>、右下角 <span class="m"><i>d</i></span>。设 <span class="m"><i>S</i></span> 是它的任一解。</p>
+<p>在 <span class="m"><i>S</i></span> 中，<span class="m"><i>a</i></span> 这个数字无论是什么，都必须出现在第 2 行。由于 <span class="m"><i>a</i></span> 已在左上的宫里，它不能出现在第 1、2 列，所以必在第 3 或第 4 列。若在第 3 列，则 <span class="m"><i>a</i></span> 出现在某个中心格；若不在，则它在第 4 列。后一种情形下，我们问 <span class="m"><i>a</i></span> 出现在第 3 行的哪里：它不能在第 1 或第 4 列，所以必在第 2 或第 3 列，从而落在某个中心格里。</p>
+<p>同样的论证可依次用于其余三个外角格。于是，在题目的任一解中，中心四格必含有 <span class="m"><i>a</i></span> 到 <span class="m"><i>d</i></span> 这四个数字，且它们互不相同。</p>
+<span class="qed">■</span>
+</div>
+
+<p>现在用逆否证明证同一条陈述。</p>
+
+<div class="box"><div class="k">证明（逆否）</div>
+<p>设 <span class="m"><i>P</i></span> 是一道四角填了数字的迷你数独题，<span class="m"><i>S</i></span> 是它的任一解。假定在 <span class="m"><i>S</i></span> 中中心四格的数字并非全不相同，则必有两个中心格含有某个相同的数字，记为 <span class="m"><i>n</i></span>。</p>
+<p>由于 <span class="m"><i>n</i></span> 不能在同一行出现两次，它必位于两个互成对角线的中心格：要么在 r2c2 与 r3c3，要么在 r2c3 与 r3c2。无论哪种情形，<span class="m"><i>n</i></span> 在第 1 行与第 4 行还能放在哪里？它不能在第 2、3 列，所以只能在第 1、4 列。这意味着 <span class="m"><i>n</i></span> 会出现在一对相对的外角上，也就是说四角的数字并非全不相同。</p>
+<span class="qed">■</span>
+</div>
+
+<p>最后用反证法证同一条陈述。</p>
+
+<div class="box"><div class="k">证明（反证）</div>
+<p>设 <span class="m"><i>P</i></span> 是一道迷你数独题，假定四个外角全不相同，但在某个解 <span class="m"><i>S</i></span> 中中心四格并非全不相同。设左上角的数字 <span class="m"><i>a</i></span> 在中心四格里出现了两次。这只能是 <span class="m"><i>a</i></span> 出现在 r3c2 与 r2c3，如下图所示。</p>
+<div class="fig"><b>中心格示意</b>（原书 p76）：<span class="m"><i>a</i></span> 位于 r1c1、r2c3、r3c2；<span class="m"><i>b</i></span> 在 r1c4、<span class="m"><i>c</i></span> 在 r4c1、<span class="m"><i>d</i></span> 在 r4c4；另两个中心格记作 <span class="m">*</span>。</div>
+<p>但这样一来，解里第四个 <span class="m"><i>a</i></span> 能放在哪里？它只能放在 r4c4，而这又与四角数字全不相同矛盾。对其余可能「在中心重复出现」的外角数字作类似的论证，也都导出矛盾。故中心四格必含有互不相同的数字。</p>
+</div>
+
+<div class="subsec"><span class="n">1.4.6</span>阅读问题</div>
+
+<ol class="ol-num">
+<li>若要证明陈述「对由一位数组成的所有集合 <span class="m"><i>A</i></span>，若 <span class="m">|<i>A</i>| = 6</span>，则 <span class="m"><i>A</i></span> 含有偶数」，下列哪一项是直接证明最好的第一行？
+<div class="opts">
+<p>A. 设存在一个由一位数组成的集合 <span class="m"><i>A</i></span>，<span class="m">|<i>A</i>| = 6</span>，但只含奇数。</p>
+<p>B. 固定任意一个由一位数组成的集合 <span class="m"><i>A</i></span>，并假定 <span class="m">|<i>A</i>| = 6</span>。</p>
+<p>C. 设 <span class="m"><i>A</i></span> 是由一位数组成的集合且 <span class="m">|<i>A</i>| ≠ 6</span>。</p>
+<p>D. 设 <span class="m"><i>A</i></span> 是一个含有偶数的由一位数组成的集合。</p>
+<p>E. 设 <span class="m"><i>A</i></span> 是由一位数组成的集合，并假定它不含任何偶数。</p>
+</div></li>
+
+<li>若要证明陈述「对由一位数组成的所有集合 <span class="m"><i>A</i></span>，若 <span class="m">|<i>A</i>| = 6</span>，则 <span class="m"><i>A</i></span> 含有偶数」，下列哪一项是逆否证明最好的第一行？
+<div class="opts">
+<p>A. 设存在一个由一位数组成的集合 <span class="m"><i>A</i></span>，<span class="m">|<i>A</i>| = 6</span>，但只含奇数。</p>
+<p>B. 固定任意一个由一位数组成的集合 <span class="m"><i>A</i></span>，并假定 <span class="m">|<i>A</i>| = 6</span>。</p>
+<p>C. 设 <span class="m"><i>A</i></span> 是由一位数组成的集合且 <span class="m">|<i>A</i>| ≠ 6</span>。</p>
+<p>D. 设 <span class="m"><i>A</i></span> 是一个含有偶数的由一位数组成的集合。</p>
+<p>E. 设 <span class="m"><i>A</i></span> 是由一位数组成的集合，并假定它不含任何偶数。</p>
+</div></li>
+
+<li>若要证明陈述「对由一位数组成的所有集合 <span class="m"><i>A</i></span>，若 <span class="m">|<i>A</i>| = 6</span>，则 <span class="m"><i>A</i></span> 含有偶数」，下列哪一项是反证法最好的第一行？
+<div class="opts">
+<p>A. 设存在一个由一位数组成的集合 <span class="m"><i>A</i></span>，<span class="m">|<i>A</i>| = 6</span>，但只含奇数。</p>
+<p>B. 固定任意一个由一位数组成的集合 <span class="m"><i>A</i></span>，并假定 <span class="m">|<i>A</i>| = 6</span>。</p>
+<p>C. 设 <span class="m"><i>A</i></span> 是由一位数组成的集合且 <span class="m">|<i>A</i>| ≠ 6</span>。</p>
+<p>D. 设 <span class="m"><i>A</i></span> 是一个含有偶数的由一位数组成的集合。</p>
+<p>E. 设 <span class="m"><i>A</i></span> 是由一位数组成的集合，并假定它不含任何偶数。</p>
+</div></li>
+
+<li>读完本节后你有哪些问题？至少写一个关于本节内容、让你好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">1.4.7</span>练习题</div>
+
+<ol class="ol-num">
+<li>把下面若干语句排成陈述「对任意整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是偶数，则 <span class="m">7<i>n</i></span> 是偶数」的一个正确证明。
+<div class="opts">
+<p>• 设 <span class="m"><i>n</i></span> 是任意整数，并假定 <span class="m">7<i>n</i></span> 是偶数。</p>
+<p>• 设 <span class="m"><i>n</i></span> 是任意整数，并假定 <span class="m">7<i>n</i></span> 是奇数。</p>
+<p>• 由于 7 是奇数，而奇数与奇数的乘积是奇数，</p>
+<p>• 由于偶数除以 7 必为奇数，</p>
+<p>• <span class="m"><i>n</i></span> 必为偶数。</p>
+<p>• <span class="m">7<i>n</i></span> 必为奇数。</p>
+<p>• 设 <span class="m"><i>n</i></span> 是任意整数，并假定 <span class="m"><i>n</i></span> 是偶数。</p>
+<p>• 由于任何数与偶数的乘积都是偶数，</p>
+<p>• <span class="m">7<i>n</i></span> 必为偶数。</p>
+</div></li>
+
+<li>把下面若干语句排成陈述「对任意整数 <span class="m"><i>n</i></span>，若 <span class="m">7<i>n</i></span> 是偶数，则 <span class="m"><i>n</i></span> 是偶数」的一个正确证明。
+<div class="opts">
+<p>• 设 <span class="m"><i>n</i></span> 是任意整数，并假定 <span class="m"><i>n</i></span> 是偶数。</p>
+<p>• 由于 7 是奇数，而奇数与偶数的乘积是偶数，</p>
+<p>• <span class="m">7<i>n</i></span> 必为偶数。</p>
+<p>• 设 <span class="m"><i>n</i></span> 是任意整数，并假定 <span class="m">7<i>n</i></span> 是偶数。</p>
+<p>• 由于偶数除以 7 必为偶数，</p>
+<p>• <span class="m"><i>n</i></span> 必为偶数。</p>
+<p>• 设 <span class="m"><i>n</i></span> 是任意整数，并假定 <span class="m"><i>n</i></span> 是奇数。</p>
+<p>• 由于 7 是奇数，而奇数与奇数的乘积是奇数，</p>
+<p>• <span class="m">7<i>n</i></span> 必为奇数。</p>
+</div></li>
+
+<li>考虑陈述「对任意数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i> + <i>b</i></span> 是奇数，则 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是奇数」。用逆否证明给出该陈述的有效证明：从下面选出若干语句排成完整证明。
+<div class="opts">
+<p>• 设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，并假定 <span class="m"><i>a</i> + <i>b</i></span> 是奇数。</p>
+<p>• 设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，并假定「若 <span class="m"><i>a</i> + <i>b</i></span> 是奇数，则 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是奇数」。</p>
+<p>• 设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，并假定二者都是偶数。</p>
+<p>• 两个偶数之和必为偶数。</p>
+<p>• 因此 <span class="m"><i>a</i> + <i>b</i></span> 是偶数。</p>
+<p>• 设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，并假定 <span class="m"><i>a</i> + <i>b</i></span> 是奇数但二者都是偶数。</p>
+<p>• 两个奇数之和必为偶数。</p>
+<p>• 但这样 <span class="m"><i>a</i> + <i>b</i></span> 既是偶数又是奇数，矛盾。</p>
+</div></li>
+
+<li>考虑同一条陈述「对任意数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i> + <i>b</i></span> 是奇数，则 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是奇数」。这次用反证法，从下面选出若干语句给出有效证明。
+<div class="opts">
+<p>• 设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，并假定 <span class="m"><i>a</i> + <i>b</i></span> 是奇数。</p>
+<p>• 设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，并假定「若 <span class="m"><i>a</i> + <i>b</i></span> 是奇数，则 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是奇数」。</p>
+<p>• 设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，并假定二者都是偶数。</p>
+<p>• 设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，并假定 <span class="m"><i>a</i> + <i>b</i></span> 是奇数但二者都是偶数。</p>
+<p>• 因此 <span class="m"><i>a</i> + <i>b</i></span> 是偶数。</p>
+<p>• 两个偶数之和必为偶数。</p>
+<p>• 两个奇数之和必为偶数。</p>
+<p>• 但这样 <span class="m"><i>a</i> + <i>b</i></span> 既是偶数又是奇数，矛盾。</p>
+</div></li>
+
+<li>下面有三条陈述，各配了一个可能的证明首行。分别说明该首行是直接证明、逆否证明还是反证法的开头。
+<div class="opts">
+<p>1. 陈述：对每个整数 <span class="m"><i>n</i></span>，数 <span class="m">7<sup><i>n</i></sup> − 1</span> 能被 6 整除。首行：设存在某个整数 <span class="m"><i>n</i></span> 使 <span class="m">7<sup><i>n</i></sup> − 1</span> 不能被 6 整除。</p>
+<p>2. 陈述：对任意整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是素数，则 <span class="m"><i>n</i></span> 是孤独数。首行：设 <span class="m"><i>n</i></span> 是整数，并假定 <span class="m"><i>n</i></span> 不是孤独数。</p>
+<p>3. 陈述：若一个图形是五边形，则它的内角和为 480 度。首行：考虑任意一个图形，并假定它是五边形。</p>
+</div></li>
+
+<li>对陈述「若函数 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 是双射，则 <span class="m">|<i>A</i>| = |<i>B</i>|</span>」，三种风格的证明第一行分别该是什么？把下面的候选首行与三种风格配对。
+<div class="opts">
+<p>• 假定 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 是双射。</p>
+<p>• 假定 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 是双射且 <span class="m">|<i>A</i>| ≠ |<i>B</i>|</span>。</p>
+<p>• 假定 <span class="m">|<i>A</i>| ≠ |<i>B</i>|</span>。</p>
+</div>
+<div class="opts">
+<p>直接证明　　逆否证明　　反证法</p>
+</div></li>
+</ol>
+
+<div class="subsec"><span class="n">1.4.8</span>补充习题</div>
+
+<ol class="ol-num">
+<li>对给定的谓词 <span class="m"><i>P</i>(<i>x</i>)</span>，你可能认为 <span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span> 或 <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span> 或真或假。如何判断自己的判断是否正确？共有四种选择：给出论域中某个元素 <span class="m"><i>n</i></span> 使 <span class="m"><i>P</i>(<i>n</i>)</span> 为真、或使 <span class="m"><i>P</i>(<i>n</i>)</span> 为假；又或者论证无论 <span class="m"><i>n</i></span> 是什么，<span class="m"><i>P</i>(<i>n</i>)</span> 恒真或恒假。
+<div class="opts">
+<p>1. 要证明 <span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span> 为真，你需要做什么？</p>
+<p>2. 要证明 <span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span> 为假，你需要做什么？</p>
+<p>3. 要证明 <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span> 为真，你需要做什么？</p>
+<p>4. 要证明 <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span> 为假，你需要做什么？</p>
+</div></li>
+
+<li>考虑陈述「对所有整数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i> + <i>b</i></span> 是偶数，则 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 都是偶数」。
+<div class="opts">
+<p>1. 写出该陈述的逆否命题。</p>
+<p>2. 写出该陈述的逆命题。</p>
+<p>3. 写出该陈述的否定。</p>
+<p>4. 原陈述是真还是假？证明你的回答。</p>
+<p>5. 原陈述的逆否命题是真还是假？证明你的回答。</p>
+<p>6. 原陈述的逆命题是真还是假？证明你的回答。</p>
+<p>7. 原陈述的否定是真还是假？证明你的回答。</p>
+</div></li>
+
+<li>对下面每条陈述，说明应当用哪种证明方法，再说明证明如何开头、如何收尾。能把中间补出来有加分。
+<div class="opts">
+<p>1. 不存在整数 <span class="m"><i>x</i></span> 与 <span class="m"><i>y</i></span>，使 <span class="m"><i>x</i></span> 是大于 5 的素数且 <span class="m"><i>x</i> = 6<i>y</i> + 3</span>。</p>
+<p>2. 对所有整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是 3 的倍数，则 <span class="m"><i>n</i></span> 可以写成连续整数之和。</p>
+<p>3. 对所有整数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i>² + <i>b</i>²</span> 是奇数，则 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是奇数。</p>
+</div></li>
+
+<li>考虑陈述「对所有整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是偶数，则 <span class="m">8<i>n</i></span> 是偶数」。
+<div class="opts">
+<p>1. 证明该陈述。你用的是哪种证明？</p>
+<p>2. 逆命题为真吗？证明或反驳。</p>
+</div></li>
+
+<li>游戏 TENZI 附带 40 枚六面骰（每面标 1 到 6）。设你把 40 枚骰子全掷出去。
+<div class="opts">
+<p>1. 证明至少有七枚骰子掷出同一个数字。</p>
+<p>2. 要掷多少枚骰子，才能保证其中某四枚全都相同、或全都不同？证明你的回答。</p>
+</div></li>
+
+<li>证明：对所有整数 <span class="m"><i>n</i></span>，<span class="m"><i>n</i></span> 是偶数当且仅当 <span class="m">3<i>n</i></span> 是偶数。也就是说，两个蕴涵都要证明：若 <span class="m"><i>n</i></span> 是偶数则 <span class="m">3<i>n</i></span> 是偶数；若 <span class="m">3<i>n</i></span> 是偶数则 <span class="m"><i>n</i></span> 是偶数。</li>
+
+<li>证明 <span class="m">√3</span> 是无理数。</li>
+
+<li>考虑陈述「对所有整数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i></span> 是偶数且 <span class="m"><i>b</i></span> 是 3 的倍数，则 <span class="m"><i>ab</i></span> 是 6 的倍数」。
+<div class="opts">
+<p>1. 证明该陈述。你用的是哪种证明？</p>
+<p>2. 写出逆命题。它为真吗？证明或反驳。</p>
+</div></li>
+
+<li>证明陈述「对所有整数 <span class="m"><i>n</i></span>，若 <span class="m">5<i>n</i></span> 是奇数，则 <span class="m"><i>n</i></span> 是奇数」。明确说明你用的是哪种证明风格。</li>
+
+<li>证明陈述「对所有整数 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span>，若 <span class="m"><i>a</i>² + <i>b</i>² = <i>c</i>²</span>，则 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是偶数」。</li>
+
+<li>设你要证明如下蕴涵：对所有数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是素数，则 <span class="m"><i>n</i></span> 是孤独数。分别写出下列三种证法的开头与结尾：
+<div class="opts">
+<p>1. 直接证明</p>
+<p>2. 逆否证明</p>
+<p>3. 反证法</p>
+</div>
+不必给出证明的中间部分（因为你并不知道「孤独数」是什么意思），但务必写出证明开头几行与最后几行，好让人看清你会遵循的逻辑结构。</li>
+</ol>
+
+<ol class="ol-num" style="counter-reset:q 11">
+<li>设你收藏有稀有的 5 分邮票与 8 分邮票。你急着寄一封信，手头没有别的邮票，只好动用这批收藏。问题是：你能凑出哪些邮资金额？
+<div class="opts">
+<p>1. 证明：若两种邮票都只用偶数枚，则凑出的邮资必为偶数。</p>
+<p>2. 设凑出的邮资为偶数，证明至少有一种邮票用了偶数枚。</p>
+<p>3. 设凑出的邮资恰为 72 分，证明至少有一种邮票用了至少 6 枚。</p>
+</div></li>
+
+<li>证明：<span class="m"><i>x</i> = <i>y</i></span> 当且仅当 <span class="m"><i>xy</i> = (<i>x</i> + <i>y</i>)² / 4</span>。注意，这里要证两个「方向」：「若」的部分与「仅当」的部分。</li>
+
+<li>证明 <span class="m">log(7)</span> 是无理数。</li>
+
+<li>证明方程 <span class="m"><i>x</i>² = 4<i>y</i> + 3</span> 无整数解。</li>
+
+<li>证明：每个大于 3 的素数都比 6 的某个倍数多 1 或少 1。</li>
+
+<li>你的「朋友」给你看了他写的一个「证明」，想证明 1 = 3。证明如下：
+<div class="box"><div class="k">证明</div>
+<p>我断言 1 = 3。当然，只要对等式另一边做同样的事，我们可以对任一边做任何操作。于是两边都减 2，得到 −1 = 1。再把两边平方，得到 1 = 1。而我们都同意这是真的。</p>
+</div>
+这是怎么回事？你朋友的论证有效吗？它是「1 = 3」这一断言的证明吗？用我们学过的逻辑仔细解释。</li>
+
+<li>一副标准 52 张扑克牌由 4 种花色（红桃、方块、黑桃、梅花）组成，每种花色含 13 个不同点数（A、2、3、…、10、J、Q、K）。若随机抽若干张牌，你可能有一对（两张点数相同）或三张同花色，也可能没有；但抽够多张时，就一定能保证出现。对下列每种情况，求出要保证拿到指定牌所需抽取的最少张数，并证明你的回答。
+<div class="opts">
+<p>1. 三条（例如三张 7）。</p>
+<p>2. 五张同花（例如五张红桃）。</p>
+<p>3. 三张或全同花色、或花色全不相同的牌。</p>
+</div></li>
+
+<li>设你在一个有 19 位挚友的聚会上（连你在内共 20 人）。解释为什么聚会上必有至少两人，他们在聚会上认识的人数相同。假定朋友关系总是相互的。</li>
+
+<li>你朋友给了他列的一份 115 集最佳《神秘博士》剧集清单（按精彩程度排序）。结果其中你看过 60 集。证明：你看过的剧集里，至少有两集在你朋友的清单上恰好相隔四集。</li>
+
+<li>设你有一块 <span class="m"><i>n</i> × <i>n</i></span> 棋盘，但你的狗啃掉了一个角上的格子。你有一些多米诺骨牌，每张恰好盖住棋盘上两格。能否用互不重叠的骨牌盖住剩下的格子？对 <span class="m"><i>n</i></span> 需要有什么条件？给出充分必要条件（即确切说出哪些 <span class="m"><i>n</i></span> 可行、哪些不可行），并证明你的回答。</li>
+
+<li>如果你的 <span class="m"><i>n</i> × <i>n</i></span> 棋盘缺的是两个相对的角呢？证明无论 <span class="m"><i>n</i></span> 是多少，都无法用互不重叠的骨牌盖住剩下的格子。</li>
+</ol>
+
 <div class="sec" id="terms"><span class="num">附</span><h2>术语对照表</h2><span class="tag">随译随补 · 与附录符号表对齐</span></div>
 
 <p>同一术语全书不换译法。下表收录本批（第 0 章）出现的全部术语，后续各批续补，并在第 8 批与 List of Symbols 对齐。</p>
@@ -1960,44 +2499,57 @@ table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
 <tr><td>modus ponens</td><td>肯定前件式</td><td><span class="m"><i>P</i>→<i>Q</i>, <i>P</i> ∴ <i>Q</i></span></td></tr>
 <tr><td>modus tollens</td><td>否定后件式</td><td><span class="m"><i>P</i>→<i>Q</i>, ¬<i>Q</i> ∴ ¬<i>P</i></span>（练习 5）</td></tr>
 <tr><td>countermodel / counterexample</td><td>反例</td><td>使一个陈述真、另一个假的解释</td></tr>
+<tr><td>direct proof</td><td>直接证明</td><td>假定 <span class="m"><i>P</i></span>，逐步推出 <span class="m"><i>Q</i></span></td></tr>
+<tr><td>proof by contrapositive</td><td>逆否证明</td><td>直接证明 <span class="m">¬<i>Q</i> → ¬<i>P</i></span></td></tr>
+<tr><td>proof by contradiction</td><td>反证法</td><td>假定 <span class="m">¬<i>P</i></span> 导出矛盾</td></tr>
+<tr><td>arbitrary instance</td><td>任意实例</td><td>处理全称量词时固定任意元素</td></tr>
+<tr><td>proposition</td><td>命题</td><td>待证明的陈述，1.4.4 起</td></tr>
+<tr><td>pigeonhole principle</td><td>鸽巢原理</td><td>例 1.4.18：<span class="m"><i>n</i>+1</span> 只鸽子进 <span class="m"><i>n</i></span> 个巢</td></tr>
+<tr><td>lowest terms</td><td>最简分数（既约）</td><td>例 1.4.16 <span class="m">√2</span> 无理的证明</td></tr>
+<tr><td>irrational number</td><td>无理数</td><td>不能写成分数的数</td></tr>
+<tr><td>without loss of generality</td><td>不失一般性</td><td>WLOG，例 1.4.16</td></tr>
+<tr><td>multiple of</td><td>……的倍数</td><td><span class="m"><i>b</i> = <i>ka</i></span>，例 1.4.9</td></tr>
+<tr><td>bĳection</td><td>双射</td><td>1.4.7 练习 6 的 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span></td></tr>
+<tr><td>mini sudoku / valid / solvable</td><td>迷你数独／有效／可解</td><td>定义 1.4.3</td></tr>
+<tr><td>QED / tombstone</td><td>证明结束符 ■</td><td>原书证明末尾的实心方块</td></tr>
 </table>
 </div>
 
-<div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 2 验收数据 · 四批累计</span></div>
+<div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 2 验收数据 · 五批累计</span></div>
 
-<p>本页给出四批（原书 p21–31、p33–49、p50–63、p64–81）的规模与验收数据，作为后续批次的估算基线。统计口径：原文取官方第 4 版 PDF 相应页的 <span class="m">get_text</span> 结果；译文正文取 <span class="m">00_head</span>、<span class="m">01_s01</span>、<span class="m">02_s02a</span>、<span class="m">03_s02b</span>、<span class="m">04a_ch1</span> 至 <span class="m">04x_additional13b</span> 共 28 个分片，术语表、实测页、许可说明等附录页不计入。</p>
+<p>本页给出五批（原书 p21–31、p33–49、p50–63、p64–81、p82–102）的规模与验收数据，作为后续批次的估算基线。统计口径：原文取官方第 4 版 PDF 相应页的 <span class="m">get_text</span> 结果；译文正文取 <span class="m">00_head</span>、<span class="m">01_s01</span>、<span class="m">02_s02a</span>、<span class="m">03_s02b</span>、<span class="m">04a_ch1</span> 至 <span class="m">04yj_additional14b</span> 共 38 个分片，术语表、实测页、许可说明等附录页不计入。</p>
 
 <div class="table-wrap">
 <table>
-<tr><th style="width:23%">指标</th><th style="width:12%">第 1 批<br>第 0 章</th><th style="width:12%">第 2 批<br>1.1 节</th><th style="width:12%">第 3 批<br>1.2 节</th><th style="width:12%">第 4 批<br>1.3 节</th><th>累计 / 口径</th></tr>
-<tr><td><b>原书页数</b></td><td>11 页</td><td>17 页</td><td>14 页</td><td>18 页</td><td><b>60 页</b>；p32 为空白页</td></tr>
-<tr><td><b>原文规模</b></td><td>4,678 词</td><td>5,874 词</td><td>4,943 词</td><td>5,878 词</td><td><b>21,373 词</b></td></tr>
-<tr><td><b>译文正文</b></td><td>6,450 汉字</td><td>7,043 汉字</td><td>6,234 汉字</td><td>6,882 汉字</td><td><b>26,609 汉字</b></td></tr>
-<tr><td><b>平均每页</b></td><td>425 词 → 586 汉字</td><td>346 词 → 414 汉字</td><td>353 词 → 445 汉字</td><td>327 词 → 382 汉字</td><td><b>356 词 → 443 汉字</b></td></tr>
-<tr><td><b>数学片段</b></td><td>95 处</td><td>214 处</td><td>140 处</td><td>262 处</td><td><b>711 处</b>行内 <span class="m">.m</span>；另有显示公式 9 处（1.1 节）</td></tr>
-<tr><td><b>探究活动</b></td><td>3 个</td><td>3 个</td><td>2 个</td><td>3 个</td><td><b>11 个</b>；Investigate! 4、Try it 3、预习活动 3，另含 0.1 节讨论 1</td></tr>
-<tr><td><b>定义 / 定理 / 例 / 注</b></td><td>3 个</td><td>15 个</td><td>14 个</td><td>18 个</td><td><b>50 个</b>；1.3 节含定理 1.3.6／1.3.8／1.3.10、定义 1.3.5、例 1.3.3–1.3.16</td></tr>
-<tr><td><b>阅读问题</b></td><td>5 道</td><td>3 道</td><td>3 道</td><td>3 道</td><td><b>14 道</b></td></tr>
-<tr><td><b>练习 / 补充习题</b></td><td>0 道</td><td>10 ＋ 3 道</td><td>5 ＋ 6 道</td><td>9 ＋ 17 道</td><td><b>50 道</b>大题（含小题共 90+）</td></tr>
-<tr><td><b>预习活动题</b></td><td>0 道</td><td>4 道</td><td>4 道</td><td>3 道</td><td><b>11 道</b>；每题含 A–D/E 选项</td></tr>
-<tr><td><b>表格</b></td><td>2 组</td><td>4 组</td><td>2 组</td><td>10 组</td><td><b>18 组</b>；1.3 节含 10 张真值表（永真式、等价、推理规则验证）</td></tr>
-<tr><td><b>图</b></td><td>2 幅</td><td>1 幅</td><td>2 幅</td><td>13 幅</td><td><b>18 幅</b>；原书图以文字描述＋页码替代，推理形式以独立块呈现，均未复制原图</td></tr>
-<tr><td><b>术语 / 脚注</b></td><td>58 条</td><td>27 条</td><td>11 条</td><td>23 条</td><td><b>108 条</b>术语、<b>5 条</b>脚注</td></tr>
+<tr><th style="width:21%">指标</th><th style="width:10%">第 1 批<br>第 0 章</th><th style="width:10%">第 2 批<br>1.1 节</th><th style="width:10%">第 3 批<br>1.2 节</th><th style="width:10%">第 4 批<br>1.3 节</th><th style="width:10%">第 5 批<br>1.4 节</th><th>累计 / 口径</th></tr>
+<tr><td><b>原书页数</b></td><td>11 页</td><td>17 页</td><td>14 页</td><td>18 页</td><td>21 页</td><td><b>81 页</b>；p32 为空白页</td></tr>
+<tr><td><b>原文规模</b></td><td>4,678 词</td><td>5,874 词</td><td>4,943 词</td><td>5,878 词</td><td>7,782 词</td><td><b>29,155 词</b></td></tr>
+<tr><td><b>译文正文</b></td><td>6,450 汉字</td><td>7,043 汉字</td><td>6,234 汉字</td><td>6,882 汉字</td><td>9,287 汉字</td><td><b>35,896 汉字</b></td></tr>
+<tr><td><b>平均每页</b></td><td>425 词 → 586 汉字</td><td>346 词 → 414 汉字</td><td>353 词 → 445 汉字</td><td>327 词 → 382 汉字</td><td>371 词 → 442 汉字</td><td><b>360 词 → 443 汉字</b></td></tr>
+<tr><td><b>数学片段</b></td><td>95 处</td><td>214 处</td><td>140 处</td><td>262 处</td><td>476 处</td><td><b>1,187 处</b>行内 <span class="m">.m</span>；另有显示公式 9 处（1.1 节）＋12 处（1.4 节）</td></tr>
+<tr><td><b>探究活动</b></td><td>3 个</td><td>3 个</td><td>2 个</td><td>3 个</td><td>2 个</td><td><b>13 个</b>；Investigate! 5、Try it 4、预习活动 4，另含 0.1 节讨论 1</td></tr>
+<tr><td><b>定义 / 定理 / 例 / 注</b></td><td>3 个</td><td>15 个</td><td>14 个</td><td>18 个</td><td>25 个</td><td><b>75 个</b>；1.4 节含定义 1.4.3、命题 1.4.4、注 1.4.5、例 1.4.6–1.4.18 与证明块</td></tr>
+<tr><td><b>阅读问题</b></td><td>5 道</td><td>3 道</td><td>3 道</td><td>3 道</td><td>4 道</td><td><b>18 道</b></td></tr>
+<tr><td><b>练习 / 补充习题</b></td><td>0 道</td><td>10 ＋ 3 道</td><td>5 ＋ 6 道</td><td>9 ＋ 17 道</td><td>6 ＋ 22 道</td><td><b>78 道</b>大题（含小题共 130+）</td></tr>
+<tr><td><b>预习活动题</b></td><td>0 道</td><td>4 道</td><td>4 道</td><td>3 道</td><td>4 道</td><td><b>15 道</b>；含 A–D/E 选项与 1.4 节四段候选证明</td></tr>
+<tr><td><b>表格</b></td><td>2 组</td><td>4 组</td><td>2 组</td><td>10 组</td><td>1 组</td><td><b>19 组</b>；1.4 节为「证明的起点与终点」对照表</td></tr>
+<tr><td><b>图</b></td><td>2 幅</td><td>1 幅</td><td>2 幅</td><td>13 幅</td><td>8 幅</td><td><b>26 幅</b>；原书图以文字描述＋页码替代，推理形式以独立块呈现，均未复制原图</td></tr>
+<tr><td><b>术语 / 脚注</b></td><td>58 条</td><td>27 条</td><td>11 条</td><td>23 条</td><td>13 条</td><td><b>121 条</b>术语、<b>7 条</b>脚注；1.4 节新增 ■ 证明结束符 15 处</td></tr>
 </table>
 </div>
 
-<p>第 1、2 批汉字数按更新后的译本说明页重算（6,450／7,043），差别仅来自说明页文本扩充，不影响原书正文的翻译量。第 4 批（1.3 节）数学片段密度最高（262 处／18 页），因为本节大量使用符号陈述与真值表；每页 382 汉字低于 1.1／1.2 节，正是符号密度高、文字相对少的体现。</p>
+<p>第 1、2 批汉字数按更新后的译本说明页重算（6,450／7,043），差别仅来自说明页文本扩充，不影响原书正文的翻译量。第 4 批（1.3 节）数学片段密度最高（262 处／18 页），因为本节大量使用符号陈述与真值表；第 5 批（1.4 节）绝对量最大（476 处、9,287 汉字），原因是证明写得密、例题与习题多，且首次出现整段的证明骨架与 ■ 结束符。</p>
 
 <div class="qh">验收结果</div>
 <ol class="ol-num">
 <li><b>语法自检</b>：通过。0 残留 TeX 命令、0 残留 <span class="m">&#36;</span> 定界符、0 裸 <span class="m">&lt;</span>、主要块级标签开闭配对、0 外链。</li>
-<li><b>Playwright 1440px</b>：通过。文档 <span class="m">scrollWidth = 1440</span>，横向溢出节点 0，替换字符（缺字方框）0；10 张真值表（含 6 列大表）均在版心内。</li>
+<li><b>Playwright 1440px</b>：通过。文档无横向溢出，替换字符（缺字方框）0；1.4 节的显示公式、起点终点表与选项块均在版心内。</li>
 <li><b>窄屏 880px</b>：通过。侧栏转顶部横向导航，无横向滚动。</li>
-<li><b>交互</b>：通过。点击 #sec13 后导航高亮落在 #sec13，回到顶部按钮正常显示。</li>
-<li><b>编号连续性</b>：通过。1.1.1–1.1.6、1.2.1–1.2.6、1.3.1–1.3.8 子节号，定义 1.3.5、定理 1.3.6／1.3.8／1.3.10、例 1.3.3–1.3.16，与各编号列表题号均与原书一致；补充习题续号列表显式设置起始值。</li>
+<li><b>交互</b>：通过。点击 #sec14 后导航高亮落在 #sec14，回到顶部按钮正常显示。</li>
+<li><b>编号连续性</b>：通过。1.1.1–1.1.6、1.2.1–1.2.6、1.3.1–1.3.8、1.4.1–1.4.8 子节号，定义 1.4.3、命题 1.4.4、注 1.4.5、例 1.4.6–1.4.18，与各编号列表题号均与原书一致；补充习题续号列表显式设置起始值。</li>
 </ol>
 
-<div class="callout"><b>耗时口径</b>：四批均在单轮会话内完成，含原文抽取、术语与版式定稿、分片翻译、构建与全量校验；未逐页单独计时，故本页不虚报「每页耗时」。阶段 2 其余批次继续按批记录规模与习题量。</div>
+<div class="callout"><b>耗时口径</b>：五批均在单轮会话内完成，含原文抽取、术语与版式定稿、分片翻译、构建与全量校验；未逐页单独计时，故本页不虚报「每页耗时」。阶段 2 其余批次继续按批记录规模与习题量。</div>
 
 <div class="sec" id="license"><span class="num">附</span><h2>许可说明</h2><span class="tag">阶段 0 决策落地</span></div>
 
@@ -2005,7 +2557,7 @@ table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
 <p>Oscar Levin, <i>Discrete Mathematics: An Open Introduction</i>, 4th edition。官网 <span class="m">discrete.openmathbooks.org/dmoi4/</span>，PDF 为官方第 4 版（549 页、254 个书签）。原书以 <b>CC BY-NC-SA 4.0</b> 许可发布：允许修改与改编（含翻译），条件为署名、非商业、改编版本以兼容许可发布。第 4 版相较第 3 版新增了 NC（非商业）条款。</p></div>
 
 <div class="box"><div class="k">译本</div>
-<p>本译本为<b>非官方中文译本</b>，译者邓达善，依据上述第 4 版译出；译本以 <b>CC BY-NC-SA 4.0</b> 发布（与原许可兼容，满足 SA 条款）。允许免费复制与分发，但须保留原作者与原书署名、不得用于任何商业用途、衍生版本须采用兼容许可；不得暗示本译本为官方中文版。本文件覆盖原书 p21–31、p33–49、p50–63 与 p64–81，译稿随版本更新跟踪。</p></div>
+<p>本译本为<b>非官方中文译本</b>，译者邓达善，依据上述第 4 版译出；译本以 <b>CC BY-NC-SA 4.0</b> 发布（与原许可兼容，满足 SA 条款）。允许免费复制与分发，但须保留原作者与原书署名、不得用于任何商业用途、衍生版本须采用兼容许可；不得暗示本译本为官方中文版。本文件覆盖原书 p21–31、p33–49、p50–63、p64–81 与 p82–102，译稿随版本更新跟踪。</p></div>
 
 <p>本批对插图的处置：按体例约定，原书图以文字描述加页码替代，不复制受版权保护的图；原书 PDF 不入仓库。原书网上版折叠的提示与答案不在本文件范围内。</p>
 
@@ -2013,7 +2565,7 @@ table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
 
 <div class="callout"><b>边界</b>：以上为许可文本解读，不是法律意见。与 Book of Proof（CC BY-NC-<b>ND</b> 4.0，公开须书面授权）不同，DMOI 主线可以合法公开与推送 GitHub。</div>
 
-<div class="foot">离散数学开放导论 · 中文译本（非官方）　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　本文件范围：第 0 章 导论与预备（p21–31）＋ 1.1 数学命题（p33–49）＋ 1.2 蕴涵（p50–63）＋ 1.3 逻辑规则（p64–81）　|　单文件 HTML，零外部依赖</div>
+<div class="foot">离散数学开放导论 · 中文译本（非官方）　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　本文件范围：第 0 章 导论与预备（p21–31）＋ 1.1 数学命题（p33–49）＋ 1.2 蕴涵（p50–63）＋ 1.3 逻辑规则（p64–81）＋ 1.4 证明（p82–102）　|　单文件 HTML，零外部依赖</div>
 
 </main>
 </div>
