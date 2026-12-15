@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>离散数学开放导论 · 中文译本（第 0 章与第 1 章 逻辑与证明）</title>
+<title>离散数学开放导论 · 中文译本（第 0 章、第 1 章与第 2 章 2.1–2.3）</title>
 <!--
   双栏文档站主题模板（2026-11-10 用户指定，后续生成 HTML 优先套用）
   用法：复制本文件 → 改 <title>、brand、nav 章节、右侧内容 → 保持 CSS 与末尾 JS 不动。
@@ -387,6 +387,9 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 <a href="#sec14"><span>1.4</span>证明</a>
 <a href="#sec15"><span>1.5</span>离散结构证明</a>
 <a href="#sec16"><span>1.6</span>本章小结</a>
+<a href="#sec21"><span>2.1</span>问题与定义</a>
+<a href="#sec22"><span>2.2</span>树</a>
+<a href="#sec23"><span>2.3</span>平面图</a>
 <a href="#terms"><span>附</span>术语对照表</a>
 <a href="#measure"><span>附</span>工作量实测</a>
 <a href="#license"><span>附</span>许可说明</a>
@@ -396,28 +399,28 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 <div class="k">概况</div>
 <div class="row"><span>原书</span><b>第 4 版</b></div>
 <div class="row"><span>作者</span><b>O. Levin</b></div>
-<div class="row"><span>已译页</span><b>97</b></div>
+<div class="row"><span>已译页</span><b>139</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
 <div class="row"><span>状态</span><b>阶段 2</b></div>
 </div>
-<div class="side-status">阶段 2：第 1 章「逻辑与证明」已全部译完，累计 97 页；下一批进入第 2 章图论。</div>
-<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–118<br>非官方译本 · 零外链单文件</div>
+<div class="side-status">阶段 2 进行中：第 1 章全译，第 2 章图论的 2.1–2.3 节已全译，累计 139 页；继续推进 2.4–2.8。</div>
+<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–160<br>非官方译本 · 零外链单文件</div>
 </aside>
 
 <main class="content">
 
 <header class="masthead">
 <h1>离散数学开放导论 · 中文译本</h1>
-<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　第 0 章 导论与预备（p21–31）＋ 第 1 章 1.1 数学命题（p33–49）、1.2 蕴涵（p50–63）与 1.3 逻辑规则（p64–81）、1.4 证明（p82–102）、1.5 关于离散结构的证明（p103–115）与 1.6 本章小结（p116–118）</p>
+<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　第 0 章 导论与预备（p21–31）＋ 第 1 章 1.1 数学命题（p33–49）、1.2 蕴涵（p50–63）与 1.3 逻辑规则（p64–81）、1.4 证明（p82–102）、1.5 关于离散结构的证明（p103–115）与 1.6 本章小结（p116–118）；第 2 章 2.1 问题与定义（p119–136）、2.2 树（p137–148）、2.3 平面图（p149–160）</p>
 </header>
 
 <div class="notice"><b>非官方中文译本。</b>本译本依据 Oscar Levin《Discrete Mathematics: An Open Introduction》第 4 版（CC BY-NC-SA 4.0）译出，非官方版本，仅供学习与非商业使用；译本以 CC BY-NC-SA 4.0 发布。详见文末「许可说明」。</div>
 
-<div class="sec" id="sec0"><span class="num">00</span><h2>译本说明</h2><span class="tag">阶段 2 · 累计 97 页</span></div>
+<div class="sec" id="sec0"><span class="num">00</span><h2>译本说明</h2><span class="tag">阶段 2 · 累计 139 页</span></div>
 
-<p>本文件为累计成品：第 0 章「导论与预备」全部两节（0.1 什么是离散数学？、0.2 离散结构，原书 p21–31，p32 为空白页）；第 1 章「逻辑与证明」的 1.1 节「数学命题」（原书 p33–49）、1.2 节「蕴涵」（原书 p50–63）与 1.3 节「逻辑规则」（原书 p64–81）、1.4 节「证明」（原书 p82–102）、1.5 节「关于离散结构的证明」（原书 p103–115）与 1.6 节「本章小结」（原书 p116–118）。至此第 1 章「逻辑与证明」全部译完。正文、探究活动、学习目标、预习活动、例题、阅读问题、练习题与补充习题全译，章节号、子节号、定义与例题号、题号与原书一致，便于逐字对照。</p>
+<p>本文件为累计成品：第 0 章「导论与预备」全部两节（0.1 什么是离散数学？、0.2 离散结构，原书 p21–31，p32 为空白页）；第 1 章「逻辑与证明」的 1.1 节「数学命题」（原书 p33–49）、1.2 节「蕴涵」（原书 p50–63）与 1.3 节「逻辑规则」（原书 p64–81）、1.4 节「证明」（原书 p82–102）、1.5 节「关于离散结构的证明」（原书 p103–115）与 1.6 节「本章小结」（原书 p116–118），至此第 1 章「逻辑与证明」全部译完；第 2 章「图论」的 2.1 节「问题与定义」（原书 p119–136）、2.2 节「树」（原书 p137–148）与 2.3 节「平面图」（原书 p149–160）。正文、探究活动、学习目标、预习活动、例题、阅读问题、练习题与补充习题全译，章节号、子节号、定义与例题号、题号与原书一致，便于逐字对照。</p>
 
-<p>几项体例约定：<b>Investigate!</b>（探究活动）、<b>Try it</b>（动手试一试）、<b>By the way...</b>（顺便一说）、<b>Reading Questions</b>（阅读问题）、<b>Practice Problems</b>（练习题）、<b>Additional Exercises</b>（补充习题）均以原书的行内粗体标签呈现；定义、注、例沿用「行内粗体标签＋正文」的书页样式，不使用卡片框。原书插图按约定以文字描述加页码替代，不复制受版权保护的图；真值表按原书数据重排为可离线阅读的表格；原书网上版折叠的提示与答案不在本文件范围内，后续按第 8 批统一处理。</p>
+<p>几项体例约定：<b>Investigate!</b>（探究活动）、<b>Try it</b>（动手试一试）、<b>By the way...</b>（顺便一说）、<b>Reading Questions</b>（阅读问题）、<b>Practice Problems</b>（练习题）、<b>Additional Exercises</b>（补充习题）均以原书的行内粗体标签呈现；定义、注、例沿用「行内粗体标签＋正文」的书页样式，不使用卡片框。原书插图按约定以文字描述加页码替代，不复制受版权保护的图；真值表、邻接表、双行记号、词汇表按原书数据重排为可离线阅读的表格；原书网上版折叠的提示与答案不在本文件范围内，后续按第 8 批统一处理。</p>
 
 <p>数学符号优先用本机字体直排（<span class="m">ℕ, ∈, ⊆, &lt;, ≥, ≠, ∞, ∅, ∀, ∃, ∧, ∨, →, ↔, ¬</span>），上下标用 HTML 上下标标签，斜体字母用衬线斜体；不使用外部字体、CDN 或脚本，全文为可离线双击打开的单文件 HTML。</p>
 
@@ -2861,6 +2864,864 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 有没有不怕山羊的巨魔？当然，别忘了所有巨魔要么是骑士（永远说真话），要么是无赖（永远说谎）。</li>
 </ol>
 
+<div class="sec" id="sec21"><span class="num">2.1</span><h2>问题与定义</h2><span class="tag">原书 p119–136</span></div>
+
+<p>图论作为数学的一个分支，出现至今不过很短的时间；第一本图论专著出版距今不到一百年。虽然与我们今天所称的图论相关的第一个问题可以追溯到 1735 年，但真正让这门学科显示出实用价值的，是计算机的问世。这门学科兼具朴素的美与出人意料的深度：图论许多主要领域几乎不需要任何数学预备知识就能理解，然而该领域的新研究每年仍产出数以百计的同行评议论文。</p>
+
+<p>本章我们将只探讨其中少数几种用法：如何用图及其性质来解决计算机科学、数学以及几乎所有应用科学里出现的问题。</p>
+
+<div class="subsec"><span class="n">2.1</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>用图论的语言描述图的性质。</li>
+<li>运用图的多种表示方式。</li>
+<li>用握手引理回答关于图、以及图所代表的问题的提问。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">2.1.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>在欧拉的时代，普鲁士的哥尼斯堡城中有一条河，河中有两座岛。两座岛与河岸之间由七座桥相连（如下图）。这些桥非常漂亮，逢休息日，城里人会在桥上散步消磨时光。</p>
+<p>日子久了，一个问题冒了出来：能否规划一次散步，使每座桥恰好经过一次、且仅经过一次？欧拉回答了这个问题。你呢？</p>
+<p class="lead">原书 p120 有哥尼斯堡七桥的地图插图，本译本按约定以文字描述替代，不复制原图。</p>
+</div>
+
+<p>图论是数学中相对年轻的一个领域，最早由鼎鼎大名的数学家莱昂哈德·欧拉（Leonhard Euler）在 1735 年研究。此后它发展成几乎每个科学分支都在使用的强大工具，如今仍是数学研究中活跃的领域。</p>
+
+<p>上面这个问题史称<b>哥尼斯堡七桥问题</b>，正是最初催生图论的那个问题。再来看一个「不一样」的问题：下面画着四个点，点与点之间由若干条线连着。能否一笔把每条线恰好描过一次（不许抬笔，起点和终点都要落在点上）？</p>
+
+<p>这两个问题之间有明显的联系：点线图中任何一条路径，都恰好对应哥尼斯堡诸桥上的一条路径。像这种点线图就叫作<b>图</b>（graph，严格说上面那张是<b>多重图</b>）。图由一组叫作<b>顶点</b>（vertex）的点和连接这些点的、叫作<b>边</b>（edge）的线组成。两个顶点被一条边连接时，我们说它们<b>相邻</b>（adjacent）。</p>
+
+<p>看图而不看河流、岛屿、桥梁的图画，好处在于我们手里现在有了一个可以研究的数学对象。我们把桥那幅图里「重要」的部分提炼了出来：岛有多大、桥用什么造的、河里有没有鳄鱼，全都无关紧要；要紧的只是哪块陆地与哪块陆地相连、连了几次。这正是欧拉的伟大洞见。</p>
+
+<p>我们会在 2.4 节回到「在图中找路径」这个问题。本节先探讨用图来表示（或说建模）现实问题的各种方式，顺带引入本章其余部分要用到的一些基本定义、术语与记号。</p>
+
+<div class="subsec"><span class="n">2.1.1</span>预习活动</div>
+
+<p>为了对图、以及我们想对图提出的那类问题有个感觉，先来考察四个图的例子：<span class="m"><i>G</i><sub>1</sub></span>、<span class="m"><i>G</i><sub>2</sub></span> 以通常的点线图画出；<span class="m"><i>G</i><sub>3</sub></span> 以邻接表给出；<span class="m"><i>G</i><sub>4</sub></span> 以邻接矩阵给出（原书 p121）。</p>
+
+<div class="fig"><b>图 <span class="m"><i>G</i><sub>3</sub></span> 的邻接表</b>（原书 p121）：每个顶点后列出与它相邻的全部顶点。</div>
+
+<table class="tbl-grid">
+<tr><th>顶点</th><th>相邻于</th></tr>
+<tr><td><i>a</i></td><td><i>b</i>, <i>c</i></td></tr>
+<tr><td><i>b</i></td><td><i>a</i>, <i>f</i></td></tr>
+<tr><td><i>c</i></td><td><i>a</i>, <i>d</i>, <i>e</i></td></tr>
+<tr><td><i>d</i></td><td><i>c</i>, <i>e</i>, <i>f</i></td></tr>
+<tr><td><i>e</i></td><td><i>c</i>, <i>d</i></td></tr>
+<tr><td><i>f</i></td><td><i>b</i>, <i>d</i></td></tr>
+</table>
+
+<div class="fig"><b>图 <span class="m"><i>G</i><sub>4</sub></span> 的邻接矩阵</b>（原书 p121）：行与列对应顶点，两顶点相邻则填 1，否则填 0。原书矩阵各行的顺序为 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i></span>，此处按文本抽取顺序列出，答题时以原书图为准。</div>
+
+<p>在回答下面的问题之前，先把这几个图画成更传统的表示形式，可能会有帮助。</p>
+
+<ol class="ol-num">
+<li><b>数顶点和边。</b>先数一数每个图各有多少个顶点、多少条边。</li>
+<li><b>度序列。</b>我们把与某个顶点关联的边的条数（也就是从该顶点「伸出」的边的条数）叫作该顶点的<b>度</b>（degree）。把图中所有顶点的度按不增顺序排成一个列表，称为该图的<b>度序列</b>（degree sequence）。求出每个图的度序列。</li>
+<li><b>路径与圈。</b>我们常常关心图中顶点之间的路径。若任意一对顶点之间都存在路径，就称这个图是<b>连通的</b>（connected）。有时存在一条从某顶点出发、最终又回到自身的路径，称之为<b>圈</b>（cycle）。
+<div class="opts">
+<p>(a) 哪些图是连通的？</p>
+<p>(b) 哪些图含有圈？</p>
+<p>(c) 连通且不含圈的图叫作<b>树</b>。对每个图，要删去多少条边才能把它变成一棵树？（若它本来就是树，答案为 0。）</p>
+</div></li>
+<li><b>边的交叉。</b>哪些图可以画成没有任何两条边相交的样子？</li>
+<li><b>顶点着色。</b>设给图的每个顶点染色，要求相邻顶点总得到不同颜色。做到这一点所需的最少颜色数称为该图的<b>色数</b>（chromatic number）。求出每个图的色数。</li>
+</ol>
+
+<div class="aside"><b>注：</b>如果这些图表示的是人与人之间的朋友关系，那么色数告诉我们的就是：想把所有人分成若干组、使得同组的人彼此还不是朋友，最少需要多少组。</div>
+
+<div class="subsec"><span class="n">2.1.2</span>什么是图？</div>
+
+<p>动手研究图之前，得先就「图是什么」达成一致。虽然我们几乎总把图想成图画（由线连起来的点），但这种想法其实相当含糊：线必须是直的吗？线的长短、点的大小要紧吗？同一对点之间能不能有两条线？一条线能不能连三个点？</p>
+
+<p>数学里避免含糊的办法，是给出具体而严格的定义。拟出好定义并不容易，却极其重要：定义是约定的起点，数学中一切真理都从这里出发。「存在没有边的图吗？」——要回答，就得翻定义看这是否可能。</p>
+
+<p>我们希望定义精确、无歧义，同时又得与研究对象的直觉相符，还得有用。当然可以把图定义成「六条腿的哺乳动物」，但那无助于解决任何关于桥的问题。下面是（如今）标准的图的定义。</p>
+
+<div class="box"><div class="k">定义 2.1.2　图</div>
+<p><b>图</b>是一个有序对 <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>，由一个非空集合 <span class="m"><i>V</i></span>（称为<b>顶点</b>集）与 <span class="m"><i>V</i></span> 的二元子集所成之集 <span class="m"><i>E</i></span>（称为<b>边</b>集）组成。</p>
+</div>
+
+<p>奇怪。定义里压根没提点或线。按这个定义，一个图可以是</p>
+
+<div class="center-quote"><span class="m">({<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}, {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>b</i>, <i>c</i>}, {<i>b</i>, <i>d</i>}, {<i>c</i>, <i>d</i>}})</span>。</div>
+
+<p>这里是一个有四个顶点（字母 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i></span>）和五条边（数对 <span class="m">{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>b</i>, <i>c</i>}, {<i>b</i>, <i>d</i>}, {<i>c</i>, <i>d</i>}</span>）的图。</p>
+
+<p>盯着集合、还有二元子集的集合看，很难在脑中处理，所以我们常把这些集合画成一个表示：每个顶点画一个点，当且仅当两个顶点构成边集里某个二元子集时，就用一条线把两个点连起来。于是上面描述的图可以这样画：</p>
+
+<div class="fig"><b>四个顶点 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i></span> 的点线图</b>（原书 p123）：边为 <span class="m">{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>b</i>, <i>c</i>}, {<i>b</i>, <i>d</i>}, {<i>c</i>, <i>d</i>}</span>。原书随后还给出同一图的另外两种画法，说明位置摆放不影响图本身。</div>
+
+<p>「两个图相同」到底是什么意思，得小心。有了定义，这其实很简单：顶点集相等吗？边集相等吗？集合相等是什么意思我们清楚，而图不过是一对特殊类型的集合而已。</p>
+
+<div class="box"><div class="k">例 2.1.3</div>
+<p>下面两个图相等吗？</p>
+<p><span class="m"><i>G</i><sub>1</sub> = ({<i>a</i>, <i>b</i>, <i>c</i>}, {{<i>a</i>, <i>b</i>}, {<i>b</i>, <i>c</i>}})</span>；<span class="m"><i>G</i><sub>2</sub> = ({<i>a</i>, <i>b</i>, <i>c</i>}, {{<i>a</i>, <i>c</i>}, {<i>c</i>, <i>b</i>}})</span>。</p>
+<p><b>解：</b>不相等。两图顶点集相等，这是个好开头；两图也都有两条边。第一个图的边是 <span class="m">{<i>a</i>, <i>b</i>}</span> 与 <span class="m">{<i>b</i>, <i>c</i>}</span>，第二个图的边是 <span class="m">{<i>a</i>, <i>c</i>}</span> 与 <span class="m">{<i>c</i>, <i>b</i>}</span>。当然 <span class="m">{<i>b</i>, <i>c</i>} = {<i>c</i>, <i>b</i>}</span>，问题不在这儿；问题在于 <span class="m">{<i>a</i>, <i>b</i>} ≠ {<i>a</i>, <i>c</i>}</span>。既然两图的边集（作为集合）不相等，两图（作为图）就不相等。</p>
+</div>
+
+<p>即便两个图不相等，它们也可能「基本一样」。上例的两个图可以画成（原书 p124 的两幅点线图）。基本一样（但未必相等）的图称为<b>同构的</b>（isomorphic）。先看一个简短的例子，随后再给出这个术语的精确定义。</p>
+
+<div class="box"><div class="k">例 2.1.4</div>
+<p>考察两个图：<span class="m"><i>G</i><sub>1</sub> = (<i>V</i><sub>1</sub>, <i>E</i><sub>1</sub>)</span>，其中 <span class="m"><i>V</i><sub>1</sub> = {<i>a</i>, <i>b</i>, <i>c</i>}</span>、<span class="m"><i>E</i><sub>1</sub> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>b</i>, <i>c</i>}}</span>；<span class="m"><i>G</i><sub>2</sub> = (<i>V</i><sub>2</sub>, <i>E</i><sub>2</sub>)</span>，其中 <span class="m"><i>V</i><sub>2</sub> = {<i>u</i>, <i>v</i>, <i>w</i>}</span>、<span class="m"><i>E</i><sub>2</sub> = {{<i>u</i>, <i>v</i>}, {<i>u</i>, <i>w</i>}, {<i>v</i>, <i>w</i>}}</span>。这两个图相同吗？</p>
+<p><b>解：</b>两图<b>不</b>相等。只要注意到 <span class="m"><i>V</i><sub>1</sub> ≠ <i>V</i><sub>2</sub></span> 就够了，因为 <span class="m"><i>a</i> ∈ <i>V</i><sub>1</sub></span> 而 <span class="m"><i>a</i> ∉ <i>V</i><sub>2</sub></span>。不过，两个图都由三个顶点组成，且每一对顶点之间都有边相连（原书 p124 给出两幅三角形画法）。显然我们会想说这两个图基本一样：它们虽不相等，却是同构的。把其中一个图的顶点重新命名，就得到第二个图。</p>
+</div>
+
+<p>直观地说，两图同构，就是它们基本一样；更贴切地说，除了顶点名字之外都一样。为把「重命名顶点」这个概念说精确，给出如下定义。</p>
+
+<div class="box"><div class="k">定义 2.1.5</div>
+<p>两个图 <span class="m"><i>G</i><sub>1</sub></span> 与 <span class="m"><i>G</i><sub>2</sub></span> 之间的一个<b>同构</b>（isomorphism）是两图顶点之间的一个双射 <span class="m"><i>f</i> : <i>V</i><sub>1</sub> → <i>V</i><sub>2</sub></span>，使得 <span class="m">{<i>a</i>, <i>b</i>}</span> 是 <span class="m"><i>G</i><sub>1</sub></span> 中的边，当且仅当 <span class="m">{<i>f</i>(<i>a</i>), <i>f</i>(<i>b</i>)}</span> 是 <span class="m"><i>G</i><sub>2</sub></span> 中的边。</p>
+<p>若两图之间存在同构，就称它们<b>同构</b>，此时记作 <span class="m"><i>G</i><sub>1</sub> ≅ <i>G</i><sub>2</sub></span>。</p>
+</div>
+
+<p>同构不过是一个给顶点改名的函数。它必须是双射，好让每个顶点都得到一个新名字；这些改了名的顶点之间有边相连，当且仅当它们用旧名字时有边相连。</p>
+
+<div class="box"><div class="k">例 2.1.6</div>
+<p>判定 <span class="m"><i>G</i><sub>1</sub> = (<i>V</i><sub>1</sub>, <i>E</i><sub>1</sub>)</span> 与 <span class="m"><i>G</i><sub>2</sub> = (<i>V</i><sub>2</sub>, <i>E</i><sub>2</sub>)</span> 是相等还是同构：</p>
+<p><span class="m"><i>V</i><sub>1</sub> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}</span>，<span class="m"><i>E</i><sub>1</sub> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>a</i>, <i>d</i>}, {<i>c</i>, <i>d</i>}}</span>；<span class="m"><i>V</i><sub>2</sub> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}</span>，<span class="m"><i>E</i><sub>2</sub> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>b</i>, <i>c</i>}, {<i>c</i>, <i>d</i>}}</span>。</p>
+<p><b>解：</b>两图<b>不</b>相等，因为 <span class="m">{<i>a</i>, <i>d</i>} ∈ <i>E</i><sub>1</sub></span> 而 <span class="m">{<i>a</i>, <i>d</i>} ∉ <i>E</i><sub>2</sub></span>。不过两图的顶点数、边数都相同，所以它们可能同构（多数情况下这条件还不够，但是个好开头）。</p>
+<p>试着造一个同构：令 <span class="m"><i>f</i>(<i>a</i>) = <i>b</i>, <i>f</i>(<i>b</i>) = <i>c</i>, <i>f</i>(<i>c</i>) = <i>d</i>, <i>f</i>(<i>d</i>) = <i>a</i></span>。这确实是双射，但要确认它是同构，还得看它是否保持边的关系。在 <span class="m"><i>G</i><sub>1</sub></span> 里顶点 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 有边相连；在 <span class="m"><i>G</i><sub>2</sub></span> 里 <span class="m"><i>f</i>(<i>a</i>) = <i>b</i></span> 与 <span class="m"><i>f</i>(<i>b</i>) = <i>c</i></span> 也有边相连。目前顺利，但另外三条边还得检查。<span class="m"><i>G</i><sub>1</sub></span> 中的边 <span class="m">{<i>a</i>, <i>c</i>}</span> 对应 <span class="m">{<i>f</i>(<i>a</i>), <i>f</i>(<i>c</i>)} = {<i>b</i>, <i>d</i>}</span>，麻烦来了：<span class="m"><i>G</i><sub>2</sub></span> 里 <span class="m"><i>b</i></span> 与 <span class="m"><i>d</i></span> 之间没有边。所以 <span class="m"><i>f</i></span> <b>不是</b>同构。</p>
+<p>但不必绝望：<span class="m"><i>f</i></span> 不是同构，不代表压根不存在同构，可以再试一次。这时候把两图画出来看看该怎么配对会很有帮助（原书 p125 两幅图）。另一种做法是观察：在 <span class="m"><i>G</i><sub>1</sub></span> 里顶点 <span class="m"><i>a</i></span> 与其余每个顶点都相邻；<span class="m"><i>G</i><sub>2</sub></span> 里也有具备此性质的顶点，即 <span class="m"><i>c</i></span>。于是先定义 <span class="m"><i>g</i>(<i>a</i>) = <i>c</i></span> 来构造双射 <span class="m"><i>g</i> : <i>V</i><sub>1</sub> → <i>V</i><sub>2</sub></span>。接下来 <span class="m"><i>b</i></span> 该送到哪儿？在 <span class="m"><i>G</i><sub>1</sub></span> 里顶点 <span class="m"><i>b</i></span> 只与 <span class="m"><i>a</i></span> 相邻；<span class="m"><i>G</i><sub>2</sub></span> 里恰有一个顶点也如此，即 <span class="m"><i>d</i></span>，故令 <span class="m"><i>g</i>(<i>b</i>) = <i>d</i></span>。最后两个在本例中可以自由选：令 <span class="m"><i>g</i>(<i>c</i>) = <i>b</i></span>、<span class="m"><i>g</i>(<i>d</i>) = <i>a</i></span>（对调也完全可以）。</p>
+<p>还得验证这确实是同构。它是双射无疑；剩下的只是确认边被保持。<span class="m"><i>G</i><sub>1</sub></span> 的四条边是 <span class="m">{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>a</i>, <i>d</i>}, {<i>c</i>, <i>d</i>}</span>，在所提议的同构下变为 <span class="m">{<i>g</i>(<i>a</i>), <i>g</i>(<i>b</i>)}, {<i>g</i>(<i>a</i>), <i>g</i>(<i>c</i>)}, {<i>g</i>(<i>a</i>), <i>g</i>(<i>d</i>)}, {<i>g</i>(<i>c</i>), <i>g</i>(<i>d</i>)}</span>，即 <span class="m">{<i>c</i>, <i>d</i>}, {<i>c</i>, <i>b</i>}, {<i>c</i>, <i>a</i>}, {<i>b</i>, <i>a</i>}</span>，恰好就是 <span class="m"><i>G</i><sub>2</sub></span> 的边。故 <span class="m"><i>g</i></span> 是同构，从而 <span class="m"><i>G</i><sub>1</sub> ≅ <i>G</i><sub>2</sub></span>。</p>
+</div>
+
+<p>有时我们会谈论一个带专名的图（比如 <span class="m"><i>K</i><sub><i>n</i></sub></span> 或彼得森图），或者画一个不带任何标签的图。这时我们真正指的是与该图的任一副本同构的所有图。一组彼此同构的图常称为一个<b>同构类</b>（isomorphism class）<span class="fnmark">1</span>。</p>
+
+<div class="fn"><p><span class="n">1</span> 这和几何里的情形不无相似：某个特定的三角形可以有不止一个副本。那里我们不说「同构」，而说「全等」。</p></div>
+
+<p>除了相等与同构，图与图之间还有其他我们关心的关系。例如比较下面这一对图（原书 p126）：它们肯定不同构，但可以注意到右边那个图看上去像是左边那个图的一部分——尤其是如果把它画成另一种样子。我们想说较小的图是较大图的<b>子图</b>。</p>
+
+<p>这值得给一个仔细的定义。事实上，「子图」该是什么意思，有两种都说得通的理解。</p>
+
+<div class="box"><div class="k">定义 2.1.7　子图</div>
+<p>设 <span class="m"><i>G</i>′ = (<i>V</i>′, <i>E</i>′)</span>、<span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>。若 <span class="m"><i>V</i>′ ⊆ <i>V</i></span> 且 <span class="m"><i>E</i>′ ⊆ <i>E</i></span>，则称 <span class="m"><i>G</i>′</span> 是 <span class="m"><i>G</i></span> 的<b>子图</b>，记作 <span class="m"><i>G</i>′ ⊆ <i>G</i></span>。</p>
+<p>若 <span class="m"><i>V</i>′ ⊆ <i>V</i></span>，且 <span class="m"><i>E</i></span> 中顶点仍在 <span class="m"><i>V</i>′</span> 里的每条边也是 <span class="m"><i>E</i>′</span> 中的边，则称 <span class="m"><i>G</i>′</span> 是 <span class="m"><i>G</i></span> 的<b>导出子图</b>（induced subgraph）。</p>
+</div>
+
+<p>注意每个导出子图也是普通子图，反之不然。可以把子图想成从大图里删去一些顶点和一些边所得的结果；要成为导出子图，仍可以删顶点，但此时只能删那些含被删顶点的边。</p>
+
+<div class="box"><div class="k">例 2.1.8</div>
+<p>考察四个图（原书 p127）：<span class="m"><i>G</i><sub>1</sub></span> 有顶点 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i></span>；<span class="m"><i>G</i><sub>2</sub></span>、<span class="m"><i>G</i><sub>3</sub></span>、<span class="m"><i>G</i><sub>4</sub></span> 各是含 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>f</i></span> 等顶点的点线图。</p>
+<p><b>解：</b><span class="m"><i>G</i><sub>2</sub></span> 与 <span class="m"><i>G</i><sub>3</sub></span> 都是 <span class="m"><i>G</i><sub>1</sub></span> 的子图，但只有 <span class="m"><i>G</i><sub>2</sub></span> 是导出子图：<span class="m"><i>G</i><sub>1</sub></span> 中连接 <span class="m"><i>G</i><sub>2</sub></span> 内顶点的每条边也是 <span class="m"><i>G</i><sub>2</sub></span> 的边。在 <span class="m"><i>G</i><sub>3</sub></span> 里，边 <span class="m">{<i>a</i>, <i>b</i>}</span> 属于 <span class="m"><i>E</i><sub>1</sub></span> 却不属于 <span class="m"><i>E</i><sub>3</sub></span>，尽管顶点 <span class="m"><i>a</i></span>、<span class="m"><i>b</i></span> 都在 <span class="m"><i>V</i><sub>3</sub></span> 中。</p>
+<p><span class="m"><i>G</i><sub>4</sub></span> <b>不是</b> <span class="m"><i>G</i><sub>1</sub></span> 的子图，哪怕看上去我们只是删掉了顶点 <span class="m"><i>e</i></span>。原因是 <span class="m"><i>E</i><sub>4</sub></span> 里有边 <span class="m">{<i>c</i>, <i>f</i>}</span>，而它不是 <span class="m"><i>E</i><sub>1</sub></span> 的元素，所以要求的 <span class="m"><i>E</i><sub>4</sub> ⊆ <i>E</i><sub>1</sub></span> 不成立。</p>
+</div>
+
+<p>回到一些基本的图论定义。注意上面画过的所有图都有这样的性质：没有哪一对顶点被连接一次以上，也没有哪个顶点与自己相连。这样的图有时叫<b>简单图</b>（simple），不过我们就直接叫它「图」。这是因为我们对图的定义规定：边构成顶点集的二元子集之集。记住，说一个集合把某元素包含多次是没有意义的，所以同一对顶点之间不可能有超过一条边；同样，由于每条边都必须是含两个顶点的集合，也不可能有单个顶点由一条边连到自身。</p>
+
+<p>话虽如此，有些时候我们的确要考虑重边（甚至更多重）和单边自环。例如我们为哥尼斯堡七桥问题画的那个「图」就有重边，因为确实有两座桥把某座岛与近岸相连。我们称这类对象为<b>多重图</b>（multigraph）。这个名字很贴切：<b>多重集</b>（multiset）就是允许同一元素出现多次的集合。</p>
+
+<p>上面那些图还是<b>连通的</b>：顺着某条由边组成的路径，可以从任一顶点到达任一其他顶点。不连通的图，可以想成两幅分开的图被画得很近。例如下面这个图就不连通，因为从 <span class="m"><i>a</i></span> 到 <span class="m"><i>b</i></span> 没有路径（原书 p127）。</p>
+
+<p>图中的顶点之间并不总有边。若把所有可能的边都加上，所得之图称为<b>完全图</b>（complete）。也就是说，一个图是完全的，只要每一对顶点都由一条边相连。既然一个图完全由「哪些顶点与哪些顶点相邻」决定，给定顶点数的完全图就只有一个。我们给它一个专名：<span class="m"><i>K</i><sub><i>n</i></sub></span> 是 <span class="m"><i>n</i></span> 个顶点上的完全图。</p>
+
+<p><span class="m"><i>K</i><sub><i>n</i></sub></span> 中每个顶点都与 <span class="m"><i>n</i> − 1</span> 个其他顶点相邻。我们把从给定顶点伸出的边的条数称为该顶点的<b>度</b>，所以 <span class="m"><i>K</i><sub><i>n</i></sub></span> 中每个顶点的度都是 <span class="m"><i>n</i> − 1</span>。那么 <span class="m"><i>K</i><sub><i>n</i></sub></span> 有多少条边？可能有人以为是 <span class="m"><i>n</i>(<i>n</i> − 1)</span>，因为把 <span class="m"><i>n</i> − 1</span> 条边数了 <span class="m"><i>n</i></span> 次（每个顶点一次）。但每条边关联 2 个顶点，于是每条边恰好被数了两次。故 <span class="m"><i>K</i><sub><i>n</i></sub></span> 有 <span class="m"><i>n</i>(<i>n</i> − 1)/2</span> 条边。换一种说法：有 <span class="m">C(<i>n</i>, 2)</span> 条边，因为要画一条边就得从 <span class="m"><i>n</i></span> 个顶点里选出 2 个。</p>
+
+<p>一般地，只要知道图中所有顶点的度，就能求出边数。所有顶点的度之和总是边数的两倍，因为每条边给两个顶点各添 1 度。注意这意味着：任何图中所有顶点度之和必为偶数！</p>
+
+<p>这是我们第一个关于所有图的一般性结果。它看起来无伤大雅，但我们会用它来证明各式各样的其他陈述。所以给它起个名字，正式陈述一下。</p>
+
+<div class="box"><div class="k">引理 2.1.9　握手引理</div>
+<p>在任何图中，图中各顶点的度之和总是边数的两倍。</p>
+</div>
+
+<p>握手引理<span class="fnmark">2</span>有时也叫<b>度和公式</b>，用符号可写成</p>
+
+<div class="mathd"><span class="m">∑<sub><i>v</i> ∈ <i>V</i></sub> <i>d</i>(<i>v</i>) = 2<i>e</i></span></div>
+
+<p>这里用记号 <span class="m"><i>d</i>(<i>v</i>)</span> 表示顶点 <span class="m"><i>v</i></span> 的度，用 <span class="m"><i>e</i></span> 表示边数。</p>
+
+<div class="fn"><p><span class="n">2</span> 引理（lemma）是这样一种数学陈述：它之所以重要，主要在于被用来确立别的结果。</p></div>
+
+<p>引理的一个用途是真正求出图的边数。为此必须已知该图的度序列（或者能从别的信息里找出来）：也就是图中每个顶点的度所成的列表，一般按不增顺序写。</p>
+
+<div class="box"><div class="k">例 2.1.10</div>
+<p>若一个图的度序列是 <span class="m">(4, 4, 3, 3, 3, 2, 1)</span>，它必须有多少个顶点、多少条边？</p>
+<p><b>解：</b>顶点数好求，就是序列中度的个数：7。求边数，先算度和 <span class="m">4 + 4 + 3 + 3 + 3 + 2 + 1 = 20</span>，于是边数是它的一半：10。</p>
+</div>
+
+<p>握手引理也告诉我们什么是不可能的。</p>
+
+<div class="box"><div class="k">例 2.1.11</div>
+<p>在最近一次数学研讨会上，9 位数学家互相握手致意。有没有可能每位数学家恰好与会上 7 个人握了手？</p>
+<p><b>解：</b>看上去应该可能：每位数学家各挑一个人不握手就是了。但这不可能发生。我们问的是：一个 9 个顶点的图，能否让每个顶点的度都是 7？若这样的图存在，各顶点度之和就是 <span class="m">9 · 7 = 63</span>。它会是边（握手）数的两倍，于是得到一个有 31.5 条边的图，这不可能。因此至少有一位（事实上是奇数位）数学家在会上与偶数个人握了手。</p>
+</div>
+
+<p>把上例推广，就得到下面的命题<span class="fnmark">3</span>。</p>
+
+<div class="box"><div class="k">命题 2.1.12</div>
+<p>在任何图中，度为奇数的顶点个数必为偶数。</p>
+<p><b>证明：</b>设存在一个图，其中度为奇数的顶点有奇数个。那么该图各顶点度之和就是奇数，而由握手引理知这是不可能的。</p>
+<span class="qed">■</span>
+<div class="fn"><p><span class="n">3</span> 命题（proposition）是数学中的一般性陈述，与定理类似，不过一般重要性略低。</p></div>
+</div>
+
+<p>握手引理的进一步应用留到习题里。最后再给一个定义：若图的顶点可以分成两个集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，使 <span class="m"><i>A</i></span> 中任意两个顶点不相邻、<span class="m"><i>B</i></span> 中任意两个顶点也不相邻，就称这个图是<b>二部图</b>（bipartite）。<span class="m"><i>A</i></span> 中的顶点可以与 <span class="m"><i>B</i></span> 中部分或全部顶点相邻。若 <span class="m"><i>A</i></span> 中每个顶点都与 <span class="m"><i>B</i></span> 中所有顶点相邻，则该图是<b>完全二部图</b>，也有专名：<span class="m"><i>K</i><sub><i>m</i>,<i>n</i></sub></span>，其中 <span class="m">|<i>A</i>| = <i>m</i></span>、<span class="m">|<i>B</i>| = <i>n</i></span>。</p>
+
+<div class="subsec"><span class="n">2.1.2</span>有专名的图</div>
+
+<p>有些图比别的图更常用，于是有了专名。</p>
+
+<table class="tbl-match">
+<tr><td><span class="m"><i>K</i><sub><i>n</i></sub></span></td><td><span class="m"><i>n</i></span> 个顶点上的完全图</td></tr>
+<tr><td><span class="m"><i>K</i><sub><i>m</i>,<i>n</i></sub></span></td><td>两部分分别为 <span class="m"><i>m</i></span>、<span class="m"><i>n</i></span> 个顶点的完全二部图</td></tr>
+<tr><td><span class="m"><i>C</i><sub><i>n</i></sub></span></td><td><span class="m"><i>n</i></span> 个顶点上的圈，就是一个大环</td></tr>
+<tr><td><span class="m"><i>P</i><sub><i>n</i></sub></span></td><td><span class="m"><i>n</i> + 1</span> 个顶点上的路径（故有 <span class="m"><i>n</i></span> 条边），就是一条长链</td></tr>
+</table>
+
+<div class="fig"><b>四种有专名的图</b>（原书 p130）：<span class="m"><i>K</i><sub>5</sub></span>、<span class="m"><i>K</i><sub>2,3</sub></span>、<span class="m"><i>C</i><sub>6</sub></span>、<span class="m"><i>P</i><sub>5</sub></span> 的点线图，按约定以文字描述替代，不复制原图。</div>
+
+<div class="subsec"><span class="n">2.1.2</span>图论定义一览</div>
+
+<p>图论里要记的定义很多。下面把已经用过、以及很快会碰到的术语列成一份词汇表（原书 p130–131）。</p>
+
+<table class="tbl-style">
+<tr><th>术语</th><th>含义</th></tr>
+<tr><td>图（Graph）</td><td>一组顶点，其中某些由边相连。更精确地说，是一对集合 <span class="m"><i>V</i></span> 与 <span class="m"><i>E</i></span>，<span class="m"><i>V</i></span> 为顶点集，<span class="m"><i>E</i></span> 为 <span class="m"><i>V</i></span> 的二元子集之集。</td></tr>
+<tr><td>相邻（Adjacent）</td><td>两个顶点若由一条边相连，则二者相邻；两条边若共有一个顶点，则二者相邻。</td></tr>
+<tr><td>二部图</td><td>可以把顶点分成两个不相交集合、且同一集合内任意两顶点之间没有边的图。</td></tr>
+<tr><td>完全二部图</td><td>第一集合中每个顶点都与第二集合中每个顶点相邻的二部图。</td></tr>
+<tr><td>完全图</td><td>每一对顶点都相邻的图。</td></tr>
+<tr><td>连通（Connected）</td><td>若从任一顶点到任一其他顶点都有路径，则图连通。</td></tr>
+<tr><td>色数</td><td>图的正常顶点着色所需的最少颜色数。</td></tr>
+<tr><td>圈（Cycle）</td><td>起止于同一顶点、但不含其他重复顶点的路径（见下）。</td></tr>
+<tr><td>顶点的度</td><td>与一个顶点关联的边的条数。</td></tr>
+<tr><td>欧拉迹</td><td>每条边恰好用一次的游走。</td></tr>
+<tr><td>欧拉回路</td><td>起止于同一顶点的欧拉迹。</td></tr>
+<tr><td>多重图</td><td>与图类似，但两个顶点之间可以有多条边，也可以有单边自环（从顶点到自身的边）。</td></tr>
+<tr><td>路径（Path）</td><td>不重复任何顶点（或边）的游走，或许除首尾外。若路径起止于同一顶点，就称为圈。</td></tr>
+<tr><td>可平面图</td><td>可以（在平面上）画成没有任何边相交的图。</td></tr>
+<tr><td>子图（Subgraph）</td><td>若 <span class="m"><i>H</i></span> 的每个顶点与每条边也是 <span class="m"><i>G</i></span> 的顶点或边，则称 <span class="m"><i>H</i></span> 是 <span class="m"><i>G</i></span> 的子图。若 <span class="m"><i>H</i></span> 的每个顶点都是 <span class="m"><i>G</i></span> 的顶点，且 <span class="m"><i>H</i></span> 中每对顶点在 <span class="m"><i>H</i></span> 中相邻当且仅当它们在 <span class="m"><i>G</i></span> 中相邻，则称 <span class="m"><i>H</i></span> 是 <span class="m"><i>G</i></span> 的导出子图。</td></tr>
+<tr><td>树（Tree）</td><td>连通且无圈的图。（若去掉「连通」这一要求，这样的图称为<b>森林</b>。）树中度为 1 的顶点称为<b>叶</b>。</td></tr>
+<tr><td>顶点着色</td><td>给图的每个顶点指定颜色。若相邻顶点总被染成不同颜色，则称该顶点着色是<b>正常的</b>。</td></tr>
+<tr><td>游走（Walk）</td><td>一个顶点序列，其中（序列里）相邻的顶点（在图中）相邻。不重复边的游走称为<b>迹</b>（trail），而不重复顶点（或许除首尾外）的迹称为<b>路径</b>。</td></tr>
+</table>
+
+<div class="subsec"><span class="n">2.1.3</span>阅读问题</div>
+
+<ol class="ol-num">
+<li>是否不止存在一个有 5 个顶点、6 条边的图？说明这个问题本身是什么意思，以及你会怎么回答。</li>
+<li>若一个图有 10 个顶点，每个顶点的度都是 4，它有多少条边？</li>
+<li>读完本节你有什么问题？至少写一个关于本节内容、让你好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">2.1.4</span>练习题</div>
+
+<ol class="ol-num">
+<li>考虑下面的图 <span class="m"><i>G</i></span>（原书 p131，顶点 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>, <i>g</i></span>）。下列哪个图与 <span class="m"><i>G</i></span> 同构？把所有符合的都选上。
+<div class="fig"><b>三个候选图</b>（原书 p132）：候选 1 顶点标签为 <span class="m"><i>a</i> … <i>g</i></span>；候选 2 为 <span class="m"><i>x</i>, <i>y</i>, <i>z</i>, <i>w</i>, <i>u</i>, <i>v</i>, <i>t</i></span>；候选 3 为 <span class="m"><i>t</i>, <i>u</i>, <i>v</i>, <i>w</i>, <i>x</i>, <i>y</i>, <i>z</i></span>。按约定以文字描述替代，不复制原图。</div>
+</li>
+<li>下列哪几个图彼此同构？（原书 p132 给出 (a)–(d) 四幅点线图，顶点标签均为 <span class="m"><i>a</i> … <i>g</i></span>。）</li>
+<li>图 <span class="m"><i>G</i><sub>1</sub></span> 有 8 个顶点，度全为 6。<span class="m"><i>G</i><sub>1</sub></span> 有多少条边？图 <span class="m"><i>G</i><sub>2</sub></span> 有 7 个顶点，度全为 <span class="m"><i>k</i></span>，且有 7 条边，<span class="m"><i>k</i></span> 是多少？图 <span class="m"><i>G</i><sub>3</sub></span> 所有顶点的度都是 4，且有 16 条边，它有多少个顶点？</li>
+<li>设一个图的度序列为 <span class="m">(8, 7, 7, 6, 6, 6, 5, 4, 4, 3)</span>。这个图必须有多少条边？</li>
+<li>
+<div class="opts">
+<p>(a) 使 <span class="m"><i>P</i><sub><i>n</i></sub></span> 是 <span class="m"><i>K</i><sub>5</sub></span> 的子图，最大的 <span class="m"><i>n</i></span> 是多少？</p>
+<p>(b) 使 <span class="m"><i>C</i><sub><i>n</i></sub></span> 是 <span class="m"><i>K</i><sub>5</sub></span> 的子图，最大的 <span class="m"><i>n</i></span> 是多少？</p>
+<p>(c) 使 <span class="m"><i>P</i><sub><i>n</i></sub></span> 是 <span class="m"><i>K</i><sub>5</sub></span> 的导出子图，最大的 <span class="m"><i>n</i></span> 是多少？</p>
+<p>(d) 使 <span class="m"><i>C</i><sub><i>n</i></sub></span> 是 <span class="m"><i>K</i><sub>5</sub></span> 的导出子图，最大的 <span class="m"><i>n</i></span> 是多少？</p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">2.1.5</span>补充习题</div>
+
+<ol class="ol-num">
+<li>若 10 个人彼此都握了手，一共发生了多少次握手？这个问题与图论有什么关系？</li>
+<li>在 5 个人组成的人群里，有没有可能每个人都恰好与组中 2 个人是朋友？那恰好与 3 个人是朋友呢？</li>
+<li>两个不同（不同构）的图能否有相同的顶点数和相同的边数？若两图各顶点的度也相同（例如两图都有度为 1, 2, 2, 3, 4 的顶点）呢？画出两个这样的图，或解释为什么不可能。</li>
+<li>下面两个图相等吗？同构吗？若同构，给出同构；若否，说明原因。
+<div class="opts">
+<p>图 1：<span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}</span>，<span class="m"><i>E</i> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>a</i>, <i>e</i>}, {<i>b</i>, <i>d</i>}, {<i>b</i>, <i>e</i>}, {<i>c</i>, <i>d</i>}}</span>。</p>
+<p>图 2：原书 p133 的点线图，顶点标签为 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i></span>，按约定以文字描述替代，不复制原图。</p>
+</div>
+</li>
+<li>考虑下面两个图：
+<div class="opts">
+<p><span class="m"><i>G</i><sub>1</sub></span>：<span class="m"><i>V</i><sub>1</sub> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>, <i>g</i>}</span>，<span class="m"><i>E</i><sub>1</sub> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>d</i>}, {<i>b</i>, <i>c</i>}, {<i>b</i>, <i>d</i>}, {<i>b</i>, <i>e</i>}, {<i>b</i>, <i>f</i>}, {<i>c</i>, <i>g</i>}, {<i>d</i>, <i>e</i>}, {<i>e</i>, <i>f</i>}, {<i>f</i>, <i>g</i>}}</span>。</p>
+<p><span class="m"><i>G</i><sub>2</sub></span>：<span class="m"><i>V</i><sub>2</sub> = {<i>v</i><sub>1</sub>, <i>v</i><sub>2</sub>, <i>v</i><sub>3</sub>, <i>v</i><sub>4</sub>, <i>v</i><sub>5</sub>, <i>v</i><sub>6</sub>, <i>v</i><sub>7</sub>}</span>，<span class="m"><i>E</i><sub>2</sub> = {{<i>v</i><sub>1</sub>, <i>v</i><sub>4</sub>}, {<i>v</i><sub>1</sub>, <i>v</i><sub>5</sub>}, {<i>v</i><sub>1</sub>, <i>v</i><sub>7</sub>}, {<i>v</i><sub>2</sub>, <i>v</i><sub>3</sub>}, {<i>v</i><sub>2</sub>, <i>v</i><sub>6</sub>}, {<i>v</i><sub>3</sub>, <i>v</i><sub>5</sub>}, {<i>v</i><sub>3</sub>, <i>v</i><sub>7</sub>}, {<i>v</i><sub>4</sub>, <i>v</i><sub>5</sub>}, {<i>v</i><sub>5</sub>, <i>v</i><sub>6</sub>}, {<i>v</i><sub>5</sub>, <i>v</i><sub>7</sub>}}</span>。</p>
+</div>
+<p>设 <span class="m"><i>f</i> : <i>G</i><sub>1</sub> → <i>G</i><sub>2</sub></span> 是把图 1 的顶点送到图 2 顶点的函数，由下表给出：</p>
+<table class="tbl-grid">
+<tr><th><i>x</i></th><td><i>a</i></td><td><i>b</i></td><td><i>c</i></td><td><i>d</i></td><td><i>e</i></td><td><i>f</i></td><td><i>g</i></td></tr>
+<tr><th><i>f</i>(<i>x</i>)</th><td><i>v</i><sub>4</sub></td><td><i>v</i><sub>5</sub></td><td><i>v</i><sub>1</sub></td><td><i>v</i><sub>6</sub></td><td><i>v</i><sub>2</sub></td><td><i>v</i><sub>3</sub></td><td><i>v</i><sub>7</sub></td></tr>
+</table>
+<div class="opts">
+<p>1. <span class="m"><i>f</i></span> 是否定义了图 1 与图 2 之间的同构？</p>
+<p>2. 定义一个新函数 <span class="m"><i>g</i></span>（<span class="m"><i>g</i> ≠ <i>f</i></span>），使它给出图 1 与图 2 之间的同构。</p>
+<p>3. 原书 p133 下方所画的图是否与图 1、图 2 同构？说明理由。</p>
+</div>
+</li>
+<li>10 个顶点的图最多可能有多少条边？10 个顶点的二部图最多多少条？10 个顶点的树最多多少条？</li>
+<li>下面哪些图是二部图？说明你的理由（原书 p133 的一组点线图，按约定以文字描述替代，不复制原图）。</li>
+<li>对哪些 <span class="m"><i>n</i> ≥ 3</span>，图 <span class="m"><i>C</i><sub><i>n</i></sub></span> 是二部图？</li>
+</ol>
+
+<ol class="ol-num" style="counter-reset:q 8">
+<li>对下列每一条，试着给出两个具有所给性质的不同无标签图，或解释为什么做不到。
+<div class="opts">
+<p>1. 两棵不同的树，顶点数相同、边数也相同。树是连通且无圈的图。</p>
+<p>2. 两个不同的图，有 8 个顶点、度全为 2。</p>
+<p>3. 两个不同的图，有 5 个顶点、度全为 4。</p>
+<p>4. 两个不同的图，有 5 个顶点、度全为 3。</p>
+</div>
+</li>
+<li>判断下列关于子图的陈述是真还是假。真的用一两句话简要说明理由；假的给出反例。
+<div class="opts">
+<p>1. 完全图的任何子图也是完全的。</p>
+<p>2. 完全图的任何导出子图也是完全的。</p>
+<p>3. 二部图的任何子图也是二部图。</p>
+<p>4. 树的任何子图也是树。</p>
+</div>
+</li>
+<li>我们常用集合论来定义图论概念。例如给定图 <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span> 与顶点 <span class="m"><i>v</i> ∈ <i>V</i></span>，定义
+<div class="mathd"><span class="m"><i>N</i>(<i>v</i>) = {<i>u</i> ∈ <i>V</i> : {<i>v</i>, <i>u</i>} ∈ <i>E</i>}</span></div>
+并定义 <span class="m"><i>N</i>[<i>v</i>] = <i>N</i>(<i>v</i>) ∪ {<i>v</i>}</span>。本题的目标是弄清这一切是什么意思。
+<div class="opts">
+<p>1. 设 <span class="m"><i>G</i></span> 的顶点与边为 <span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>}</span>，<span class="m"><i>E</i> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>e</i>}, {<i>b</i>, <i>c</i>}, {<i>b</i>, <i>e</i>}, {<i>c</i>, <i>d</i>}, {<i>c</i>, <i>f</i>}, {<i>d</i>, <i>f</i>}, {<i>e</i>, <i>f</i>}}</span>。求 <span class="m"><i>N</i>(<i>a</i>)</span>、<span class="m"><i>N</i>[<i>a</i>]</span>、<span class="m"><i>N</i>(<i>c</i>)</span> 与 <span class="m"><i>N</i>[<i>c</i>]</span>。</p>
+<p>2. 对 (a) 中的图，<span class="m">|<i>N</i>(<i>v</i>)|</span> 与 <span class="m">|<i>N</i>[<i>v</i>]|</span>（这些集合的大小）最大、最小可能值各是多少？说明理由。</p>
+<p>3. 举一个图 <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span> 的例子（大概与上面那个不同），使得对某个 <span class="m"><i>v</i> ∈ <i>V</i></span> 有 <span class="m"><i>N</i>[<i>v</i>] = <i>V</i></span>。是否存在一个图，使对所有 <span class="m"><i>v</i> ∈ <i>V</i></span> 都有 <span class="m"><i>N</i>[<i>v</i>] = <i>V</i></span>？说明理由。</p>
+<p>4. 举一个图 <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span> 的例子，使对某个 <span class="m"><i>v</i> ∈ <i>V</i></span> 有 <span class="m"><i>N</i>(<i>v</i>) = ∅</span>。是否也存在这样的图，使得对另一个 <span class="m"><i>u</i> ∈ <i>V</i></span> 还有 <span class="m"><i>N</i>[<i>u</i>] = <i>V</i></span>？说明理由。</p>
+<p>5. 用语言描述 <span class="m"><i>N</i>(<i>v</i>)</span> 与 <span class="m"><i>N</i>[<i>v</i>]</span> 一般是什么意思。</p>
+</div>
+</li>
+<li>图是表示集合中元素之间关系的一种方式：顶点 <span class="m"><i>x</i></span> 与 <span class="m"><i>y</i></span> 之间的一条边告诉我们 <span class="m"><i>x</i></span> 与 <span class="m"><i>y</i></span> 有关系（可记作 <span class="m"><i>x</i> ∼ <i>y</i></span>）。不过并非所有关系都能用图表示。对下面描述的每种关系，要么画出图，要么解释为什么该关系不能用图表示。
+<div class="opts">
+<p>1. 集合 <span class="m"><i>V</i> = {1, 2, …, 9}</span>，关系 <span class="m"><i>x</i> ∼ <i>y</i></span> 指 <span class="m"><i>x</i> − <i>y</i></span> 是 3 的非零倍数。</p>
+<p>2. 集合 <span class="m"><i>V</i> = {1, 2, …, 9}</span>，关系 <span class="m"><i>x</i> ∼ <i>y</i></span> 指 <span class="m"><i>y</i></span> 是 <span class="m"><i>x</i></span> 的倍数。</p>
+<p>3. 集合 <span class="m"><i>V</i> = {1, 2, …, 9}</span>，关系 <span class="m"><i>x</i> ∼ <i>y</i></span> 指 <span class="m">0 &lt; |<i>x</i> − <i>y</i>| &lt; 3</span>。</p>
+</div>
+</li>
+<li>考虑有 <span class="m"><i>n</i></span> 个顶点的图。记住，图不必连通。
+<div class="opts">
+<p>1. 一个图必须有多少条边，才能保证至少有一个顶点的度大于等于 2？证明你的答案。</p>
+<p>2. 一个图必须有多少条边，才能保证所有顶点的度都大于等于 2？证明你的答案。</p>
+</div>
+</li>
+<li>证明：任何至少有两个顶点的图，必有两个度数相同的顶点。</li>
+<li>设 <span class="m"><i>G</i></span> 是有 <span class="m"><i>n</i> &gt; 1</span> 个顶点、<span class="m"><i>n</i> − 1</span> 条边的连通图。证明 <span class="m"><i>G</i></span> 有一个度为 1 的顶点。</li>
+<li>下面哪些（如果有）图是相同的？（原书 p135 上方一组无标签图；其后又给出三组带标签的点线图，标签分别为 <span class="m"><i>a</i> … <i>f</i></span>、<span class="m"><i>a</i>, <i>c</i>, <i>e</i>, <i>b</i>, <i>d</i>, <i>f</i></span> 与 <span class="m"><i>v</i><sub>1</sub> … <i>v</i><sub>6</sub></span>。）</li>
+</ol>
+
+<p>以上所有图形其实都只是图的<b>画法</b>。图本身是由两个集合 <span class="m"><i>V</i></span> 与 <span class="m"><i>E</i></span> 构成的抽象数学对象，其中 <span class="m"><i>E</i></span> 是 <span class="m"><i>V</i></span> 的二元子集之集。那么下面两个图相同还是不同？</p>
+
+<div class="opts">
+<p>图 1：<span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}</span>，<span class="m"><i>E</i> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>a</i>, <i>d</i>}, {<i>a</i>, <i>e</i>}, {<i>b</i>, <i>c</i>}, {<i>d</i>, <i>e</i>}}</span>。</p>
+<p>图 2：<span class="m"><i>V</i> = {<i>v</i><sub>1</sub>, <i>v</i><sub>2</sub>, <i>v</i><sub>3</sub>, <i>v</i><sub>4</sub>, <i>v</i><sub>5</sub>}</span>，<span class="m"><i>E</i> = {{<i>v</i><sub>1</sub>, <i>v</i><sub>3</sub>}, {<i>v</i><sub>1</sub>, <i>v</i><sub>5</sub>}, {<i>v</i><sub>2</sub>, <i>v</i><sub>4</sub>}, {<i>v</i><sub>2</sub>, <i>v</i><sub>5</sub>}, {<i>v</i><sub>3</sub>, <i>v</i><sub>5</sub>}, {<i>v</i><sub>4</sub>, <i>v</i><sub>5</sub>}}</span>。</p>
+</div>
+
+<div class="sec" id="sec22"><span class="num">2.2</span><h2>树</h2><span class="tag">原书 p137–148</span></div>
+
+<div class="subsec"><span class="n">2.2</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>证明关于树的基本事实。</li>
+<li>用关于树的定理解决问题。</li>
+<li>识别并构造生成树。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">2.2.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>考虑下面画出的图（原书 p137 的一幅点线图，按约定以文字描述替代，不复制原图）。</p>
+<ol class="ol-num">
+<li>找出一个边数最少、仍连通且包含所有顶点的子图。</li>
+<li>找出一个边数最多、却不含任何圈的子图。</li>
+<li>上面两个例子里的边数，你注意到什么？这是巧合吗？</li>
+</ol>
+</div>
+
+<p>研究图论有一个非常有用也很常见的思路：把注意力限定在某一类特定的图上。比方说，你可以试着彻底弄懂完全图、或只弄懂二部图，而不去试图理解一般的图。我们现在要做的正是这件事——看树。希望到本节结束时，我们既对这一类图有更好的理解，也明白它为什么重要到值得单列一节。</p>
+
+<div class="box"><div class="k">定义 2.2.2　树与森林</div>
+<p><b>树</b>是连通且不含圈的图<span class="fnmark">a</span>。</p>
+<p><b>森林</b>是不含圈的图。注意这意味着：连通的森林就是树。</p>
+<div class="fn"><p><span class="n">a</span> 这一定义有时也表述为「树是无环（acyclic）连通图」；「无环」不过是「不含圈」的漂亮说法。</p></div>
+</div>
+
+<p>上面的定义与你对「哪些图该叫树」的直觉相符吗？试着想几个树的例子，确认它们满足定义。有一点要记住：图论里研究的树，与你在别的学科里见到的树虽然相关，但并不完全对应。例如在人类学里你可能研究家谱，像下面这样（原书 p138 的家谱图，按约定以文字描述替代，不复制原图）：「我」连到「妈妈」「爸爸」，再各自连到「外祖母／外祖父」与「祖母／祖父」。</p>
+
+<p>目前为止都还好；但你的祖父母（大概）没有血缘关系，可只要往上追得足够远，他们很可能有某个共同祖先。如果你沿着这棵树从「你」追到那位共同祖先，再顺着另一位祖父母往下走，就会得到一个圈，于是这个图就不是树了。你可能还见过所谓的<b>决策树</b>（例如判断级数收敛还是发散的算法流程）。这类树有时也含圈，因为某个节点的判断可能把你带回前面某一步。</p>
+
+<p>上面两种「树」的例子还有另一个值得一提的特点：树中顶点有明确的次序。树的定义并不包含这层附加结构，不过我们可以通过考虑<b>有根树</b>来加上它——只需指定一个顶点作为<b>根</b>。本节后面会详细讨论这类树。</p>
+
+<p>本节将探讨树的一些基本性质，这同时也是练习「写关于图的证明」的极好入门。我们还会考虑一种特殊的树，叫<b>生成树</b>，即包含某个连通图全部顶点的树。最后简要看一下有根树。</p>
+
+<div class="subsec"><span class="n">2.2.1</span>预习活动</div>
+
+<ol class="ol-num">
+<li>拿出一张纸，画 8 个顶点围成一圈。我们要按一些要求给这个图加边。
+<div class="opts">
+<p>(a) 先加上尽可能少的边，使得到的图连通（即任意一对顶点之间必须有路径；路径当然可以用不止一条边）。你画的图里有多少条边？</p>
+<p>(b) 你得到的图是树吗？</p>
+<p>(c) 现在从空图重新开始。这一次加上尽可能多的边，使得到的图不含任何圈。你画的图里有多少条边？</p>
+<p>(d) 你得到的图是树吗？</p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">2.2.2</span>树的性质</div>
+
+<p>我们想真正弄懂树，就得发现树的性质：是什么让它们特别、它们又特别在哪里。树是连通且无圈的图，除此之外还能说点什么吗？最好能找到图成为树的其他<b>等价条件</b>：也就是想知道，有没有哪些图论性质是所有树都具备、甚至只有树才具备。</p>
+
+<p>为了感受一下我们能说些什么，来看三个关于树的命题。它们同时也示范了适用于一般图的重要证明技法，只不过对树来说稍容易些。</p>
+
+<p>第一个命题给出了树的另一种定义，也就是图成为树的充要条件。</p>
+
+<div class="box"><div class="k">命题 2.2.3</div>
+<p>图 <span class="m"><i>T</i></span> 是树，当且仅当 <span class="m"><i>T</i></span> 中每一对不同的顶点之间都存在唯一的路径。</p>
+<p><b>证明：</b>这是一个「当且仅当」陈述，所以要证两个蕴涵。先证：若 <span class="m"><i>T</i></span> 是树，则每一对不同顶点之间有唯一路径。</p>
+<p>设 <span class="m"><i>T</i></span> 是树，取两个不同顶点 <span class="m"><i>u</i></span> 与 <span class="m"><i>v</i></span>（若 <span class="m"><i>T</i></span> 只有一个顶点，结论自动成立）。要说明 <span class="m"><i>u</i></span> 与 <span class="m"><i>v</i></span> 之间有唯一路径，得证两件事：存在一条路径，且不存在不止一条路径。第一件是自动的：<span class="m"><i>T</i></span> 是树，故连通，任意一对顶点之间都有路径。</p>
+<p>为证路径唯一，假设 <span class="m"><i>u</i></span> 与 <span class="m"><i>v</i></span> 之间有两条路径，导出矛盾。两条路径开头可能相同，但既然不同，就存在某个最先出现的顶点 <span class="m"><i>u</i>′</span>，此后两条路径分道扬镳。然而两条路径都以 <span class="m"><i>v</i></span> 为终点，所以在 <span class="m"><i>u</i>′</span> 之后必有某个最先重新共有的顶点，记作 <span class="m"><i>v</i>′</span>。现在看从 <span class="m"><i>u</i>′</span> 到 <span class="m"><i>v</i>′</span> 的这两段路径，合起来构成一个圈，这与 <span class="m"><i>T</i></span> 是树的假设矛盾。</p>
+<p>再看逆命题：若 <span class="m"><i>T</i></span> 中每一对不同顶点之间有唯一路径，则 <span class="m"><i>T</i></span> 是树。于是假定前提：每一对不同顶点之间有唯一路径。要证 <span class="m"><i>T</i></span> 是树，得说明它连通且不含圈。</p>
+<p>前半容易：<span class="m"><i>T</i></span> 连通，因为每对顶点之间都有路径。为证 <span class="m"><i>T</i></span> 无圈，反设它含圈。取 <span class="m"><i>T</i></span> 某个圈上两个不同顶点 <span class="m"><i>u</i></span> 与 <span class="m"><i>v</i></span>。既然可以沿圈顺时针或逆时针从 <span class="m"><i>u</i></span> 到 <span class="m"><i>v</i></span>，就有两条从 <span class="m"><i>u</i></span> 到 <span class="m"><i>v</i></span> 的路径，与假设矛盾。</p>
+<p>两个方向都已确立，证明完成。</p>
+<span class="qed">■</span>
+</div>
+
+<p>把上面这个证明非常仔细地读一遍。注意两个方向都各有两部分：路径的<b>存在性</b>，与路径的<b>唯一性</b>（后者关联到「没有圈」这一事实）。在这里这两部分确实是分开的。事实上，如果只考虑无圈的图（森林），那么证明中探讨「顶点之间路径唯一性」的那些部分依然成立，哪怕顶点之间未必存在路径。</p>
+
+<p>这一观察让我们可以陈述下面的推论<span class="fnmark">4</span>。</p>
+
+<div class="box"><div class="k">推论 2.2.4</div>
+<p>图 <span class="m"><i>F</i></span> 是森林，当且仅当 <span class="m"><i>F</i></span> 中任意一对顶点之间至多有一条路径。</p>
+<div class="fn"><p><span class="n">4</span> 推论（corollary）是又一种可证明的陈述，与命题或定理类似，但直接由某个已确立的陈述（或其证明）得出。</p></div>
+</div>
+
+<p>推论我们不给证明（毕竟它本该由命题直接得出），不过习题里会请你补上一个仔细的证明作为练习。做的时候，试着用<b>逆否证明</b>而不是反证法。</p>
+
+<p>第二个命题告诉我们：所有树都有叶，即度为 1 的顶点。</p>
+
+<div class="box"><div class="k">命题 2.2.5</div>
+<p>任何至少有两个顶点的树，都至少有两个度为 1 的顶点。</p>
+<p><b>证明：</b>用反证法。设 <span class="m"><i>T</i></span> 是至少有两个顶点的树，反设其中不存在两个度为 1 的顶点。取 <span class="m"><i>T</i></span> 中一条长度尽可能长的路径 <span class="m"><i>P</i></span>，端点记为 <span class="m"><i>u</i></span> 与 <span class="m"><i>v</i></span>。由于 <span class="m"><i>T</i></span> 没有两个度为 1 的顶点，这两个端点中至少有一个的度大于等于 2，不妨就是 <span class="m"><i>u</i></span>。我们知道 <span class="m"><i>u</i></span> 与路径 <span class="m"><i>P</i></span> 上某个顶点相邻，于是它还必须与另一个顶点相邻，记作 <span class="m"><i>u</i>′</span>。</p>
+<p><span class="m"><i>u</i>′</span> 在哪儿？它不可能是 <span class="m"><i>P</i></span> 上的顶点，否则从 <span class="m"><i>u</i></span> 到 <span class="m"><i>u</i>′</span> 就有两条不同的路径：它们之间的那条边，以及 <span class="m"><i>P</i></span> 的前一段（直到 <span class="m"><i>u</i>′</span>）。但 <span class="m"><i>u</i>′</span> 也不可能在 <span class="m"><i>P</i></span> 之外，否则从 <span class="m"><i>u</i>′</span> 到 <span class="m"><i>v</i></span> 就会有一条比 <span class="m"><i>P</i></span> 更长的路径，而 <span class="m"><i>P</i></span> 已是最长。</p>
+<p>这一矛盾证明了必存在至少两个度为 1 的顶点。事实上还能多说一点：<span class="m"><i>u</i></span> 与 <span class="m"><i>v</i></span> 的度都必须是 1。</p>
+<span class="qed">■</span>
+</div>
+
+<p>这个命题在证明关于树的陈述时相当有用，因为我们常用<b>归纳法</b>证明关于树的陈述。这一证明技法要到 4.5 节才充分讨论，眼下只需理解一点：把给定的树与更小的树作比较是有用的。要证某件事对有 <span class="m"><i>v</i></span> 个顶点的树成立，就假定它对一切有 <span class="m"><i>v</i> − 1</span> 个顶点的树成立。删去一个度为 1 的顶点便得到这棵更小的树，接下来只需说明把该顶点放回去不会坏事。</p>
+
+<p>存在恰好 7 个顶点、7 条边的树吗？试着画一个。有 7 个顶点的树能只有 5 条边吗？这些看起来画不出来，是有充分理由的。</p>
+
+<div class="box"><div class="k">命题 2.2.6</div>
+<p>设 <span class="m"><i>T</i></span> 是有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边的树，则 <span class="m"><i>e</i> = <i>v</i> − 1</span>。</p>
+</div>
+
+<p>我们要对一切可能的 <span class="m"><i>v</i> ≥ 1</span> 证明这个命题成立。注意若 <span class="m"><i>v</i> = 1</span>，则树必有 0 条边，确实 <span class="m"><i>e</i> = <i>v</i> − 1</span>。接着可以看 <span class="m"><i>v</i> = 2</span> 个顶点的树（只有一棵，有 <span class="m"><i>e</i> = 1 = <i>v</i> − 1</span> 条边），再看 <span class="m"><i>v</i> = 3</span> 的所有树，然后 <span class="m"><i>v</i> = 4</span>，如此下去——但那要花上无穷无尽的时间，字面意义上的！</p>
+
+<p>所以我们改用反证法的一个变体，叫<b>最小反例</b>（minimal criminal）。先假设命题不成立（与任何反证法的开头一样），这意味着存在某棵最小的树使命题不成立。若这个最小反例有 <span class="m"><i>v</i></span> 个顶点，那么可以担保：所有 <span class="m"><i>v</i> − 1</span> 个顶点的树都不是反例。看看具体怎么运作。</p>
+
+<div class="box"><div class="k">命题 2.2.6 的证明</div>
+<p>反设命题并非对所有树成立。取 <span class="m"><i>T</i></span> 为使命题不成立、且在所有反例中顶点数最少的一棵树，记其顶点数为 <span class="m"><i>v</i></span>。</p>
+<p>由于只有一个顶点的树有零条边，它不可能是我们的 <span class="m"><i>T</i></span>，故可设 <span class="m"><i>v</i> ≥ 2</span>。特别地，由命题 2.2.5 知 <span class="m"><i>T</i></span> 必含至少一个度为 1 的顶点，记作 <span class="m"><i>v</i><sub>0</sub></span>。</p>
+<p>设 <span class="m"><i>T</i>′</span> 是从 <span class="m"><i>T</i></span> 中删去 <span class="m"><i>v</i><sub>0</sub></span>（连同与它关联的那条边）所得的树。由于删的是叶，<span class="m"><i>T</i>′</span> 仍是树（<span class="m"><i>T</i>′</span> 中顶点对之间的唯一路径，与 <span class="m"><i>T</i></span> 中它们之间的唯一路径相同）。</p>
+<p>现在 <span class="m"><i>T</i>′</span> 有 <span class="m"><i>v</i> − 1</span> 个顶点。由于 <span class="m"><i>T</i></span> 是使命题不成立的最小树，命题对 <span class="m"><i>T</i>′</span> 成立，于是 <span class="m"><i>T</i>′</span> 的边数比顶点数少一，即有 <span class="m"><i>v</i> − 2</span> 条边。但 <span class="m"><i>T</i></span> 比 <span class="m"><i>T</i>′</span> 多一条边，故它有 <span class="m"><i>v</i> − 1</span> 条边。这与「<span class="m"><i>T</i></span> 不满足命题」的假设矛盾，证明完成。</p>
+<span class="qed">■</span>
+</div>
+
+<div class="subsec"><span class="n">2.2.3</span>生成树</div>
+
+<p>树的长处之一，是给我们提供了几种简单的方式穿行于顶点之间。若一个连通图不是树，只要找出一个<b>是树的子图</b>，仍可以使用这些遍历算法。</p>
+
+<p>先得考虑这事有没有意义：给定任一连通图 <span class="m"><i>G</i></span>，一定存在一棵是树的子图吗？其实这太容易了：取 <span class="m"><i>G</i></span> 的单个顶点就行。若想用这个子图告诉我们如何访问所有顶点，就会希望子图包含全部顶点，这样的树叫作<b>生成树</b>。</p>
+
+<div class="box"><div class="k">定义 2.2.7</div>
+<p>给定连通图 <span class="m"><i>G</i></span>，<span class="m"><i>G</i></span> 的<b>生成树</b>是 <span class="m"><i>G</i></span> 的一个子图，它是树且包含 <span class="m"><i>G</i></span> 的所有顶点。</p>
+</div>
+
+<div class="box"><div class="k">定理 2.2.8</div>
+<p>每个连通图都有生成树。</p>
+</div>
+
+<p>怎么知道？我们可以给出一个找生成树的算法！从连通图 <span class="m"><i>G</i></span> 出发。若 <span class="m"><i>G</i></span> 没有圈，它本身已是树，完事。若有圈，取圈上任意一条边 <span class="m"><i>e</i></span>，考虑新图 <span class="m"><i>G</i><sub>1</sub> = <i>G</i> − <i>e</i></span>（即删去 <span class="m"><i>e</i></span> 所得的图）。这个图仍然连通：因为 <span class="m"><i>e</i></span> 属于某个圈，它所关联的两个顶点之间原本至少有两条路径。现在重复：若 <span class="m"><i>G</i><sub>1</sub></span> 无圈，完事；否则定义 <span class="m"><i>G</i><sub>2</sub></span> 为 <span class="m"><i>G</i><sub>1</sub> − <i>e</i><sub>1</sub></span>，其中 <span class="m"><i>e</i><sub>1</sub></span> 是 <span class="m"><i>G</i><sub>1</sub></span> 某个圈上的边。如此继续。这个过程必定终止，因为可删的边只有有限条。结果是一棵树，又由于从未删去任何顶点，它就是一棵生成树。</p>
+
+<p>这绝不是找生成树的唯一算法。也可以从空图出发，逐条加入属于 <span class="m"><i>G</i></span> 的边，只要加入后不产生圈即可。先加哪些边你有若干选择：可以总加与已加入的边相邻的一条边（当然得在第一条之后），也可以按别的次序加。最后得到哪棵生成树，取决于这些选择。</p>
+
+<div class="box"><div class="k">例 2.2.9</div>
+<p>找出下面这个图的两棵不同的生成树（原书 p142 的点线图，按约定以文字描述替代，不复制原图）。</p>
+<p><b>解：</b>原书 p143 给出两棵生成树的画法，按约定以文字描述替代，不复制原图。</p>
+</div>
+
+<p>虽然不打算详细展开，但这些算法通常用在<b>赋权图</b>上：每条边都被赋予某个权或代价，目标是找出总权最小的生成树，这样的树称为<b>最小生成树</b>。求最小生成树用的基本还是上面那套算法，只是选边要加时总挑最小的（或删边时总挑最大的）<span class="fnmark">5</span>。</p>
+
+<div class="fn"><p><span class="n">5</span> 若总加与已加入的边相邻的最小边，你就是在做普里姆（Prim）算法；若总加整张图中最小的边，就是在按克鲁斯卡尔（Kruskal）算法走。</p></div>
+
+<div class="subsec"><span class="n">2.2.4</span>有根树</div>
+
+<p>到目前为止，我们只把树看成一类特殊的图。不过给树添上额外结构常常有助于解题。数据的组织方式往往就像一棵树。举例说，<b>这本书</b>就有树结构：为书本身画一个顶点，再为每一章画一个顶点连到书的顶点，在每章下面为每一节画一个顶点连到它所属的章。这样得到的图不会有任何圈，它是一棵树，却带有清晰的层次——若不把「书的顶点」认作「顶端」，这层层次就不存在。</p>
+
+<p>只要指定树中某一个顶点为<b>根</b>，其余每个顶点就能由它相对根的位置来刻画。之所以行得通，是因为树中任意两顶点之间有唯一路径：从任一顶点出发，回到根的方式恰好只有一种。这也让我们能描述有根树中不同顶点之间如何关联。</p>
+
+<p>若两个顶点相邻，就说其中一个是另一个的<b>父节点</b>（parent），后者称为前者的<b>子节点</b>（child）。两者之中，父节点是离根更近的那个。因此树的根是父节点，却不是任何顶点的子节点（它在这点上独一无二：所有非根顶点恰有一个父节点）。</p>
+
+<p>不出所料，某顶点的子节点的子节点称为该顶点的<b>孙节点</b>（grandchild，而它是<b>祖节点</b> grandparent）。更一般地，若 <span class="m"><i>u</i></span> 是从 <span class="m"><i>v</i></span> 到根的路径上的一个顶点，就称 <span class="m"><i>v</i></span> 是 <span class="m"><i>u</i></span> 的<b>后代</b>（descendent）；此时称 <span class="m"><i>u</i></span> 是 <span class="m"><i>v</i></span> 的<b>祖先</b>（ancestor）。</p>
+
+<p>对大多数树（事实上除「以路径一端为根」的路径之外都是如此），会存在这样的顶点对：谁也不是谁的后代。我们可以称它们为堂亲或兄弟。事实上，若 <span class="m"><i>u</i></span> 与 <span class="m"><i>v</i></span> 有同一个父节点，就称它们是<b>兄弟</b>（siblings）。注意兄弟从不相邻（看得出为什么吗？）。</p>
+
+<div class="box"><div class="k">例 2.2.10</div>
+<p>考虑下面这棵树（原书 p144 的点线图，顶点标签 <span class="m"><i>a</i> … <i>i</i></span>，按约定以文字描述替代，不复制原图）。</p>
+<p><b>解：</b>若指定顶点 <span class="m"><i>f</i></span> 为根，则 <span class="m"><i>e</i>, <i>h</i>, <i>i</i></span> 是 <span class="m"><i>f</i></span> 的子节点，彼此互为兄弟。此外还能说：<span class="m"><i>a</i></span> 是 <span class="m"><i>c</i></span> 的子节点，也是 <span class="m"><i>f</i></span> 的后代；顶点 <span class="m"><i>g</i></span> 是 <span class="m"><i>f</i></span> 的后代，其实是 <span class="m"><i>f</i></span> 的孙节点；<span class="m"><i>g</i></span> 与 <span class="m"><i>d</i></span> 是兄弟，因为它们的父节点同为 <span class="m"><i>e</i></span>。</p>
+<p>注意换一个顶点作根会怎样。若以 <span class="m"><i>a</i></span> 为根，它唯一的子节点是 <span class="m"><i>c</i></span>，而 <span class="m"><i>c</i></span> 也只有一个子节点 <span class="m"><i>e</i></span>；于是 <span class="m"><i>f</i></span> 成了 <span class="m"><i>e</i></span> 的子节点（而不是反过来），<span class="m"><i>f</i></span> 成了 <span class="m"><i>a</i></span> 的后代而非祖先；<span class="m"><i>f</i></span> 与 <span class="m"><i>g</i></span> 现在成了兄弟。</p>
+</div>
+
+<p>这一套花哨的用语，帮我们描述如何在树中导航。按某种次序遍历树、访问每个顶点，是许多算法的关键一步。即便树没有根，我们也总能任选一个顶点作根，把它变成有根树。下面举个例子说明这样做为何有用。</p>
+
+<div class="box"><div class="k">例 2.2.11</div>
+<p>说明为什么每棵树都是二部图。</p>
+<p><b>解：</b>要证一个图是二部图，得把顶点分成两个集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，使同一集合内任意两顶点不相邻。下面这个算法正做到这一点。</p>
+<p>任选一个顶点作为根，把它放入集合 <span class="m"><i>A</i></span>。再把根的所有子节点放入 <span class="m"><i>B</i></span>。这些子节点彼此不相邻（它们是兄弟），所以目前没问题。接着把 <span class="m"><i>B</i></span> 中每个顶点的每个子节点（即根的所有孙节点）放入 <span class="m"><i>A</i></span>。如此继续，每「一代」在 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 之间交替，直到所有顶点都分到某个集合。也就是说，一个顶点属于 <span class="m"><i>B</i></span> 当且仅当它是 <span class="m"><i>A</i></span> 中某顶点的子节点。</p>
+</div>
+
+<p>上例中划分树的关键，是知道下一个该把哪个顶点分到集合里。我们选择先访问同一代的所有顶点，再访问下一代的任何顶点，这通常叫<b>广度优先搜索</b>（breadth-first search；之所以叫「搜索」，是因为遍历树时常是在找具备某些性质的顶点）。</p>
+
+<p>相对地，也可以按不同的次序划分这棵树：从根开始放入 <span class="m"><i>A</i></span>；然后找根的一个子节点放入 <span class="m"><i>B</i></span>；再找该顶点的一个子节点放入 <span class="m"><i>A</i></span>，再找它的子节点放入 <span class="m"><i>B</i></span>，如此继续。走到没有子节点的顶点时，退回到它的父节点，看父节点是否还有别的子节点。也就是尽可能快地远离根，再回溯到能继续向前的点。这叫<b>深度优先搜索</b>（depth-first search）。</p>
+
+<p>这些算法式的说明可以充当「每棵树都是二部图」的证明，不过要证算法正确还得费些功夫。习题里会要求用归纳法给出另一种证明：所有树都是二部图。</p>
+
+<div class="subsec"><span class="n">2.2.5</span>阅读问题</div>
+
+<ol class="ol-num">
+<li>设 <span class="m"><i>T</i></span> 是有 10 个顶点的树。下列哪些陈述对 <span class="m"><i>T</i></span> 必然为真？把所有符合的都选上。
+<div class="opts">
+<p>A. <span class="m"><i>T</i></span> 中每对顶点之间有唯一路径。</p>
+<p>B. 若从 <span class="m"><i>T</i></span> 中删去任意一条边，所得之图不连通。</p>
+<p>C. 若在 <span class="m"><i>T</i></span> 中任意两个（原本不相邻的）顶点之间加一条边，所得之图含圈。</p>
+<p>D. <span class="m"><i>T</i></span> 恰有两个度为 1 的顶点。</p>
+</div>
+</li>
+<li>若一棵树有 20 个顶点，它有多少条边？</li>
+<li>读完本节你有什么问题？至少写一个关于本节内容、让你好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">2.2.6</span>练习题</div>
+
+<ol class="ol-num">
+<li>判断下列陈述的真假。
+<div class="opts">
+<p>1. 每棵树都是二部图。</p>
+<p>2. 每个二部图都是树。</p>
+<p>3. 存在边数多于顶点数的森林。</p>
+<p>4. 存在有 6 个顶点、6 条边的树。</p>
+<p>5. 每棵有 7 个顶点的树都有相同的边数。</p>
+</div>
+</li>
+<li>一个森林有 30 个顶点、21 条边。这个图有多少个连通分量？</li>
+<li>一个有 22 个顶点的连通图含 29 条边。在不知道具体是哪个图的情况下，要得到一棵生成树，最少、最多各需删去多少条边？
+<div class="opts">
+<p>最少需删边数：</p>
+<p>最多需删边数：</p>
+</div>
+</li>
+<li>一棵树的平均度为 1.992（即把各顶点的度求和再除以顶点数，得 1.992）。这棵树有多少个顶点？</li>
+<li>一棵树含若干片叶（度为 1 的顶点）和四个非叶顶点，这四个非叶顶点的度分别是 8、6、5、3。这棵树有多少片叶？
+<div class="opts">
+<p>可能的叶数最小值：</p>
+<p>可能的叶数最大值：</p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">2.2.7</span>补充习题</div>
+
+<ol class="ol-num">
+<li>下列哪些图是树？
+<div class="opts">
+<p>1. <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>，<span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}</span>，<span class="m"><i>E</i> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>e</i>}, {<i>b</i>, <i>c</i>}, {<i>c</i>, <i>d</i>}, {<i>d</i>, <i>e</i>}}</span>。</p>
+<p>2. <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>，<span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}</span>，<span class="m"><i>E</i> = {{<i>a</i>, <i>b</i>}, {<i>b</i>, <i>c</i>}, {<i>c</i>, <i>d</i>}, {<i>d</i>, <i>e</i>}}</span>。</p>
+<p>3. <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>，<span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}</span>，<span class="m"><i>E</i> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>a</i>, <i>d</i>}, {<i>a</i>, <i>e</i>}}</span>。</p>
+<p>4. <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>，<span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}</span>，<span class="m"><i>E</i> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>d</i>, <i>e</i>}}</span>。</p>
+</div>
+</li>
+<li>对下列每个度序列，判定它<b>必定总是</b>、<b>必定从不</b>、还是<b>可能</b>是某棵树的度序列。记住，度序列按不增顺序列出图中所有顶点的度（与顶点关联的边数）。
+<div class="opts">
+<p>1. <span class="m">(4, 1, 1, 1, 1)</span></p>
+<p>2. <span class="m">(3, 3, 2, 1, 1)</span></p>
+<p>3. <span class="m">(2, 2, 2, 1, 1)</span></p>
+<p>4. <span class="m">(4, 4, 3, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1)</span></p>
+</div>
+</li>
+<li>对下列每个度序列，判定它<b>必定总是</b>、<b>必定从不</b>、还是<b>可能</b>是某棵树的度序列，并说明理由。
+<div class="opts">
+<p>1. <span class="m">(3, 3, 2, 2, 2)</span></p>
+<p>2. <span class="m">(3, 2, 2, 1, 1, 1)</span></p>
+<p>3. <span class="m">(3, 3, 3, 1, 1, 1)</span></p>
+<p>4. <span class="m">(4, 4, 1, 1, 1, 1, 1, 1)</span></p>
+</div>
+</li>
+<li>设一个图有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边，满足 <span class="m"><i>v</i> = <i>e</i> + 1</span>。这个图一定是树吗？证明你的答案。</li>
+<li>证明：任何有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边且满足 <span class="m"><i>v</i> &gt; <i>e</i> + 1</span> 的图（不一定是树）<b>不</b>连通。</li>
+<li>若图 <span class="m"><i>G</i></span> 有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边，连通且 <span class="m"><i>v</i> &lt; <i>e</i> + 1</span>，它一定含圈吗？证明你的答案。</li>
+<li>我们把森林定义为无圈的图。
+<div class="opts">
+<p>1. 解释为什么这是个好名字，即解释为什么森林是若干棵树的并。</p>
+<p>2. 设 <span class="m"><i>F</i></span> 是由 <span class="m"><i>m</i></span> 棵树、<span class="m"><i>v</i></span> 个顶点组成的森林。<span class="m"><i>F</i></span> 有多少条边？说明理由。</p>
+<p>3. 证明：任何有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边且满足 <span class="m"><i>v</i> &lt; <i>e</i> + 1</span> 的图必含圈（即不是森林）。</p>
+</div>
+</li>
+<li>给出推论 2.2.4 的一个仔细证明：图是森林，当且仅当任意一对顶点之间至多有一条路径。两个方向都用逆否证明（不要用反证法）。</li>
+<li>用最小反例法给出一个仔细的证明：每棵树都是二部图。</li>
+<li>考虑下面画出的树（原书 p147 的点线图，顶点标签 <span class="m"><i>a</i> … <i>i</i></span>，按约定以文字描述替代，不复制原图）。
+<div class="opts">
+<p>1. 设指定顶点 <span class="m"><i>e</i></span> 为根。列出每个顶点的子节点、父节点与兄弟。除 <span class="m"><i>e</i></span> 之外还有顶点有孙节点吗？</p>
+<p>2. 设 <span class="m"><i>e</i></span> 不被选作根。所选根顶点会改变 <span class="m"><i>e</i></span> 的子节点数吗？孙节点数呢？各是多少？</p>
+<p>3. 事实上，任选树中一个顶点并设它不是根。解释为什么该顶点的子节点数与选哪个别的顶点作根无关。</p>
+<p>4. 上一条对别的树也成立吗？举一棵使它成立的不同树的例子。然后要么证明它总成立，要么举出一棵使它不成立的树。</p>
+</div>
+</li>
+<li>设 <span class="m"><i>T</i></span> 是有根树，含顶点 <span class="m"><i>u</i>, <i>v</i>, <i>w</i></span>（可能还有别的）。证明：若 <span class="m"><i>w</i></span> 同时是 <span class="m"><i>u</i></span> 与 <span class="m"><i>v</i></span> 的后代，则 <span class="m"><i>u</i></span> 是 <span class="m"><i>v</i></span> 的后代，或 <span class="m"><i>v</i></span> 是 <span class="m"><i>u</i></span> 的后代。</li>
+<li>除非本身已是树，给定的图 <span class="m"><i>G</i></span> 会有多棵生成树。这些生成树必须有多相似、或多不同？
+<div class="opts">
+<p>1. 给定图的所有生成树必须彼此同构吗？说明理由或给出反例。</p>
+<p>2. 给定图的所有生成树必须有相同的边数吗？说明理由或给出反例。</p>
+<p>3. 给定图的所有生成树必须有相同数目的叶（度为 1 的顶点）吗？说明理由或给出反例。</p>
+</div>
+</li>
+<li>找出下面这个图的全部生成树（原书 p148 的点线图，顶点标签 <span class="m"><i>a</i> … <i>f</i></span>）。一共有多少棵不同的生成树？按同构分类（即把所有生成树按彼此同构分组）后，又有多少类不同的生成树？</li>
+<li>举一个恰有 7 棵不同生成树的图的例子。注意，这些生成树中部分或全部彼此同构都是允许的。</li>
+<li>证明：每个自身不是树的连通图，都至少有三棵不同的（尽管可能彼此同构的）生成树。</li>
+<li>考虑那些<b>必须</b>出现在图的每一棵生成树中的边。每个图都必有这样的边吗？举一个恰有一条这种边的图的例子。</li>
+</ol>
+
+<div class="sec" id="sec23"><span class="num">2.3</span><h2>平面图</h2><span class="tag">原书 p149–160</span></div>
+
+<div class="subsec"><span class="n">2.3</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>区分平面图与非平面图。</li>
+<li>用欧拉公式证明某些图不可平面。</li>
+<li>把欧拉公式应用到多面体上。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">2.3.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>当一个连通图可以画成没有任何边相交时，就称它是<b>可平面的</b>（planar）。把可平面图这样画出来时，它把平面分成若干区域，称为<b>面</b>（face）。</p>
+<ol class="ol-num">
+<li>尽可能画出两个不同的可平面图，使它们的顶点数、边数、面数都相同。</li>
+<li>尽可能画出两个不同的可平面图，使顶点数与边数相同，但面数不同。</li>
+</ol>
+</div>
+
+<p>什么时候能把图画成没有任何边相交？若可以，就说这个图是<b>可平面的</b>（因为能把它画在平面上）。注意可平面的定义里有「可以」二字，这意味着一个图看上去不可平面，它仍可能是可平面的——也许换一种画法就没有边相交了。例如下面这个图是可平面的（原书 p149 的两幅点线图，按约定以文字描述替代，不复制原图），因为我们可以把它重画成另一种样子。</p>
+
+<p>两个图是同一个图，所以若一个是可平面的，另一个也必须是。不过，原来那幅画法并不是该图的一个<b>平面表示</b>。</p>
+
+<p>当可平面图被画成无边相交时，图的边与顶点把平面分成若干区域，我们把每个区域叫作一个<b>面</b>。上面那个图有 3 个面（是的，「外部」区域也算一个面）。只要画的时候没有边相交，面的数目不随画法改变，因此把面数当作可平面图的一项性质是说得通的。</p>
+
+<div class="aside"><b>警告：</b>只有当图以平面方式画出时，才谈得上去数面。例如看同一个图的两幅表示（原书 p150）：若用左边那幅去数面，你也许会说有 5 个面（含外部）；但把图改画成平面表示，就会发现其实只有 4 个面。</div>
+
+<div class="subsec"><span class="n">2.3.1</span>预习活动</div>
+
+<ol class="ol-num">
+<li><b>顶点、边与面。</b>
+<div class="opts">
+<p>(a) 画一个有 5 个顶点、5 条边的连通可平面图。你的图有多少个面（含「外部」面）？</p>
+<p>(b) 现在给图加一条边，连在两个原本不相邻的顶点之间。假定所得之图仍可平面，列出它现在的顶点数、边数与面数。</p>
+<p>(c) 再给图加一条边，这次连到一个新顶点上。假定所得之图仍可平面，列出它现在的顶点数、边数与面数。</p>
+</div>
+</li>
+<li><b>更多例子。</b>再画至少三个连通可平面图，每个至少 6 个顶点。数出每个图的顶点数 <span class="m"><i>v</i></span>、边数 <span class="m"><i>e</i></span>、面数 <span class="m"><i>f</i></span>，把数据记进表里（原书 p151 给出三列表格 <span class="m"><i>v</i>, <i>e</i>, <i>f</i></span>）。</li>
+<li><b>猜想。</b>你注意到什么规律吗？在两个不相邻顶点之间加一条边时，这些数会怎么变？加一个新顶点并把它连到已有顶点时呢？猜测一个含顶点数 <span class="m"><i>v</i></span>、边数 <span class="m"><i>e</i></span>、面数 <span class="m"><i>f</i></span> 的表达式，使它对一切连通可平面图都保持不变。那个常数是多少？
+<div class="aside"><b>提示：</b>你可能猜成像 <span class="m">(<i>v</i> + <i>e</i>)/<i>f</i></span> 这样的式子，但这不对：有一个可平面图使它等于 <span class="m">(5 + 5)/2 = 5</span>，而另一个可平面图使它等于 <span class="m">(6 + 7)/3 ≠ 5</span>。若 <span class="m"><i>v</i></span> 与 <span class="m"><i>e</i></span> 同时加 1，什么样的表达式仍保持不变？若 <span class="m"><i>e</i></span> 与 <span class="m"><i>f</i></span> 同时加 1，又是什么样？</div>
+</li>
+<li><b>立方体。</b>立方体由六个正方形组成，每个正方形与每个相邻的正方形共用一条边；立方体的顶点接合三个正方形。
+<div class="opts">
+<p>(a) 立方体有多少顶点、多少条边、多少个面？</p>
+<p>(b) 这与上面你猜的关系吻合吗？</p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">2.3.2</span>可平面图的欧拉公式</div>
+
+<p>在任何连通可平面图中，顶点数 <span class="m"><i>v</i></span>、边数 <span class="m"><i>e</i></span> 与面数 <span class="m"><i>f</i></span> 之间有一种联系，称为欧拉公式。</p>
+
+<div class="box"><div class="k">可平面图的欧拉公式</div>
+<p>对任何有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边、<span class="m"><i>f</i></span> 个面的连通可平面图，有</p>
+<div class="mathd"><span class="m"><i>v</i> − <i>e</i> + <i>f</i> = 2</span></div>
+</div>
+
+<p>欧拉公式为什么成立？让自己信服的一个办法，是一步步把可平面图画出来。从图 <span class="m"><i>P</i><sub>2</sub></span> 出发：任何连通图（除了仅有一个孤立顶点）都必含这个子图。现在通过加边、加顶点把图搭起来，每一步要么加一个新顶点、用一条新边把它连到图中（于是造出一根新的「尖刺」），要么用一条新边把图中已有的两个顶点连起来（补出一个回路）。</p>
+
+<p>这些「动作」有什么效果？加尖刺时，边数加 1、顶点数加 1、面数不变，这意味着 <span class="m"><i>v</i> − <i>e</i> + <i>f</i></span> 不变。补回路时，边数加 1、面数加 1、顶点数不变，于是 <span class="m"><i>v</i> − <i>e</i> + <i>f</i></span> 还是不变。</p>
+
+<p>既然用这两种动作的任意组合可以搭出任何图，而这么做从不改变 <span class="m"><i>v</i> − <i>e</i> + <i>f</i></span> 这个量，它对一切图就该相同。注意我们的起始图 <span class="m"><i>P</i><sub>2</sub></span> 有 <span class="m"><i>v</i> = 2, <i>e</i> = 1, <i>f</i> = 1</span>，故 <span class="m"><i>v</i> − <i>e</i> + <i>f</i> = 2</span>。</p>
+
+<p>上面勾勒的论证还不算完全严密，因为我们未经证明就假定了：所有图都能只用上述两种动作从 <span class="m"><i>P</i><sub>2</sub></span> 搭出来。为绕开这个问题，可以用最小反例论证。习题里会请你做，不过思路与这里本质相同：取一个不满足公式的<b>最小</b>连通可平面图，然后删去一条边、或一个顶点（连同它的边），得到一个满足公式的更小的连通可平面图。就像上面那些「加」的动作一样，删去一条边或一个顶点并不改变 <span class="m"><i>v</i> − <i>e</i> + <i>f</i></span> 这个量。</p>
+
+<div class="subsec"><span class="n">2.3.3</span>不可平面图</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>对完全图 <span class="m"><i>K</i><sub><i>n</i></sub></span>，我们希望就顶点数、边数、以及（若图可平面）面数说点什么。先看 <span class="m"><i>K</i><sub>3</sub></span>：</p>
+<ol class="ol-num">
+<li><span class="m"><i>K</i><sub>3</sub></span> 有多少个顶点？多少条边？</li>
+<li>若 <span class="m"><i>K</i><sub>3</sub></span> 可平面，它该有多少个面？</li>
+</ol>
+<p>对 <span class="m"><i>K</i><sub>4</sub></span>、<span class="m"><i>K</i><sub>5</sub></span> 与 <span class="m"><i>K</i><sub>23</sub></span> 重做 (1) 与 (2)。</p>
+<p>完全二部图呢？<span class="m"><i>K</i><sub>7,4</sub></span> 有多少顶点、边，以及（假如可平面）多少个面？对哪些 <span class="m"><i>m</i></span> 与 <span class="m"><i>n</i></span>，<span class="m"><i>K</i><sub><i>n</i></sub></span> 与 <span class="m"><i>K</i><sub><i>m</i>,<i>n</i></sub></span> 是可平面的？</p>
+</div>
+
+<p>并非所有图都可平面。若边太多而顶点太少，就必有一些边要相交。出现这种情况的最小图是 <span class="m"><i>K</i><sub>5</sub></span>（原书 p153 的点线图，按约定以文字描述替代，不复制原图）。试着重画使它没有边相交，很快就会陷入困境：似乎多出了一条边。事实上我们可以证明，无论怎么画，<span class="m"><i>K</i><sub>5</sub></span> 总有边相交。</p>
+
+<div class="box"><div class="k">定理 2.3.3</div>
+<p><span class="m"><i>K</i><sub>5</sub></span> 不可平面。</p>
+<p><b>证明：</b>用反证法。设 <span class="m"><i>K</i><sub>5</sub></span> 可平面，则该图必满足可平面图的欧拉公式。<span class="m"><i>K</i><sub>5</sub></span> 有 5 个顶点、10 条边，于是得</p>
+<div class="mathd"><span class="m">5 − 10 + <i>f</i> = 2</span></div>
+<p>也就是说，若把图画成没有任何边相交，就会有 <span class="m"><i>f</i> = 7</span> 个面。</p>
+<p>现在考虑每个面周围有多少条边。每个面至少由 3 条边围成。设 <span class="m"><i>B</i></span> 是图中所有面的边界总数，于是 <span class="m">3<i>f</i> ≤ <i>B</i></span>。但又有 <span class="m"><i>B</i> = 2<i>e</i></span>，因为每条边恰好被用作两次边界。合起来得到</p>
+<div class="mathd"><span class="m">3<i>f</i> ≤ 2<i>e</i></span></div>
+<p>可这不可能：我们已经定出 <span class="m"><i>f</i> = 7</span>、<span class="m"><i>e</i> = 10</span>，而 <span class="m">21 ≤ 20</span> 不成立。矛盾，故 <span class="m"><i>K</i><sub>5</sub></span> 事实上不可平面。</p>
+<span class="qed">■</span>
+</div>
+
+<p>另一个最简单的不可平面图是 <span class="m"><i>K</i><sub>3,3</sub></span>（原书 p153 的点线图，按约定以文字描述替代，不复制原图）。证明 <span class="m"><i>K</i><sub>3,3</sub></span> 不可平面，就回答了经典的「三座房子与三种公用设施」谜题：不可能在不让线相交的前提下，把三座房子各自连到三种公用设施上。</p>
+
+<div class="box"><div class="k">定理 2.3.4</div>
+<p><span class="m"><i>K</i><sub>3,3</sub></span> 不可平面。</p>
+<p><b>证明：</b>仍用反证法。设 <span class="m"><i>K</i><sub>3,3</sub></span> 可平面。由欧拉公式，因 <span class="m"><i>v</i> = 6</span>、<span class="m"><i>e</i> = 9</span>、<span class="m">6 − 9 + <i>f</i> = 2</span>，会有 5 个面。</p>
+<p>这 5 个面周围共有多少条边界？设为 <span class="m"><i>B</i></span>。每条边被用作两次边界，故 <span class="m"><i>B</i> = 2<i>e</i></span>；又因每个面由 4 条或更多边界围成，有 <span class="m"><i>B</i> ≥ 4<i>f</i></span>。之所以如此，是因为 <span class="m"><i>K</i><sub>3,3</sub></span> 是二部图，不含任何 3 条边构成的圈。于是</p>
+<div class="mathd"><span class="m">4<i>f</i> ≤ 2<i>e</i></span></div>
+<p>可这就等于说 <span class="m">20 ≤ 18</span>，显然为假。故 <span class="m"><i>K</i><sub>3,3</sub></span> 不可平面。</p>
+<span class="qed">■</span>
+</div>
+
+<p>留意这两个证明的异同。二者都是反证法，都先用欧拉公式推出（假定的）面数，再依据「每个面周围有多少条边」找出面数与边数之间的关系——区别仅在这一处：<span class="m"><i>K</i><sub>5</sub></span> 的证明里得到 <span class="m">3<i>f</i> ≤ 2<i>e</i></span>，<span class="m"><i>K</i><sub>3,3</sub></span> 的证明里得到 <span class="m">4<i>f</i> ≤ 2<i>e</i></span>。<span class="m"><i>f</i></span> 的系数是关键，它是「围住任一面所需边数的最小值」。若若干条边围住一个面，这些边就构成一个圈，所以这个数就是图中最小圈的大小。</p>
+
+<p>一般地，设 <span class="m"><i>g</i></span> 是图中最小圈的大小（<span class="m"><i>g</i></span> 取自 girth「围长」，正是这个术语），则对任何可平面图都有 <span class="m"><i>gf</i> ≤ 2<i>e</i></span>。当它与欧拉公式相抵触时，就能断定该图不可能可平面<span class="fnmark">6</span>。</p>
+
+<div class="fn"><p><span class="n">6</span> 注意出于技术原因，无圈图（森林）的围长定义为无穷大；这种情形下我们当然没有 <span class="m"><i>gf</i> ≤ 2<i>e</i></span>，尽管所有树都是可平面的。</p></div>
+
+<div class="subsec"><span class="n">2.3.4</span>多面体</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>立方体是凸多面体的一例。它有 6 个全等的正方形作面、8 个顶点、12 条边。立方体是<b>正多面体</b>（也叫柏拉图立体），因为每个面都是全等的正多边形，且每个顶点接合相同数目的面。</p>
+<p>恰有另外四种正多面体：正四面体、正八面体、正十二面体与正二十面体，分别有 4、8、12、20 个面。它们各有多少顶点、多少条边？</p>
+</div>
+
+<p>几何学是你可能听过「顶点」「棱」「面」这些词的另一个数学领域。多面体是由平的多边形面在棱与顶点处拼合而成的几何立体。我们尤其关心<b>凸</b>多面体，意思是连接多面体内部任意两点的线段必须完全落在多面体内部<span class="fnmark">7</span>。</p>
+
+<div class="fn"><p><span class="n">7</span> 「凸」的另一种定义是：任意两个面所成的内角必须小于 180 度。</p></div>
+
+<p>注意 <span class="m">8 − 12 + 6 = 2</span>，立方体的顶点、棱、面满足可平面图的欧拉公式。这并非巧合：把立方体的顶点与棱投影到平面上，就能把立方体表示成一个可平面图（原书 p155 给出这样一幅投影图，按约定以文字描述替代，不复制原图）。</p>
+
+<p>事实上，每个凸多面体都能投影到平面上而不让棱相交。设想把多面体放进一个球里，球心放一盏灯：多面体的棱与顶点会在球的内壁上投下影子。然后在某个投影面的中央把球剪开一个洞，把球「撑开」摊平在平面上，被戳破的那个面就成了可平面图的「外部」面。</p>
+
+<p>要点在于：我们可以把关于图（尤其是可平面图）的知识用到凸多面体上。既然每个凸多面体都能表示成可平面图，可平面图的欧拉公式对一切凸多面体也就成立。同样，我们在别的语境里用于图的推理方式也能搬到凸多面体上。例如我们知道，不存在 11 个顶点且每顶点度都为 3 的凸多面体，因为那样会有 <span class="m">33/2</span> 条棱。</p>
+
+<div class="box"><div class="k">例 2.3.6</div>
+<p>存在由 3 个三角形和 6 个五边形构成的凸多面体吗？那么由 3 个三角形、6 个五边形和 5 个七边形（7 边多边形）构成的呢？</p>
+<p><b>解：</b>这样的多面体该有多少条棱？对第一个设想的多面体，三角形共贡献 9 条棱，五边形共贡献 30 条。但这样把每条棱数了两次（每条棱恰好邻接两个面），于是得 <span class="m">39/2</span> 条棱，不可能。故不存在这样的多面体。</p>
+<p>第二个多面体没有这个障碍：七边形额外贡献的 35 条棱使总数为 <span class="m">74/2 = 37</span> 条棱，目前顺利。那么这个设想中的多面体有多少个顶点？可用欧拉公式：共有 14 个面，于是 <span class="m"><i>v</i> − 37 + 14 = 2</span>，即 <span class="m"><i>v</i> = 25</span>。但现在再用顶点去数一次棱：每个顶点的度至少为 3（即每个顶点至少接合三个面，因为所有多边形的内角都必须小于 180°），所以各顶点的度之和至少是 75。度和必须恰好等于棱数的两倍，这就说明棱数严格多于 37 条，又矛盾了。同样不存在这样的多面体。</p>
+</div>
+
+<p>作为可平面图这一应用的收尾，来看正多面体。我们说过只有五种，怎么知道这是真的？可以用图论来证明。</p>
+
+<div class="box"><div class="k">定理 2.3.7</div>
+<p>恰有五种正多面体。</p>
+<p><b>证明：</b>回想正多面体所有面都是全等的正多边形，且每个顶点的度相同。按正多边形的类型分四种情形讨论。</p>
+<p><b>情形 1：每个面是三角形。</b>设面数为 <span class="m"><i>f</i></span>，则有 <span class="m">3<i>f</i>/2</span> 条棱。用欧拉公式，<span class="m"><i>v</i> − 3<i>f</i>/2 + <i>f</i> = 2</span>，故 <span class="m"><i>v</i> = 2 + <i>f</i>/2</span>。设每个顶点的度同为 <span class="m"><i>k</i></span>，则棱数也可写成 <span class="m"><i>kv</i>/2</span>。合起来得</p>
+<div class="mathd"><span class="m"><i>e</i> = 3<i>f</i>/2 = <i>k</i>(2 + <i>f</i>/2)/2</span></div>
+<p>即</p>
+<div class="mathd"><span class="m"><i>k</i> = 6<i>f</i>/(4 + <i>f</i>)</span></div>
+<p><span class="m"><i>k</i></span> 与 <span class="m"><i>f</i></span> 都必须是正整数。注意 <span class="m">6<i>f</i>/(4 + <i>f</i>)</span> 对正的 <span class="m"><i>f</i></span> 是递增函数，且上界为水平渐近线 <span class="m"><i>k</i> = 6</span>。因此 <span class="m"><i>k</i></span> 只可能取 3、4、5，而三者都能实现：取 <span class="m"><i>k</i> = 3</span> 需 <span class="m"><i>f</i> = 4</span>（正四面体）；<span class="m"><i>k</i> = 4</span> 取 <span class="m"><i>f</i> = 8</span>（正八面体）；<span class="m"><i>k</i> = 5</span> 取 <span class="m"><i>f</i> = 20</span>（正二十面体）。故以三角形为面的正多面体恰有三种。</p>
+<p><b>情形 2：每个面是正方形。</b>此时 <span class="m"><i>e</i> = 4<i>f</i>/2 = 2<i>f</i></span>。由欧拉公式得 <span class="m"><i>v</i> = 2 + <i>f</i></span>；再用各顶点的度 <span class="m"><i>k</i></span> 数棱，得</p>
+<div class="mathd"><span class="m"><i>e</i> = 2<i>f</i> = <i>k</i>(2 + <i>f</i>)/2</span></div>
+<p>解出 <span class="m"><i>k</i></span>：</p>
+<div class="mathd"><span class="m"><i>k</i> = 4<i>f</i>/(2 + <i>f</i>) = 8<i>f</i>/(4 + 2<i>f</i>)</span></div>
+<p>这仍是递增函数，但这次水平渐近线在 <span class="m"><i>k</i> = 4</span>，故 <span class="m"><i>k</i></span> 唯一可能取 3。由此得 6 个面，正是立方体。以正方形为面的正多面体只有一种。</p>
+<p><b>情形 3：每个面是五边形。</b>照上面同样计算，得 <span class="m"><i>e</i> = 5<i>f</i>/2</span>，故 <span class="m"><i>v</i> = 2 + 3<i>f</i>/2</span>。于是</p>
+<div class="mathd"><span class="m"><i>e</i> = 5<i>f</i>/2 = <i>k</i>(2 + 3<i>f</i>/2)/2</span></div>
+<p>即</p>
+<div class="mathd"><span class="m"><i>k</i> = 10<i>f</i>/(4 + 3<i>f</i>)</span></div>
+<p>此时水平渐近线在 <span class="m">10/3</span>，小于 4，所以只能指望 <span class="m"><i>k</i> = 3</span>。取 12 个五边形即可做到，得到正十二面体。以五边形为面的正多面体只有这一种。</p>
+<p><b>情形 4：每个面是 <span class="m"><i>n</i></span> 边形，<span class="m"><i>n</i> ≥ 6</span>。</b>按同样步骤可推出</p>
+<div class="mathd"><span class="m"><i>k</i> = 2<i>nf</i>/(4 + (<i>n</i> − 2)<i>f</i>)</span></div>
+<p>它递增地趋于水平渐近线 <span class="m">2<i>n</i>/(<i>n</i> − 2)</span>。当 <span class="m"><i>n</i> = 6</span> 时该渐近线在 <span class="m"><i>k</i> = 3</span>，更大的 <span class="m"><i>n</i></span> 只会给出更小的渐近线。因此不存在面大于五边形的正多面体<span class="fnmark">8</span>。</p>
+<span class="qed">■</span>
+<div class="fn"><p><span class="n">8</span> 注意可以用六边形铺满平面，那是一个无限可平面图，每个顶点的度为 3；这无穷多个六边形正对应 <span class="m"><i>f</i> → ∞</span> 使 <span class="m"><i>k</i> = 3</span> 的极限。</p></div>
+</div>
+
+<div class="subsec"><span class="n">2.3.5</span>阅读问题</div>
+
+<ol class="ol-num">
+<li>下面所示的图可平面吗？说明理由（原书 p157 的点线图，按约定以文字描述替代，不复制原图）。</li>
+<li>设你画了一个有 10 个顶点、14 条边的图，且没有任何边相交。你的图可能有多少个面？说明你的答案。</li>
+<li>读完本节你有什么问题？至少写一个关于本节内容、让你好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">2.3.6</span>练习题</div>
+
+<ol class="ol-num">
+<li>判断下列陈述的真假。
+<div class="opts">
+<p>1. <span class="m"><i>K</i><sub>7</sub></span> 可平面</p>
+<p>2. <span class="m"><i>K</i><sub>6</sub></span> 不可平面</p>
+<p>3. <span class="m"><i>K</i><sub>5</sub></span> 可平面</p>
+<p>4. <span class="m"><i>K</i><sub>3,3</sub></span> 可平面</p>
+<p>5. <span class="m"><i>K</i><sub>4,4</sub></span> 不可平面</p>
+<p>6. <span class="m"><i>K</i><sub>4,5</sub></span> 可平面</p>
+<p>7. <span class="m"><i>K</i><sub>3,10</sub></span> 不可平面</p>
+<p>8. <span class="m"><i>K</i><sub>2,5</sub></span> 不可平面</p>
+</div>
+</li>
+<li>设 <span class="m"><i>G</i></span> 是连通可平面图，有 15 条边、6 个面。<span class="m"><i>G</i></span> 有多少个顶点？</li>
+<li>设一个连通图有 14 个顶点，每个顶点的度都是 4。
+<div class="opts">
+<p>a. 这个图有多少条边？</p>
+<p>b. 若该图可平面，它会有多少个面？</p>
+</div>
+</li>
+<li>来证 <span class="m"><i>K</i><sub>11</sub></span> 不可平面：
+<div class="opts">
+<p>首先，<span class="m"><i>K</i><sub>11</sub></span> 有多少顶点、多少条边？</p>
+<p>若假定 <span class="m"><i>K</i><sub>11</sub></span> 可平面，它会有多少个面？</p>
+<p>然而，由于每个面至少由 <span class="m">___</span> 条边围成，且每条边恰好邻接 <span class="m">___</span> 个面，我们能得到面数的一个上界。</p>
+<p>按这条思路，面数最多可能是多少？<span class="m"><i>f</i> ≤ ___</span>。</p>
+<p>这就产生矛盾，故 <span class="m"><i>K</i><sub>11</sub></span> 不可平面。证毕。</p>
+</div>
+<div class="aside">译注：以上 <span class="m">___</span> 为原书网上版的交互填空位，此处保留空格供读者自填，不代为补全。</div>
+</li>
+<li>设图可平面但不连通，且有 7 个连通分量。画出足够多的例子，推出这种情形下欧拉公式的一个变体：<span class="m"><i>v</i> − <i>e</i> + <i>f</i> = ___</span>。</li>
+</ol>
+
+<div class="subsec"><span class="n">2.3.7</span>补充习题</div>
+
+<ol class="ol-num">
+<li>一个可平面图能否有 6 个顶点、10 条边、5 个面？说明理由。</li>
+<li>图 <span class="m"><i>G</i></span> 有 6 个顶点，度分别为 <span class="m">2, 2, 3, 4, 4, 5</span>。<span class="m"><i>G</i></span> 有多少条边？<span class="m"><i>G</i></span> 可能可平面吗？若可以，它会有多少个面？若不可以，说明理由。</li>
+<li>一个有 7 个顶点、10 条边的连通图，能否画成没有边相交、并产生 4 个面？说明理由。</li>
+<li>一个有 10 个顶点、若干条边的图，能否成为连通可平面图？说明理由（原书 p158 该题边数处为交互填空，此处按原样保留题意）。</li>
+<li>是否存在面数为奇数、且每个顶点度都为 6 的连通可平面图？证明你的答案。</li>
+<li>我在想一个含 12 个面的多面体：其中 7 个是三角形、4 个是四边形。该多面体有 11 个顶点（含围绕「神秘面」的那些）。最后一个面有多少条边？</li>
+<li>考虑几个经典多面体。
+<div class="opts">
+<p>1. 正八面体是由 8 个等边三角形组成的正多面体（看起来像两个金字塔底对底粘起来）。画出正八面体的可平面图表示。正八面体（以及你的图）有多少顶点、棱、面？</p>
+<p>2. 传统足球的图案是截角二十面体的（球面投影），由 12 个正五边形和 20 个正六边形组成，且没有两个五边形相邻（所以每个五边形的边只与六边形共用）。截角二十面体有多少顶点、棱、面？说明你是怎么得出的。附加题：画出截角二十面体的可平面图表示。</p>
+<p>3. 你的「朋友」声称他用 2 个三角形、2 个正方形、6 个五边形和 5 个八边形拼出了一个凸多面体。证明他在说谎。提示：凸多面体的每个顶点必须至少接合三个面。</p>
+</div>
+</li>
+<li>用最小反例论证证明欧拉公式，其中「最小」指边数最少。</li>
+<li>用最小反例论证证明欧拉公式，其中「最小」指顶点数最少。</li>
+<li>欧拉公式 <span class="m"><i>v</i> − <i>e</i> + <i>f</i> = 2</span> 对一切连通可平面图成立。若图不连通呢？设一个可平面图有两个连通分量，此时 <span class="m"><i>v</i> − <i>e</i> + <i>f</i></span> 是多少？若有 <span class="m"><i>k</i></span> 个连通分量呢？</li>
+<li>证明彼得森图（原书 p159 的点线图，按约定以文字描述替代，不复制原图）不可平面。</li>
+<li>证明：任何有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边的可平面图满足 <span class="m"><i>e</i> ≤ 3<i>v</i> − 6</span>。</li>
+<li>证明：任何可平面图必有一个度不超过 5 的顶点。</li>
+<li>给出一个仔细的证明：下面这个图不可平面（原书 p159 的点线图，按约定以文字描述替代，不复制原图）。</li>
+<li>解释为什么不能用补充习题 2.3.7.14 那类证明，来证明下面这个图不可平面（原书 p160 的点线图，按约定以文字描述替代，不复制原图）。然后说明你又如何知道它确实不可平面。</li>
+</ol>
+
 <div class="sec" id="terms"><span class="num">附</span><h2>术语对照表</h2><span class="tag">随译随补 · 与附录符号表对齐</span></div>
 
 <p>同一术语全书不换译法。下表收录本批（第 0 章）出现的全部术语，后续各批续补，并在第 8 批与 List of Symbols 对齐。</p>
@@ -3007,12 +3868,51 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 <tr><td>Handshake Lemma</td><td>握手引理</td><td>引理 2.1.9；边数＝度数和之半</td></tr>
 <tr><td>abstraction / bootstrapping</td><td>抽象／自举</td><td>1.5.1 节「顺便一说」</td></tr>
 <tr><td>universe of discourse</td><td>论域</td><td>章末复习第 7 题</td></tr>
+<tr><td>Königsberg bridges</td><td>哥尼斯堡七桥</td><td>2.1.1 探究活动，1735 年欧拉</td></tr>
+<tr><td>multigraph / multiset</td><td>多重图／多重集</td><td>允许重边与单边自环</td></tr>
+<tr><td>adjacent</td><td>相邻</td><td>共边的两顶点，或共顶点的两边</td></tr>
+<tr><td>degree sequence</td><td>度序列</td><td>各顶点度按不增顺序之列表，例 2.1.10</td></tr>
+<tr><td>isomorphic / isomorphism</td><td>同构的／同构</td><td>定义 2.1.5，<span class="m"><i>G</i><sub>1</sub> ≅ <i>G</i><sub>2</sub></span></td></tr>
+<tr><td>isomorphism class</td><td>同构类</td><td>一组彼此同构的图</td></tr>
+<tr><td>subgraph</td><td>子图</td><td>定义 2.1.7，<span class="m"><i>G</i>′ ⊆ <i>G</i></span></td></tr>
+<tr><td>induced subgraph</td><td>导出子图</td><td>定义 2.1.7，只删含被删顶点的边</td></tr>
+<tr><td>simple graph</td><td>简单图</td><td>无重边、无自环；本译本径称「图」</td></tr>
+<tr><td>complete graph / <span class="m"><i>K</i><sub><i>n</i></sub></span></td><td>完全图</td><td>每对顶点都相邻</td></tr>
+<tr><td>bipartite / <span class="m"><i>K</i><sub><i>m</i>,<i>n</i></sub></span></td><td>二部图／完全二部图</td><td>顶点分为两集，集内无边</td></tr>
+<tr><td><span class="m"><i>C</i><sub><i>n</i></sub></span> / <span class="m"><i>P</i><sub><i>n</i></sub></span></td><td>圈／路径</td><td><span class="m"><i>C</i><sub><i>n</i></sub></span> 一个大环；<span class="m"><i>P</i><sub><i>n</i></sub></span> 有 <span class="m"><i>n</i> + 1</span> 个顶点</td></tr>
+<tr><td>Handshake Lemma / degree sum formula</td><td>握手引理／度和公式</td><td><span class="m">∑<sub><i>v</i> ∈ <i>V</i></sub> <i>d</i>(<i>v</i>) = 2<i>e</i></span></td></tr>
+<tr><td>chromatic number</td><td>色数</td><td>正常顶点着色所需最少颜色数</td></tr>
+<tr><td>walk / trail / path</td><td>游走／迹／路径</td><td>不重复边为迹，不重复顶点为路径</td></tr>
+<tr><td>Euler trail / Euler circuit</td><td>欧拉迹／欧拉回路</td><td>每条边恰用一次的游走</td></tr>
+<tr><td>adjacency list / adjacency matrix</td><td>邻接表／邻接矩阵</td><td><span class="m"><i>G</i><sub>3</sub></span> 与 <span class="m"><i>G</i><sub>4</sub></span>，2.1.1 预习活动</td></tr>
+<tr><td><span class="m"><i>N</i>(<i>v</i>)</span> / <span class="m"><i>N</i>[<i>v</i>]</span></td><td>邻域／闭邻域</td><td><span class="m"><i>N</i>[<i>v</i>] = <i>N</i>(<i>v</i>) ∪ {<i>v</i>}</span>，补充习题 2.1.5.11</td></tr>
+<tr><td>tree / forest / leaf</td><td>树／森林／叶</td><td>定义 2.2.2；连通无圈为树，度为 1 为叶</td></tr>
+<tr><td>acyclic</td><td>无环（无圈）</td><td>「不含圈」的另一种说法</td></tr>
+<tr><td>minimal criminal</td><td>最小反例</td><td>命题 2.2.6、欧拉公式的证明技法</td></tr>
+<tr><td>spanning tree</td><td>生成树</td><td>定义 2.2.7，含全部顶点的树子图</td></tr>
+<tr><td>minimum spanning tree</td><td>最小生成树</td><td>赋权图中总权最小的生成树</td></tr>
+<tr><td>weighted graph</td><td>赋权图</td><td>每条边带权或代价</td></tr>
+<tr><td>Prim / Kruskal</td><td>普里姆／克鲁斯卡尔算法</td><td>2.2.3 脚注 5</td></tr>
+<tr><td>rooted tree / root</td><td>有根树／根</td><td>2.2.4 节</td></tr>
+<tr><td>parent / child / siblings</td><td>父节点／子节点／兄弟</td><td>同一父节点者为兄弟</td></tr>
+<tr><td>ancestor / descendent / grandchild</td><td>祖先／后代／孙节点</td><td>由到根的唯一路径定义</td></tr>
+<tr><td>breadth-first search / depth-first search</td><td>广度优先搜索／深度优先搜索</td><td>例 2.2.11 后</td></tr>
+<tr><td>planar / plane representation</td><td>可平面的／平面表示</td><td>2.3.1 节；可画成无边相交</td></tr>
+<tr><td>face / outside face</td><td>面／外部面</td><td>平面表示所分的区域，外部区域也算一个面</td></tr>
+<tr><td>Euler's formula</td><td>欧拉公式</td><td><span class="m"><i>v</i> − <i>e</i> + <i>f</i> = 2</span></td></tr>
+<tr><td>boundary / girth</td><td>边界／围长</td><td>围长 <span class="m"><i>g</i></span> 为最小圈的大小，<span class="m"><i>gf</i> ≤ 2<i>e</i></span></td></tr>
+<tr><td>polyhedron / convex</td><td>多面体／凸</td><td>2.3.4 节；凸多面体可投影为可平面图</td></tr>
+<tr><td>regular polyhedron / Platonic solid</td><td>正多面体／柏拉图立体</td><td>定理 2.3.7 证恰有五种</td></tr>
+<tr><td>tetrahedron / octahedron / dodecahedron / icosahedron</td><td>正四面体／正八面体／正十二面体／正二十面体</td><td>分别 4、8、12、20 个面</td></tr>
+<tr><td>truncated icosahedron</td><td>截角二十面体</td><td>12 个正五边形＋20 个正六边形，传统足球图案</td></tr>
+<tr><td>Petersen graph</td><td>彼得森图</td><td>补充习题 2.3.7.11</td></tr>
+<tr><td>connected component</td><td>连通分量</td><td>练习题 2.3.6.5、补充习题 2.3.7.10</td></tr>
 </table>
 </div>
 
-<div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 2 验收数据 · 六批累计</span></div>
+<div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 2 验收数据 · 九批累计</span></div>
 
-<p>本页给出六批（原书 p21–31、p33–49、p50–63、p64–81、p82–102、p103–118）的规模与验收数据，作为后续批次的估算基线。统计口径：原文取官方第 4 版 PDF 相应页的 <span class="m">get_text</span> 结果；译文正文取 <span class="m">00_head</span>、<span class="m">01_s01</span>、<span class="m">02_s02a</span>、<span class="m">03_s02b</span>、<span class="m">04a_ch1</span> 至 <span class="m">04zh_ch1review</span> 共 50 个分片，术语表、实测页、许可说明等附录页不计入。</p>
+<p>本页给出九批的规模与验收数据，作为后续批次的估算基线。前六批为第 0 章与第 1 章（原书 p21–31、p33–49、p50–63、p64–81、p82–102、p103–118）；本批三节为第 2 章「图论」的 2.1、2.2、2.3 节（p119–136、p137–148、p149–160）。统计口径：原文取官方第 4 版 PDF 相应页的 <span class="m">get_text</span> 结果；译文正文取 <span class="m">00_head</span> 至 <span class="m">04zz19_additional23</span> 共 69 个分片，术语表、实测页、许可说明等附录页不计入。</p>
 
 <div class="table-wrap">
 <table>
@@ -3033,18 +3933,37 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 </table>
 </div>
 
-<p>第 1、2 批汉字数按更新后的译本说明页重算（6,450／7,043），差别仅来自说明页文本扩充，不影响原书正文的翻译量。第 4 批（1.3 节）数学片段密度最高（262 处／18 页），因为本节大量使用符号陈述与真值表；第 6 批（1.5＋1.6）绝对量达 556 处，主因是集合、函数、像与原像的符号化陈述密集，以及 Chapter Review 中大量需直排的逻辑公式。至此第 1 章「逻辑与证明」97 页全部译完，可作为后续各章最可靠的估算基线。</p>
+<div class="qh">本批三节（第 3 批图论 2.1–2.3）</div>
+
+<div class="table-wrap">
+<table>
+<tr><th style="width:22%">指标</th><th>2.1 问题与定义</th><th>2.2 树</th><th>2.3 平面图</th><th>本批合计 / 累计</th></tr>
+<tr><td><b>原书页数</b></td><td>18 页</td><td>12 页</td><td>12 页</td><td><b>42 页</b>；累计 <b>139 页</b></td></tr>
+<tr><td><b>原文规模</b></td><td>5,925 词</td><td>4,781 词</td><td>3,758 词</td><td><b>14,254 词</b>；累计 <b>49,318 词</b></td></tr>
+<tr><td><b>译文正文</b></td><td>6,505 汉字</td><td>5,659 汉字</td><td>4,532 汉字</td><td><b>16,696 汉字</b>；累计 <b>59,077 汉字</b></td></tr>
+<tr><td><b>平均每页</b></td><td>329 词 → 361 汉字</td><td>398 词 → 472 汉字</td><td>313 词 → 378 汉字</td><td><b>339 词 → 397 汉字</b>；九批累计 <b>355 词 → 425 汉字</b></td></tr>
+<tr><td><b>数学片段</b></td><td>288 处</td><td>216 处</td><td>158 处</td><td><b>662 处</b>行内 <span class="m">.m</span>；累计 <b>2,405 处</b>，显示公式本批 13 处（累计 36 处）</td></tr>
+<tr><td><b>定义 / 定理 / 例 / 注</b></td><td>11 个</td><td>11 个</td><td>5 个</td><td><b>27 个</b>；累计 <b>120 个</b></td></tr>
+<tr><td><b>阅读问题</b></td><td>3 道</td><td>3 道</td><td>3 道</td><td><b>9 道</b>；累计 <b>30 道</b></td></tr>
+<tr><td><b>练习 / 补充习题</b></td><td>5 ＋ 16 道</td><td>5 ＋ 16 道</td><td>5 ＋ 15 道</td><td><b>62 道</b>大题；累计 <b>157 道</b>（另含 Chapter Review 11 道）</td></tr>
+<tr><td><b>预习活动题</b></td><td>5 道</td><td>4 道</td><td>4 道</td><td><b>13 道</b>；累计 <b>31 道</b></td></tr>
+<tr><td><b>表格 / 图</b></td><td>4 表、5 幅</td><td>0 表、3 幅</td><td>0 表、6 幅</td><td><b>4 表、14 幅</b>；图均以文字描述＋页码替代</td></tr>
+<tr><td><b>新增术语 / 脚注</b></td><td colspan="3">图论术语量全书最大：新增 39 条（术语表达 <b>178 条</b>），本批脚注 9 条（累计 17 条）；■ 证明结束符本批 7 处</td><td>分片 19 个（69 个）</td></tr>
+</table>
+</div>
+
+<p>第 1、2 批汉字数按更新后的译本说明页重算（6,450／7,043），差别仅来自说明页文本扩充，不影响原书正文的翻译量。第 4 批（1.3 节）数学片段密度最高（262 处／18 页），因为本节大量使用符号陈述与真值表；第 6 批（1.5＋1.6）绝对量达 556 处，主因是集合、函数、像与原像的符号化陈述密集，以及 Chapter Review 中大量需直排的逻辑公式。本批三节平均每页汉字（397）低于第 1 章基线（437），符合图论符号密集、图形多的预期；其中 2.3 节显示公式最多（11 处），来自欧拉公式与正多面体分类的推导。图论术语一致性是本批重点：全批统一采用「可平面的／生成树／导出子图／围长／面」等译名，并与 2.1.2 节「图论定义一览」及术语对照表互相核对。</p>
 
 <div class="qh">验收结果</div>
 <ol class="ol-num">
 <li><b>语法自检</b>：通过。0 残留 TeX 命令、0 残留 <span class="m">&#36;</span> 定界符、0 裸 <span class="m">&lt;</span>、主要块级标签开闭配对、0 外链。</li>
-<li><b>Playwright 1440px</b>：通过。文档无横向溢出，替换字符（缺字方框）0；1.5 节双行记号表、章末复习中的长逻辑公式均在版心内。</li>
+<li><b>Playwright 1440px</b>：通过。文档无横向溢出，替换字符（缺字方框）0；邻接表、双行记号、词汇表与长逻辑公式均在版心内。</li>
 <li><b>窄屏 880px</b>：通过。侧栏转顶部横向导航，无横向滚动。</li>
-<li><b>交互</b>：通过。点击 #sec15 / #sec16 后导航高亮正确，回到顶部按钮正常显示。</li>
-<li><b>编号连续性</b>：通过。1.1.1–1.1.6、1.2.1–1.2.6、1.3.1–1.3.8、1.4.1–1.4.8、1.5.1–1.5.8 子节号，1.6 本章小结；定义 1.5.2／1.5.6／1.5.10／1.5.13／1.5.16、命题 1.5.4／1.5.8／1.5.12／1.5.18、推论 1.5.9、例 1.5.3–1.5.17，与 Chapter Review 1–11 题号均与原书一致；续号列表显式设置起始值。</li>
+<li><b>交互</b>：通过。点击 #sec21 / #sec23 后导航高亮正确，回到顶部按钮正常显示。</li>
+<li><b>编号连续性</b>：通过。2.1.1–2.1.5、2.2.1–2.2.7、2.3.1–2.3.7 子节号；定义 2.1.2／2.1.5／2.1.7／2.2.2／2.2.7、引理 2.1.9、命题 2.1.12／2.2.3／2.2.5／2.2.6、推论 2.2.4、定理 2.2.8／2.3.3／2.3.4／2.3.7、例 2.1.3–2.1.11／2.2.9–2.2.11／2.3.6 均与原书一致；续号列表显式设置起始值，填空占位保留并加译注。</li>
 </ol>
 
-<div class="callout"><b>耗时口径</b>：六批均在单轮会话内完成，含原文抽取、术语与版式定稿、分片翻译、构建与全量校验；未逐页单独计时，故本页不虚报「每页耗时」。阶段 2 其余批次继续按批记录规模与习题量。</div>
+<div class="callout"><b>耗时口径</b>：九批均在单轮会话内完成，含原文抽取、术语与版式定稿、分片翻译、构建与全量校验；未逐页单独计时，故本页不虚报「每页耗时」。阶段 2 其余批次继续按批记录规模与习题量。</div>
 
 <div class="sec" id="license"><span class="num">附</span><h2>许可说明</h2><span class="tag">阶段 0 决策落地</span></div>
 
@@ -3052,7 +3971,7 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 <p>Oscar Levin, <i>Discrete Mathematics: An Open Introduction</i>, 4th edition。官网 <span class="m">discrete.openmathbooks.org/dmoi4/</span>，PDF 为官方第 4 版（549 页、254 个书签）。原书以 <b>CC BY-NC-SA 4.0</b> 许可发布：允许修改与改编（含翻译），条件为署名、非商业、改编版本以兼容许可发布。第 4 版相较第 3 版新增了 NC（非商业）条款。</p></div>
 
 <div class="box"><div class="k">译本</div>
-<p>本译本为<b>非官方中文译本</b>，译者邓达善，依据上述第 4 版译出；译本以 <b>CC BY-NC-SA 4.0</b> 发布（与原许可兼容，满足 SA 条款）。允许免费复制与分发，但须保留原作者与原书署名、不得用于任何商业用途、衍生版本须采用兼容许可；不得暗示本译本为官方中文版。本文件覆盖原书 p21–31、p33–118（第 1 章「逻辑与证明」全部），译稿随版本更新跟踪。</p></div>
+<p>本译本为<b>非官方中文译本</b>，译者邓达善，依据上述第 4 版译出；译本以 <b>CC BY-NC-SA 4.0</b> 发布（与原许可兼容，满足 SA 条款）。允许免费复制与分发，但须保留原作者与原书署名、不得用于任何商业用途、衍生版本须采用兼容许可；不得暗示本译本为官方中文版。本文件覆盖原书 p21–31、p33–118（第 1 章全部）与 p119–160（第 2 章 2.1–2.3 节），译稿随版本更新跟踪。</p></div>
 
 <p>本批对插图的处置：按体例约定，原书图以文字描述加页码替代，不复制受版权保护的图；原书 PDF 不入仓库。原书网上版折叠的提示与答案不在本文件范围内。</p>
 
@@ -3060,7 +3979,7 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 
 <div class="callout"><b>边界</b>：以上为许可文本解读，不是法律意见。与 Book of Proof（CC BY-NC-<b>ND</b> 4.0，公开须书面授权）不同，DMOI 主线可以合法公开与推送 GitHub。</div>
 
-<div class="foot">离散数学开放导论 · 中文译本（非官方）　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　本文件范围：第 0 章 导论与预备（p21–31）＋ 1.1 数学命题（p33–49）＋ 1.2 蕴涵（p50–63）＋ 1.3 逻辑规则（p64–81）＋ 1.4 证明（p82–102）＋ 1.5 离散结构证明（p103–115）＋ 1.6 本章小结（p116–118）　|　单文件 HTML，零外部依赖</div>
+<div class="foot">离散数学开放导论 · 中文译本（非官方）　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　本文件范围：第 0 章 导论与预备（p21–31）＋ 1.1 数学命题（p33–49）＋ 1.2 蕴涵（p50–63）＋ 1.3 逻辑规则（p64–81）＋ 1.4 证明（p82–102）＋ 1.5 离散结构证明（p103–115）＋ 1.6 本章小结（p116–118）＋ 2.1 问题与定义（p119–136）＋ 2.2 树（p137–148）＋ 2.3 平面图（p149–160）　|　单文件 HTML，零外部依赖</div>
 
 </main>
 </div>
