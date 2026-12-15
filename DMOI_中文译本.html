@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>离散数学开放导论 · 中文译本（第 0 章、1.1、1.2、1.3 与 1.4 节）</title>
+<title>离散数学开放导论 · 中文译本（第 0 章与第 1 章 逻辑与证明）</title>
 <!--
   双栏文档站主题模板（2026-11-10 用户指定，后续生成 HTML 优先套用）
   用法：复制本文件 → 改 <title>、brand、nav 章节、右侧内容 → 保持 CSS 与末尾 JS 不动。
@@ -385,6 +385,8 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 <a href="#sec12"><span>1.2</span>蕴涵</a>
 <a href="#sec13"><span>1.3</span>逻辑规则</a>
 <a href="#sec14"><span>1.4</span>证明</a>
+<a href="#sec15"><span>1.5</span>离散结构证明</a>
+<a href="#sec16"><span>1.6</span>本章小结</a>
 <a href="#terms"><span>附</span>术语对照表</a>
 <a href="#measure"><span>附</span>工作量实测</a>
 <a href="#license"><span>附</span>许可说明</a>
@@ -394,26 +396,26 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 <div class="k">概况</div>
 <div class="row"><span>原书</span><b>第 4 版</b></div>
 <div class="row"><span>作者</span><b>O. Levin</b></div>
-<div class="row"><span>已译页</span><b>81</b></div>
+<div class="row"><span>已译页</span><b>97</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
 <div class="row"><span>状态</span><b>阶段 2</b></div>
 </div>
-<div class="side-status">阶段 2 进行中：第 0 章、1.1、1.2、1.3 与 1.4 节已全译，共 81 页；继续推进 1.5 节与章末小结。</div>
-<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–102<br>非官方译本 · 零外链单文件</div>
+<div class="side-status">阶段 2：第 1 章「逻辑与证明」已全部译完，累计 97 页；下一批进入第 2 章图论。</div>
+<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–118<br>非官方译本 · 零外链单文件</div>
 </aside>
 
 <main class="content">
 
 <header class="masthead">
 <h1>离散数学开放导论 · 中文译本</h1>
-<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　第 0 章 导论与预备（p21–31）＋ 第 1 章 1.1 数学命题（p33–49）、1.2 蕴涵（p50–63）与 1.3 逻辑规则（p64–81）、1.4 证明（p82–102）</p>
+<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　第 0 章 导论与预备（p21–31）＋ 第 1 章 1.1 数学命题（p33–49）、1.2 蕴涵（p50–63）与 1.3 逻辑规则（p64–81）、1.4 证明（p82–102）、1.5 关于离散结构的证明（p103–115）与 1.6 本章小结（p116–118）</p>
 </header>
 
 <div class="notice"><b>非官方中文译本。</b>本译本依据 Oscar Levin《Discrete Mathematics: An Open Introduction》第 4 版（CC BY-NC-SA 4.0）译出，非官方版本，仅供学习与非商业使用；译本以 CC BY-NC-SA 4.0 发布。详见文末「许可说明」。</div>
 
-<div class="sec" id="sec0"><span class="num">00</span><h2>译本说明</h2><span class="tag">阶段 2 · 累计 81 页</span></div>
+<div class="sec" id="sec0"><span class="num">00</span><h2>译本说明</h2><span class="tag">阶段 2 · 累计 97 页</span></div>
 
-<p>本文件为累计成品：第 0 章「导论与预备」全部两节（0.1 什么是离散数学？、0.2 离散结构，原书 p21–31，p32 为空白页）；第 1 章「逻辑与证明」的 1.1 节「数学命题」（原书 p33–49）、1.2 节「蕴涵」（原书 p50–63）与 1.3 节「逻辑规则」（原书 p64–81）与 1.4 节「证明」（原书 p82–102）。正文、探究活动、学习目标、预习活动、例题、阅读问题、练习题与补充习题全译，章节号、子节号、定义与例题号、题号与原书一致，便于逐字对照。</p>
+<p>本文件为累计成品：第 0 章「导论与预备」全部两节（0.1 什么是离散数学？、0.2 离散结构，原书 p21–31，p32 为空白页）；第 1 章「逻辑与证明」的 1.1 节「数学命题」（原书 p33–49）、1.2 节「蕴涵」（原书 p50–63）与 1.3 节「逻辑规则」（原书 p64–81）、1.4 节「证明」（原书 p82–102）、1.5 节「关于离散结构的证明」（原书 p103–115）与 1.6 节「本章小结」（原书 p116–118）。至此第 1 章「逻辑与证明」全部译完。正文、探究活动、学习目标、预习活动、例题、阅读问题、练习题与补充习题全译，章节号、子节号、定义与例题号、题号与原书一致，便于逐字对照。</p>
 
 <p>几项体例约定：<b>Investigate!</b>（探究活动）、<b>Try it</b>（动手试一试）、<b>By the way...</b>（顺便一说）、<b>Reading Questions</b>（阅读问题）、<b>Practice Problems</b>（练习题）、<b>Additional Exercises</b>（补充习题）均以原书的行内粗体标签呈现；定义、注、例沿用「行内粗体标签＋正文」的书页样式，不使用卡片框。原书插图按约定以文字描述加页码替代，不复制受版权保护的图；真值表按原书数据重排为可离线阅读的表格；原书网上版折叠的提示与答案不在本文件范围内，后续按第 8 批统一处理。</p>
 
@@ -2384,6 +2386,481 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 <li>如果你的 <span class="m"><i>n</i> × <i>n</i></span> 棋盘缺的是两个相对的角呢？证明无论 <span class="m"><i>n</i></span> 是多少，都无法用互不重叠的骨牌盖住剩下的格子。</li>
 </ol>
 
+<div class="sec" id="sec15"><span class="n">1.5</span><h2>关于离散结构的证明</h2><span class="tag">原书 p103–115</span></div>
+
+<div class="subsec"><span class="n">1.5</span>学习目标</div>
+<div class="obj">
+<div class="k">完成本节后，你应当能够：</div>
+<ol class="ol-num">
+<li>阅读并理解与离散结构有关的定义，从而正确使用这些定义。</li>
+<li>写出关于离散结构的证明。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">1.5.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>设一个聚会上有 15 个人。多数人彼此已经认识，但仍有一些人决定握手。有没有可能让聚会上的每个人都恰好与另外三个人握手？</p>
+</div>
+
+<p>到此为止，我们看到了陈述的逻辑形式如何提示我们搭建证明的脚手架。不过这只能帮到这里：要给骨架填上血肉，还得理解证明所谈论的数学对象与结构。一部分理解来自仔细读定义，但还有一些更具体的理解与直觉，来自和这些对象、结构打交道，进而带来那个「啊哈！」的灵感瞬间，提示证明该怎么往下走。</p>
+
+<div class="aside">
+<p><b>顺便一说……</b>我们为什么要写证明？除了练习成为更好的推理者之外，深入去做关于离散结构的严谨证明，本身就是进一步了解这些结构的途径。它们是探索数学的游乐场，帮我们建立对数学结构的直觉。所以我们研究结构，是为了写出关于它们的证明；而我们写关于它们的证明，又是为了理解这些结构。自举！</p>
+</div>
+
+<p>把焦点转向「关于离散结构的证明」还有一个理由：这样做能展示数学的一个重要特征——<b>抽象</b>。我们一直在证明关于具体问题的具体事实，甚至可能开始注意到某些陈述的证明有相似之处。这或许是因为这些问题（暗中）谈论的是同一类底层数学结构。如果我们证出关于这些结构的一般性事实，就能把这些「定理」用到许多不同的问题上。</p>
+
+<p>有些离散结构天然适配某种证明风格，某些「标准」证明技巧也只适用于特定结构。本节会看到一些这样的情形，但主要是借这个机会复习离散结构的若干基本定义与性质，并用关于它们的证明来加深理解。</p>
+
+<div class="subsec"><span class="n">1.5.1</span>预习活动</div>
+
+<p>在本次预习活动中，我们探索集合与函数的一些基本性质；本节稍后会写出关于这些想法的证明。</p>
+
+<ol class="ol-num">
+<li>记住，集合就是元素的一个汇集。这里有两条关于集合的定义：
+<div class="opts">
+<p>a. 集合 <span class="m"><i>A</i></span> 是集合 <span class="m"><i>B</i></span> 的<b>子集</b>，记作 <span class="m"><i>A</i> ⊆ <i>B</i></span>，只要 <span class="m"><i>A</i></span> 中每个元素也是 <span class="m"><i>B</i></span> 的元素。</p>
+<p>b. 给定集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的<b>并集</b>记作 <span class="m"><i>A</i> ∪ <i>B</i></span>，是包含 <span class="m"><i>A</i></span> 或 <span class="m"><i>B</i></span>（或两者）中每个元素的集合。</p>
+</div>
+来造几个例子。
+<div class="opts">
+<p>(a) 设 <span class="m"><i>B</i> = {1, 3, 5, 7, 9}</span>。给出一个含 3 个元素、且是 <span class="m"><i>B</i></span> 的子集的集合 <span class="m"><i>A</i></span>。对你给出的 <span class="m"><i>A</i></span>，<span class="m"><i>A</i> ∪ <i>B</i></span> 是什么？</p>
+<p>(b) 给出两个互不相同的集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，使 <span class="m"><i>A</i> ∪ <i>B</i> = <i>B</i></span>。对你给出的例子，<span class="m"><i>A</i> ⊆ <i>B</i></span> 吗？</p>
+<p>(c) 若存在的话，找出集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的例子，使 <span class="m"><i>A</i> ∪ <i>B</i> ≠ <i>B</i></span>。对你给出的例子，<span class="m"><i>A</i> ⊆ <i>B</i></span> 吗？</p>
+</div></li>
+
+<li>下列哪些总是成立？
+<div class="opts">
+<p>A. 对任意集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，<span class="m"><i>A</i> ∪ <i>B</i> ⊆ <i>B</i></span>。</p>
+<p>B. 对任意集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，<span class="m"><i>B</i> ⊆ <i>A</i> ∪ <i>B</i></span>。</p>
+<p>C. 对任意集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，若 <span class="m"><i>A</i> ⊆ <i>B</i></span>，则 <span class="m"><i>A</i> ∪ <i>B</i> ⊆ <i>B</i></span>。</p>
+<p>D. 对任意集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，若 <span class="m"><i>A</i> ∪ <i>B</i> = <i>B</i></span>，则 <span class="m"><i>A</i> ⊆ <i>B</i></span>。</p>
+</div></li>
+
+<li>对任意函数 <span class="m"><i>f</i> : ℕ → ℕ</span> 与任意集合 <span class="m"><i>A</i> ⊆ ℕ</span>，可以定义 <span class="m"><i>A</i></span> 在 <span class="m"><i>f</i></span> 下的<b>像</b>为：输入取 <span class="m"><i>A</i></span> 中元素时 <span class="m"><i>f</i></span> 的所有输出组成的集合，记作 <span class="m"><i>f</i>(<i>A</i>) = { <i>f</i>(<i>x</i>) : <i>x</i> ∈ <i>A</i> }</span>。
+<p>下面各项中，考察由 <span class="m"><i>f</i>(<i>x</i>) = <i>x</i>² − 3<i>x</i> + 8</span> 定义的函数 <span class="m"><i>f</i> : ℕ → ℕ</span>。</p>
+<div class="opts">
+<p>(a) 设 <span class="m"><i>A</i> = {1, 2, 3}</span>、<span class="m"><i>B</i> = {2, 4, 6}</span>。求 <span class="m"><i>f</i>(<i>A</i>)</span> 与 <span class="m"><i>f</i>(<i>B</i>)</span>，再求 <span class="m"><i>f</i>(<i>A</i>) ∪ <i>f</i>(<i>B</i>)</span>。</p>
+<p>(b) 现在求 <span class="m"><i>A</i> ∪ <i>B</i></span> 与 <span class="m"><i>f</i>(<i>A</i> ∪ <i>B</i>)</span>。</p>
+<p>(c) 若存在的话，给出两个互不相同的集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，使 <span class="m"><i>A</i> ⊆ <i>B</i></span> 且 <span class="m"><i>f</i>(<i>A</i>) ⊆ <i>f</i>(<i>B</i>)</span>。再给出（若存在）两个互不相同的集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，使 <span class="m"><i>A</i> ⊆ <i>B</i></span> 但 <span class="m"><i>f</i>(<i>A</i>) ⊈ <i>f</i>(<i>B</i>)</span>。</p>
+</div></li>
+</ol>
+
+<div class="subsec"><span class="n">1.5.2</span>关于集合的证明</div>
+
+<p>回想一下，集合是元素的一个无序汇集。可以列举元素来描述集合，也可以指定集合中全体元素都满足的某个性质。例如</p>
+
+<div class="mathd"><span class="m"><i>A</i> = {1, 2, 3, 4, 5}</span></div>
+
+<p>或</p>
+
+<div class="mathd"><span class="m"><i>B</i> = {<i>x</i> ∈ ℕ : <i>x</i> &lt; 10}</span></div>
+
+<p>第二个集合是小于 10 的自然数（0, 1, 2, …）之集。注意 <span class="m"><i>A</i></span> 中每个元素也是 <span class="m"><i>B</i></span> 的元素。下面这条定义正是要刻画这个想法。</p>
+
+<div class="box"><div class="k">定义 1.5.2</div>
+<p>集合 <span class="m"><i>A</i></span> 是集合 <span class="m"><i>B</i></span> 的<b>子集</b>，记作 <span class="m"><i>A</i> ⊆ <i>B</i></span>，只要 <span class="m"><i>A</i></span> 的每个元素也是 <span class="m"><i>B</i></span> 的元素。集合 <span class="m"><i>B</i></span> 有时称为 <span class="m"><i>A</i></span> 的<b>超集</b>。</p>
+<p>称 <span class="m"><i>A</i></span> 是 <span class="m"><i>B</i></span> 的<b>真子集</b>，记作 <span class="m"><i>A</i> ⊂ <i>B</i></span>，只要 <span class="m"><i>A</i> ⊆ <i>B</i></span> 且 <span class="m"><i>A</i> ≠ <i>B</i></span>。换句话说，<span class="m"><i>A</i></span> 中每个元素都是 <span class="m"><i>B</i></span> 的元素，且 <span class="m"><i>B</i></span> 中至少有一个元素不在 <span class="m"><i>A</i></span> 中。</p>
+</div>
+
+<div class="box"><div class="k">例 1.5.3</div>
+<p>设 <span class="m"><i>A</i> = {<i>x</i> ∈ ℕ : <i>x</i> &lt; 5}</span>，<span class="m"><i>B</i> = {<i>x</i> ∈ ℕ : <i>x</i>² &lt; 10}</span>。<span class="m"><i>B</i> ⊆ <i>A</i></span> 吗？<span class="m"><i>B</i></span> 是 <span class="m"><i>A</i></span> 的真子集吗？</p>
+<p><b>解：</b>我们问的是：每个小于 5 的自然数，是否也是平方小于 10 的自然数。其实可以直接把两个集合的元素写出来：<span class="m"><i>A</i> = {0, 1, 2, 3, 4}</span>，<span class="m"><i>B</i> = {0, 1, 2, 3}</span>（因为 <span class="m">3² = 9</span>、<span class="m">4² = 16</span>）。所以 <span class="m"><i>B</i> ⊆ <i>A</i></span>；但 <span class="m"><i>B</i> ≠ <i>A</i></span>，故事实上 <span class="m"><i>B</i> ⊂ <i>A</i></span>。</p>
+</div>
+
+<p>上例中的集合很小，把元素一一写出来很容易。但即使这不现实、甚至不可能（比如集合无限），我们仍能证明集合之间的子集关系。来仔细看看上例本可以怎样推理。</p>
+
+<p>我们断言 <span class="m"><i>B</i></span> 的每个元素也是 <span class="m"><i>A</i></span> 的元素。换个说法：对所有数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是 <span class="m"><i>B</i></span> 的元素，则 <span class="m"><i>n</i></span> 也是 <span class="m"><i>A</i></span> 的元素。认出这是一个条件陈述后，就可以用直接、逆否或反证法来证明这一事实。这里直接证明完全够用，试一试：</p>
+
+<div class="box"><div class="k">证明</div>
+<p>设 <span class="m"><i>n</i></span> 是集合 <span class="m"><i>B</i></span> 的一个元素，则由 <span class="m"><i>B</i></span> 的定义有 <span class="m"><i>n</i>² &lt; 10</span>。由于 <span class="m">4² = 16</span>，必有 <span class="m"><i>n</i> &lt; 4</span>。由 <span class="m"><i>A</i></span> 的定义以及 <span class="m">4 &lt; 5</span>，可见 <span class="m"><i>n</i> ∈ <i>A</i></span>。</p>
+</div>
+
+<p>说清楚：对这个例子而言，这个证明比我们平常会写的多得多，但它的形式应当有启发性——证明一个集合是另一个集合的子集，其实和证明一个蕴涵是一回事！</p>
+
+<p>为举例说明如何在更一般的场合运用「子集」的定义，来证一条关于子集的基本事实。</p>
+
+<div class="box"><div class="k">命题 1.5.4</div>
+<p>对任意集合 <span class="m"><i>A</i>, <i>B</i>, <i>C</i></span>，若 <span class="m"><i>A</i> ⊆ <i>B</i></span> 且 <span class="m"><i>B</i> ⊆ <i>C</i></span>，则 <span class="m"><i>A</i> ⊆ <i>C</i></span>。</p>
+<p><b>证明：</b>用直接证明。设 <span class="m"><i>A</i>, <i>B</i>, <i>C</i></span> 是集合，且假定 <span class="m"><i>A</i> ⊆ <i>B</i></span>、<span class="m"><i>B</i> ⊆ <i>C</i></span>，要证 <span class="m"><i>A</i> ⊆ <i>C</i></span>。</p>
+<p>设 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i></span> 的一个元素。由 <span class="m"><i>A</i> ⊆ <i>B</i></span> 知 <span class="m"><i>x</i> ∈ <i>B</i></span>；由 <span class="m"><i>B</i> ⊆ <i>C</i></span> 知 <span class="m"><i>x</i> ∈ <i>C</i></span>。因此 <span class="m"><i>A</i> ⊆ <i>C</i></span>。</p>
+</div>
+
+<p>现在来证一条关于数的事实：每个 9100 的倍数也是 13 的倍数。固然可以分解 9100，但有个更省事的办法：9100 的倍数之集是 91 的倍数之集的子集，而 91 的倍数之集又是 13 的倍数之集的子集。套用上面的命题即可。</p>
+
+<p>命题 1.5.4 的证明有时称为<b>元素追踪</b>证明。按子集的定义，<span class="m"><i>A</i> ⊆ <i>B</i></span> 是说 <span class="m"><i>A</i></span> 的每个元素都是 <span class="m"><i>B</i></span> 的元素，等价地说：对所有 <span class="m"><i>x</i></span>，若 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i></span> 的元素，则 <span class="m"><i>x</i></span> 是 <span class="m"><i>B</i></span> 的元素。证法之一就是「追踪」元素 <span class="m"><i>x</i></span> 从 <span class="m"><i>A</i></span> 走到 <span class="m"><i>B</i></span>。</p>
+
+<div class="box"><div class="k">例 1.5.5</div>
+<p>证明：若 <span class="m"><i>A</i> ⊆ <i>B</i></span>，则 <span class="m"><i>A</i> ∪ <i>B</i> ⊆ <i>B</i></span>。回想 <span class="m"><i>A</i> ∪ <i>B</i></span> 是 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的并集，含所有在 <span class="m"><i>A</i></span> 或 <span class="m"><i>B</i></span>（或两者）中的元素。</p>
+<p><b>解：</b>写直接证明，于是假定 <span class="m"><i>A</i> ⊆ <i>B</i></span> 并证 <span class="m"><i>A</i> ∪ <i>B</i> ⊆ <i>B</i></span>。要得到的结论是关于子集的陈述，所以对它作元素追踪证明。</p>
+<p><b>证明：</b>设 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是集合，且 <span class="m"><i>A</i> ⊆ <i>B</i></span>。现设 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i> ∪ <i>B</i></span> 中的一个元素，这意味着 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i></span> 的元素，或 <span class="m"><i>x</i></span> 是 <span class="m"><i>B</i></span> 的元素，或两者皆是<span class="fnmark">a</span>。分情况讨论：若 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i></span> 的元素，则由 <span class="m"><i>A</i> ⊆ <i>B</i></span> 知 <span class="m"><i>x</i></span> 是 <span class="m"><i>B</i></span> 的元素；另一方面，若 <span class="m"><i>x</i></span> 不是 <span class="m"><i>A</i></span> 的元素，则 <span class="m"><i>x</i></span> 必是 <span class="m"><i>B</i></span> 的元素（因为 <span class="m"><i>x</i></span> 在 <span class="m"><i>A</i> ∪ <i>B</i></span> 中）。两种情形下 <span class="m"><i>x</i></span> 都是 <span class="m"><i>B</i></span> 的元素。因此 <span class="m"><i>A</i> ∪ <i>B</i> ⊆ <i>B</i></span>。</p>
+<span class="qed">■</span>
+<div class="fn"><p><span class="n">a</span> 由并集的定义。</p></div>
+</div>
+
+<p>其实还能证一条更强的陈述：<span class="m"><i>A</i> ⊆ <i>B</i></span> 当且仅当 <span class="m"><i>A</i> ∪ <i>B</i> = <i>B</i></span>。习题中会请你完成。</p>
+
+<div class="subsec"><span class="n">1.5.3</span>关于函数的证明</div>
+
+<p>函数 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 是这样一条规则：把集合 <span class="m"><i>A</i></span>（<b>定义域</b>）中每个元素指派给集合 <span class="m"><i>B</i></span>（<b>陪域</b>）中恰好一个元素。它可以是任何规则：不必有公式或道理，只要把 <span class="m"><i>A</i></span> 的元素与 <span class="m"><i>B</i></span> 的元素配对即可。例如，令 <span class="m"><i>A</i></span> 为某门离散数学课的选课学生之集，<span class="m"><i>B</i></span> 为一年中的月份之集，定义函数 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 为「把每个学生指派到其生日所在月份」的规则。每个学生都有一个月份、且不会多于一个月份，所以这是一个函数。</p>
+
+<p>下面给出一类特殊函数的定义。</p>
+
+<div class="box"><div class="k">定义 1.5.6</div>
+<p>函数 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 是<b>单射</b>（或<b>一一映射</b>），只要 <span class="m"><i>B</i></span> 中每个元素至多是 <span class="m"><i>A</i></span> 中一个元素的像。换句话说，<span class="m"><i>B</i></span> 中没有元素是 <span class="m"><i>A</i></span> 中两个以上输入的输出。</p>
+</div>
+
+<p>下面的例子里，我们用<b>双行记号</b>描述函数：上排放输入，下排依次列出对应的输出。于是 <span class="m"><i>f</i> : {1, 2, 3, 4} → {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}</span> 可以定义为</p>
+
+<div class="fig"><b>双行记号示例</b>（按原书数据重排；原书 p87）
+<table class="tbl-grid"><tr><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td><i>a</i></td><td><i>b</i></td><td><i>c</i></td><td><i>d</i></td></tr></table>
+</div>
+
+<p>意思是 <span class="m"><i>f</i>(1) = <i>a</i></span>、<span class="m"><i>f</i>(2) = <i>b</i></span>、<span class="m"><i>f</i>(3) = <i>c</i></span>、<span class="m"><i>f</i>(4) = <i>d</i></span>。</p>
+
+<div class="box"><div class="k">例 1.5.7</div>
+<p>设 <span class="m"><i>A</i> = {1, 2, 3}</span>、<span class="m"><i>B</i> = {2, 4, 6, 8}</span>。考虑由下式定义的函数 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 与 <span class="m"><i>g</i> : <i>A</i> → <i>B</i></span>：</p>
+<div class="fig"><b>双行记号</b>（按原书数据重排；原书 p87）
+<table class="tbl-grid"><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>2</td><td>8</td><td>6</td></tr></table>
+<table class="tbl-grid"><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>6</td><td>4</td></tr></table>
+</div>
+<p>这两个函数中哪个是单射？</p>
+<p><b>解：</b><span class="m"><i>f</i></span> 是单射：<span class="m"><i>B</i></span> 中每个元素至多是 <span class="m"><i>A</i></span> 中一个元素的像。<span class="m"><i>g</i></span> 不是单射：<span class="m"><i>B</i></span> 中的元素 4 同时是 <span class="m"><i>A</i></span> 中 1 与 3 的像。</p>
+</div>
+
+<p>再回到「学生 → 生日月份」这个函数。它有可能是单射吗？换句话说，班里是否必定有两个学生生日同月（那就说明函数不是单射）？答案似乎取决于班里有多少学生。</p>
+
+<p>不过先停下来想一想我们手上这条关于函数的更一般的事实。来证明下面这条。回想 <span class="m">|<i>A</i>|</span> 表示集合 <span class="m"><i>A</i></span> 的<b>基数</b>（大小），即 <span class="m"><i>A</i></span> 中元素的个数。</p>
+
+<div class="box"><div class="k">命题 1.5.8</div>
+<p>设 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 是函数，且 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 都是有限集。若 <span class="m">|<i>A</i>| &gt; |<i>B</i>|</span>，则 <span class="m"><i>f</i></span> 不是单射。</p>
+<p><b>证明：</b>证逆否命题：若 <span class="m"><i>f</i></span> 是单射，则 <span class="m">|<i>A</i>| ≤ |<i>B</i>|</span>。设 <span class="m">|<i>B</i>| = <i>n</i></span>。由于 <span class="m"><i>f</i></span> 是单射，<span class="m"><i>B</i></span> 中每个元素至多是 <span class="m"><i>A</i></span> 中一个元素的输出，于是 <span class="m"><i>A</i></span> 中至多有 <span class="m"><i>n</i></span> 个元素被 <span class="m"><i>f</i></span> 映到 <span class="m"><i>B</i></span>。而函数的定义要求定义域中每个元素都恰好映到陪域中一个元素，故 <span class="m"><i>A</i></span> 中至多有 <span class="m"><i>n</i></span> 个元素。</p>
+</div>
+
+<p>这个证明有没有让你想起我们那些鸽巢式的证明？应该有，因为它正是鸽巢原理的（一种）严谨表述。我们本可以直接证明「学生生日同月」那条事实，但如今只需套用上面的命题即可。当你套用某条定理或命题去直接证明另一个结果时，后者称为<b>推论</b>。</p>
+
+<div class="box"><div class="k">推论 1.5.9</div>
+<p>设某班有 25 名学生，则至少有两名学生生日同月。</p>
+<p><b>证明：</b>考虑把每个学生映到其生日月份的函数。定义域有 25 个元素、陪域有 12 个元素，由命题 1.5.8 该函数不是单射。因此至少有两名学生生日同月。</p>
+</div>
+
+<p>函数的输入总来自某个集合（称定义域），输出也落在某个集合里（称陪域）。这自然引出一批值得考虑的、关于集合与函数相互作用的事实。</p>
+
+<div class="box"><div class="k">定义 1.5.10</div>
+<p>给定函数 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 与集合 <span class="m"><i>A</i> ⊆ <i>X</i></span>，定义 <span class="m"><i>A</i></span> 在 <span class="m"><i>f</i></span> 下的<b>像</b>为集合 <span class="m"><i>f</i>(<i>A</i>) = { <i>f</i>(<i>a</i>) ∈ <i>Y</i> : <i>a</i> ∈ <i>A</i> }</span>。也就是说，<span class="m"><i>f</i>(<i>A</i>)</span> 是输入取自 <span class="m"><i>A</i></span> 时函数所有输出组成的集合。</p>
+</div>
+
+<div class="box"><div class="k">例 1.5.11</div>
+<p>设 <span class="m"><i>f</i> : ℕ → ℕ</span> 由 <span class="m"><i>f</i>(<i>n</i>) = 2<i>n</i></span> 定义，<span class="m"><i>A</i> = {1, 2, 3}</span>。求 <span class="m"><i>f</i>(<i>A</i>)</span>。</p>
+<p><b>解：</b>把 <span class="m"><i>A</i></span> 中每个元素代入 <span class="m"><i>f</i></span>：<span class="m"><i>f</i>(1) = 2</span>、<span class="m"><i>f</i>(2) = 4</span>、<span class="m"><i>f</i>(3) = 6</span>。我们要的是这些输出组成的集合，故 <span class="m"><i>f</i>(<i>A</i>) = {2, 4, 6}</span>。</p>
+</div>
+
+<p>现在来证点什么。</p>
+
+<div class="box"><div class="k">命题 1.5.12</div>
+<p>设 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是 <span class="m"><i>X</i></span> 的子集。若 <span class="m"><i>A</i> ⊆ <i>B</i></span>，则 <span class="m"><i>f</i>(<i>A</i>) ⊆ <i>f</i>(<i>B</i>)</span>。</p>
+<p><b>证明：</b>设 <span class="m"><i>f</i>, <i>A</i>, <i>B</i></span> 如命题所述，且 <span class="m"><i>A</i> ⊆ <i>B</i></span>。现取元素 <span class="m"><i>y</i> ∈ <i>f</i>(<i>A</i>)</span>。按定义，这意味着存在某个 <span class="m"><i>a</i> ∈ <i>A</i></span> 使 <span class="m"><i>f</i>(<i>a</i>) = <i>y</i></span>。由于 <span class="m"><i>a</i> ∈ <i>A</i></span> 且 <span class="m"><i>A</i> ⊆ <i>B</i></span>，有 <span class="m"><i>a</i> ∈ <i>B</i></span>。于是按定义 <span class="m"><i>y</i> = <i>f</i>(<i>a</i>) ∈ <i>f</i>(<i>B</i>)</span>。</p>
+<p>由于 <span class="m"><i>y</i></span> 是 <span class="m"><i>f</i>(<i>A</i>)</span> 中的任意元素，我们已证得 <span class="m"><i>f</i>(<i>A</i>) ⊆ <i>f</i>(<i>B</i>)</span>。</p>
+</div>
+
+<p>注意上面这个证明又是一次元素追踪证明。只要记得 <span class="m"><i>f</i>(<i>A</i>)</span> 与 <span class="m"><i>f</i>(<i>B</i>)</span> 只是两个集合的名字，这就顺理成章：要证一个集合是另一个的子集，就把元素从子集追踪到超集。</p>
+
+<div class="subsec"><span class="n">1.5.4</span>关于关系的证明</div>
+
+<p>集合 <span class="m"><i>A</i></span> 上的一个<b>关系</b>是由 <span class="m"><i>A</i></span> 中元素组成的有序对之集。可以把关系想成描述 <span class="m"><i>A</i></span> 中元素之间某类联系的办法。例如，可以在「聚会上的人」之集上定义一个关系，描述谁和谁是朋友；也可以在自然数集上定义一个关系，描述哪些数对由 <span class="m"><i>x</i> &lt; <i>y</i></span> 联系起来。</p>
+
+<p>关系渗透在数学的各个角落，常常我们甚至没意识到。每当我们对集合中两个元素作出一个陈述，就隐含地定义了一个关系：陈述为真，恰是当该有序对属于这个关系。例如「3 小于 5」为真，是因为有序对 (3, 5) 属于关系 &lt;。事实上，用「量词与谓词」那一小节发展出的语言，可以说关系就是一个谓词，只是变量取自同一个集合。</p>
+
+<p>关系常常有专门的符号，如「=」「≤」或「⊥」。谈论一般的关系时，我们要么用 ∼ 并写 <span class="m"><i>x</i> ∼ <i>y</i></span>，要么用大写字母如 <span class="m"><i>R</i></span>，写成 <span class="m"><i>R</i>(<i>x</i>, <i>y</i>)</span> 或 <span class="m"><i>x</i><i>R</i><i>y</i></span>，甚至 <span class="m">(<i>x</i>, <i>y</i>) ∈ <i>R</i></span>（这些写法意思相同）。</p>
+
+<p>研究关系时，我们试图找出关系可能具有的性质。下面是一个极常见的性质。</p>
+
+<div class="box"><div class="k">定义 1.5.13</div>
+<p>集合 <span class="m"><i>A</i></span> 上的关系 <span class="m"><i>R</i></span> 是<b>传递的</b>，只要对所有 <span class="m"><i>x</i>, <i>y</i>, <i>z</i> ∈ <i>A</i></span>，若 <span class="m"><i>x</i><i>R</i><i>y</i></span> 且 <span class="m"><i>y</i><i>R</i><i>z</i></span>，则 <span class="m"><i>x</i><i>R</i><i>z</i></span>。</p>
+</div>
+
+<div class="box"><div class="k">例 1.5.14</div>
+<p>考虑你的离散数学课学生之集上的关系 ∼：两名学生有某门别的课同修时，该关系对她们成立。这个关系传递吗？</p>
+<p><b>解：</b>不一定（尽管对某些学生集合它可能传递）。例如，设 Alice 与 Bruce 同修另一门课，比如「程序设计导论」；Carlos 没选这门课，但他和 Bruce 都选了「有机化学」。于是 Alice ∼ Bruce 且 Bruce ∼ Carlos，但 Alice ∼ Carlos 未必成立（因为 Alice 不必和 Carlos 同修有机化学）。</p>
+</div>
+
+<p>证明一个关系不传递，只需找出一个反例，也就是找出三个元素 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span> 使 <span class="m"><i>a</i> ∼ <i>b</i></span>、<span class="m"><i>b</i> ∼ <i>c</i></span>，但 <span class="m"><i>a</i> ≁ <i>c</i></span>（记住，蕴涵为假的唯一方式是假设真而结论假）。</p>
+
+<p>证明一个关系<b>是</b>传递的，或许稍更有趣些。</p>
+
+<div class="box"><div class="k">例 1.5.15</div>
+<p>考虑你的离散数学班上全体学生之集，定义关系 ∼ 对学生 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 成立（即 <span class="m"><i>a</i> ∼ <i>b</i></span> 为真），只要 <span class="m"><i>a</i></span> 比 <span class="m"><i>b</i></span> 高。证明该关系是传递的。</p>
+<p><b>解：</b>传递性的定义是一个蕴涵，所以可以试直接证明。</p>
+<p><b>证明：</b>设 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span> 是课上任意三名学生，假定 <span class="m"><i>a</i> ∼ <i>b</i></span> 且 <span class="m"><i>b</i> ∼ <i>c</i></span>，即 <span class="m"><i>a</i></span> 比 <span class="m"><i>b</i></span> 高，且 <span class="m"><i>b</i></span> 比 <span class="m"><i>c</i></span> 高。但那样 <span class="m"><i>a</i></span> 显然比 <span class="m"><i>c</i></span> 更高，故 <span class="m"><i>a</i> ∼ <i>c</i></span> 也为真。因此 ∼ 在这个集合上是传递的。</p>
+<span class="qed">■</span>
+</div>
+
+<div class="subsec"><span class="n">1.5.5</span>关于图的证明</div>
+
+<p>第 2 章整章都会用来研究关于图的证明，因为这个领域极其丰富。作为预览，这里给出一个图证明可以怎么写的例子。</p>
+
+<p><b>图</b>是顶点的集合 <span class="m"><i>V</i></span> 与边的集合 <span class="m"><i>E</i></span>。边是顶点的二元子集，可以把它想成表示顶点之间的联系。注意，这是用集合给出的抽象图定义，但我们常把图画成用线连起来的点（点代表顶点、线代表边），这样看起来直观。</p>
+
+<p>既然图表示元素（顶点）之间的一类联系，就可以用图来表示许多现实问题。例如，图的顶点可以代表聚会上的人，每条边代表两人之间的一次握手。于是，若我们想知道 15 人的聚会上能否每人恰好与 3 人握手，实际就是在问：是否存在一个 15 个顶点、每个顶点属于 3 条边的图。（「属于」？没错，因为边是顶点的二元子集，所以一条边「触到」或「出自」某顶点，意思是该顶点属于那个特定的二元子集。）</p>
+
+<p>下面给出与这个想法有关的一条定义。</p>
+
+<div class="box"><div class="k">定义 1.5.16</div>
+<p>设 <span class="m"><i>v</i></span> 是图 <span class="m"><i>G</i></span> 的一个顶点。<span class="m"><i>v</i></span> 的<b>度</b>记作 <span class="m"><i>d</i>(<i>v</i>)</span>，是含 <span class="m"><i>v</i></span> 的边的条数，即与 <span class="m"><i>v</i></span> 关联的边数。</p>
+</div>
+
+<div class="box"><div class="k">例 1.5.17</div>
+<p>考虑图 <span class="m"><i>G</i></span>，顶点 <span class="m"><i>V</i> = {1, 2, 3, 4}</span>，边 <span class="m"><i>E</i> = {{1, 2}, {1, 3}, {1, 4}, {2, 3}}</span>。<span class="m"><i>G</i></span> 中每个顶点的度是多少？</p>
+<p><b>解：</b>把图画出来会有帮助（原书 p91 给出四点四线的示意图，此处按体例以数据描述替代）。</p>
+<p>结果是 <span class="m"><i>d</i>(1) = 3</span>、<span class="m"><i>d</i>(2) = 2</span>、<span class="m"><i>d</i>(3) = 2</span>、<span class="m"><i>d</i>(4) = 1</span>。数一数与每个顶点关联的边数，或数一数每个顶点属于多少个边（子集），都能得到。</p>
+</div>
+
+<p>那么，15 个人能否每人恰好与 3 个人握手？也就是：是否存在 15 个顶点、每个顶点度都是 3 的图？答案是<b>不能</b>！</p>
+
+<p>一种看法是问这样的图会有多少条边。每个顶点关联 3 条边，数「关联次数」得 <span class="m">15 · 3 = 45</span>。但每条边关联 2 个顶点，所以每条边被数了两次，于是边数应为 <span class="m">45/2 = 22.5</span>。而图的边数必须是整数，故不存在这样的图。</p>
+
+<p>这提示我们可以把话说得更一般。下面的命题是握手引理 2.1.9（将在 2.1 节证明）的一个简单推论；这里给出这一特定表述的完整证明。</p>
+
+<div class="box"><div class="k">命题 1.5.18</div>
+<p>在任何图中，度为奇数的顶点个数必为偶数。</p>
+<p><b>证明：</b>用反证法。设存在一个图，其中度数为奇数的顶点有奇数个。考虑所有顶点度数之和：奇数度顶点的那一部分是奇数（因为奇数个奇数之和为奇数），偶数度顶点的那一部分是偶数（任意若干偶数之和必为偶数），而奇数与偶数之和是奇数，故所有度数之和为奇数。</p>
+<p>然而，图的边数等于度数之和的一半（由引理 2.1.9，或简单地因为每条边给两个顶点的度各贡献 1）。边数是整数，可见度数之和必为偶数，这与上一段所得矛盾。</p>
+<p>因此，在任何图中，度为奇数的顶点个数必为偶数。</p>
+</div>
+
+<div class="subsec"><span class="n">1.5.6</span>阅读问题</div>
+
+<ol class="ol-num">
+<li>下列哪一项是函数 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 为单射的定义？
+<div class="opts">
+<p>A. <span class="m"><i>B</i></span> 中每个元素至多是 <span class="m"><i>A</i></span> 中一个元素的像。</p>
+<p>B. 定义域 <span class="m"><i>A</i></span> 是比陪域 <span class="m"><i>B</i></span> 更大的集合。</p>
+<p>C. <span class="m"><i>A</i></span> 中每个元素被送到 <span class="m"><i>B</i></span> 中至多一个元素。</p>
+<p>D. 陪域 <span class="m"><i>B</i></span> 不小于定义域 <span class="m"><i>A</i></span>。</p>
+</div></li>
+
+<li>什么时候最可能在证明中使用元素追踪？
+<div class="opts">
+<p>A. 证明一个集合是另一个集合的子集时。</p>
+<p>B. 证明一个函数是单射时。</p>
+<p>C. 证明一个关系是传递的时。</p>
+<p>D. 证明一个图有奇数条边时。</p>
+</div></li>
+
+<li>读完本节后你有哪些问题？至少写一个关于本节内容、让你好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">1.5.7</span>练习题</div>
+
+<ol class="ol-num">
+<li>给定集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的<b>交集</b>记作 <span class="m"><i>A</i> ∩ <i>B</i></span>，是同时属于 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的全体元素之集。<br>
+设要证「若 <span class="m"><i>A</i> ∩ <i>B</i> = <i>B</i></span>，则 <span class="m"><i>B</i> ⊆ <i>A</i></span>」。若用直接证明，下列哪项是这个证明的好开头？
+<div class="opts">
+<p>A. 设 <span class="m"><i>a</i></span> 是 <span class="m"><i>A</i> ∩ <i>B</i></span> 的一个元素。</p>
+<p>B. 设 <span class="m"><i>b</i></span> 是 <span class="m"><i>B</i></span> 的一个元素。</p>
+<p>C. 设 <span class="m"><i>a</i></span> 是 <span class="m"><i>A</i></span> 的一个元素。</p>
+<p>D. 设 <span class="m"><i>B</i></span> 中有一个元素 <span class="m"><i>b</i></span> 不在 <span class="m"><i>A</i></span> 中。</p>
+</div></li>
+
+<li>设要证对所有集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 都有 <span class="m"><i>A</i> ∩ <i>B</i> ⊆ <i>A</i></span>。下列哪项是反证法的好开头？
+<div class="opts">
+<p>A. 设 <span class="m"><i>A</i></span> 中有一个元素 <span class="m"><i>a</i></span> 不在 <span class="m"><i>A</i> ∩ <i>B</i></span> 中。</p>
+<p>B. 设 <span class="m"><i>A</i> ∩ <i>B</i></span> 中有一个元素 <span class="m"><i>a</i></span> 不在 <span class="m"><i>A</i></span> 中。</p>
+<p>C. 设 <span class="m"><i>a</i></span> 是 <span class="m"><i>A</i></span> 的一个元素。</p>
+<p>D. 设 <span class="m"><i>a</i></span> 是 <span class="m"><i>A</i> ∩ <i>B</i></span> 的一个元素。</p>
+</div></li>
+
+<li>把下面若干语句排成陈述「对任意集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，若 <span class="m"><i>B</i> ⊆ <i>A</i> ∩ <i>B</i></span> 则 <span class="m"><i>B</i> ⊆ <i>A</i></span>」的一个正确证明。
+<div class="opts">
+<p>• 因此 <span class="m"><i>B</i> ⊆ <i>A</i> ∩ <i>B</i></span>。</p>
+<p>• 由于 <span class="m"><i>A</i> ∩ <i>B</i></span> 含所有同时属于 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的元素，<span class="m"><i>b</i></span> 是 <span class="m"><i>A</i></span> 的元素。</p>
+<p>• 于是 <span class="m"><i>b</i></span> 是 <span class="m"><i>A</i> ∩ <i>B</i></span> 的元素，因为 <span class="m"><i>B</i> ⊆ <i>A</i> ∩ <i>B</i></span>。</p>
+<p>• 设 <span class="m"><i>b</i></span> 是 <span class="m"><i>A</i> ∩ <i>B</i></span> 的一个元素。</p>
+<p>• 假定 <span class="m"><i>B</i> ⊆ <i>A</i></span>。</p>
+<p>• 假定 <span class="m"><i>B</i> ⊆ <i>A</i> ∩ <i>B</i></span>，并设 <span class="m"><i>b</i></span> 是 <span class="m"><i>B</i></span> 的一个元素。</p>
+<p>• 于是 <span class="m"><i>b</i></span> 是 <span class="m"><i>B</i></span> 的元素，因为 <span class="m"><i>B</i> ⊆ <i>A</i> ∩ <i>B</i></span>。</p>
+<p>• 因此 <span class="m"><i>B</i> ⊆ <i>A</i></span>。</p>
+<p>• 假定 <span class="m"><i>A</i> ⊆ <i>B</i></span>。</p>
+</div></li>
+
+<li>证明对任意集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，<span class="m">(<i>A</i> ∩ <i>B</i>) ∪ <i>A</i> = <i>A</i></span>。把下面的语句排成正确的证明。
+<div class="opts">
+<p>• 特别地，<span class="m"><i>x</i></span> 是 <span class="m"><i>A</i></span> 的元素。</p>
+<p>• 其次，我们证 <span class="m"><i>A</i> ⊆ (<i>A</i> ∩ <i>B</i>) ∪ <i>A</i></span>。</p>
+<p>• 设 <span class="m"><i>x</i></span> 是 <span class="m">(<i>A</i> ∩ <i>B</i>) ∪ <i>A</i></span> 的一个元素。</p>
+<p>• 因此 <span class="m"><i>A</i> ⊆ (<i>A</i> ∩ <i>B</i>) ∪ <i>A</i></span>。</p>
+<p>• 首先，我们证 <span class="m">(<i>A</i> ∩ <i>B</i>) ∪ <i>A</i> ⊆ <i>A</i></span>。</p>
+<p>• 因此 <span class="m">(<i>A</i> ∩ <i>B</i>) ∪ <i>A</i> ⊆ <i>A</i></span>。</p>
+<p>• 由于 <span class="m">(<i>A</i> ∩ <i>B</i>) ∪ <i>A</i> ⊆ <i>A</i></span> 且 <span class="m"><i>A</i> ⊆ (<i>A</i> ∩ <i>B</i>) ∪ <i>A</i></span>，得 <span class="m">(<i>A</i> ∩ <i>B</i>) ∪ <i>A</i> = <i>A</i></span>。</p>
+<p>• 于是 <span class="m"><i>x</i></span> 是 <span class="m">(<i>A</i> ∩ <i>B</i>) ∪ <i>A</i></span> 的元素，因为 <span class="m"><i>x</i></span> 在 <span class="m"><i>A</i></span> 中或在另一个集合中。</p>
+<p>• 于是 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i> ∩ <i>B</i></span> 的元素，或 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i></span> 的元素。</p>
+<p>• 设 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i></span> 的一个元素。</p>
+</div></li>
+
+<li>设 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>B</i> ⊆ <i>Y</i></span> 是陪域的一个子集。定义 <span class="m"><i>B</i></span> 在 <span class="m"><i>f</i></span> 下的<b>原像</b>为集合 <span class="m"><i>f</i><sup>−1</sup>(<i>B</i>) = {<i>x</i> ∈ <i>X</i> : <i>f</i>(<i>x</i>) ∈ <i>B</i>}</span>，即定义域中所有被映到 <span class="m"><i>B</i></span> 中元素的元素。<br>
+证明：若 <span class="m"><i>B</i><sub>1</sub> ⊆ <i>B</i><sub>2</sub></span> 是陪域的子集，则 <span class="m"><i>f</i><sup>−1</sup>(<i>B</i><sub>1</sub>) ⊆ <i>f</i><sup>−1</sup>(<i>B</i><sub>2</sub>)</span>。把下面若干语句排成正确的证明。
+<div class="opts">
+<p>• 于是 <span class="m"><i>B</i><sub>1</sub> ⊆ <i>B</i><sub>2</sub></span>。</p>
+<p>• 这意味着 <span class="m"><i>f</i>(<i>a</i>)</span> 是 <span class="m"><i>B</i><sub>1</sub></span> 的元素。</p>
+<p>• 因此 <span class="m"><i>b</i></span> 是 <span class="m"><i>B</i><sub>2</sub></span> 的元素。</p>
+<p>• 因此 <span class="m"><i>f</i><sup>−1</sup>(<i>B</i><sub>1</sub>) ⊆ <i>f</i><sup>−1</sup>(<i>B</i><sub>2</sub>)</span>。</p>
+<p>• 假定 <span class="m"><i>B</i><sub>1</sub> ⊆ <i>B</i><sub>2</sub></span>。</p>
+<p>• 由于 <span class="m"><i>B</i><sub>1</sub> ⊆ <i>B</i><sub>2</sub></span>，<span class="m"><i>f</i>(<i>a</i>)</span> 是 <span class="m"><i>B</i><sub>2</sub></span> 的元素。</p>
+<p>• 这进而意味着 <span class="m"><i>a</i></span> 是 <span class="m"><i>f</i><sup>−1</sup>(<i>B</i><sub>2</sub>)</span> 的元素。</p>
+<p>• 设 <span class="m"><i>b</i></span> 是 <span class="m"><i>B</i><sub>1</sub></span> 的一个元素。</p>
+<p>• 设 <span class="m"><i>a</i></span> 是 <span class="m"><i>f</i><sup>−1</sup>(<i>B</i><sub>1</sub>)</span> 的一个元素。</p>
+</div></li>
+</ol>
+
+<div class="subsec"><span class="n">1.5.8</span>补充习题</div>
+
+<ol class="ol-num">
+<li>证明：对任意两个集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，<span class="m"><i>A</i> ⊆ <i>B</i></span> 当且仅当 <span class="m"><i>A</i> ∪ <i>B</i> = <i>B</i></span>。</li>
+
+<li>集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的交集记作 <span class="m"><i>A</i> ∩ <i>B</i></span>，是同时属于 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的全体元素之集。证明：对任意两个集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，<span class="m"><i>A</i> ⊆ <i>B</i></span> 当且仅当 <span class="m"><i>A</i> ∩ <i>B</i> = <i>A</i></span>。</li>
+
+<li>证明：对任意集合 <span class="m"><i>A</i>, <i>B</i>, <i>C</i></span>，若 <span class="m"><i>A</i> ∪ <i>B</i> ⊆ <i>C</i></span>，则 <span class="m"><i>A</i> ⊆ <i>C</i></span> 且 <span class="m"><i>B</i> ⊆ <i>C</i></span>。</li>
+
+<li>证明：对任意集合 <span class="m"><i>A</i>, <i>B</i>, <i>C</i></span>，若 <span class="m"><i>A</i> ⊆ <i>C</i></span> 且 <span class="m"><i>B</i> ⊆ <i>C</i></span>，则 <span class="m"><i>A</i> ∪ <i>B</i> ⊆ <i>C</i></span>。</li>
+
+<li>集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的<b>差集</b>记作 <span class="m"><i>A</i> \ <i>B</i></span>，是在 <span class="m"><i>A</i></span> 中但不在 <span class="m"><i>B</i></span> 中的全体元素之集。<b>空集</b>记作 ∅，是不含任何元素的集合。证明：若 <span class="m"><i>A</i> \ <i>B</i> = <i>A</i></span>，则 <span class="m"><i>A</i> ∩ <i>B</i> = ∅</span>。</li>
+
+<li>证明：若 <span class="m"><i>A</i> \ <i>B</i> = <i>B</i> \ <i>A</i></span>，则 <span class="m"><i>A</i> = <i>B</i></span>。</li>
+
+<li>设 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是 <span class="m"><i>X</i></span> 的子集。
+<div class="opts">
+<p>(a) 证明 <span class="m"><i>f</i>(<i>A</i> ∩ <i>B</i>) ⊆ <i>f</i>(<i>A</i>) ∩ <i>f</i>(<i>B</i>)</span>。</p>
+<p>(b) 找出一个函数与两个集合 <span class="m"><i>A</i></span>、<span class="m"><i>B</i></span>，使 <span class="m"><i>f</i>(<i>A</i> ∩ <i>B</i>) ≠ <i>f</i>(<i>A</i>) ∩ <i>f</i>(<i>B</i>)</span>。</p>
+</div></li>
+
+<li>设 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是 <span class="m"><i>X</i></span> 的子集。
+<div class="opts">
+<p>(a) 证明 <span class="m"><i>f</i>(<i>A</i> ∪ <i>B</i>) ⊆ <i>f</i>(<i>A</i>) ∪ <i>f</i>(<i>B</i>)</span>。</p>
+<p>(b) 证明 <span class="m"><i>f</i>(<i>A</i>) ∪ <i>f</i>(<i>B</i>) ⊆ <i>f</i>(<i>A</i> ∪ <i>B</i>)</span>。</p>
+<p>(c) 由上面两段证明你能得出什么结论？</p>
+</div></li>
+
+<li>给定函数 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 与集合 <span class="m"><i>B</i> ⊆ <i>Y</i></span>，定义 <span class="m"><i>B</i></span> 在 <span class="m"><i>f</i></span> 下的<b>原像</b>为 <span class="m"><i>f</i><sup>−1</sup>(<i>B</i>) = {<i>x</i> ∈ <i>X</i> : <i>f</i>(<i>x</i>) ∈ <i>B</i>}</span>，即定义域中所有被映到 <span class="m"><i>B</i></span> 中元素的元素。
+<div class="opts">
+<p>(a) 对由 <span class="m"><i>f</i>(<i>n</i>) = <i>n</i>²</span> 定义的 <span class="m"><i>f</i> : ℕ → ℕ</span>，下列各集合分别是什么？① <span class="m"><i>f</i><sup>−1</sup>({1, 4, 9})</span>；② <span class="m"><i>f</i><sup>−1</sup>({2, 3, 5, 7})</span>；③ <span class="m"><i>f</i><sup>−1</sup>({1, 2, …, 10})</span>。</p>
+<p>(b) 证明：对任意集合 <span class="m"><i>C</i> ⊆ <i>X</i></span>，<span class="m"><i>C</i> ⊆ <i>f</i><sup>−1</sup>(<i>f</i>(<i>C</i>))</span>。</p>
+<p>(c) 给出一个函数 <span class="m"><i>f</i></span> 与一个集合 <span class="m"><i>C</i></span>，使 <span class="m"><i>C</i> ≠ <i>f</i><sup>−1</sup>(<i>f</i>(<i>C</i>))</span>。</p>
+<p>(d) 证明：对任意集合 <span class="m"><i>D</i> ⊆ <i>Y</i></span>，<span class="m"><i>f</i>(<i>f</i><sup>−1</sup>(<i>D</i>)) ⊆ <i>D</i></span>。</p>
+<p>(e) 给出一个函数 <span class="m"><i>f</i></span> 与一个集合 <span class="m"><i>D</i></span>，使 <span class="m"><i>f</i>(<i>f</i><sup>−1</sup>(<i>D</i>)) ≠ <i>D</i></span>。</p>
+</div></li>
+
+<li>设 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是 <span class="m"><i>Y</i></span> 的子集。证明 <span class="m"><i>f</i><sup>−1</sup>(<i>A</i> ∩ <i>B</i>) = <i>f</i><sup>−1</sup>(<i>A</i>) ∩ <i>f</i><sup>−1</sup>(<i>B</i>)</span>。</li>
+
+<li>设 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是 <span class="m"><i>Y</i></span> 的子集。证明 <span class="m"><i>f</i><sup>−1</sup>(<i>A</i> ∪ <i>B</i>) = <i>f</i><sup>−1</sup>(<i>A</i>) ∪ <i>f</i><sup>−1</sup>(<i>B</i>)</span>。</li>
+
+<li>对下列每个关系，判断是否传递；若传递，给出证明；若不传递，给出反例。
+<div class="opts">
+<p>(a) ℤ 上的「|」（整除）关系，定义为 <span class="m"><i>a</i> | <i>b</i></span> 只要 <span class="m"><i>b</i></span> 是 <span class="m"><i>a</i></span> 的倍数。</p>
+<p>(b) ℝ 上的「≤」（小于等于）关系。</p>
+<p>(c) 平面上直线之集上的「⊥」（垂直于）关系。</p>
+<p>(d) 平面上三角形之集上的「∼」（相似于）关系（两个三角形相似指它们角相同，但大小未必相同）。</p>
+</div></li>
+</ol>
+
+<div class="sec" id="sec16"><span class="n">1.6</span><h2>本章小结</h2><span class="tag">原书 p116–118</span></div>
+
+<p>我们既把逻辑当作数学自身的一个分支学科来看，也把它当作帮助我们更好理解、更好书写证明的工具。我们注意到：数学陈述有其特定的逻辑形式，而分析这种形式有助于弄清陈述在说什么。</p>
+
+<p>在最基础的层面，一个陈述可能用逻辑联结词把更简单的陈述组合起来。我们常常使用变量，并对这些变量作量化。如何依据这些联结词与量词判定陈述的真假，正是逻辑所研究的事。由此，我们能判断两个陈述是否逻辑等价，或若干陈述是否（在逻辑上）蕴涵另一个陈述。</p>
+
+<p>写证明（在数学的任何领域）时，我们的目标是解释一条数学陈述为什么为真。因此，至关重要的是我们的论证确实蕴涵该陈述为真。要确保这一点，先得知道「陈述为真」是什么意思，还得确保构成证明的那些陈述正确地蕴涵结论。要检查一个证明是否正确，离不开对逻辑的扎实理解。</p>
+
+<p>不过，理解逻辑有帮助还有另一个理由：弄清一条陈述的逻辑结构，往往就提示了该怎样写出它的证明。</p>
+
+<p>这并不是说写证明总是一帆风顺。再看一次哥德巴赫猜想：</p>
+
+<p class="center-quote">每个大于 2 的偶数都能写成两个素数之和。</p>
+
+<p>我们不打算在这里证明它，但至少可以基于陈述的逻辑形式，说出一个证明大概会是什么样。也许该把陈述改写一下，把量词和联结词凸显出来：</p>
+
+<p class="center-quote">对所有整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是偶数且大于 2，则存在整数 <span class="m"><i>p</i></span> 与 <span class="m"><i>q</i></span>，使 <span class="m"><i>p</i></span> 与 <span class="m"><i>q</i></span> 都是素数，且 <span class="m"><i>n</i> = <i>p</i> + <i>q</i></span>。</p>
+
+<p>直接证明会是什么样？陈述以全称量词开头，所以我们会以「设 <span class="m"><i>n</i></span> 是任意整数」起手。剩下的部分是一个蕴涵；直接证明要假定「如果」部分，于是下一行是「假定 <span class="m"><i>n</i></span> 大于 2 且为偶数」。我完全不知道再往下该写什么，但最终我们得找出两个素数 <span class="m"><i>p</i></span> 与 <span class="m"><i>q</i></span>（依赖于 <span class="m"><i>n</i></span>），并说明凭什么知道 <span class="m"><i>n</i> = <i>p</i> + <i>q</i></span>。</p>
+
+<p>或者试一试反证法。为此先假定要证陈述的否定。否定是什么？凭我们学过的内容，应当能看出它是：</p>
+
+<p class="center-quote">存在整数 <span class="m"><i>n</i></span>，它是偶数且大于 2，但对所有整数 <span class="m"><i>p</i></span> 与 <span class="m"><i>q</i></span>，要么 <span class="m"><i>p</i></span> 或 <span class="m"><i>q</i></span> 不是素数，要么 <span class="m"><i>n</i> ≠ <i>p</i> + <i>q</i></span>。</p>
+
+<p>这条陈述有可能为真吗？反证法会先假定它为真，最终导出矛盾，从而证明我们「它为真」的假定是错的。而如果你真能找到这样一个矛盾，你就证明了数学中最著名的未解问题之一。祝好运。</p>
+
+<div class="subsec"><span class="n">1.6</span>章节复习</div>
+
+<ol class="ol-num">
+<li>补全陈述 <span class="m">¬<i>P</i> → (<i>Q</i> ∧ <i>R</i>)</span> 的真值表。</li>
+
+<li>设你知道陈述「如果 Peter 不高，那么 Quincy 胖且 Robert 瘦」为假。若又知道 Quincy 确实胖，关于 Peter 与 Robert 你能得出什么结论（如果有的话）？请解释（可引用第 1.6.1 题）。</li>
+
+<li>陈述 <span class="m"><i>P</i> → (<i>Q</i> ∨ <i>R</i>)</span> 与 <span class="m">(<i>P</i> → <i>Q</i>) ∨ (<i>P</i> → <i>R</i>)</span> 逻辑等价吗？解释你的回答。</li>
+
+<li>下面是有效的推理规则吗？请解释。
+<div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → <i>Q</i></span>；<span class="m"><i>P</i> → <i>R</i></span>；∴ <span class="m"><i>P</i> → (<i>Q</i> ∧ <i>R</i>)</span></div>
+</li>
+
+<li>对下面每条陈述，写出它的否定、逆命题与逆否命题。
+<div class="opts">
+<p>1. 如果停电，食物就会变质。</p>
+<p>2. 如果门关着，灯就是灭的。</p>
+<p>3. <span class="m">∀<i>x</i> (<i>x</i> &lt; 1 → <i>x</i>² &lt; 1)</span>。</p>
+<p>4. 对所有自然数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是素数，则 <span class="m"><i>n</i></span> 是孤独数。</p>
+<p>5. 对所有函数 <span class="m"><i>f</i></span>，若 <span class="m"><i>f</i></span> 可导，则 <span class="m"><i>f</i></span> 连续。</p>
+<p>6. 对所有整数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i> · <i>b</i></span> 是偶数，则 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 都是偶数。</p>
+<p>7. 对每个整数 <span class="m"><i>x</i></span> 与每个整数 <span class="m"><i>y</i></span>，存在整数 <span class="m"><i>n</i></span>，使得若 <span class="m"><i>x</i> &gt; 0</span> 则 <span class="m"><i>nx</i> &gt; <i>y</i></span>。</p>
+<p>8. 对所有实数 <span class="m"><i>x</i></span> 与 <span class="m"><i>y</i></span>，若 <span class="m"><i>xy</i> = 0</span>，则 <span class="m"><i>x</i> = 0</span> 或 <span class="m"><i>y</i> = 0</span>。</p>
+<p>9. 对 Math 228 的每个学生，若他们不理解蕴涵，就会考试不及格。</p>
+</div></li>
+
+<li>考虑陈述「对所有整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是偶数且 <span class="m"><i>n</i> ≤ 7</span>，则 <span class="m"><i>n</i></span> 是负数或 <span class="m"><i>n</i> ∈ {0, 2, 4, 6}</span>」。
+<div class="opts">
+<p>1. 该陈述为真吗？解释原因。</p>
+<p>2. 写出该陈述的否定。它为真吗？解释。</p>
+<p>3. 写出该陈述的逆否命题。它为真吗？解释。</p>
+<p>4. 写出该陈述的逆命题。它为真吗？解释。</p>
+</div></li>
+
+<li>考虑陈述：<span class="m">∀<i>x</i> (∀<i>y</i> (<i>x</i> + <i>y</i> = <i>y</i>) → ∀<i>z</i> (<i>x</i> · <i>z</i> = 0))</span>。
+<div class="opts">
+<p>1. 用文字说明这条陈述在说什么。它为真吗？务必说明你取的论域是什么。</p>
+<p>2. 写出该陈述的逆命题，分别用文字和符号。逆命题为真吗？</p>
+<p>3. 写出该陈述的逆否命题，分别用文字和符号。逆否命题为真吗？</p>
+<p>4. 写出该陈述的否定，分别用文字和符号。否定为真吗？</p>
+</div></li>
+
+<li>化简下列各式。
+<div class="opts">
+<p>1. <span class="m">¬(¬(<i>P</i> ∧ ¬<i>Q</i>) → ¬(¬<i>R</i> ∨ ¬(<i>P</i> → <i>R</i>)))</span>。</p>
+<p>2. <span class="m">¬∃<i>x</i> ¬∀<i>y</i> ¬∃<i>z</i> (<i>z</i> = <i>x</i> + <i>y</i> → ∃<i>w</i> (<i>x</i> − <i>y</i> = <i>w</i>))</span>。</p>
+</div></li>
+
+<li>考虑陈述「对所有整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是奇数，则 <span class="m">7<i>n</i></span> 是奇数」。
+<div class="opts">
+<p>1. 证明该陈述。你用的是哪种证明？</p>
+<p>2. 证明其逆命题。你用的是哪种证明？</p>
+</div></li>
+
+<li>设你打碎了存钱罐，一把抓起 22 枚硬币（1 分、5 分、10 分、25 分）。
+<div class="opts">
+<p>1. 证明你必定至少有 6 枚同一面额的硬币。</p>
+<p>2. 设 1 分硬币的枚数是奇数，证明其余某种硬币的枚数必为奇数。</p>
+<p>3. 要抓多少枚硬币，才能确保要么有 4 枚全同、要么有 4 枚面额全不同？证明你的回答。</p>
+</div></li>
+
+<li>你撞见四只巨魔在打桥牌。它们宣称：
+<div class="opts">
+<p>巨魔 1：这里所有巨魔都至少看见一个无赖。</p>
+<p>巨魔 2：我看见至少一只巨魔，它看见的只有无赖。</p>
+<p>巨魔 3：有些巨魔怕山羊。</p>
+<p>巨魔 4：所有巨魔都怕山羊。</p>
+</div>
+有没有不怕山羊的巨魔？当然，别忘了所有巨魔要么是骑士（永远说真话），要么是无赖（永远说谎）。</li>
+</ol>
+
 <div class="sec" id="terms"><span class="num">附</span><h2>术语对照表</h2><span class="tag">随译随补 · 与附录符号表对齐</span></div>
 
 <p>同一术语全书不换译法。下表收录本批（第 0 章）出现的全部术语，后续各批续补，并在第 8 批与 List of Symbols 对齐。</p>
@@ -2512,44 +2989,62 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 <tr><td>bĳection</td><td>双射</td><td>1.4.7 练习 6 的 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span></td></tr>
 <tr><td>mini sudoku / valid / solvable</td><td>迷你数独／有效／可解</td><td>定义 1.4.3</td></tr>
 <tr><td>QED / tombstone</td><td>证明结束符 ■</td><td>原书证明末尾的实心方块</td></tr>
+<tr><td>subset / superset</td><td>子集／超集</td><td><span class="m"><i>A</i> ⊆ <i>B</i></span>，定义 1.5.2</td></tr>
+<tr><td>proper subset</td><td>真子集</td><td><span class="m"><i>A</i> ⊂ <i>B</i></span></td></tr>
+<tr><td>union / intersection</td><td>并集／交集</td><td><span class="m"><i>A</i> ∪ <i>B</i></span>、<span class="m"><i>A</i> ∩ <i>B</i></span></td></tr>
+<tr><td>set difference / empty set</td><td>差集／空集</td><td><span class="m"><i>A</i> \ <i>B</i></span>、∅</td></tr>
+<tr><td>element chasing</td><td>元素追踪</td><td>证子集关系时追踪元素从子集到超集</td></tr>
+<tr><td>injective / one-to-one</td><td>单射／一一映射</td><td>定义 1.5.6</td></tr>
+<tr><td>domain / codomain</td><td>定义域／陪域</td><td><span class="m"><i>f</i> : <i>A</i> → <i>B</i></span></td></tr>
+<tr><td>cardinality</td><td>基数（大小）</td><td><span class="m">|<i>A</i>|</span></td></tr>
+<tr><td>image / inverse image</td><td>像／原像</td><td><span class="m"><i>f</i>(<i>A</i>)</span>、<span class="m"><i>f</i><sup>−1</sup>(<i>B</i>)</span>，定义 1.5.10</td></tr>
+<tr><td>two-line notation</td><td>双行记号</td><td>上排输入、下排输出，例 1.5.7</td></tr>
+<tr><td>corollary</td><td>推论</td><td>直接套用定理／命题所得结果，推论 1.5.9</td></tr>
+<tr><td>relation / transitive</td><td>关系／传递的</td><td>有序对之集；定义 1.5.13</td></tr>
+<tr><td>counterexample</td><td>反例</td><td>证关系不传递的三个元素</td></tr>
+<tr><td>graph / vertex / edge</td><td>图／顶点／边</td><td><span class="m"><i>V</i></span> 与二元子集 <span class="m"><i>E</i></span>，1.5.5 节</td></tr>
+<tr><td>degree / incident</td><td>度／关联</td><td><span class="m"><i>d</i>(<i>v</i>)</span>，定义 1.5.16</td></tr>
+<tr><td>Handshake Lemma</td><td>握手引理</td><td>引理 2.1.9；边数＝度数和之半</td></tr>
+<tr><td>abstraction / bootstrapping</td><td>抽象／自举</td><td>1.5.1 节「顺便一说」</td></tr>
+<tr><td>universe of discourse</td><td>论域</td><td>章末复习第 7 题</td></tr>
 </table>
 </div>
 
-<div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 2 验收数据 · 五批累计</span></div>
+<div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 2 验收数据 · 六批累计</span></div>
 
-<p>本页给出五批（原书 p21–31、p33–49、p50–63、p64–81、p82–102）的规模与验收数据，作为后续批次的估算基线。统计口径：原文取官方第 4 版 PDF 相应页的 <span class="m">get_text</span> 结果；译文正文取 <span class="m">00_head</span>、<span class="m">01_s01</span>、<span class="m">02_s02a</span>、<span class="m">03_s02b</span>、<span class="m">04a_ch1</span> 至 <span class="m">04yj_additional14b</span> 共 38 个分片，术语表、实测页、许可说明等附录页不计入。</p>
+<p>本页给出六批（原书 p21–31、p33–49、p50–63、p64–81、p82–102、p103–118）的规模与验收数据，作为后续批次的估算基线。统计口径：原文取官方第 4 版 PDF 相应页的 <span class="m">get_text</span> 结果；译文正文取 <span class="m">00_head</span>、<span class="m">01_s01</span>、<span class="m">02_s02a</span>、<span class="m">03_s02b</span>、<span class="m">04a_ch1</span> 至 <span class="m">04zh_ch1review</span> 共 50 个分片，术语表、实测页、许可说明等附录页不计入。</p>
 
 <div class="table-wrap">
 <table>
-<tr><th style="width:21%">指标</th><th style="width:10%">第 1 批<br>第 0 章</th><th style="width:10%">第 2 批<br>1.1 节</th><th style="width:10%">第 3 批<br>1.2 节</th><th style="width:10%">第 4 批<br>1.3 节</th><th style="width:10%">第 5 批<br>1.4 节</th><th>累计 / 口径</th></tr>
-<tr><td><b>原书页数</b></td><td>11 页</td><td>17 页</td><td>14 页</td><td>18 页</td><td>21 页</td><td><b>81 页</b>；p32 为空白页</td></tr>
-<tr><td><b>原文规模</b></td><td>4,678 词</td><td>5,874 词</td><td>4,943 词</td><td>5,878 词</td><td>7,782 词</td><td><b>29,155 词</b></td></tr>
-<tr><td><b>译文正文</b></td><td>6,450 汉字</td><td>7,043 汉字</td><td>6,234 汉字</td><td>6,882 汉字</td><td>9,287 汉字</td><td><b>35,896 汉字</b></td></tr>
-<tr><td><b>平均每页</b></td><td>425 词 → 586 汉字</td><td>346 词 → 414 汉字</td><td>353 词 → 445 汉字</td><td>327 词 → 382 汉字</td><td>371 词 → 442 汉字</td><td><b>360 词 → 443 汉字</b></td></tr>
-<tr><td><b>数学片段</b></td><td>95 处</td><td>214 处</td><td>140 处</td><td>262 处</td><td>476 处</td><td><b>1,187 处</b>行内 <span class="m">.m</span>；另有显示公式 9 处（1.1 节）＋12 处（1.4 节）</td></tr>
-<tr><td><b>探究活动</b></td><td>3 个</td><td>3 个</td><td>2 个</td><td>3 个</td><td>2 个</td><td><b>13 个</b>；Investigate! 5、Try it 4、预习活动 4，另含 0.1 节讨论 1</td></tr>
-<tr><td><b>定义 / 定理 / 例 / 注</b></td><td>3 个</td><td>15 个</td><td>14 个</td><td>18 个</td><td>25 个</td><td><b>75 个</b>；1.4 节含定义 1.4.3、命题 1.4.4、注 1.4.5、例 1.4.6–1.4.18 与证明块</td></tr>
-<tr><td><b>阅读问题</b></td><td>5 道</td><td>3 道</td><td>3 道</td><td>3 道</td><td>4 道</td><td><b>18 道</b></td></tr>
-<tr><td><b>练习 / 补充习题</b></td><td>0 道</td><td>10 ＋ 3 道</td><td>5 ＋ 6 道</td><td>9 ＋ 17 道</td><td>6 ＋ 22 道</td><td><b>78 道</b>大题（含小题共 130+）</td></tr>
-<tr><td><b>预习活动题</b></td><td>0 道</td><td>4 道</td><td>4 道</td><td>3 道</td><td>4 道</td><td><b>15 道</b>；含 A–D/E 选项与 1.4 节四段候选证明</td></tr>
-<tr><td><b>表格</b></td><td>2 组</td><td>4 组</td><td>2 组</td><td>10 组</td><td>1 组</td><td><b>19 组</b>；1.4 节为「证明的起点与终点」对照表</td></tr>
-<tr><td><b>图</b></td><td>2 幅</td><td>1 幅</td><td>2 幅</td><td>13 幅</td><td>8 幅</td><td><b>26 幅</b>；原书图以文字描述＋页码替代，推理形式以独立块呈现，均未复制原图</td></tr>
-<tr><td><b>术语 / 脚注</b></td><td>58 条</td><td>27 条</td><td>11 条</td><td>23 条</td><td>13 条</td><td><b>121 条</b>术语、<b>7 条</b>脚注；1.4 节新增 ■ 证明结束符 15 处</td></tr>
+<tr><th style="width:19%">指标</th><th style="width:9.5%">第 1 批<br>第 0 章</th><th style="width:9.5%">第 2 批<br>1.1 节</th><th style="width:9.5%">第 3 批<br>1.2 节</th><th style="width:9.5%">第 4 批<br>1.3 节</th><th style="width:9.5%">第 5 批<br>1.4 节</th><th style="width:9.5%">第 6 批<br>1.5＋1.6</th><th>累计 / 口径</th></tr>
+<tr><td><b>原书页数</b></td><td>11 页</td><td>17 页</td><td>14 页</td><td>18 页</td><td>21 页</td><td>16 页</td><td><b>97 页</b>；p32 为空白页</td></tr>
+<tr><td><b>原文规模</b></td><td>4,678 词</td><td>5,874 词</td><td>4,943 词</td><td>5,878 词</td><td>7,782 词</td><td>5,909 词</td><td><b>35,064 词</b></td></tr>
+<tr><td><b>译文正文</b></td><td>6,450 汉字</td><td>7,043 汉字</td><td>6,234 汉字</td><td>6,882 汉字</td><td>9,287 汉字</td><td>6,485 汉字</td><td><b>42,381 汉字</b></td></tr>
+<tr><td><b>平均每页</b></td><td>425 词 → 586 汉字</td><td>346 词 → 414 汉字</td><td>353 词 → 445 汉字</td><td>327 词 → 382 汉字</td><td>371 词 → 442 汉字</td><td>369 词 → 405 汉字</td><td><b>361 词 → 437 汉字</b></td></tr>
+<tr><td><b>数学片段</b></td><td>95 处</td><td>214 处</td><td>140 处</td><td>262 处</td><td>476 处</td><td>556 处</td><td><b>1,743 处</b>行内 <span class="m">.m</span>；另有显示公式 9＋12＋2 处</td></tr>
+<tr><td><b>探究活动</b></td><td>3 个</td><td>3 个</td><td>2 个</td><td>3 个</td><td>2 个</td><td>1 个</td><td><b>14 个</b>；Investigate! 6、Try it 4、预习活动 4，另含 0.1 节讨论 1</td></tr>
+<tr><td><b>定义 / 定理 / 例 / 注</b></td><td>3 个</td><td>15 个</td><td>14 个</td><td>18 个</td><td>25 个</td><td>18 个</td><td><b>93 个</b>；1.5 节含定义 1.5.2／1.5.6／1.5.10／1.5.13／1.5.16、命题 1.5.4／1.5.8／1.5.12／1.5.18、推论 1.5.9</td></tr>
+<tr><td><b>阅读问题</b></td><td>5 道</td><td>3 道</td><td>3 道</td><td>3 道</td><td>4 道</td><td>3 道</td><td><b>21 道</b></td></tr>
+<tr><td><b>练习 / 补充习题</b></td><td>0 道</td><td>10 ＋ 3 道</td><td>5 ＋ 6 道</td><td>9 ＋ 17 道</td><td>6 ＋ 22 道</td><td>5 ＋ 12 道</td><td><b>95 道</b>大题；另含 Chapter Review 11 道，合计 106 道</td></tr>
+<tr><td><b>预习活动题</b></td><td>0 道</td><td>4 道</td><td>4 道</td><td>3 道</td><td>4 道</td><td>3 道</td><td><b>18 道</b>；含 A–D/E 选项与候选证明排序</td></tr>
+<tr><td><b>表格</b></td><td>2 组</td><td>4 组</td><td>2 组</td><td>10 组</td><td>1 组</td><td>3 组</td><td><b>22 组</b>；第 6 批为双行记号表 3 张</td></tr>
+<tr><td><b>图</b></td><td>2 幅</td><td>1 幅</td><td>2 幅</td><td>13 幅</td><td>8 幅</td><td>3 幅</td><td><b>29 幅</b>；原书图以文字描述＋页码替代，推理形式以独立块呈现，均未复制原图</td></tr>
+<tr><td><b>术语 / 脚注</b></td><td>58 条</td><td>27 条</td><td>11 条</td><td>23 条</td><td>13 条</td><td>19 条</td><td><b>140 条</b>术语、<b>8 条</b>脚注；■ 证明结束符累计 17 处</td></tr>
 </table>
 </div>
 
-<p>第 1、2 批汉字数按更新后的译本说明页重算（6,450／7,043），差别仅来自说明页文本扩充，不影响原书正文的翻译量。第 4 批（1.3 节）数学片段密度最高（262 处／18 页），因为本节大量使用符号陈述与真值表；第 5 批（1.4 节）绝对量最大（476 处、9,287 汉字），原因是证明写得密、例题与习题多，且首次出现整段的证明骨架与 ■ 结束符。</p>
+<p>第 1、2 批汉字数按更新后的译本说明页重算（6,450／7,043），差别仅来自说明页文本扩充，不影响原书正文的翻译量。第 4 批（1.3 节）数学片段密度最高（262 处／18 页），因为本节大量使用符号陈述与真值表；第 6 批（1.5＋1.6）绝对量达 556 处，主因是集合、函数、像与原像的符号化陈述密集，以及 Chapter Review 中大量需直排的逻辑公式。至此第 1 章「逻辑与证明」97 页全部译完，可作为后续各章最可靠的估算基线。</p>
 
 <div class="qh">验收结果</div>
 <ol class="ol-num">
 <li><b>语法自检</b>：通过。0 残留 TeX 命令、0 残留 <span class="m">&#36;</span> 定界符、0 裸 <span class="m">&lt;</span>、主要块级标签开闭配对、0 外链。</li>
-<li><b>Playwright 1440px</b>：通过。文档无横向溢出，替换字符（缺字方框）0；1.4 节的显示公式、起点终点表与选项块均在版心内。</li>
+<li><b>Playwright 1440px</b>：通过。文档无横向溢出，替换字符（缺字方框）0；1.5 节双行记号表、章末复习中的长逻辑公式均在版心内。</li>
 <li><b>窄屏 880px</b>：通过。侧栏转顶部横向导航，无横向滚动。</li>
-<li><b>交互</b>：通过。点击 #sec14 后导航高亮落在 #sec14，回到顶部按钮正常显示。</li>
-<li><b>编号连续性</b>：通过。1.1.1–1.1.6、1.2.1–1.2.6、1.3.1–1.3.8、1.4.1–1.4.8 子节号，定义 1.4.3、命题 1.4.4、注 1.4.5、例 1.4.6–1.4.18，与各编号列表题号均与原书一致；补充习题续号列表显式设置起始值。</li>
+<li><b>交互</b>：通过。点击 #sec15 / #sec16 后导航高亮正确，回到顶部按钮正常显示。</li>
+<li><b>编号连续性</b>：通过。1.1.1–1.1.6、1.2.1–1.2.6、1.3.1–1.3.8、1.4.1–1.4.8、1.5.1–1.5.8 子节号，1.6 本章小结；定义 1.5.2／1.5.6／1.5.10／1.5.13／1.5.16、命题 1.5.4／1.5.8／1.5.12／1.5.18、推论 1.5.9、例 1.5.3–1.5.17，与 Chapter Review 1–11 题号均与原书一致；续号列表显式设置起始值。</li>
 </ol>
 
-<div class="callout"><b>耗时口径</b>：五批均在单轮会话内完成，含原文抽取、术语与版式定稿、分片翻译、构建与全量校验；未逐页单独计时，故本页不虚报「每页耗时」。阶段 2 其余批次继续按批记录规模与习题量。</div>
+<div class="callout"><b>耗时口径</b>：六批均在单轮会话内完成，含原文抽取、术语与版式定稿、分片翻译、构建与全量校验；未逐页单独计时，故本页不虚报「每页耗时」。阶段 2 其余批次继续按批记录规模与习题量。</div>
 
 <div class="sec" id="license"><span class="num">附</span><h2>许可说明</h2><span class="tag">阶段 0 决策落地</span></div>
 
@@ -2557,7 +3052,7 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 <p>Oscar Levin, <i>Discrete Mathematics: An Open Introduction</i>, 4th edition。官网 <span class="m">discrete.openmathbooks.org/dmoi4/</span>，PDF 为官方第 4 版（549 页、254 个书签）。原书以 <b>CC BY-NC-SA 4.0</b> 许可发布：允许修改与改编（含翻译），条件为署名、非商业、改编版本以兼容许可发布。第 4 版相较第 3 版新增了 NC（非商业）条款。</p></div>
 
 <div class="box"><div class="k">译本</div>
-<p>本译本为<b>非官方中文译本</b>，译者邓达善，依据上述第 4 版译出；译本以 <b>CC BY-NC-SA 4.0</b> 发布（与原许可兼容，满足 SA 条款）。允许免费复制与分发，但须保留原作者与原书署名、不得用于任何商业用途、衍生版本须采用兼容许可；不得暗示本译本为官方中文版。本文件覆盖原书 p21–31、p33–49、p50–63、p64–81 与 p82–102，译稿随版本更新跟踪。</p></div>
+<p>本译本为<b>非官方中文译本</b>，译者邓达善，依据上述第 4 版译出；译本以 <b>CC BY-NC-SA 4.0</b> 发布（与原许可兼容，满足 SA 条款）。允许免费复制与分发，但须保留原作者与原书署名、不得用于任何商业用途、衍生版本须采用兼容许可；不得暗示本译本为官方中文版。本文件覆盖原书 p21–31、p33–118（第 1 章「逻辑与证明」全部），译稿随版本更新跟踪。</p></div>
 
 <p>本批对插图的处置：按体例约定，原书图以文字描述加页码替代，不复制受版权保护的图；原书 PDF 不入仓库。原书网上版折叠的提示与答案不在本文件范围内。</p>
 
@@ -2565,7 +3060,7 @@ table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
 
 <div class="callout"><b>边界</b>：以上为许可文本解读，不是法律意见。与 Book of Proof（CC BY-NC-<b>ND</b> 4.0，公开须书面授权）不同，DMOI 主线可以合法公开与推送 GitHub。</div>
 
-<div class="foot">离散数学开放导论 · 中文译本（非官方）　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　本文件范围：第 0 章 导论与预备（p21–31）＋ 1.1 数学命题（p33–49）＋ 1.2 蕴涵（p50–63）＋ 1.3 逻辑规则（p64–81）＋ 1.4 证明（p82–102）　|　单文件 HTML，零外部依赖</div>
+<div class="foot">离散数学开放导论 · 中文译本（非官方）　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　本文件范围：第 0 章 导论与预备（p21–31）＋ 1.1 数学命题（p33–49）＋ 1.2 蕴涵（p50–63）＋ 1.3 逻辑规则（p64–81）＋ 1.4 证明（p82–102）＋ 1.5 离散结构证明（p103–115）＋ 1.6 本章小结（p116–118）　|　单文件 HTML，零外部依赖</div>
 
 </main>
 </div>
