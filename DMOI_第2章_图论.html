@@ -792,7 +792,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(c) 连通且不含圈的图叫作<b>树</b>。对每个图，要删去多少条边才能把它变成一棵树？（若它本来就是树，答案为 0。）</p>
 </div></li>
 <li><b>边的交叉。</b>哪些图可以画成没有任何两条边相交的样子？</li>
-<li><b>顶点着色。</b>设给图的每个顶点染色，要求相邻顶点总得到不同颜色。做到这一点所需的最少颜色数称为该图的<b>色数</b>（chromatic number）。求出每个图的色数。</li>
+<li><b>顶点着色。</b>设给图的每个顶点指定一种颜色，要求相邻顶点总得到不同颜色。做到这一点所需的最少颜色数称为该图的<b>色数</b>（chromatic number）。求出每个图的色数。</li>
 </ol>
 
 <div class="aside"><b>注：</b>如果这些图表示的是人与人之间的朋友关系，那么色数告诉我们的就是：想把所有人分成若干组、使得同组的人彼此还不是朋友，最少需要多少组。</div>
@@ -959,7 +959,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>可平面图</td><td>可以（在平面上）画成没有任何边相交的图。</td></tr>
 <tr><td>子图（Subgraph）</td><td>若 <span class="m"><i>H</i></span> 的每个顶点与每条边也是 <span class="m"><i>G</i></span> 的顶点或边，则称 <span class="m"><i>H</i></span> 是 <span class="m"><i>G</i></span> 的子图。若 <span class="m"><i>H</i></span> 的每个顶点都是 <span class="m"><i>G</i></span> 的顶点，且 <span class="m"><i>H</i></span> 中每对顶点在 <span class="m"><i>H</i></span> 中相邻当且仅当它们在 <span class="m"><i>G</i></span> 中相邻，则称 <span class="m"><i>H</i></span> 是 <span class="m"><i>G</i></span> 的导出子图。</td></tr>
 <tr><td>树（Tree）</td><td>连通且无圈的图。（若去掉「连通」这一要求，这样的图称为<b>森林</b>。）树中度为 1 的顶点称为<b>叶</b>。</td></tr>
-<tr><td>顶点着色</td><td>给图的每个顶点指定颜色。若相邻顶点总被染成不同颜色，则称该顶点着色是<b>正常的</b>。</td></tr>
+<tr><td>顶点着色</td><td>给图的每个顶点指定颜色。若相邻顶点总被指定不同颜色，则称该顶点着色是<b>正常的</b>。</td></tr>
 <tr><td>游走（Walk）</td><td>一个顶点序列，其中（序列里）相邻的顶点（在图中）相邻。不重复边的游走称为<b>迹</b>（trail），而不重复顶点（或许除首尾外）的迹称为<b>路径</b>。</td></tr>
 </table>
 

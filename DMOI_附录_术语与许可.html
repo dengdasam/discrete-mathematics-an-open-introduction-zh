@@ -737,7 +737,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>set comprehension / set builder notation</td><td>集合描述法／建集记号</td><td>{x ∈ ℕ : x &lt; 10}</td></tr>
 <tr><td>natural numbers</td><td>自然数</td><td>本书约定 ℕ = {0, 1, 2, …}</td></tr>
 <tr><td>subset</td><td>子集</td><td>⊆</td></tr>
-<tr><td>union / intersection</td><td>并／交</td><td></td></tr>
+<tr><td>union / intersection</td><td>并集／交集</td><td>∪ ∩</td></tr>
 <tr><td>cardinality</td><td>基数</td><td>集合的元素个数</td></tr>
 <tr><td>function</td><td>函数</td><td></td></tr>
 <tr><td>domain</td><td>定义域</td><td>所有输入之集</td></tr>
@@ -857,7 +857,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>element chasing</td><td>元素追踪</td><td>证子集关系时追踪元素从子集到超集</td></tr>
 <tr><td>injective / one-to-one</td><td>单射／一一映射</td><td>定义 1.5.6</td></tr>
 <tr><td>domain / codomain</td><td>定义域／陪域</td><td><span class="m"><i>f</i> : <i>A</i> → <i>B</i></span></td></tr>
-<tr><td>cardinality</td><td>基数（大小）</td><td><span class="m">|<i>A</i>|</span></td></tr>
+<tr><td>cardinality (size)</td><td>基数（大小）</td><td><span class="m">|<i>A</i>|</span></td></tr>
 <tr><td>image / inverse image</td><td>像／原像</td><td><span class="m"><i>f</i>(<i>A</i>)</span>、<span class="m"><i>f</i><sup>−1</sup>(<i>B</i>)</span>，定义 1.5.10</td></tr>
 <tr><td>two-line notation</td><td>双行记号</td><td>上排输入、下排输出，例 1.5.7</td></tr>
 <tr><td>corollary</td><td>推论</td><td>直接套用定理／命题所得结果，推论 1.5.9</td></tr>
@@ -992,7 +992,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>Principle of Inclusion/Exclusion (PIE)</td><td>容斥原理</td><td>先加后减再加的并集计数公式；定理 3.3.5、3.3.7</td></tr>
 <tr><td>inclusion-exclusion (2 sets)</td><td>并集的基数（两个集合）</td><td><span class="m">|<i>A</i> ∪ <i>B</i>| = |<i>A</i>| + |<i>B</i>| − |<i>A</i> ∩ <i>B</i>|</span></td></tr>
 <tr><td>inclusion-exclusion (3 sets)</td><td>并集的基数（三个集合）</td><td>定理 3.3.7</td></tr>
-<tr><td>independent events</td><td>相互独立的事件</td><td>一个事件的结果不影响另一个</td></tr>
+<tr><td>independent events</td><td>独立事件</td><td>一个事件的结果不影响另一个；定义 3.7.13</td></tr>
 <tr><td>dependent events</td><td>相关事件</td><td>相互独立之反</td></tr>
 <tr><td>repeats allowed / not allowed</td><td>允许重复／不允许重复</td><td>例 3.3.9、3.3.10</td></tr>
 <tr><td>permutation</td><td>排列（预提）</td><td>第 3.4 节引入；此处先出现</td></tr>
@@ -1010,7 +1010,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>injective / injection</td><td>单射</td><td>不同输入有不同输出</td></tr>
 <tr><td>bĳective / bĳection</td><td>双射</td><td>既是单射又是满射</td></tr>
 <tr><td>surjection / onto</td><td>满射</td><td>陪域每个元素都是某个元素的像</td></tr>
-<tr><td>two-line notation</td><td>两行记号</td><td>上行定义域、下行像，用来写有限集上的函数</td></tr>
+<tr><td>two-line notation</td><td>双行记号</td><td>上行定义域、下行像，用来写有限集上的函数</td></tr>
 <tr><td>quotient principle</td><td>商原理</td><td>除以等价类大小来数等价类，例 3.4.13</td></tr>
 <tr><td>equivalence relation / class</td><td>等价关系／等价类</td><td>见 2.6 节；商原理的严格解释</td></tr>
 <tr><td>magic wand</td><td>魔法棒</td><td>例 3.4.13 的装饰对象</td></tr>
@@ -1053,7 +1053,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>Monty Hall problem</td><td>蒙提·霍尔问题</td><td>三门换不换的经典概率谜题</td></tr>
 <tr><td>Chevalier de Mere</td><td>德·梅雷骑士</td><td>17 世纪向帕斯卡提出赌骰问题的贵族</td></tr>
 <tr><td>birthday problem</td><td>生日问题</td><td>预览活动与补充习题 3.7.5</td></tr>
-<tr><td>face card</td><td>花牌</td><td>J、Q、K；例 3.7.17</td></tr>
+<tr><td>face card</td><td>人头牌（花牌）</td><td>J、Q、K；例 3.7.17</td></tr>
 <tr><td>4-of-a-kind</td><td>四条</td><td>例 3.7.6</td></tr>
 <tr><td>derangement</td><td>错排</td><td>没有元素保持不动的排列；3.8.3 节</td></tr>
 <tr><td>Principle of Inclusion/Exclusion (PIE)</td><td>容斥原理</td><td>求未必不相交集合并集的基数</td></tr>
@@ -1213,7 +1213,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td><b>定义 / 定理 / 例 / 注</b></td><td>12 个框</td><td><b>199 个</b></td><td>定理 3.4.3／3.4.7／3.4.10；定义 3.4.6；例 3.4.2／3.4.4／3.4.5／3.4.8／3.4.9／3.4.11／3.4.12／3.4.13</td></tr>
 <tr><td><b>大题总数</b></td><td>14 道</td><td><b>306 道</b></td><td>阅读问题 3、练习题 11、补充习题 2（含 4 小问）</td></tr>
 <tr><td><b>术语 / 脚注</b></td><td>新增 21 条、2 注</td><td><b>294 条</b>术语、<b>26 条</b>脚注</td><td>新增排列、阶乘、组合、单射、双射、商原理等</td></tr>
-<tr><td><b>表格 / 分片</b></td><td>0 表、7 分片</td><td><b>209 表、115 分片</b></td><td>两行记号以文字说明替代（原书 p253）</td></tr>
+<tr><td><b>表格 / 分片</b></td><td>0 表、7 分片</td><td><b>209 表、115 分片</b></td><td>双行记号以文字说明替代（原书 p253）</td></tr>
 </table>
 </div>
 

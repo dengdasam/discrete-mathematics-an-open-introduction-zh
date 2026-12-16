@@ -3243,7 +3243,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(c) 连通且不含圈的图叫作<b>树</b>。对每个图，要删去多少条边才能把它变成一棵树？（若它本来就是树，答案为 0。）</p>
 </div></li>
 <li><b>边的交叉。</b>哪些图可以画成没有任何两条边相交的样子？</li>
-<li><b>顶点着色。</b>设给图的每个顶点染色，要求相邻顶点总得到不同颜色。做到这一点所需的最少颜色数称为该图的<b>色数</b>（chromatic number）。求出每个图的色数。</li>
+<li><b>顶点着色。</b>设给图的每个顶点指定一种颜色，要求相邻顶点总得到不同颜色。做到这一点所需的最少颜色数称为该图的<b>色数</b>（chromatic number）。求出每个图的色数。</li>
 </ol>
 
 <div class="aside"><b>注：</b>如果这些图表示的是人与人之间的朋友关系，那么色数告诉我们的就是：想把所有人分成若干组、使得同组的人彼此还不是朋友，最少需要多少组。</div>
@@ -3410,7 +3410,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>可平面图</td><td>可以（在平面上）画成没有任何边相交的图。</td></tr>
 <tr><td>子图（Subgraph）</td><td>若 <span class="m"><i>H</i></span> 的每个顶点与每条边也是 <span class="m"><i>G</i></span> 的顶点或边，则称 <span class="m"><i>H</i></span> 是 <span class="m"><i>G</i></span> 的子图。若 <span class="m"><i>H</i></span> 的每个顶点都是 <span class="m"><i>G</i></span> 的顶点，且 <span class="m"><i>H</i></span> 中每对顶点在 <span class="m"><i>H</i></span> 中相邻当且仅当它们在 <span class="m"><i>G</i></span> 中相邻，则称 <span class="m"><i>H</i></span> 是 <span class="m"><i>G</i></span> 的导出子图。</td></tr>
 <tr><td>树（Tree）</td><td>连通且无圈的图。（若去掉「连通」这一要求，这样的图称为<b>森林</b>。）树中度为 1 的顶点称为<b>叶</b>。</td></tr>
-<tr><td>顶点着色</td><td>给图的每个顶点指定颜色。若相邻顶点总被染成不同颜色，则称该顶点着色是<b>正常的</b>。</td></tr>
+<tr><td>顶点着色</td><td>给图的每个顶点指定颜色。若相邻顶点总被指定不同颜色，则称该顶点着色是<b>正常的</b>。</td></tr>
 <tr><td>游走（Walk）</td><td>一个顶点序列，其中（序列里）相邻的顶点（在图中）相邻。不重复边的游走称为<b>迹</b>（trail），而不重复顶点（或许除首尾外）的迹称为<b>路径</b>。</td></tr>
 </table>
 
@@ -4997,7 +4997,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>set comprehension / set builder notation</td><td>集合描述法／建集记号</td><td>{x ∈ ℕ : x &lt; 10}</td></tr>
 <tr><td>natural numbers</td><td>自然数</td><td>本书约定 ℕ = {0, 1, 2, …}</td></tr>
 <tr><td>subset</td><td>子集</td><td>⊆</td></tr>
-<tr><td>union / intersection</td><td>并／交</td><td></td></tr>
+<tr><td>union / intersection</td><td>并集／交集</td><td>∪ ∩</td></tr>
 <tr><td>cardinality</td><td>基数</td><td>集合的元素个数</td></tr>
 <tr><td>function</td><td>函数</td><td></td></tr>
 <tr><td>domain</td><td>定义域</td><td>所有输入之集</td></tr>
@@ -5117,7 +5117,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>element chasing</td><td>元素追踪</td><td>证子集关系时追踪元素从子集到超集</td></tr>
 <tr><td>injective / one-to-one</td><td>单射／一一映射</td><td>定义 1.5.6</td></tr>
 <tr><td>domain / codomain</td><td>定义域／陪域</td><td><span class="m"><i>f</i> : <i>A</i> → <i>B</i></span></td></tr>
-<tr><td>cardinality</td><td>基数（大小）</td><td><span class="m">|<i>A</i>|</span></td></tr>
+<tr><td>cardinality (size)</td><td>基数（大小）</td><td><span class="m">|<i>A</i>|</span></td></tr>
 <tr><td>image / inverse image</td><td>像／原像</td><td><span class="m"><i>f</i>(<i>A</i>)</span>、<span class="m"><i>f</i><sup>−1</sup>(<i>B</i>)</span>，定义 1.5.10</td></tr>
 <tr><td>two-line notation</td><td>双行记号</td><td>上排输入、下排输出，例 1.5.7</td></tr>
 <tr><td>corollary</td><td>推论</td><td>直接套用定理／命题所得结果，推论 1.5.9</td></tr>
@@ -5252,7 +5252,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>Principle of Inclusion/Exclusion (PIE)</td><td>容斥原理</td><td>先加后减再加的并集计数公式；定理 3.3.5、3.3.7</td></tr>
 <tr><td>inclusion-exclusion (2 sets)</td><td>并集的基数（两个集合）</td><td><span class="m">|<i>A</i> ∪ <i>B</i>| = |<i>A</i>| + |<i>B</i>| − |<i>A</i> ∩ <i>B</i>|</span></td></tr>
 <tr><td>inclusion-exclusion (3 sets)</td><td>并集的基数（三个集合）</td><td>定理 3.3.7</td></tr>
-<tr><td>independent events</td><td>相互独立的事件</td><td>一个事件的结果不影响另一个</td></tr>
+<tr><td>independent events</td><td>独立事件</td><td>一个事件的结果不影响另一个；定义 3.7.13</td></tr>
 <tr><td>dependent events</td><td>相关事件</td><td>相互独立之反</td></tr>
 <tr><td>repeats allowed / not allowed</td><td>允许重复／不允许重复</td><td>例 3.3.9、3.3.10</td></tr>
 <tr><td>permutation</td><td>排列（预提）</td><td>第 3.4 节引入；此处先出现</td></tr>
@@ -5270,7 +5270,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>injective / injection</td><td>单射</td><td>不同输入有不同输出</td></tr>
 <tr><td>bĳective / bĳection</td><td>双射</td><td>既是单射又是满射</td></tr>
 <tr><td>surjection / onto</td><td>满射</td><td>陪域每个元素都是某个元素的像</td></tr>
-<tr><td>two-line notation</td><td>两行记号</td><td>上行定义域、下行像，用来写有限集上的函数</td></tr>
+<tr><td>two-line notation</td><td>双行记号</td><td>上行定义域、下行像，用来写有限集上的函数</td></tr>
 <tr><td>quotient principle</td><td>商原理</td><td>除以等价类大小来数等价类，例 3.4.13</td></tr>
 <tr><td>equivalence relation / class</td><td>等价关系／等价类</td><td>见 2.6 节；商原理的严格解释</td></tr>
 <tr><td>magic wand</td><td>魔法棒</td><td>例 3.4.13 的装饰对象</td></tr>
@@ -5313,7 +5313,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>Monty Hall problem</td><td>蒙提·霍尔问题</td><td>三门换不换的经典概率谜题</td></tr>
 <tr><td>Chevalier de Mere</td><td>德·梅雷骑士</td><td>17 世纪向帕斯卡提出赌骰问题的贵族</td></tr>
 <tr><td>birthday problem</td><td>生日问题</td><td>预览活动与补充习题 3.7.5</td></tr>
-<tr><td>face card</td><td>花牌</td><td>J、Q、K；例 3.7.17</td></tr>
+<tr><td>face card</td><td>人头牌（花牌）</td><td>J、Q、K；例 3.7.17</td></tr>
 <tr><td>4-of-a-kind</td><td>四条</td><td>例 3.7.6</td></tr>
 <tr><td>derangement</td><td>错排</td><td>没有元素保持不动的排列；3.8.3 节</td></tr>
 <tr><td>Principle of Inclusion/Exclusion (PIE)</td><td>容斥原理</td><td>求未必不相交集合并集的基数</td></tr>
@@ -5473,7 +5473,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td><b>定义 / 定理 / 例 / 注</b></td><td>12 个框</td><td><b>199 个</b></td><td>定理 3.4.3／3.4.7／3.4.10；定义 3.4.6；例 3.4.2／3.4.4／3.4.5／3.4.8／3.4.9／3.4.11／3.4.12／3.4.13</td></tr>
 <tr><td><b>大题总数</b></td><td>14 道</td><td><b>306 道</b></td><td>阅读问题 3、练习题 11、补充习题 2（含 4 小问）</td></tr>
 <tr><td><b>术语 / 脚注</b></td><td>新增 21 条、2 注</td><td><b>294 条</b>术语、<b>26 条</b>脚注</td><td>新增排列、阶乘、组合、单射、双射、商原理等</td></tr>
-<tr><td><b>表格 / 分片</b></td><td>0 表、7 分片</td><td><b>209 表、115 分片</b></td><td>两行记号以文字说明替代（原书 p253）</td></tr>
+<tr><td><b>表格 / 分片</b></td><td>0 表、7 分片</td><td><b>209 表、115 分片</b></td><td>双行记号以文字说明替代（原书 p253）</td></tr>
 </table>
 </div>
 
@@ -6077,7 +6077,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="box"><div class="k">例 3.2.11</div>
 <p>由三个字母后接三个数字组成的车牌号，一共能做出多少种？</p>
 <p><b>解：</b>这里有六个事件：第一个字母、第二个字母、第三个字母、第一个数字、第二个数字、第三个数字。前三个事件各有 26 种发生方式，后三个各有 10 种。由积原理，车牌号总数为 <span class="m">26 · 26 · 26 · 10 · 10 · 10</span>。</p>
-<p>这说得通吗？想想我们会怎样选一个车牌号。首先选第一个字母，有 26 种选择。对其中每一个，第二个字母都有 26 种选择：以 A 开头时有 26 个第二字母，以 B 开头时也有 26 个，以此类推。于是是把 26 自己加了 26 次；更快地算，前两个字母共有 <span class="m">26 · 26</span> 种选择。</p>
+<p>这说得通吗？想想我们会怎样选一个车牌号。首先选第一个字母，有 26 种选择。对其中每一个，第二个字母都有 26 种选择：以 A 开头时有 26 个第二字母，以 B 开头时也有 26 个，以此类推。于是是把 26 自身加了 26 次；更快地算，前两个字母共有 <span class="m">26 · 26</span> 种选择。</p>
 <p>接着，对前两个字母的每一种选择，第三个字母都有 26 种选择。也就是说，开头为 AA 时有 26 个第三字母，开头为 AB 时又有 26 个选择，等等。这样的 26 种第三字母选择共有 <span class="m">26 · 26</span> 组，所以前三个字母总共有 <span class="m">(26 · 26) · 26</span> 种选择。而对这 <span class="m">26 · 26 · 26</span> 种字母选择中的每一种，剩下数字部分又有一大堆选择。</p>
 <p>实际上，数字部分恰好有 1000 种选择。这是因为三位数字共有 1000 个（从 000 到 999）：第一位有 10 种、第二位 10 种、第三位 10 种。积原理说把它们乘起来：<span class="m">10 · 10 · 10 = 1000</span>。</p>
 <p>合起来，三个字母有 <span class="m">26<sup>3</sup></span> 种选择，数字有 <span class="m">10<sup>3</sup></span> 种选择，所以车牌号总共有 <span class="m">26<sup>3</sup> · 10<sup>3</sup></span> 种。</p>
@@ -6563,7 +6563,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 
 <div class="box"><div class="k">例 3.4.4　数双射函数</div>
 <p>从 <span class="m">{1, 2, …, 8}</span> 到 <span class="m">{1, 2, …, 8}</span> 的双射函数 <span class="m"><i>f</i></span> 有多少个？</p>
-<p><b>解：</b>回忆一下函数是双射是什么意思：陪域中的每个元素都必须是定义域中恰好一个元素的像。用两行记号，可以把其中一个双射写成</p>
+<p><b>解：</b>回忆一下函数是双射是什么意思：陪域中的每个元素都必须是定义域中恰好一个元素的像。用双行记号，可以把其中一个双射写成</p>
 <div class="mathd"><span class="m"><i>f</i> = ( 上排 1 2 3 4 5 6 7 8 ；下排 3 1 5 8 7 6 2 4 )</span></div>
 <p>也就是：上排（定义域）是 1 2 3 4 5 6 7 8，下排（像）是 3 1 5 8 7 6 2 4。我们其实只是在重排陪域的元素，也就是在造一个 8 个元素的排列。事实上，「排列」也是用来描述从一个有限集合到自身的双射函数的另一个术语。</p>
 <p>如果你相信这一点，就会看出答案必定是 <span class="m">8! = 8 · 7 · · · · · 1 = 40320</span>。</p>
@@ -7683,7 +7683,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 
 <div class="box"><div class="k">定理 3.7.10</div>
 <p>假设 <span class="m"><i>A</i></span> 和 <span class="m"><i>B</i></span> 是两个不相交的事件。那么 <span class="m"><i>A</i></span> 或 <span class="m"><i>B</i></span> 发生的概率为 <span class="m"><i>P</i>(<i>A</i> ∪ <i>B</i>) = <i>P</i>(<i>A</i>) + <i>P</i>(<i>B</i>)</span>。</p>
-<p>如果 <span class="m"><i>A</i></span> 和 <span class="m"><i>B</i></span> 不相交，那么 <span class="m"><i>A</i></span> 或 <span class="m"><i>B</i></span> 发生的概率为 <span class="m"><i>P</i>(<i>A</i> ∪ <i>B</i>) = <i>P</i>(<i>A</i>) + <i>P</i>(<i>B</i>) − <i>P</i>(<i>A</i> ∩ <i>B</i>)</span>。</p>
+<p>如果 <span class="m"><i>A</i></span> 和 <span class="m"><i>B</i></span> 并不互不相交，那么 <span class="m"><i>A</i></span> 或 <span class="m"><i>B</i></span> 发生的概率为 <span class="m"><i>P</i>(<i>A</i> ∪ <i>B</i>) = <i>P</i>(<i>A</i>) + <i>P</i>(<i>B</i>) − <i>P</i>(<i>A</i> ∩ <i>B</i>)</span>。</p>
 </div>
 
 <p>这个事实的证明是本节的一道练习题。不过用一个例子应当就能看明白它是怎么来的。</p>
