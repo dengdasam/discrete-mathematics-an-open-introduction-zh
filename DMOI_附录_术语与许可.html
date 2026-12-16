@@ -379,6 +379,7 @@ body[data-ch="0"]     .masthead .eyebrow::after{content:"CHAPTER 0"}
 body[data-ch="1"]     .masthead .eyebrow::after{content:"CHAPTER 1"}
 body[data-ch="2"]     .masthead .eyebrow::after{content:"CHAPTER 2"}
 body[data-ch="3"]     .masthead .eyebrow::after{content:"CHAPTER 3"}
+body[data-ch="4"]     .masthead .eyebrow::after{content:"CHAPTER 4"}
 body[data-ch="apx"]   .masthead .eyebrow::after{content:"APPENDIX"}
 
 /* 版心页眉随分册切换（原为第 0 章硬编码） */
@@ -386,6 +387,7 @@ body[data-ch="0"]     .content::before{content:"0. Introduction and Preliminarie
 body[data-ch="1"]     .content::before{content:"1. Logic and Proofs"}
 body[data-ch="2"]     .content::before{content:"2. Graph Theory"}
 body[data-ch="3"]     .content::before{content:"3. Counting"}
+body[data-ch="4"]     .content::before{content:"4. Sequences"}
 body[data-ch="apx"]   .content::before{content:"Appendix"}
 body[data-ch="index"] .content::before{content:"Contents  ·  全书目录"}
 
@@ -697,6 +699,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <a href="DMOI_第1章_逻辑与证明.html"><span>1</span>第 1 章 逻辑与证明</a>
 <a href="DMOI_第2章_图论.html"><span>2</span>第 2 章 图论</a>
 <a href="DMOI_第3章_计数.html"><span>3</span>第 3 章 计数</a>
+<a href="DMOI_第4章_序列.html"><span>4</span>第 4 章 序列</a>
 <a href="DMOI_附录_术语与许可.html" class="cur"><span>附</span>附录 术语、实测与许可</a>
 <a href="DMOI_合订本_全文.html"><span>合</span>合订本（全文）</a>
 </nav>
@@ -705,12 +708,12 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="k">概况</div>
 <div class="row"><span>原书</span><b>第 4 版</b></div>
 <div class="row"><span>作者</span><b>O. Levin</b></div>
-<div class="row"><span>已译页</span><b>308</b></div>
+<div class="row"><span>已译页</span><b>408</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
-<div class="row"><span>状态</span><b>阶段 2 · 第 3 章</b></div>
+<div class="row"><span>状态</span><b>阶段 3 · 第 4 章</b></div>
 </div>
-<div class="side-status">阶段 2：第 1、2、3 章已全部译完（308 页）；第 4 章「序列」待译。</div>
-<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–209<br>非官方译本 · 按章分册 · 零外链</div>
+<div class="side-status">阶段 3：第 1、2、3、4 章已全部译完（408 页）；第 5 章「离散结构再探」待译。</div>
+<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–408<br>非官方译本 · 按章分册 · 零外链</div>
 </aside>
 
 <main class="content">
@@ -750,11 +753,11 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>closed formula</td><td>闭公式</td><td>仅由输入给出输出</td></tr>
 <tr><td>recursive definition</td><td>递归定义</td><td>由其它输出给出输出</td></tr>
 <tr><td>initial condition</td><td>初始条件</td><td></td></tr>
-<tr><td>sequence</td><td>数列</td><td>本书视为函数</td></tr>
+<tr><td>sequence</td><td>序列</td><td>本书视为函数；4.1.2 节</td></tr>
 <tr><td>term</td><td>项</td><td>a<sub>n</sub> 为第 n 项</td></tr>
 <tr><td>rate of growth</td><td>增长率</td><td></td></tr>
-<tr><td>Fibonacci sequence</td><td>斐波那契数列</td><td></td></tr>
-<tr><td>triangular numbers</td><td>三角形数</td><td>1, 3, 6, 10, …</td></tr>
+<tr><td>Fibonacci sequence</td><td>斐波那契序列</td><td></td></tr>
+<tr><td>triangular numbers</td><td>三角数</td><td>1, 3, 6, 10, …</td></tr>
 <tr><td>relation</td><td>关系</td><td>有序对（或多元组）之集</td></tr>
 <tr><td>binary relation</td><td>二元关系</td><td>关联两个元素</td></tr>
 <tr><td>reflexive / irreflexive</td><td>自反的／反自反的</td><td></td></tr>
@@ -1063,9 +1066,45 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>animal crackers</td><td>动物饼干</td><td>3.9 节 Investigate! 的计数对象</td></tr>
 <tr><td>enumerative combinatorics</td><td>枚举组合学</td><td>3.9 节结语提到的大领域</td></tr>
 <tr><td>Chapter Review</td><td>章末复习</td><td>3.9.1 节的 20 道复习题</td></tr>
+<tr><td>index / indices</td><td>下标／下标（复数）</td><td>表示项在序列中位置的变量；例 4.1.10</td></tr>
+<tr><td>recurrence relation</td><td>递推关系</td><td>把 <span class="m"><i>a</i><sub><i>n</i></sub></span> 写成前面若干项的函数；4.1.2 节</td></tr>
+<tr><td>Tower of Hanoi</td><td>汉诺塔</td><td>三根柱子搬圆盘的经典谜题；4.1.1 节 Investigate!</td></tr>
+<tr><td>Fibonacci sequence / numbers</td><td>斐波那契序列／斐波那契数</td><td><span class="m"><i>F</i><sub>0</sub> = 0</span>, <span class="m"><i>F</i><sub>1</sub> = 1</span>, <span class="m"><i>F</i><sub><i>n</i></sub> = <i>F</i><sub><i>n</i>−1</sub> + <i>F</i><sub><i>n</i>−2</sub></span>；例 4.1.6</td></tr>
+<tr><td>square numbers</td><td>平方数</td><td><span class="m"><i>a</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup></span>；4.1.2 节常见序列</td></tr>
+<tr><td>partial sums</td><td>部分和</td><td><span class="m"><i>b</i><sub><i>n</i></sub> = <i>a</i><sub>1</sub> + <i>a</i><sub>2</sub> + · · · + <i>a</i><sub><i>n</i></sub></span> 构成的序列；4.1.3 节</td></tr>
+<tr><td>sequence of differences</td><td>差分序列</td><td><span class="m"><i>d</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i>+1</sub> − <i>a</i><sub><i>n</i></sub></span>；4.1.3 节</td></tr>
+<tr><td>arithmetic sequence</td><td>算术序列</td><td>相邻项之差为常数；4.2.2 节</td></tr>
+<tr><td>common difference</td><td>公差</td><td>算术序列中相邻项之差 <span class="m"><i>d</i></span></td></tr>
+<tr><td>geometric sequence</td><td>几何序列</td><td>相邻项之比为常数；4.2.3 节</td></tr>
+<tr><td>common ratio</td><td>公比</td><td>几何序列中相邻项之比 <span class="m"><i>r</i></span></td></tr>
+<tr><td>telescoping</td><td>裂项相消</td><td>逐项相加时中间项两两抵消的技巧；4.2.2 节</td></tr>
+<tr><td>iteration</td><td>迭代</td><td>反复把前一项代入递推关系；4.2.3 节</td></tr>
+<tr><td>ternary string</td><td>三进制串</td><td>各位取 0、1、2 的串；练习题 4.1.1</td></tr>
+<tr><td>polynomial sequence</td><td>多项式序列</td><td>闭公式为多项式的序列；4.3 节</td></tr>
+<tr><td>Δ<sup><i>k</i></sup>-constant sequence</td><td>Δ<sup><i>k</i></sup>-常数序列</td><td>第 <span class="m"><i>k</i></span> 阶差分为常数；4.3.3 节</td></tr>
+<tr><td>polynomial fitting</td><td>多项式拟合</td><td>用 <span class="m"><i>k</i> + 1</span> 个数据点确定 <span class="m"><i>k</i></span> 次多项式；定理 4.3.6</td></tr>
+<tr><td>reverse and add</td><td>颠倒相加</td><td>算术序列求和的技巧；4.3.2 节</td></tr>
+<tr><td>divide and conquer</td><td>分而治之</td><td>把问题拆成更小部分求解的思想；4.6.2 节</td></tr>
+<tr><td>characteristic equation</td><td>特征方程</td><td><span class="m"><i>x</i><sup>2</sup> + α<i>x</i> + β = 0</span>；4.4.3 节</td></tr>
+<tr><td>characteristic root</td><td>特征根</td><td>特征方程的根 <span class="m"><i>r</i></span>；4.4.3 节</td></tr>
+<tr><td>characteristic root technique</td><td>特征根法</td><td>用特征根求递推关系闭公式的方法；4.4.3 节</td></tr>
+<tr><td>repeated root</td><td>重根</td><td>特征多项式有重根时解中多出 <span class="m"><i>n</i><i>r</i><sup><i>n</i></sup></span> 项；4.4.3 节</td></tr>
+<tr><td>linear homogeneous recurrence relation with constant coefficients</td><td>常系数线性齐次递推关系</td><td><span class="m"><i>a</i><sub><i>n</i></sub></span> 为前面若干项的线性组合；4.4.3 节</td></tr>
+<tr><td>exponential sequence</td><td>指数序列</td><td>增长率与自身成比例、闭公式为指数型的序列；4.4 节</td></tr>
+<tr><td>mathematical induction</td><td>数学归纳法</td><td>基础情形＋归纳情形；4.5 节</td></tr>
+<tr><td>induction proof structure</td><td>归纳法证明结构</td><td>命题、基础情形、归纳情形、结论四部分；4.5.3 节</td></tr>
+<tr><td>base case</td><td>基础情形</td><td>证明起点命题 <span class="m"><i>P</i>(0)</span>（或 <span class="m"><i>P</i>(<i>a</i>)</span>）为真</td></tr>
+<tr><td>inductive case</td><td>归纳情形</td><td>证明 <span class="m"><i>P</i>(<i>k</i>) → <i>P</i>(<i>k</i> + 1)</span></td></tr>
+<tr><td>inductive hypothesis</td><td>归纳假设</td><td>在归纳情形中假定 <span class="m"><i>P</i>(<i>k</i>)</span> 为真</td></tr>
+<tr><td>dominoes</td><td>多米诺骨牌</td><td>归纳法的直观比喻；4.5.3 节</td></tr>
+<tr><td>strong induction</td><td>强归纳法</td><td>假定对所有 <span class="m"><i>j</i> ≤ <i>k</i></span> 有 <span class="m"><i>P</i>(<i>j</i>)</span> 为真；4.6 节</td></tr>
+<tr><td>prime number</td><td>素数</td><td>大于 1 且除 1 与自身外无其他正因数的自然数；例 4.6.4</td></tr>
+<tr><td>chocolate bar</td><td>巧克力</td><td>4.6 节 Investigate! 的掰巧克力谜题</td></tr>
+<tr><td>double induction</td><td>双重归纳</td><td>对两个变量同时归纳；补充习题 4.6.7</td></tr>
+<tr><td>hockey stick theorem</td><td>曲棍球棒定理</td><td><span class="m"><span class="binom"><span><b>4</b><b>0</b></span></span> + <span class="binom"><span><b>5</b><b>1</b></span></span> + · · · = <span class="binom"><span><b>5 + <i>n</i></b><b><i>n</i></b></span></span></span>；补充习题 4.5.21</td></tr>
 </table></div>
 
-<div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 2 验收数据 · 十四批累计</span></div>
+<div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 3 验收数据 · 二十三批累计</span></div>
 
 <p>本页给出十四批的规模与验收数据，作为后续批次的估算基线。前六批为第 0 章与第 1 章（原书 p21–31、p33–49、p50–63、p64–81、p82–102、p103–118）；第 3 批前八批为第 2 章「图论」2.1–2.3 节（p119–160），本批五节为 2.4–2.8（p161–209，p210 为空白页）。统计口径：原文取官方第 4 版 PDF 相应页的 <span class="m">get_text</span> 结果；译文正文取 <span class="m">00_head</span> 至 <span class="m">04zz39_ch2review</span> 共 89 个分片，术语表、实测页、许可说明等附录页不计入。</p>
 
@@ -1303,7 +1342,27 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 
 <p>第 3 章 3.8 节「用容斥原理处理进阶计数」把容斥原理推广到三类进阶问题：上界限制的多重集（例 3.8.2–3.8.4，含 10 块饼干分 4 个孩子且每人不超过 2 块的「0 种分法」）、错排（例 3.8.6、3.8.7 的门牌与帽子）、满射函数（例 3.8.10–3.8.14，并由此得到 <span class="m"><i>n</i>!</span> 的恒等式证明）。3.9 节「本章小结」用动物饼干 Investigate!、计数技术选择建议、章末复习 20 道题收束整章。原文合计 6,800 词 → 译文 9,128 汉字。</p>
 
-<div class="callout"><b>翻译进度</b>：第 3 章「计数」3.1–3.9 全部译完（308 页）。下一阶段：第 4 章「序列」（原书 p311 起）。</div>
+<div class="qh">第 23 批（第 4 章 4.1–4.7 节，p331–408）</div>
+
+<div class="table-wrap">
+<table>
+<tr><th style="width:20%">指标</th><th style="width:26%">本批（4.1–4.7）</th><th style="width:26%">二十三批累计</th><th>口径说明</th></tr>
+<tr><td><b>原书页数</b></td><td>78 页</td><td><b>408 页</b></td><td>p21–31、p33–209、p211–330、p331–408；p32、p210 为空白页</td></tr>
+<tr><td><b>原文规模</b></td><td>27,891 词</td><td><b>135,583 词</b></td><td>官方 PDF 相应页 <span class="m">get_text</span> 结果的词数</td></tr>
+<tr><td><b>译文正文</b></td><td>27,058 汉字</td><td><b>154,515 汉字</b></td><td>本批分片 10a–11g 共 33 个，附录页不计入</td></tr>
+<tr><td><b>平均每页</b></td><td>358 词 → 347 汉字</td><td><b>332 词 → 379 汉字</b></td><td>本批公式与符号较多，汉字数略低于词数</td></tr>
+<tr><td><b>数学片段</b></td><td>1,810 处</td><td><b>6,693 处</b></td><td>行内 <span class="m">.m</span>；另含组合数 <span class="m">.binom</span> 8 处</td></tr>
+<tr><td><b>定义 / 定理 / 例 / 注</b></td><td>42 个框</td><td><b>281 个</b></td><td>含定义 4.1.1、4.2.2、4.2.3、4.3.3、4.3.5、4.4.1、4.4.3、4.4.4、4.5.1、4.6.1 等；定理 4.3.6 等</td></tr>
+<tr><td><b>探究活动</b></td><td>13 个</td><td><b>27 个</b></td><td>Investigate! 与各节预览活动</td></tr>
+<tr><td><b>大题总数</b></td><td>75 道（另含子问）</td><td><b>477 道</b></td><td>阅读问题 21、练习题 67、补充习题 54、章末复习 17 道（4.7 另含大量子问）</td></tr>
+<tr><td><b>术语 / 脚注</b></td><td>新增 36 条、2 条</td><td><b>392 条</b>术语、<b>28 条</b>脚注</td><td>新增索引、递推关系、汉诺塔、斐波那契序列、部分和、差分序列、算术序列、几何序列、裂项相消、迭代、多项式拟合、逆序相加、分治法、特征方程、特征根、重根、数学归纳法、强归纳法、二重归纳、曲棍球棒定理等</td></tr>
+<tr><td><b>表格 / 分片</b></td><td>8 表、33 分片</td><td><b>219 表、174 分片</b></td><td>Python 代码表 3 张、SageMath/numpy 表 2 张、其余为题目信息表</td></tr>
+</table>
+</div>
+
+<p>第 4 章「序列」七节全部译完：4.1 序列（汉诺塔、常见序列、部分和与差分、Python 演示）、4.2 算术与几何序列（点阵 Investigate!、高斯求和脚注）、4.3 多项式拟合（颠倒相加、Δᵏ-常数、SageMath 与 numpy 解方程组）、4.4 递推关系求解（1×15 铺砖、特征根法、重根）、4.5 数学归纳法（6ⁿ 个位、递归推理、形式化）、4.6 强归纳法（巧克力 Investigate!、分而治之）、4.7 本章小结（魔法咖啡豆 Investigate!、章末复习 17 题）。原文 27,891 词 → 译文 27,058 汉字。</p>
+
+<div class="callout"><b>翻译进度</b>：第 4 章「序列」4.1–4.7 全部译完（408 页）。下一阶段：第 5 章「离散结构再探」（原书 p409 起）。</div>
 
 <div class="sec" id="license"><span class="num">附</span><h2>许可说明</h2><span class="tag">阶段 0 决策落地</span></div>
 
@@ -1321,7 +1380,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 
 
 <div class="pager">
-<a class="prev" href="DMOI_第3章_计数.html">← 上一册　第 3 章 计数</a>
+<a class="prev" href="DMOI_第4章_序列.html">← 上一册　第 4 章 序列</a>
 <a class="mid" href="index.html">总目录</a>
 <a class="next" href="DMOI_合订本_全文.html">合订本（全文）→</a>
 </div>

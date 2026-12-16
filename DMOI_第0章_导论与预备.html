@@ -379,6 +379,7 @@ body[data-ch="0"]     .masthead .eyebrow::after{content:"CHAPTER 0"}
 body[data-ch="1"]     .masthead .eyebrow::after{content:"CHAPTER 1"}
 body[data-ch="2"]     .masthead .eyebrow::after{content:"CHAPTER 2"}
 body[data-ch="3"]     .masthead .eyebrow::after{content:"CHAPTER 3"}
+body[data-ch="4"]     .masthead .eyebrow::after{content:"CHAPTER 4"}
 body[data-ch="apx"]   .masthead .eyebrow::after{content:"APPENDIX"}
 
 /* 版心页眉随分册切换（原为第 0 章硬编码） */
@@ -386,6 +387,7 @@ body[data-ch="0"]     .content::before{content:"0. Introduction and Preliminarie
 body[data-ch="1"]     .content::before{content:"1. Logic and Proofs"}
 body[data-ch="2"]     .content::before{content:"2. Graph Theory"}
 body[data-ch="3"]     .content::before{content:"3. Counting"}
+body[data-ch="4"]     .content::before{content:"4. Sequences"}
 body[data-ch="apx"]   .content::before{content:"Appendix"}
 body[data-ch="index"] .content::before{content:"Contents  ·  全书目录"}
 
@@ -696,6 +698,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <a href="DMOI_第1章_逻辑与证明.html"><span>1</span>第 1 章 逻辑与证明</a>
 <a href="DMOI_第2章_图论.html"><span>2</span>第 2 章 图论</a>
 <a href="DMOI_第3章_计数.html"><span>3</span>第 3 章 计数</a>
+<a href="DMOI_第4章_序列.html"><span>4</span>第 4 章 序列</a>
 <a href="DMOI_附录_术语与许可.html"><span>附</span>附录 术语、实测与许可</a>
 <a href="DMOI_合订本_全文.html"><span>合</span>合订本（全文）</a>
 </nav>
@@ -704,12 +707,12 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="k">概况</div>
 <div class="row"><span>原书</span><b>第 4 版</b></div>
 <div class="row"><span>作者</span><b>O. Levin</b></div>
-<div class="row"><span>已译页</span><b>308</b></div>
+<div class="row"><span>已译页</span><b>408</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
-<div class="row"><span>状态</span><b>阶段 2 · 第 3 章</b></div>
+<div class="row"><span>状态</span><b>阶段 3 · 第 4 章</b></div>
 </div>
-<div class="side-status">阶段 2：第 1、2、3 章已全部译完（308 页）；第 4 章「序列」待译。</div>
-<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–209<br>非官方译本 · 按章分册 · 零外链</div>
+<div class="side-status">阶段 3：第 1、2、3、4 章已全部译完（408 页）；第 5 章「离散结构再探」待译。</div>
+<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–408<br>非官方译本 · 按章分册 · 零外链</div>
 </aside>
 
 <main class="content">
@@ -754,12 +757,12 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 
 <ol class="ol-num">
 <li>聚会上的人是一个个个体，可以考虑由人组成的集合。也可以考虑由「人对」组成的集合，因为握手恰好需要两个人。于是问题其实是：用一个 10 元集合的元素能组成多少对？例如聚会上只有三个人，方便地记作 1、2、3，那么这些对就是 <span class="m">(1, 2), (1, 3), (2, 3)</span>。还是说也该把 <span class="m">(2, 1), (3, 1), (3, 2)</span> 算进去？</li>
-<li>要数出吃掉的热狗数，无论是一位选手的还是总计的，都可以用整数（whole numbers）的数列：数列的第 <span class="m"><i>n</i></span> 项可以表示第 <span class="m"><i>n</i></span> 位选手吃掉的热狗数。再考虑第二个同样由整数构成的数列，给出前 <span class="m"><i>n</i></span> 位选手合计吃掉的热狗数。于是问题的解就是第一个数列第 26 项的值。为了求出它，可以考察这两个数列的增长率，以及两个数列彼此如何关联。</li>
+<li>要数出吃掉的热狗数，无论是一位选手的还是总计的，都可以用整数（whole numbers）的序列：序列的第 <span class="m"><i>n</i></span> 项可以表示第 <span class="m"><i>n</i></span> 位选手吃掉的热狗数。再考虑第二个同样由整数构成的序列，给出前 <span class="m"><i>n</i></span> 位选手合计吃掉的热狗数。于是问题的解就是第一个序列第 26 项的值。为了求出它，可以考察这两个序列的增长率，以及两个序列彼此如何关联。</li>
 <li>逻辑问题也属于离散数学的地盘：每个命题只能取真或假两个值（中间什么都没有）。要回答毒蝎箱子那类问题，必须理解命题的结构，以及命题各部分的真值如何相互作用、决定整个命题的真值。</li>
 <li>最后一个问题关乎一种叫<b>图</b>的离散结构，别和函数图像或点集图形搞混了。可以用图来表示一个集合中哪些元素（或哪些小镇）彼此相关（或有路相连）。这样一来，问题就变成：能不能画出一个有 5 个顶点（小镇）、10 条边（道路）的图，使得任意两条边都不相交？</li>
 </ol>
 
-<p>上面四个问题正好展示了本书的四大主题：<b>组合学</b>（combinatorics，研究事物如何组合，特别是如何数出这些组合的方式）、<b>数列</b>（sequences）、<b>符号逻辑</b>（symbolic logic）和<b>图论</b>（graph theory）。此外还有别的主题也被视为离散数学的一部分，包括计算机科学、抽象代数、数论、博弈论、概率论和几何学（其中有些，尤其最后两者，既有离散版本也有非离散版本）。</p>
+<p>上面四个问题正好展示了本书的四大主题：<b>组合学</b>（combinatorics，研究事物如何组合，特别是如何数出这些组合的方式）、<b>序列</b>（sequences）、<b>符号逻辑</b>（symbolic logic）和<b>图论</b>（graph theory）。此外还有别的主题也被视为离散数学的一部分，包括计算机科学、抽象代数、数论、博弈论、概率论和几何学（其中有些，尤其最后两者，既有离散版本也有非离散版本）。</p>
 
 <p>说到底，弄懂离散数学是什么的最好办法就是亲手去做。我们开始吧！在着手回答更复杂（也更有趣）的问题之前，先非常简要地过一遍我们将要使用的各类离散结构。</p>
 
@@ -795,7 +798,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 
 <p>这门学科里的工具叫<b>离散结构</b>：它们是我们用来表示所解问题中各个部分的数学对象。「结构」这个词用得很贴切，因为这些「东西」有相当严格的约束，正是这些约束使它们成其为自身，就像公寓楼会与飞机库或悬索桥有不同的特征（这些是物理结构的类型，不是数学结构——说这么清楚是为了把比喻彻底讲坏）。</p>
 
-<p>离散数学里用得最多的结构是<b>集合、函数、数列、关系和图</b>。下面逐一简要预告；随着学习推进，每一种都会展开得更细。</p>
+<p>离散数学里用得最多的结构是<b>集合、函数、序列、关系和图</b>。下面逐一简要预告；随着学习推进，每一种都会展开得更细。</p>
 
 <div class="subsec"><span class="n">0.2.2</span>集合</div>
 
@@ -836,38 +839,38 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 
 <p>公式还能是什么样？函数的<b>递归定义</b>告诉我们，给定输入的输出要依据该函数的其它输出来计算。例如可以规定 <span class="m"><i>f</i>(<i>n</i>) = 2 · <i>f</i>(<i>n</i> − 1)</span>；若再给出初始条件 <span class="m"><i>f</i>(0) = 3</span>，就能求出 <span class="m"><i>f</i>(1) = 2 · 3 = 6</span>，进而 <span class="m"><i>f</i>(2) = 2 · 6 = 12</span>，如此继续。这里 <span class="m"><i>f</i>(5)</span> 是多少？唯一的办法是先求 <span class="m"><i>f</i>(4)</span>，那又需要先求 <span class="m"><i>f</i>(3)</span>——这个我们能做，因为已经算出了 <span class="m"><i>f</i>(2)</span>。</p>
 
-<p>要找某个特定输出，递归定义可能不太好用，但针对特定应用，它往往更容易写清楚。研究数列时我们会更深入地探讨这一现象。说到数列……</p>
+<p>要找某个特定输出，递归定义可能不太好用，但针对特定应用，它往往更容易写清楚。研究序列时我们会更深入地探讨这一现象。说到序列……</p>
 
-<div class="subsec"><span class="n">0.2.4</span>数列</div>
+<div class="subsec"><span class="n">0.2.4</span>序列</div>
 
-<p>有时我们关心的不只是一些数的收集，还有这些数出现的<b>顺序</b>。这种情形下不能用集合，因为集合不区分元素的顺序；于是我们改用<b>数列</b>。</p>
+<p>有时我们关心的不只是一些数的收集，还有这些数出现的<b>顺序</b>。这种情形下不能用集合，因为集合不区分元素的顺序；于是我们改用<b>序列</b>。</p>
 
-<p>有限数列和无限数列都会遇到。有限数列可以简单到 <span class="m">(1, 2, 3)</span>：这是一个有 3 个元素、按这个特定顺序排列的数列。也可以叫它<b>有序三元组</b>，就像 <span class="m">(7, 3)</span> 叫有序对一样。一般地，若它有 <span class="m"><i>n</i></span> 个元素，可称为 <span class="m"><i>n</i></span>-<b>元组</b>（我们约定元组是有序的）。</p>
+<p>有限序列和无限序列都会遇到。有限序列可以简单到 <span class="m">(1, 2, 3)</span>：这是一个有 3 个元素、按这个特定顺序排列的序列。也可以叫它<b>有序三元组</b>，就像 <span class="m">(7, 3)</span> 叫有序对一样。一般地，若它有 <span class="m"><i>n</i></span> 个元素，可称为 <span class="m"><i>n</i></span>-<b>元组</b>（我们约定元组是有序的）。</p>
 
-<p>数列 <span class="m">(1, 2, 3)</span> 与集合 <span class="m">{1, 2, 3}</span> 的关键差别在于我们「在意」顺序：数列 <span class="m">(1, 2, 3)</span> 不同于 <span class="m">(2, 3, 1)</span>，而集合 <span class="m">{1, 2, 3}</span> 与 <span class="m">{2, 3, 1}</span> 是同一个东西。</p>
+<p>序列 <span class="m">(1, 2, 3)</span> 与集合 <span class="m">{1, 2, 3}</span> 的关键差别在于我们「在意」顺序：序列 <span class="m">(1, 2, 3)</span> 不同于 <span class="m">(2, 3, 1)</span>，而集合 <span class="m">{1, 2, 3}</span> 与 <span class="m">{2, 3, 1}</span> 是同一个东西。</p>
 
-<p>我们常把数列当作计数工具。例如一个很简单的计数问题是「100 辆车有多少个轮子？」与其只回答这一个问题，不如推广一下，问 <span class="m"><i>n</i></span> 辆车有多少个轮子，得到一串答案，也就是无限数列 <span class="m">(4, 8, 12, …)</span>。这些 4 的倍数出现的顺序很重要，因为数列中每个数都对应着问题的某个特定版本。</p>
+<p>我们常把序列当作计数工具。例如一个很简单的计数问题是「100 辆车有多少个轮子？」与其只回答这一个问题，不如推广一下，问 <span class="m"><i>n</i></span> 辆车有多少个轮子，得到一串答案，也就是无限序列 <span class="m">(4, 8, 12, …)</span>。这些 4 的倍数出现的顺序很重要，因为序列中每个数都对应着问题的某个特定版本。</p>
 
-<p>把数的数列想成有序列表是完全可以的。我们可以简单地把各项记作</p>
+<p>把数的序列想成有序列表是完全可以的。我们可以简单地把各项记作</p>
 <div class="mathd"><span class="m"><i>a</i><sub>0</sub>, <i>a</i><sub>1</sub>, <i>a</i><sub>2</sub>, …</span></div>
-<p>并把整个数列记作 <span class="m">(<i>a</i><sub><i>n</i></sub>)<sub><i>n</i>≥0</sub></span> 或 <span class="m">(<i>a</i><sub><i>n</i></sub>)<sub><i>n</i>∈ℕ</sub></span>。</p>
+<p>并把整个序列记作 <span class="m">(<i>a</i><sub><i>n</i></sub>)<sub><i>n</i>≥0</sub></span> 或 <span class="m">(<i>a</i><sub><i>n</i></sub>)<sub><i>n</i>∈ℕ</sub></span>。</p>
 
-<p>若想更精确、更抽象一点，可以把数列想成函数：定义域是自然数，或某段连续的自然数（如 <span class="m">{1, 2, 3, 4}</span>），陪域是某个集合。把定义域看作数列中的<b>位置</b>，把这些输入的像看作数列中的<b>项</b>。</p>
+<p>若想更精确、更抽象一点，可以把序列想成函数：定义域是自然数，或某段连续的自然数（如 <span class="m">{1, 2, 3, 4}</span>），陪域是某个集合。把定义域看作序列中的<b>位置</b>，把这些输入的像看作序列中的<b>项</b>。</p>
 
-<p>例如考虑斐波那契数列 <span class="m">(<i>f</i><sub><i>n</i></sub>)<sub><i>n</i>≥1</sub></span>，开头是 <span class="m">1, 1, 2, 3, 5, 8, …</span>。数列的第 4 项是什么？可以说 <span class="m"><i>f</i><sub>4</sub> = 3</span>（这里假定第一个 1 是第 1 项，而不是第 0 项）。注意第 4 项只能有一个；对任何特定的 <span class="m"><i>n</i></span>，第 <span class="m"><i>n</i></span> 项也只能有一个。于是对任一输入（项的位置），只有一个输出（项）。写成 <span class="m"><i>f</i>(4) = 3</span> 完全合理，看上去也真像个函数，只不过我们更喜欢用下标。</p>
+<p>例如考虑斐波那契序列 <span class="m">(<i>f</i><sub><i>n</i></sub>)<sub><i>n</i>≥1</sub></span>，开头是 <span class="m">1, 1, 2, 3, 5, 8, …</span>。序列的第 4 项是什么？可以说 <span class="m"><i>f</i><sub>4</sub> = 3</span>（这里假定第一个 1 是第 1 项，而不是第 0 项）。注意第 4 项只能有一个；对任何特定的 <span class="m"><i>n</i></span>，第 <span class="m"><i>n</i></span> 项也只能有一个。于是对任一输入（项的位置），只有一个输出（项）。写成 <span class="m"><i>f</i>(4) = 3</span> 完全合理，看上去也真像个函数，只不过我们更喜欢用下标。</p>
 
-<p>也可以用表格描述数列的各项。比如写成下面这样：</p>
+<p>也可以用表格描述序列的各项。比如写成下面这样：</p>
 <table class="tbl-seq">
 <tr><th><span class="m"><i>n</i></span></th><td>1</td><td>2</td><td>3</td><td>4</td><td>…</td></tr>
 <tr><th><span class="m"><i>a</i><sub><i>n</i></sub></span></th><td>1</td><td>3</td><td>6</td><td>10</td><td>…</td></tr>
 </table>
-<p>这看起来和表示函数的方式一模一样，尽管这张表描述的是<b>三角形数</b>数列（后面会说明它们为什么叫这个名字）。</p>
+<p>这看起来和表示函数的方式一模一样，尽管这张表描述的是<b>三角形数</b>序列（后面会说明它们为什么叫这个名字）。</p>
 
-<p>既然数列是函数，描述函数的任何手法都能拿来描述数列。特别地，可以显式给出第 <span class="m"><i>n</i></span> 项的函数，为数列写出闭公式，例如</p>
+<p>既然序列是函数，描述函数的任何手法都能拿来描述序列。特别地，可以显式给出第 <span class="m"><i>n</i></span> 项的函数，为序列写出闭公式，例如</p>
 <div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = <i>n</i>(<i>n</i> + 1) / 2</span></div>
-<p>也可以递归地定义数列：说明怎样由一项得到下一项。这对斐波那契数列尤其好用：</p>
+<p>也可以递归地定义序列：说明怎样由一项得到下一项。这对斐波那契序列尤其好用：</p>
 <div class="mathd"><span class="m"><i>f</i><sub><i>n</i></sub> = <i>f</i><sub><i>n</i>−1</sub> + <i>f</i><sub><i>n</i>−2</sub>;　<i>f</i><sub>1</sub> = 1, <i>f</i><sub>2</sub> = 1</span></div>
-<p>理解数列时，我们很大一部分功夫会花在把递归定义化为闭公式上。这一点，以及其它一切与数列有关的内容，将在第 4 章学习。</p>
+<p>理解序列时，我们很大一部分功夫会花在把递归定义化为闭公式上。这一点，以及其它一切与序列有关的内容，将在第 4 章学习。</p>
 
 <div class="subsec"><span class="n">0.2.5</span>关系</div>
 
@@ -909,7 +912,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 
 <ol class="rq">
 <li>回想本节开头的多米诺骨牌问题：我们问一副双六骨牌有多少张牌。在我们数学的意义上，它真的是一个集合吗？你会用哪种离散结构来表示每一张骨牌？</li>
-<li>「双零」骨牌集只含一张牌（两面都是 0）；「双一」骨牌集在这张之外再加 <span class="m">(1, 0)</span> 和 <span class="m">(1, 1)</span> 两张。照这样继续下去，就得到一个由骨牌集构成的数列。求这个数列接下来的三项：<span class="m">1, 3, __, __, __, …</span></li>
+<li>「双零」骨牌集只含一张牌（两面都是 0）；「双一」骨牌集在这张之外再加 <span class="m">(1, 0)</span> 和 <span class="m">(1, 1)</span> 两张。照这样继续下去，就得到一个由骨牌集构成的序列。求这个序列接下来的三项：<span class="m">1, 3, __, __, __, …</span></li>
 <li>读完本节你有什么问题？至少写一个关于本节内容、你好奇想问的问题。</li>
 </ol>
 
