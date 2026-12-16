@@ -685,6 +685,37 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 @media (max-width:900px){.intro .scope .row{flex-wrap:wrap}.intro .scope .ch{flex:0 0 100%}}
 
 
+/* ---- 答案折叠块（原书解答 / 原书提示 / 译者补写）：覆盖模板自带的 details 卡片样式 ---- */
+details.ans{margin:6px 0 2px;background:transparent;border:0;border-left:2px solid var(--line2);border-radius:0;padding:2px 0 2px 10px;font-size:.93em;color:var(--ink2);break-inside:auto}
+details.ans > summary{cursor:pointer;list-style:none;user-select:none;display:flex;align-items:baseline;gap:6px;font-size:.9em;color:var(--ink2);line-height:1.9;border:0;padding:0;margin:0}
+details.ans > summary::-webkit-details-marker{display:none}
+details.ans > summary::before{content:"▸";display:inline-block;font-size:.78em;color:var(--ink3);transition:transform .15s;line-height:1}
+details.ans[open] > summary::before{content:"▸";transform:rotate(90deg)}
+details.ans > summary + *{margin-top:2px}
+.ans-k{display:inline-block;border:1px solid var(--line);padding:0 5px;font-size:.86em;line-height:1.5;font-family:var(--sans);white-space:nowrap;border-radius:2px}
+.ans-sol > summary .ans-k{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ans-hint > summary .ans-k{border-color:var(--ink);color:var(--ink)}
+.ans-gen > summary .ans-k{border-style:dashed;color:var(--ink3);border-color:var(--ink3)}
+.ans-b{margin-top:6px;padding:4px 0 2px}
+details.ans .ans-b p{text-indent:0;margin:0 0 8px}
+details.ans .ans-b > :last-child{margin-bottom:0}
+details.ans .ans-b ol.ans-nums,details.ans .ans-b ol.ans-nums ul{margin:4px 0 8px;padding:0 0 0 4px;list-style:none;counter-reset:ac;color:inherit;font-size:1em}
+details.ans .ans-nums > li{position:relative;padding:2px 0 2px 26px;line-height:1.8;counter-increment:ac;text-indent:0;margin:0}
+details.ans .ans-nums > li::before{content:counter(ac) ".";position:absolute;left:0;top:2px;font-size:.92em;color:var(--ink2);font-variant-numeric:tabular-nums}
+details.ans .ans-b hr{margin:10px 0;border:0;border-top:1px solid var(--line2)}
+.ansimg{display:inline-block;margin:4px 6px 4px 0}
+.ansfig{max-width:100%;height:auto;max-height:240px;vertical-align:middle}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .12em;font-size:.92em}
+.frac > .num{border-bottom:1px solid var(--ink);padding:0 .16em}
+.frac > .den{padding:0 .16em}
+.ovl{position:relative;display:inline-block;line-height:1.2}
+.ovl > .ovl-top{position:absolute;left:0;top:-.06em;white-space:nowrap}
+@media print{
+  details.ans > .ans-b{display:block !important}
+  details.ans > summary{display:none}
+  details.ans{border-left:0;padding-left:0}
+}
+
 </style>
 </head>
 <body data-ch="1">
@@ -721,9 +752,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="row"><span>作者</span><b>O. Levin</b></div>
 <div class="row"><span>已译页</span><b>420</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
-<div class="row"><span>状态</span><b>阶段 3 · 第 5 章</b></div>
+<div class="row"><span>状态</span><b>全译完 · 附答案</b></div>
 </div>
-<div class="side-status">阶段 3：第 0–4 章已全部译完；第 5 章「离散结构再探」集合与函数两节译完（累计 420 页）。</div>
+<div class="side-status">阶段 3：第 0–5 章全部译完（累计 420 页）；各习题后附折叠答案，分「原书解答」「原书提示」「译者补写」三类。</div>
 <div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–408、p389–420<br>非官方译本 · 按章分册 · 零外链</div>
 </aside>
 
@@ -759,7 +790,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">1.1.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>你正穿过一片虚构的森林，遇到三只守桥的巨魔。每只巨魔要么是骑士（总说真话），要么是无赖（总说假话）。你必须正确指出每只是骑士还是无赖，他们才让你过去。每只巨魔各说了一句话：</p>
 <p><b>巨魔 1：</b>如果我是无赖，那么这里恰好有两个骑士。<br><b>巨魔 2：</b>巨魔 1 在说谎。<br><b>巨魔 3：</b>要么我们全是无赖，要么我们中至少有一个是骑士。</p>
 <p>每只巨魔各是什么？</p>
@@ -1056,6 +1087,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. 妈妈正要过来，把它放回本该在的地方。</p>
 <p>3. 学会游泳。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>分子陈述（两个原子陈述用「…也…」并列，即合取 <i>A</i> ∧ <i>B</i>）。</li><li>不是陈述（祈使句，无真假可言）。</li><li>不是陈述（祈使句）。</li></ol></div></details>
 </li>
 <li>把下面每个句子归类为原子陈述、分子陈述或根本不是陈述。若是分子陈述，指出它是哪一种（合取、析取、条件句、双条件句、否定）。
 <div class="opts">
@@ -1065,6 +1098,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>4. 野马队会赢下超级碗，否则我就把帽子吃了。</p>
 <p>5. 这件衬衫不是黑色的。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>原子陈述。</li><li>分子陈述（全称陈述，含条件与析取：∀<i>n</i>&gt;1，<i>n</i> 素或 <i>n</i> 合）。</li><li>不是陈述（祈使句）。</li><li>分子陈述（析取：<i>P</i> ∨ <i>Q</i>，「否则」表示第 2 个原子）。</li><li>分子陈述（否定）。</li></ol></div></details>
 </li>
 <li>判断下面每个分子陈述是真、是假，还是无法确定。假设你不知道我最喜欢的数是什么（但你知道哪些数是素数）。
 <div class="opts">
@@ -1075,6 +1110,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>5. 如果 3 是素数，那么 3 是我最喜欢的数。</p>
 <p>6. 8 是我最喜欢的数，且 4 不是素数。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>无法确定（若 4 是最喜欢的数，则 4+1 不是，为假；若 4 不是，前件假，蕴涵为真）。</li><li>假（「3 不是素数」为假，合取为假）。</li><li>无法确定（「4 是素数」为假，该析取等价于「4 是我最喜欢的数」）。</li><li>真（前件「4 是素数」为假，蕴涵平凡为真）。</li><li>无法确定（「3 是素数」为真，该蕴涵等价于「3 是我最喜欢的数」）。</li><li>假（「4 不是素数」为假，合取为假）。</li></ol></div></details>
 </li>
 <li>令 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 为谓词「人 <span class="m"><i>x</i></span> 能在时刻 <span class="m"><i>y</i></span> 被愚弄」。把每个陈述与它的符号表示配对。
 <table class="tbl-match">
@@ -1083,6 +1120,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>每个人在某些时候都能被愚弄。</td><td><span class="m">∀<i>y</i> ∃<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span></td></tr>
 <tr><td>有些人一直都能被愚弄。</td><td><span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span></td></tr>
 </table>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>逐句译成量词式：</p><ol class="ans-nums"><li>总有某些人能被愚弄 → ∃<i>x</i>∀<i>y</i> <i>P</i>(<i>x</i>,<i>y</i>)。</li><li>有些时候所有人都能被愚弄 → ∃<i>y</i>∀<i>x</i> <i>P</i>(<i>x</i>,<i>y</i>)。</li><li>每个人在某些时候都能被愚弄 → ∀<i>x</i>∃<i>y</i> <i>P</i>(<i>x</i>,<i>y</i>)。</li><li>有些人一直都能被愚弄 → ∃<i>x</i>∀<i>y</i> <i>P</i>(<i>x</i>,<i>y</i>)。</li></ol><p>题面表的四行右列依次为 ∃<i>x</i>∀<i>y</i>、∀<i>x</i>∃<i>y</i>、∀<i>y</i>∃<i>x</i>、∃<i>y</i>∀<i>x</i>。其中第 4 句「有些人一直」与「总有某些人」同形（都是 ∃<i>x</i>∀<i>y</i>）；「每个人在某些时候」是 ∀<i>x</i>∃<i>y</i>；「有些时候所有人」是 ∃<i>y</i>∀<i>x</i>；而 ∀<i>y</i>∃<i>x</i> 意为「每个时刻都有某个人能被愚弄」。</p></div></details>
 </li>
 <li>你的朋友相信你无法同时愚弄所有人。这句话的另一种说法是什么？又该怎样用符号写出来（用 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 表示「你能在时刻 <span class="m"><i>y</i></span> 愚弄 <span class="m"><i>x</i></span>」）？
 <div class="opts">
@@ -1091,6 +1130,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>C. 有些时候，某个人没被愚弄。<span class="m">∃<i>y</i> ∃<i>x</i> ¬<i>P</i>(<i>x</i>, <i>y</i>)</span></p>
 <p>D. 有些时候，所有人都没被愚弄。<span class="m">∃<i>y</i> ∀<i>x</i> ¬<i>P</i>(<i>x</i>, <i>y</i>)</span></p>
 </div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>One equivalent way to say this is that it is not true that there is some time at which you can fool everyone.  In symbols, this is ¬ ∃ <i>y</i> ∀ <i>x</i> <i>P</i>(<i>x</i>,<i>y</i>)</p></div></details>
 </li>
 <li>不管你认为在不同时刻有多少人能被愚弄，若把 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 重新解释为 <span class="m"><i>x</i> &lt; <i>y</i></span>，并且只对自然数量化（于是 <span class="m">∀<i>x</i></span> 表示「对所有自然数」，<span class="m">∃<i>x</i></span> 表示「存在一个自然数」），你能得出什么结论？把所有符合的都选上。
 <div class="opts">
@@ -1100,6 +1141,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>D. <span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 为真。</p>
 <p>E. 无论 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 是什么意思，我们都能断定 <span class="m">∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> 与 <span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span> <b>不</b>逻辑等价。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>把 <i>P</i>(<i>x</i>,<i>y</i>) 重新解释为 <i>x</i> &lt; <i>y</i>，量词范围是自然数（ℕ = {0,1,2,…}）：</p><ul class="ans-nums"><li><strong>A 真</strong>：∀<i>x</i>∃<i>y</i> (<i>x</i> &lt; <i>y</i>)——每个自然数都有更大的数。</li><li><strong>B 假</strong>：∃<i>x</i>∀<i>y</i> (<i>x</i> &lt; <i>y</i>)——不存在比所有自然数都小的自然数。</li><li><strong>假</strong>：∀<i>y</i>∃<i>x</i> (<i>x</i> &lt; <i>y</i>) 在 <i>y</i> = 0 时失败（若 ℕ 从 1 起则该句为真）。</li><li><strong>D 假</strong>：∃<i>y</i>∀<i>x</i> (<i>x</i> &lt; <i>y</i>)——不存在比所有自然数都大的自然数。</li><li><strong>E 真</strong>：∀<i>x</i>∃<i>y</i> <i>P</i> 与 ∃<i>y</i>∀<i>x</i> <i>P</i> 一般不等价（量词换序不等价）。</li></ul></div></details>
 </li>
 <li>令 <span class="m"><i>P</i>(<i>x</i>)</span> 为谓词「<span class="m">17<i>x</i> + 1</span> 是偶数」。
 <div class="opts">
@@ -1107,6 +1150,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(b) 由 <span class="m"><i>P</i>(15)</span> 的真值，关于 <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span> 你能得出什么（如果有的话）？</p>
 <p>(c) 由 <span class="m"><i>P</i>(15)</span> 的真值，关于 <span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span> 你能得出什么（如果有的话）？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>P</i>(11) is the statement “16· 11 + 1 is even”, which is false. Thus the statement ∀ <i>x</i> <i>P</i>(<i>x</i>) is false (for example, 11 is a counterexample). However, we cannot tell anything about ∃ <i>x</i> <i>P</i>(<i>x</i>) since we do not know the truth value of <i>P</i>(<i>x</i>) for other elements of the domain of discourse. In this case, ∃ <i>x</i> <i>P</i>(<i>x</i>) happens to be true (since <i>P</i>(1) is true, for example).</p></div></details>
 </li>
 <li>令 <span class="m"><i>P</i>(<i>x</i>)</span> 为谓词「<span class="m">18<i>x</i> + 1</span> 是偶数」。
 <div class="opts">
@@ -1114,6 +1159,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(b) 由 <span class="m"><i>P</i>(15)</span> 的真值，关于 <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span> 你能得出什么（如果有的话）？</p>
 <p>(c) 由 <span class="m"><i>P</i>(15)</span> 的真值，关于 <span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span> 你能得出什么（如果有的话）？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>P</i>(13) is the statement “9· 13 + 1 is even”, which is true. Thus the statement ∃ <i>x</i> <i>P</i>(<i>x</i>) is true (for example, 13 is such an <i>x</i>). However, we cannot tell anything about ∀ <i>x</i> <i>P</i>(<i>x</i>) since we do not know the truth value of <i>P</i>(<i>x</i>) for <b>all</b> elements of the domain of discourse. In this case, ∀ <i>x</i> <i>P</i>(<i>x</i>) happens to be false (since <i>P</i>(4) is false, for example).</p></div></details>
 </li>
 <li>考虑句子 <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>) → ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span>。关于这个句子我们能说些什么？把所有符合的都选上。
 <div class="opts">
@@ -1122,6 +1169,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>C. 这个句子不是陈述，因为 <span class="m"><i>y</i></span> 是自由变量。</p>
 <p>D. 这个句子的全称概括是陈述。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>∀<i>x</i> ¬(<i>E</i>(<i>x</i>) ∧ <i>O</i>(<i>x</i>))（即 ¬∃<i>x</i> (<i>E</i>(<i>x</i>) ∧ <i>O</i>(<i>x</i>))）。</li><li>∀<i>x</i> (<i>E</i>(<i>x</i>) → <i>O</i>(<i>x</i>+1))。</li><li>∃<i>x</i> (<i>E</i>(<i>x</i>) ∧ <i>x</i> 是素数)——2 就是。</li><li>∀<i>x</i>∀<i>y</i> (<i>x</i> &lt; <i>y</i> → ∃<i>z</i> (<i>x</i> &lt; <i>z</i> &lt; <i>y</i>))（两数之间总有第三个数）。</li><li>∀<i>x</i> ¬∃<i>z</i> (<i>x</i> &lt; <i>z</i> ∧ <i>z</i> &lt; <i>x</i>+1)。</li></ol></div></details>
 </li>
 <li>设 <span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 是定义在一个很小的论域上的二元谓词，论域只有整数 1、2、3、4。对这 16 个数对，<span class="m"><i>P</i>(<i>x</i>, <i>y</i>)</span> 或真或假，如下表（<span class="m"><i>x</i></span> 取行，<span class="m"><i>y</i></span> 取列）。
 <table class="tbl-grid">
@@ -1138,6 +1187,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>3. <span class="m">∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>)</span>。</p>
 <p>4. <span class="m">∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span>。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>∀<i>x</i>∃<i>y</i> (<i>y</i><sup>2</sup> = <i>x</i>)：真，取论域非负实数；假，取 ℤ（<i>x</i> = −1）。</li><li>∀<i>x</i>∀<i>y</i> (<i>x</i> &lt; <i>y</i> → ∃<i>z</i> (<i>x</i> &lt; <i>z</i> &lt; <i>y</i>))：真，取 ℝ；假，取 ℤ。</li><li>∃<i>x</i>∀<i>y</i>∀<i>z</i> (<i>y</i> &lt; <i>z</i> → <i>y</i> ≤ <i>x</i> ≤ <i>z</i>)：真，取论域 {1}（无 <i>y</i>&lt;<i>z</i>，蕴涵平凡真）；假，取 ℤ（取 <i>y</i>=<i>x</i>+1, <i>z</i>=<i>x</i>+2 即矛盾）。</li></ol></div></details>
 </li>
 </ol>
 
@@ -1152,6 +1203,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>4. 把 <span class="m">¬(<i>P</i> ∧ <i>Q</i>) → <i>Q</i></span> 译成英语。</p>
 <p>5. 假设你知道：如果 Jack 通过了数学，那么 Jill 也通过了。若进一步知道：<br>(a) Jill 通过了数学？<br>(b) Jill 没通过数学？<br>你分别能得出什么结论？</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>分子陈述（两个原子陈述用「…也…」并列，即合取 <i>A</i> ∧ <i>B</i>）。</li><li>不是陈述（祈使句，无真假可言）。</li><li>不是陈述（祈使句）。</li></ol></div></details>
 </li>
 <li>翻译成符号。用 <span class="m"><i>E</i>(<i>x</i>)</span> 表示「<span class="m"><i>x</i></span> 是偶数」，用 <span class="m"><i>O</i>(<i>x</i>)</span> 表示「<span class="m"><i>x</i></span> 是奇数」。
 <div class="opts">
@@ -1161,6 +1214,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>4. 任意两个数之间都有第三个数。</p>
 <p>5. 一个数与其加一所得的数之间不存在其它数。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>原子陈述。</li><li>分子陈述（全称陈述，含条件与析取：∀<i>n</i>&gt;1，<i>n</i> 素或 <i>n</i> 合）。</li><li>不是陈述（祈使句）。</li><li>分子陈述（析取：<i>P</i> ∨ <i>Q</i>，「否则」表示第 2 个原子）。</li><li>分子陈述（否定）。</li></ol></div></details>
 </li>
 <li>对下面每个陈述，给出一个使它为真的论域，再给出一个使它为假的论域。
 <div class="opts">
@@ -1168,6 +1223,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. <span class="m">∀<i>x</i> ∀<i>y</i> (<i>x</i> &lt; <i>y</i> → ∃<i>z</i> (<i>x</i> &lt; <i>z</i> &lt; <i>y</i>))</span>。</p>
 <p>3. <span class="m">∃<i>x</i> ∀<i>y</i> ∀<i>z</i> (<i>y</i> &lt; <i>z</i> → <i>y</i> ≤ <i>x</i> ≤ <i>z</i>)</span>。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>无法确定（若 4 是最喜欢的数，则 4+1 不是，为假；若 4 不是，前件假，蕴涵为真）。</li><li>假（「3 不是素数」为假，合取为假）。</li><li>无法确定（「4 是素数」为假，该析取等价于「4 是我最喜欢的数」）。</li><li>真（前件「4 是素数」为假，蕴涵平凡为真）。</li><li>无法确定（「3 是素数」为真，该蕴涵等价于「3 是我最喜欢的数」）。</li><li>假（「4 不是素数」为假，合取为假）。</li></ol></div></details>
 </li>
 </ol>
 
@@ -1186,7 +1243,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">1.2.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>小蒂米的妈妈对他说：「如果你不把西兰花全吃掉，你就吃不到冰淇淋。」当然，蒂米最爱冰淇淋，于是他飞快地把西兰花吃得一干二净（其实味道还真不错）。</p>
 <p>晚饭过后，蒂米去要冰淇淋，却被告知：不给！蒂米有理由生气吗？为什么有，或为什么没有？</p>
 </div>
@@ -1456,6 +1513,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>4. 如果五边形是橙色的，那么圆是紫色的。</p>
 <p>5. 如果五边形不是橙色的，那么圆不是紫色的。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The main thing to realize is that we do not know the colors of these two shapes, but we do know that we are in one of three cases: We could have a purple diamond and blue circle.  We could have a diamond that was not purple but a blue circle.  Or we could have a diamond that was not purple and a circle that was not blue.  The case in which the diamond is purple but the circle is not blue cannot occur, as that would make the statement false.</p></div></details>
 </li>
 <li>假设陈述「如果正方形是黄色的，那么圆是紫色的」为真，同时假定它的逆命题为假。尽可能判断下面每个陈述的真假。
 <div class="opts">
@@ -1464,6 +1523,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>3. 正方形是黄色的。</p>
 <p>4. 正方形是黄色的，当且仅当圆是紫色的。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The only way for an implication <i>P</i>→ <i>Q</i> to be true but its converse to be false is for <i>Q</i> to be true and <i>P</i> to be false. Thus we know that square is purple and that circle is not orange.</p></div></details>
 </li>
 <li>考虑陈述「如果你给我魔豆，那么我给你一头牛」。判断下面每个陈述是原陈述的逆命题、逆否命题，还是都不是。
 <div class="opts">
@@ -1474,6 +1535,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>5. 你将给我魔豆，而我将不给你一头牛。</p>
 <p>6. 如果我将不给你一头牛，那么你将不给我魔豆。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The converse is "If I will give you a cow, then you will give me magic beans." The contrapositive is "If I will not give you a cow, then you will not give me magic beans." All the other statements are neither the converse nor contrapositive.</p></div></details>
 </li>
 <li>你发现了一篇关于图论的旧论文，讨论图的「黏度」（viscosity）——就你所知，这也许是作者凭空捏造的东西。论文里一条定理断言：「如果一个图满足条件 (V)，那么这个图是黏的。」下面哪些是这一断言的等价说法？哪些等价于该断言的逆命题？
 <div class="opts">
@@ -1483,6 +1546,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>4. 满足条件 (V) 是一个图为黏的必要条件。</p>
 <p>5. 如果一个图满足条件 (V)，那么它是黏的。</p>
 </div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Of course there are many answers. It helps to assume that the statement is true and the converse is <b>not</b> true. Think about what that means in the real world, and then start saying it in different ways. Some ideas: Use “necessary and sufficient” language, use “only if,” consider negations, use “or else” language.</p></div></details>
 </li>
 <li>下面哪些陈述等价于蕴涵「如果你中了彩票，那么你会富有」，哪些等价于该蕴涵的逆命题？
 <div class="opts">
@@ -1492,6 +1557,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>4. 如果你富有，那么你一定中过彩票。</p>
 <p>5. 你中彩票当且仅当你富有。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>设 <i>L</i>：中彩票，<i>R</i>：富有。原蕴涵是 <i>L</i> → <i>R</i>；逆命题是 <i>R</i> → <i>L</i>。</p><ol class="ans-nums"><li>¬<i>R</i> → ¬<i>L</i>：逆否命题，与<strong>原蕴涵等价</strong>。</li><li>「中彩票足以使人富有」= <i>L</i> → <i>R</i>：<strong>原蕴涵</strong>。</li><li><i>L</i> ∨ ¬<i>R</i>：与原蕴涵<strong>不等价</strong>（<i>L</i> 真、<i>R</i> 假时它真而原蕴涵假）。</li><li><i>R</i> → <i>L</i>：<strong>逆命题</strong>。</li><li><i>L</i> ↔ <i>R</i>：双条件，既非等价也非逆命题（= 原蕴涵 ∧ 逆命题）。</li></ol><p>等价于原蕴涵：1、2；等价于逆命题：4；其余 3、5 皆非。</p></div></details>
 </li>
 </ol>
 
@@ -1505,6 +1572,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>3. <span class="m">∀<i>y</i> ∃<i>x</i> (sin(<i>x</i>) = <i>y</i>)</span></p>
 <p>4. <span class="m">∀<i>x</i> ∀<i>y</i> (<i>x</i>³ = <i>y</i>³ → <i>x</i> = <i>y</i>)</span></p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The main thing to realize is that we do not know the colors of these two shapes, but we do know that we are in one of three cases: We could have a purple diamond and blue circle.  We could have a diamond that was not purple but a blue circle.  Or we could have a diamond that was not purple and a circle that was not blue.  The case in which the diamond is purple but the circle is not blue cannot occur, as that would make the statement false.</p></div></details>
 </li>
 <li>考虑陈述「如果 Oscar 吃中餐，那么他喝牛奶」。
 <div class="opts">
@@ -1514,6 +1583,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>4. 假设原陈述为真，且 Oscar 喝牛奶。你能（关于他是否吃中餐）得出什么结论？解释。</p>
 <p>5. 假设原陈述为真，且 Oscar 不喝牛奶。你能（关于他是否吃中餐）得出什么结论？解释。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The only way for an implication <i>P</i>→ <i>Q</i> to be true but its converse to be false is for <i>Q</i> to be true and <i>P</i> to be false. Thus we know that square is purple and that circle is not orange.</p></div></details>
 </li>
 <li>把下面每个陈述写成「如果……，那么……」的形式。注意，有些陈述可能为假（这对本题无妨）。
 <div class="opts">
@@ -1525,9 +1596,15 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>6. 一个数是素数，只要它不是偶数。</p>
 <p>7. 要么野马队赢下超级碗，要么他们根本不参加超级碗。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The converse is "If I will give you a cow, then you will give me magic beans." The contrapositive is "If I will not give you a cow, then you will not give me magic beans." All the other statements are neither the converse nor contrapositive.</p></div></details>
 </li>
-<li>考虑蕴涵「如果你打扫房间，那么你可以看电视」。尽可能多地改述这个蕴涵，然后对它的逆命题做同样的事。</li>
-<li>回顾微积分里的结论：如果函数在点 <span class="m"><i>c</i></span> 处可导，那么它在 <span class="m"><i>c</i></span> 处连续，但逆命题不成立（例如在点 0 处的 <span class="m"><i>f</i>(<i>x</i>) = |<i>x</i>|</span>）。用「必要／充分」的语言重述这个事实。</li>
+<li>考虑蕴涵「如果你打扫房间，那么你可以看电视」。尽可能多地改述这个蕴涵，然后对它的逆命题做同样的事。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Of course there are many answers. It helps to assume that the statement is true and the converse is <b>not</b> true. Think about what that means in the real world, and then start saying it in different ways. Some ideas: Use “necessary and sufficient” language, use “only if,” consider negations, use “or else” language.</p></div></details>
+</li>
+<li>回顾微积分里的结论：如果函数在点 <span class="m"><i>c</i></span> 处可导，那么它在 <span class="m"><i>c</i></span> 处连续，但逆命题不成立（例如在点 0 处的 <span class="m"><i>f</i>(<i>x</i>) = |<i>x</i>|</span>）。用「必要／充分」的语言重述这个事实。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>设 <i>L</i>：中彩票，<i>R</i>：富有。原蕴涵是 <i>L</i> → <i>R</i>；逆命题是 <i>R</i> → <i>L</i>。</p><ol class="ans-nums"><li>¬<i>R</i> → ¬<i>L</i>：逆否命题，与<strong>原蕴涵等价</strong>。</li><li>「中彩票足以使人富有」= <i>L</i> → <i>R</i>：<strong>原蕴涵</strong>。</li><li><i>L</i> ∨ ¬<i>R</i>：与原蕴涵<strong>不等价</strong>（<i>L</i> 真、<i>R</i> 假时它真而原蕴涵假）。</li><li><i>R</i> → <i>L</i>：<strong>逆命题</strong>。</li><li><i>L</i> ↔ <i>R</i>：双条件，既非等价也非逆命题（= 原蕴涵 ∧ 逆命题）。</li></ol><p>等价于原蕴涵：1、2；等价于逆命题：4；其余 3、5 皆非。</p></div></details>
+</li>
 <li>考虑陈述「对所有自然数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是素数，则 <span class="m"><i>n</i></span> 是孤独数（solitary）」。本题中你不需要知道孤独数是什么意思，只需知道它是某些数具有、另一些数不具有的性质。
 <div class="opts">
 <p>1. 写出该陈述的逆命题和逆否命题，并注明哪个是哪个。注意：原陈述断言一个蕴涵对所有 <span class="m"><i>n</i></span> 成立，我们是对那个蕴涵取逆命题和逆否命题。</p>
@@ -1536,6 +1613,16 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>4. 事实表明 8 是孤独数。这对原陈述、它的逆命题或逆否命题的真假告诉了你什么？解释。</p>
 <p>5. 假设原陈述为真，关于素数集 <span class="m"><i>P</i></span> 与孤独数集 <span class="m"><i>S</i></span> 之间的关系，你能说什么？解释。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li><b>逆命题</b>：对一切自然数 <i>n</i>，若 <i>n</i> 是孤独数，则 <i>n</i> 是素数。<br>
+<b>逆否命题</b>：对一切自然数 <i>n</i>，若 <i>n</i> 不是孤独数，则 <i>n</i> 不是素数。<br>
+原陈述是：对一切 <i>n</i>，若 <i>n</i> 是素数，则 <i>n</i> 是孤独数。</li>
+<li><b>否定</b>：存在自然数 <i>n</i>，<i>n</i> 是素数且 <i>n</i> 不是孤独数。要证明原陈述为假，须找出这样一个 <i>n</i>（既是素数又不是孤独数的反例）。</li>
+<li><b>真</b>。<i>10</i> 不是素数，前件为假，蕴涵式（假 ⇒ 任意）为真。</li>
+<li>8 是孤独数，但 8 不是素数。所以 8 是「孤独数却不是素数」的例子，它<b>否定了逆命题</b>（逆命题说「是孤独数 ⇒ 是素数」）。它不否定原陈述（原陈述只说素数必孤独），对逆否命题也没有直接说明。</li>
+<li>若原陈述为真，则「素数 ⇒ 孤独」成立，即素数集 <i>P</i> 是孤独数集 <i>S</i> 的<b>子集</b>：<i>P</i> ⊆ <i>S</i>。</li>
+</ol></div></details>
 </li>
 </ol>
 
@@ -1554,7 +1641,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">1.3.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>福尔摩斯总穿着他仅有的两件背心之一：一件花呢的、一件薄荷绿的。他总是要么穿绿背心，要么穿红鞋。每当他穿紫衬衫配绿背心时，他就选择不打领结。除非同时穿着紫衬衫或红鞋，否则他从不穿绿背心。每当他穿红鞋时，他也穿紫衬衫。今天，福尔摩斯打了一条领结。他还穿了什么？</p>
 </div>
 
@@ -1853,21 +1940,119 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">1.3.7</span>练习题</div>
 
 <ol class="ol-num">
-<li>为陈述 <span class="m">(<i>P</i> ∧ <i>Q</i>) → (<i>P</i> ∨ <i>Q</i>)</span> 制作真值表。</li>
-<li>补全陈述 <span class="m">¬<i>Q</i> ∨ (<i>Q</i> → <i>P</i>)</span> 的真值表。若已知该陈述为假，关于 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 你能得出什么？</li>
-<li>为陈述 <span class="m"><i>Q</i> → (¬<i>P</i> ∨ <i>R</i>)</span> 构造真值表。</li>
-<li>通过为两个陈述各补全真值表，判断 <span class="m"><i>P</i> → (<i>Q</i> ∨ <i>R</i>)</span> 与 <span class="m">(<i>P</i> → <i>Q</i>) ∨ (<i>P</i> → <i>R</i>)</span> 是否逻辑等价。</li>
+<li>为陈述 <span class="m">(<i>P</i> ∧ <i>Q</i>) → (<i>P</i> ∨ <i>Q</i>)</span> 制作真值表。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>If you think about what this statement is saying, it makes sense that it is a tautology (that it is true in every case).  The complete truth table is:</p>
+<table class="tbl-grid"><tbody>
+<tr><td><i>P</i></td><td><i>Q</i></td><td><i>P</i> ∧ <i>Q</i></td><td><i>P</i> ∨ <i>Q</i></td><td>(<i>P</i> ∧ <i>Q</i>) → (<i>P</i> ∨ <i>Q</i>))</td></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>F</td><td>T</td></tr>
+</tbody></table></div></details>
+</li>
+<li>补全陈述 <span class="m">¬<i>Q</i> ∨ (<i>Q</i> → <i>P</i>)</span> 的真值表。若已知该陈述为假，关于 <span class="m"><i>P</i></span> 与 <span class="m"><i>Q</i></span> 你能得出什么？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The complete truth table is:</p>
+<table class="tbl-grid"><tbody>
+<tr><td><i>P</i></td><td><i>Q</i></td><td>¬ <i>Q</i></td><td><i>Q</i> → <i>P</i></td><td>¬ <i>Q</i> ∨ (<i>Q</i> → <i>P</i>))</td></tr>
+<tr><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+</tbody></table>
+<p>If this statement is false, we must be in the third row, making <i>P</i> false and <i>Q</i> true.</p></div></details>
+</li>
+<li>为陈述 <span class="m"><i>Q</i> → (¬<i>P</i> ∨ <i>R</i>)</span> 构造真值表。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The complete truth table is:</p>
+<table class="tbl-grid"><tbody>
+<tr><td><i>P</i></td><td><i>Q</i></td><td><i>R</i></td><td>¬ <i>P</i></td><td><i>Q</i> → <i>R</i></td><td>¬ <i>P</i> ∧ (<i>Q</i> → <i>R</i>)</td></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+</tbody></table></div></details>
+</li>
+<li>通过为两个陈述各补全真值表，判断 <span class="m"><i>P</i> → (<i>Q</i> ∨ <i>R</i>)</span> 与 <span class="m">(<i>P</i> → <i>Q</i>) ∨ (<i>P</i> → <i>R</i>)</span> 是否逻辑等价。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The complete truth table is:</p>
+<table class="tbl-grid"><tbody>
+<tr><td><i>P</i></td><td><i>Q</i></td><td><i>R</i></td><td><i>P</i> → (<i>Q</i> ∨ <i>R</i>)</td><td>(<i>P</i> → <i>Q</i>) ∨ (<i>P</i>→ <i>R</i>)</td></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td></tr>
+</tbody></table>
+<p>Since the two columns are identical, the statements are logically equivalent.</p></div></details>
+</li>
 <li>判断下面是否为有效的推理规则：
 <div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → <i>Q</i></span>；<span class="m">¬<i>Q</i></span>；∴ <span class="m">¬<i>P</i></span></div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The complete truth table is:</p>
+<table class="tbl-grid"><tbody>
+<tr><td><i>P</i></td><td><i>Q</i></td><td><i>P</i> → <i>Q</i></td><td>¬ <i>Q</i></td><td>¬ <i>P</i></td></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+</tbody></table>
+<p>There is only one row in which both premises are true (row 4).  In this row, the conclusion is also true. Thus the deduction rule is valid.</p></div></details>
 </li>
 <li>判断下面是否为有效的推理规则：
 <div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → (<i>Q</i> ∨ <i>R</i>)</span>；<span class="m">¬(<i>P</i> → <i>Q</i>)</span>；∴ <span class="m"><i>R</i></span></div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The complete truth table is:</p>
+<table class="tbl-grid"><tbody>
+<tr><td><i>P</i></td><td><i>Q</i></td><td><i>R</i></td><td><i>P</i> → (<i>Q</i> ∨ <i>R</i>)</td><td>¬(<i>P</i> → <i>Q</i>)</td></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+</tbody></table>
+<p>There is only one row in which both premises are true (row 3).  In this row, the conclusion is also true, so the deduction rule is valid.</p></div></details>
 </li>
 <li>判断下面是否为有效的推理规则：
 <div class="fig"><b>推理形式</b>　<span class="m">(<i>P</i> ∧ <i>Q</i>) → <i>R</i></span>；<span class="m">¬<i>P</i> ∨ ¬<i>Q</i></span>；∴ <span class="m">¬<i>R</i></span></div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The complete truth table is:</p>
+<table class="tbl-grid"><tbody>
+<tr><td><i>P</i></td><td><i>Q</i></td><td><i>R</i></td><td>(<i>P</i> ∧ <i>Q</i>) → <i>R</i></td><td>¬ <i>P</i> ∨ ¬ <i>Q</i></td><td>¬ <i>R</i></td></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+</tbody></table>
+<p>In rows 3, 5, and 7 both of the premises are true, but the conclusion is false.  Thus the deduction rule is not valid.</p></div></details>
 </li>
 <li>判断下面是否为有效的推理规则：
 <div class="fig"><b>推理形式</b>　<span class="m"><i>P</i> → <i>Q</i></span>；<span class="m"><i>P</i> ∧ ¬<i>Q</i></span>；∴ <span class="m"><i>R</i></span></div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The complete truth table is:</p>
+<table class="tbl-grid"><tbody>
+<tr><td><i>P</i></td><td><i>Q</i></td><td><i>R</i></td><td><i>P</i> → <i>Q</i></td><td><i>P</i> ∧ ¬ <i>Q</i></td></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>F</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+</tbody></table>
+<p>There is no row in which both premises are true (indeed, these are contradictory premises; the second is the negation of the first).  Thus for every row in which both premises are true (i.e., no row), the conclusion is also true.  Therefore the deduction rule is valid.  (This is an example of how everything follows from a contradiction.)</p></div></details>
 </li>
 <li>下面哪些陈述是逻辑定律？即，无论论域是什么、无论把谓词解释成什么意思，哪些都为真？把所有符合的都选上。
 <div class="opts">
@@ -1876,6 +2061,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>C. <span class="m">¬∀<i>x</i> <i>P</i>(<i>x</i>) → ∃<i>x</i> <i>P</i>(<i>x</i>)</span></p>
 <p>D. <span class="m">∀<i>x</i> ∃<i>y</i> <i>P</i>(<i>x</i>, <i>y</i>) ↔ ∃<i>y</i> ∀<i>x</i> <i>P</i>(<i>x</i>, <i>y</i>)</span></p>
 </div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Write down three statements, and then take the negation of each (since he is a liar). You should find that Tommy ate one item and drank one item. ( <i>Q</i> is for cucumber sandwiches.)</p></div></details>
 </li>
 </ol>
 
@@ -1888,6 +2075,15 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p><b>巨魔 2：</b>我们是表兄弟，或者我们俩都是无赖。</p>
 </div>
 <p>两只巨魔可能都是骑士吗？记住，所有巨魔要么总是说真话的骑士，要么总是说谎的无赖。解释你的答案，并说明如何用真值表得出它。</p>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>If you think about what this statement is saying, it makes sense that it is a tautology (that it is true in every case).  The complete truth table is:</p>
+<table class="tbl-grid"><tbody>
+<tr><td><i>P</i></td><td><i>Q</i></td><td><i>P</i> ∧ <i>Q</i></td><td><i>P</i> ∨ <i>Q</i></td><td>(<i>P</i> ∧ <i>Q</i>) → (<i>P</i> ∨ <i>Q</i>))</td></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>F</td><td>T</td></tr>
+</tbody></table></div></details>
 </li>
 <li>接着你遇到三只巨魔，他们很贴心地戴着名牌。他们说：
 <div class="opts">
@@ -1896,6 +2092,16 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p><b>Ryan：</b>Quinn 是无赖，但 Pat 和我同类。</p>
 </div>
 <p>做一张包含全部三个陈述的真值表，再用它判定每只巨魔的身份。</p>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The complete truth table is:</p>
+<table class="tbl-grid"><tbody>
+<tr><td><i>P</i></td><td><i>Q</i></td><td>¬ <i>Q</i></td><td><i>Q</i> → <i>P</i></td><td>¬ <i>Q</i> ∨ (<i>Q</i> → <i>P</i>))</td></tr>
+<tr><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+</tbody></table>
+<p>If this statement is false, we must be in the third row, making <i>P</i> false and <i>Q</i> true.</p></div></details>
 </li>
 <li>考虑关于一场派对的陈述：「如果是你的生日或者会有蛋糕，那么会有蛋糕。」
 <div class="opts">
@@ -1905,6 +2111,19 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>4. 假设该陈述为真，若已知不会有蛋糕，你能得出什么（如果有的话）？</p>
 <p>5. 假设你发现该陈述是个谎言。你能得出什么？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The complete truth table is:</p>
+<table class="tbl-grid"><tbody>
+<tr><td><i>P</i></td><td><i>Q</i></td><td><i>R</i></td><td>¬ <i>P</i></td><td><i>Q</i> → <i>R</i></td><td>¬ <i>P</i> ∧ (<i>Q</i> → <i>R</i>)</td></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+</tbody></table></div></details>
 </li>
 <li>Geoff Poshingten 在一家高档披萨店决定点一份 calzone（意式馅饼）。侍者问他想要什么馅料，他回答：「我要意大利辣香肠或者香肠。另外，如果我要香肠，那我一定还要鹌鹑。哦，还有，如果我要意大利辣香肠或鹌鹑，那我一定还要里科塔奶酪。」
 <div class="opts">
@@ -1912,8 +2131,32 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. 侍者知道 Geoff 要么是说谎者、要么是说真话者（即他说的每句话全假，或全真）。是哪一个？</p>
 <p>3. 关于 Geoff 想要的 calzone 里的配料，侍者能得出什么（如果有的话）？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The complete truth table is:</p>
+<table class="tbl-grid"><tbody>
+<tr><td><i>P</i></td><td><i>Q</i></td><td><i>R</i></td><td><i>P</i> → (<i>Q</i> ∨ <i>R</i>)</td><td>(<i>P</i> → <i>Q</i>) ∨ (<i>P</i>→ <i>R</i>)</td></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td></tr>
+</tbody></table>
+<p>Since the two columns are identical, the statements are logically equivalent.</p></div></details>
 </li>
-<li>判断下面两个陈述是否逻辑等价：<span class="m">¬(<i>P</i> → <i>Q</i>)</span> 与 <span class="m"><i>P</i> ∧ ¬<i>Q</i></span>。说明你如何确定自己正确。</li>
+<li>判断下面两个陈述是否逻辑等价：<span class="m">¬(<i>P</i> → <i>Q</i>)</span> 与 <span class="m"><i>P</i> ∧ ¬<i>Q</i></span>。说明你如何确定自己正确。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The complete truth table is:</p>
+<table class="tbl-grid"><tbody>
+<tr><td><i>P</i></td><td><i>Q</i></td><td><i>P</i> → <i>Q</i></td><td>¬ <i>Q</i></td><td>¬ <i>P</i></td></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+</tbody></table>
+<p>There is only one row in which both premises are true (row 4).  In this row, the conclusion is also true. Thus the deduction rule is valid.</p></div></details>
+</li>
 <li>化简下列陈述（使否定只出现在变量之前）。
 <div class="opts">
 <p>1. <span class="m">¬(<i>P</i> → ¬<i>Q</i>)</span></p>
@@ -1921,6 +2164,20 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>3. <span class="m">¬((<i>P</i> → ¬<i>Q</i>) ∨ ¬(<i>R</i> ∧ ¬<i>R</i>))</span></p>
 <p>4. 「如果 Sam 不是男人那么 Chris 是女人，并且 Chris 不是女人，这是假的。」</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The complete truth table is:</p>
+<table class="tbl-grid"><tbody>
+<tr><td><i>P</i></td><td><i>Q</i></td><td><i>R</i></td><td><i>P</i> → (<i>Q</i> ∨ <i>R</i>)</td><td>¬(<i>P</i> → <i>Q</i>)</td></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+</tbody></table>
+<p>There is only one row in which both premises are true (row 3).  In this row, the conclusion is also true, so the deduction rule is valid.</p></div></details>
 </li>
 <li>用德摩根律和你所知的其它逻辑等价事实化简下列陈述，写出每一步。最终的陈述中，否定应只直接出现在句子变元或谓词（<span class="m"><i>P</i></span>、<span class="m"><i>Q</i></span>、<span class="m"><i>E</i>(<i>x</i>)</span> 等）旁边，且无双重否定。最好只用合取、析取和否定。
 <div class="opts">
@@ -1928,6 +2185,20 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. <span class="m">¬((¬<i>P</i> → ¬<i>Q</i>) ∧ (¬<i>Q</i> → <i>R</i>))</span>（小心蕴涵）。</p>
 <p>3. 对上面两小题，用真值表验证你的答案正确，即检查原陈述与你给出的化简式确实逻辑等价。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The complete truth table is:</p>
+<table class="tbl-grid"><tbody>
+<tr><td><i>P</i></td><td><i>Q</i></td><td><i>R</i></td><td>(<i>P</i> ∧ <i>Q</i>) → <i>R</i></td><td>¬ <i>P</i> ∨ ¬ <i>Q</i></td><td>¬ <i>R</i></td></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+<tr><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td><td>T</td></tr>
+</tbody></table>
+<p>In rows 3, 5, and 7 both of the premises are true, but the conclusion is false.  Thus the deduction rule is not valid.</p></div></details>
 </li>
 <li>考虑陈述「如果一个数是三角形数或平方数，那么它不是素数」。
 <div class="opts">
@@ -1935,6 +2206,20 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. 如果你相信该陈述为假，那么一个反例需要具备什么性质？结合真值表说明。</p>
 <p>3. 如果该陈述为真，关于必然为素数的数 5657，你能得出什么？同样结合真值表说明。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The complete truth table is:</p>
+<table class="tbl-grid"><tbody>
+<tr><td><i>P</i></td><td><i>Q</i></td><td><i>R</i></td><td><i>P</i> → <i>Q</i></td><td><i>P</i> ∧ ¬ <i>Q</i></td></tr>
+<tr><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>T</td><td>F</td><td>T</td><td>F</td><td>T</td></tr>
+<tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td></tr>
+<tr><td>F</td><td>T</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>T</td><td>T</td><td>F</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td>T</td><td>F</td></tr>
+</tbody></table>
+<p>There is no row in which both premises are true (indeed, these are contradictory premises; the second is the negation of the first).  Thus for every row in which both premises are true (i.e., no row), the conclusion is also true.  Therefore the deduction rule is valid.  (This is an example of how everything follows from a contradiction.)</p></div></details>
 </li>
 </ol>
 
@@ -1995,7 +2280,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">1.4.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>迷你数独是一个 4 × 4 的方格阵，分成四个 2 × 2 的宫。目标是在每格中填入 1 到 4 的一个数字，使得任何一行、任何一列、任何一宫中都没有重复的数字。</p>
 <p>下面是一个简单的迷你数独题，你可以试着解一下。</p>
 <div class="fig"><b>迷你数独题面</b>（按原书数据重排；原书 p62）：第一行第 1 格为 2、第二行第 3 格为 1、第三行第 2 格为 4、第四行第 4 格为 3，其余格为空。</div>
@@ -2005,7 +2290,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 </div>
 
 <div class="act">
-<div class="k">Try it 1.4.2</div>
+<div class="k">动手试一试 1.4.2</div>
 <p>试着往一个空的迷你数独里填数字，看能否推翻探究活动中要我们证明的那条陈述。是什么挡住了你？简要说明你认为这条陈述是真还是假，以及理由。</p>
 </div>
 
@@ -2350,7 +2635,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>• 设 <span class="m"><i>n</i></span> 是任意整数，并假定 <span class="m"><i>n</i></span> 是偶数。</p>
 <p>• 由于任何数与偶数的乘积都是偶数，</p>
 <p>• <span class="m">7<i>n</i></span> 必为偶数。</p>
-</div></li>
+</div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>The claim that ∀ <i>x</i> <i>P</i>(<i>x</i>) means that <i>P</i>(<i>n</i>) is true no matter what <i>n</i> you consider in the domain of discourse. Thus the only way to prove that ∀ <i>x</i> <i>P</i>(<i>x</i>) is true is to check or otherwise argue that <i>P</i>(<i>n</i>) is true for all <i>n</i> in the domain.</li><li>To prove ∀ <i>x</i> <i>P</i>(<i>x</i>) is false all you need is one example of an element in the domain for which <i>P</i>(<i>n</i>) is false. This is often called a <b>counterexample</b>.</li><li>We are simply claiming that there is some element <i>n</i> in the domain of discourse for which <i>P</i>(<i>n</i>) is true. If you can find one such element, you have verified the claim.</li><li>Here we are claiming that no element we find will make <i>P</i>(<i>n</i>) true. The only way to be sure of this is to verify that <b>every</b> element of the domain makes <i>P</i>(<i>n</i>) false. Note that the level of proof needed for this statement is the same as to prove that ∀ <i>x</i> <i>P</i>(<i>x</i>) is true.</li></ol></div></details>
+</li>
 
 <li>把下面若干语句排成陈述「对任意整数 <span class="m"><i>n</i></span>，若 <span class="m">7<i>n</i></span> 是偶数，则 <span class="m"><i>n</i></span> 是偶数」的一个正确证明。
 <div class="opts">
@@ -2363,7 +2650,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>• 设 <span class="m"><i>n</i></span> 是任意整数，并假定 <span class="m"><i>n</i></span> 是奇数。</p>
 <p>• 由于 7 是奇数，而奇数与奇数的乘积是奇数，</p>
 <p>• <span class="m">7<i>n</i></span> 必为奇数。</p>
-</div></li>
+</div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>For all integers <i>a</i> and <i>b</i>, if <i>a</i> or <i>b</i> is not even, then <i>a</i>+<i>b</i> is not even.</li><li>For all integers <i>a</i> and <i>b</i>, if <i>a</i> and <i>b</i> are even, then <i>a</i>+<i>b</i> is even.</li><li>There are numbers <i>a</i> and <i>b</i> such that <i>a</i>+<i>b</i> is even but <i>a</i> and <i>b</i> are not both even.</li><li>False. For example, <i>a</i> = 3 and <i>b</i> = 5 <i>a</i>+<i>b</i> = 8, but neither <i>a</i> nor <i>b</i> is even.</li><li>False, since it is equivalent to the original statement.</li><li>True. Let <i>a</i> and <i>b</i> be integers. Assume both are even. Then <i>a</i> = 2<i>k</i> and <i>b</i> = 2<i>j</i> for some integers <i>k</i> and <i>j</i> But then <i>a</i>+<i>b</i> = 2<i>k</i> + 2<i>j</i> = 2(<i>k</i>+<i>j</i>), which is even.</li><li>True, since the statement is false.</li></ol></div></details>
+</li>
 
 <li>考虑陈述「对任意数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i> + <i>b</i></span> 是奇数，则 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是奇数」。用逆否证明给出该陈述的有效证明：从下面选出若干语句排成完整证明。
 <div class="opts">
@@ -2375,7 +2664,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>• 设 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是整数，并假定 <span class="m"><i>a</i> + <i>b</i></span> 是奇数但二者都是偶数。</p>
 <p>• 两个奇数之和必为偶数。</p>
 <p>• 但这样 <span class="m"><i>a</i> + <i>b</i></span> 既是偶数又是奇数，矛盾。</p>
-</div></li>
+</div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>Proof by contradiction. Start of proof: Assume, for the sake of contradiction, that there are integers <i>x</i> and <i>y</i> such that <i>x</i> is a prime greater than 5 and <i>x</i> = 6<i>y</i> + 3 End of proof: … this is a contradiction, so there are no such integers.</li><li>Direct proof. Start of proof: Let <i>n</i> be an integer. Assume <i>n</i> is a multiple of 3. End of proof: Therefore <i>n</i> can be written as the sum of consecutive integers.</li><li>Proof by contrapositive. Start of proof: Let <i>a</i> and <i>b</i> be integers. Assume that <i>a</i> and <i>b</i> are even. End of proof: Therefore <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> is even.</li></ol></div></details>
+</li>
 
 <li>考虑同一条陈述「对任意数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i> + <i>b</i></span> 是奇数，则 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是奇数」。这次用反证法，从下面选出若干语句给出有效证明。
 <div class="opts">
@@ -2387,14 +2678,18 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>• 两个偶数之和必为偶数。</p>
 <p>• 两个奇数之和必为偶数。</p>
 <p>• 但这样 <span class="m"><i>a</i> + <i>b</i></span> 既是偶数又是奇数，矛盾。</p>
-</div></li>
+</div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><p>Direct proof.</p><p class="ans-proof"><b>证明。</b></p><p>Let <i>n</i> be an integer. Assume <i>n</i> is even. Then <i>n</i> = 2<i>k</i> for some integer <i>k</i> Thus 8<i>n</i> = 16<i>k</i> = 2(8<i>k</i>) Therefore 8<i>n</i> is even.</p></li></ol></div></details>
+</li>
 
 <li>下面有三条陈述，各配了一个可能的证明首行。分别说明该首行是直接证明、逆否证明还是反证法的开头。
 <div class="opts">
 <p>1. 陈述：对每个整数 <span class="m"><i>n</i></span>，数 <span class="m">7<sup><i>n</i></sup> − 1</span> 能被 6 整除。首行：设存在某个整数 <span class="m"><i>n</i></span> 使 <span class="m">7<sup><i>n</i></sup> − 1</span> 不能被 6 整除。</p>
 <p>2. 陈述：对任意整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是素数，则 <span class="m"><i>n</i></span> 是孤独数。首行：设 <span class="m"><i>n</i></span> 是整数，并假定 <span class="m"><i>n</i></span> 不是孤独数。</p>
 <p>3. 陈述：若一个图形是五边形，则它的内角和为 480 度。首行：考虑任意一个图形，并假定它是五边形。</p>
-</div></li>
+</div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><p>This is an example of the pigeonhole principle. We can prove it by contrapositive.</p><p class="ans-proof"><b>证明。</b></p><p>Suppose that each number only came up 6 or fewer times. So there are at most six 1’s, six 2’s, and so on. That’s a total of 36 dice, so you must not have rolled all 40 dice.</p></li></ol></div></details>
+</li>
 
 <li>对陈述「若函数 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 是双射，则 <span class="m">|<i>A</i>| = |<i>B</i>|</span>」，三种风格的证明第一行分别该是什么？把下面的候选首行与三种风格配对。
 <div class="opts">
@@ -2404,7 +2699,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 </div>
 <div class="opts">
 <p>直接证明　　逆否证明　　反证法</p>
-</div></li>
+</div>
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>One of the implications will be a direct proof; the other will be a proof by contrapositive.</p></div></details>
+</li>
 </ol>
 
 <div class="subsec"><span class="n">1.4.8</span>补充习题</div>
@@ -2416,7 +2713,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. 要证明 <span class="m">∀<i>x</i> <i>P</i>(<i>x</i>)</span> 为假，你需要做什么？</p>
 <p>3. 要证明 <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span> 为真，你需要做什么？</p>
 <p>4. 要证明 <span class="m">∃<i>x</i> <i>P</i>(<i>x</i>)</span> 为假，你需要做什么？</p>
-</div></li>
+</div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>The claim that ∀ <i>x</i> <i>P</i>(<i>x</i>) means that <i>P</i>(<i>n</i>) is true no matter what <i>n</i> you consider in the domain of discourse. Thus the only way to prove that ∀ <i>x</i> <i>P</i>(<i>x</i>) is true is to check or otherwise argue that <i>P</i>(<i>n</i>) is true for all <i>n</i> in the domain.</li><li>To prove ∀ <i>x</i> <i>P</i>(<i>x</i>) is false all you need is one example of an element in the domain for which <i>P</i>(<i>n</i>) is false. This is often called a <b>counterexample</b>.</li><li>We are simply claiming that there is some element <i>n</i> in the domain of discourse for which <i>P</i>(<i>n</i>) is true. If you can find one such element, you have verified the claim.</li><li>Here we are claiming that no element we find will make <i>P</i>(<i>n</i>) true. The only way to be sure of this is to verify that <b>every</b> element of the domain makes <i>P</i>(<i>n</i>) false. Note that the level of proof needed for this statement is the same as to prove that ∀ <i>x</i> <i>P</i>(<i>x</i>) is true.</li></ol></div></details>
+</li>
 
 <li>考虑陈述「对所有整数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i> + <i>b</i></span> 是偶数，则 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 都是偶数」。
 <div class="opts">
@@ -2427,40 +2726,58 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>5. 原陈述的逆否命题是真还是假？证明你的回答。</p>
 <p>6. 原陈述的逆命题是真还是假？证明你的回答。</p>
 <p>7. 原陈述的否定是真还是假？证明你的回答。</p>
-</div></li>
+</div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>For all integers <i>a</i> and <i>b</i>, if <i>a</i> or <i>b</i> is not even, then <i>a</i>+<i>b</i> is not even.</li><li>For all integers <i>a</i> and <i>b</i>, if <i>a</i> and <i>b</i> are even, then <i>a</i>+<i>b</i> is even.</li><li>There are numbers <i>a</i> and <i>b</i> such that <i>a</i>+<i>b</i> is even but <i>a</i> and <i>b</i> are not both even.</li><li>False. For example, <i>a</i> = 3 and <i>b</i> = 5 <i>a</i>+<i>b</i> = 8, but neither <i>a</i> nor <i>b</i> is even.</li><li>False, since it is equivalent to the original statement.</li><li>True. Let <i>a</i> and <i>b</i> be integers. Assume both are even. Then <i>a</i> = 2<i>k</i> and <i>b</i> = 2<i>j</i> for some integers <i>k</i> and <i>j</i> But then <i>a</i>+<i>b</i> = 2<i>k</i> + 2<i>j</i> = 2(<i>k</i>+<i>j</i>), which is even.</li><li>True, since the statement is false.</li></ol></div></details>
+</li>
 
 <li>对下面每条陈述，说明应当用哪种证明方法，再说明证明如何开头、如何收尾。能把中间补出来有加分。
 <div class="opts">
 <p>1. 不存在整数 <span class="m"><i>x</i></span> 与 <span class="m"><i>y</i></span>，使 <span class="m"><i>x</i></span> 是大于 5 的素数且 <span class="m"><i>x</i> = 6<i>y</i> + 3</span>。</p>
 <p>2. 对所有整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是 3 的倍数，则 <span class="m"><i>n</i></span> 可以写成连续整数之和。</p>
 <p>3. 对所有整数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i>² + <i>b</i>²</span> 是奇数，则 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是奇数。</p>
-</div></li>
+</div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>Proof by contradiction. Start of proof: Assume, for the sake of contradiction, that there are integers <i>x</i> and <i>y</i> such that <i>x</i> is a prime greater than 5 and <i>x</i> = 6<i>y</i> + 3 End of proof: … this is a contradiction, so there are no such integers.</li><li>Direct proof. Start of proof: Let <i>n</i> be an integer. Assume <i>n</i> is a multiple of 3. End of proof: Therefore <i>n</i> can be written as the sum of consecutive integers.</li><li>Proof by contrapositive. Start of proof: Let <i>a</i> and <i>b</i> be integers. Assume that <i>a</i> and <i>b</i> are even. End of proof: Therefore <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> is even.</li></ol></div></details>
+</li>
 
 <li>考虑陈述「对所有整数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是偶数，则 <span class="m">8<i>n</i></span> 是偶数」。
 <div class="opts">
 <p>1. 证明该陈述。你用的是哪种证明？</p>
 <p>2. 逆命题为真吗？证明或反驳。</p>
-</div></li>
+</div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><p>Direct proof.</p><p class="ans-proof"><b>证明。</b></p><p>Let <i>n</i> be an integer. Assume <i>n</i> is even. Then <i>n</i> = 2<i>k</i> for some integer <i>k</i> Thus 8<i>n</i> = 16<i>k</i> = 2(8<i>k</i>) Therefore 8<i>n</i> is even.</p></li></ol></div></details>
+</li>
 
 <li>游戏 TENZI 附带 40 枚六面骰（每面标 1 到 6）。设你把 40 枚骰子全掷出去。
 <div class="opts">
 <p>1. 证明至少有七枚骰子掷出同一个数字。</p>
 <p>2. 要掷多少枚骰子，才能保证其中某四枚全都相同、或全都不同？证明你的回答。</p>
-</div></li>
+</div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><p>This is an example of the pigeonhole principle. We can prove it by contrapositive.</p><p class="ans-proof"><b>证明。</b></p><p>Suppose that each number only came up 6 or fewer times. So there are at most six 1’s, six 2’s, and so on. That’s a total of 36 dice, so you must not have rolled all 40 dice.</p></li></ol></div></details>
+</li>
 
-<li>证明：对所有整数 <span class="m"><i>n</i></span>，<span class="m"><i>n</i></span> 是偶数当且仅当 <span class="m">3<i>n</i></span> 是偶数。也就是说，两个蕴涵都要证明：若 <span class="m"><i>n</i></span> 是偶数则 <span class="m">3<i>n</i></span> 是偶数；若 <span class="m">3<i>n</i></span> 是偶数则 <span class="m"><i>n</i></span> 是偶数。</li>
+<li>证明：对所有整数 <span class="m"><i>n</i></span>，<span class="m"><i>n</i></span> 是偶数当且仅当 <span class="m">3<i>n</i></span> 是偶数。也就是说，两个蕴涵都要证明：若 <span class="m"><i>n</i></span> 是偶数则 <span class="m">3<i>n</i></span> 是偶数；若 <span class="m">3<i>n</i></span> 是偶数则 <span class="m"><i>n</i></span> 是偶数。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>One of the implications will be a direct proof; the other will be a proof by contrapositive.</p></div></details>
+</li>
 
-<li>证明 <span class="m">√3</span> 是无理数。</li>
+<li>证明 <span class="m">√3</span> 是无理数。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>This is really an exercise in modifying the proof that √(2) is irrational.  There you proved things were even; here they will be multiples of 3.</p></div></details>
+</li>
 
 <li>考虑陈述「对所有整数 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span>，若 <span class="m"><i>a</i></span> 是偶数且 <span class="m"><i>b</i></span> 是 3 的倍数，则 <span class="m"><i>ab</i></span> 是 6 的倍数」。
 <div class="opts">
 <p>1. 证明该陈述。你用的是哪种证明？</p>
 <p>2. 写出逆命题。它为真吗？证明或反驳。</p>
-</div></li>
+</div>
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Part (a) should be a relatively easy direct proof.  Look for a counterexample for part (b).</p></div></details>
+</li>
 
-<li>证明陈述「对所有整数 <span class="m"><i>n</i></span>，若 <span class="m">5<i>n</i></span> 是奇数，则 <span class="m"><i>n</i></span> 是奇数」。明确说明你用的是哪种证明风格。</li>
+<li>证明陈述「对所有整数 <span class="m"><i>n</i></span>，若 <span class="m">5<i>n</i></span> 是奇数，则 <span class="m"><i>n</i></span> 是奇数」。明确说明你用的是哪种证明风格。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>命题：对所有整数 <i>n</i>，若 5<i>n</i> 是奇数，则 <i>n</i> 是奇数。</p><p><strong>证明（逆否证法）</strong>：证逆否命题「若 <i>n</i> 不是奇数（即 <i>n</i> 是偶数），则 5<i>n</i> 不是奇数（即 5<i>n</i> 是偶数）」。设 <i>n</i> = 2<i>k</i>（<i>k</i> ∈ ℤ），则 5<i>n</i> = 5·2<i>k</i> = 2(5<i>k</i>) 是偶数，不是奇数。逆否命题成立，原命题成立。</p><p>（直接证也行：设 5<i>n</i> 是奇数；若 <i>n</i> = 2<i>k</i> 是偶数，则 5<i>n</i> = 10<i>k</i> 是偶数，矛盾，故 <i>n</i> 是奇数。）</p></div></details>
+</li>
 
-<li>证明陈述「对所有整数 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span>，若 <span class="m"><i>a</i>² + <i>b</i>² = <i>c</i>²</span>，则 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是偶数」。</li>
+<li>证明陈述「对所有整数 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span>，若 <span class="m"><i>a</i>² + <i>b</i>² = <i>c</i>²</span>，则 <span class="m"><i>a</i></span> 或 <span class="m"><i>b</i></span> 是偶数」。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>A proof by contradiction would be reasonable here, because then you get to assume that both <i>a</i> <b>and</b> <i>b</i> are odd.  Deduce that <i>c</i><sup>2</sup> is even, and therefore a multiple of 4 (why? and why is that a contradiction?).</p></div></details>
+</li>
 
 <li>设你要证明如下蕴涵：对所有数 <span class="m"><i>n</i></span>，若 <span class="m"><i>n</i></span> 是素数，则 <span class="m"><i>n</i></span> 是孤独数。分别写出下列三种证法的开头与结尾：
 <div class="opts">
@@ -2468,7 +2785,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. 逆否证明</p>
 <p>3. 反证法</p>
 </div>
-不必给出证明的中间部分（因为你并不知道「孤独数」是什么意思），但务必写出证明开头几行与最后几行，好让人看清你会遵循的逻辑结构。</li>
+不必给出证明的中间部分（因为你并不知道「孤独数」是什么意思），但务必写出证明开头几行与最后几行，好让人看清你会遵循的逻辑结构。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>(1) <strong>直接证明</strong>：设 <i>n</i> 是素数。……（中间推理）……因此 <i>n</i> 是孤独数。</p><p>(2) <strong>逆否证明</strong>：设 <i>n</i> 不是孤独数。……（中间推理）……因此 <i>n</i> 不是素数。所以原蕴涵成立。</p><p>(3) <strong>反证法</strong>：假设存在素数 <i>n</i> 且 <i>n</i> 不是孤独数。……（中间推理）……得到矛盾。因此原蕴涵成立。</p></div></details>
+</li>
 </ol>
 
 <ol class="ol-num" style="counter-reset:q 11">
@@ -2523,7 +2842,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">1.5.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>设一个聚会上有 15 个人。多数人彼此已经认识，但仍有一些人决定握手。有没有可能让聚会上的每个人都恰好与另外三个人握手？</p>
 </div>
 
@@ -2785,7 +3104,11 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>B. 设 <span class="m"><i>b</i></span> 是 <span class="m"><i>B</i></span> 的一个元素。</p>
 <p>C. 设 <span class="m"><i>a</i></span> 是 <span class="m"><i>A</i></span> 的一个元素。</p>
 <p>D. 设 <span class="m"><i>B</i></span> 中有一个元素 <span class="m"><i>b</i></span> 不在 <span class="m"><i>A</i></span> 中。</p>
-</div></li>
+</div>
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>To prove that <i>A</i> ⊆ <i>B</i> if and only if <i>A</i> ∪ <i>B</i> = <i>B</i>, you need to prove two implications:</p>
+<ol class="ans-nums"><li>If <i>A</i> ⊆ <i>B</i>, then <i>A</i> ∪ <i>B</i> = <i>B</i></li><li>If <i>A</i> ∪ <i>B</i> = <i>B</i>, then <i>A</i> ⊆ <i>B</i></li></ol>
+<p>To prove two sets are equal, we usually prove that each is a subset of the other.</p></div></details>
+</li>
 
 <li>设要证对所有集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 都有 <span class="m"><i>A</i> ∩ <i>B</i> ⊆ <i>A</i></span>。下列哪项是反证法的好开头？
 <div class="opts">
@@ -2793,7 +3116,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>B. 设 <span class="m"><i>A</i> ∩ <i>B</i></span> 中有一个元素 <span class="m"><i>a</i></span> 不在 <span class="m"><i>A</i></span> 中。</p>
 <p>C. 设 <span class="m"><i>a</i></span> 是 <span class="m"><i>A</i></span> 的一个元素。</p>
 <p>D. 设 <span class="m"><i>a</i></span> 是 <span class="m"><i>A</i> ∩ <i>B</i></span> 的一个元素。</p>
-</div></li>
+</div>
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>要证对所有集合 <i>A</i>、<i>B</i> 有 <i>A</i> ∩ <i>B</i> ⊆ <i>A</i>。反证法的开头应否定结论「<i>A</i> ∩ <i>B</i> ⊆ <i>A</i>」，即假设存在 <i>a</i> ∈ <i>A</i> ∩ <i>B</i> 但 <i>a</i> ∉ <i>A</i>。</p><p>答案是 <strong>B</strong>。</p></div></details>
+</li>
 
 <li>把下面若干语句排成陈述「对任意集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，若 <span class="m"><i>B</i> ⊆ <i>A</i> ∩ <i>B</i></span> 则 <span class="m"><i>B</i> ⊆ <i>A</i></span>」的一个正确证明。
 <div class="opts">
@@ -2806,7 +3131,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>• 于是 <span class="m"><i>b</i></span> 是 <span class="m"><i>B</i></span> 的元素，因为 <span class="m"><i>B</i> ⊆ <i>A</i> ∩ <i>B</i></span>。</p>
 <p>• 因此 <span class="m"><i>B</i> ⊆ <i>A</i></span>。</p>
 <p>• 假定 <span class="m"><i>A</i> ⊆ <i>B</i></span>。</p>
-</div></li>
+</div>
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>正确顺序：</p><ol class="ans-nums"><li>假定 <i>B</i> ⊆ <i>A</i> ∩ <i>B</i>，并设 <i>b</i> 是 <i>B</i> 的一个元素。</li><li>于是 <i>b</i> 是 <i>A</i> ∩ <i>B</i> 的元素，因为 <i>B</i> ⊆ <i>A</i> ∩ <i>B</i>。</li><li>由于 <i>A</i> ∩ <i>B</i> 含所有同时属于 <i>A</i> 与 <i>B</i> 的元素，<i>b</i> 是 <i>A</i> 的元素。</li><li>因此 <i>B</i> ⊆ <i>A</i>。</li></ol></div></details>
+</li>
 
 <li>证明对任意集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，<span class="m">(<i>A</i> ∩ <i>B</i>) ∪ <i>A</i> = <i>A</i></span>。把下面的语句排成正确的证明。
 <div class="opts">
@@ -2820,7 +3147,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>• 于是 <span class="m"><i>x</i></span> 是 <span class="m">(<i>A</i> ∩ <i>B</i>) ∪ <i>A</i></span> 的元素，因为 <span class="m"><i>x</i></span> 在 <span class="m"><i>A</i></span> 中或在另一个集合中。</p>
 <p>• 于是 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i> ∩ <i>B</i></span> 的元素，或 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i></span> 的元素。</p>
 <p>• 设 <span class="m"><i>x</i></span> 是 <span class="m"><i>A</i></span> 的一个元素。</p>
-</div></li>
+</div>
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>首先，我们证 (<i>A</i> ∩ <i>B</i>) ∪ <i>A</i> ⊆ <i>A</i>。</li><li>设 <i>x</i> 是 (<i>A</i> ∩ <i>B</i>) ∪ <i>A</i> 的一个元素。</li><li>于是 <i>x</i> 是 <i>A</i> 中的元素，或是 <i>A</i> ∩ <i>B</i> 中的元素。</li><li>若 <i>x</i> ∈ <i>A</i> 则已得；若 <i>x</i> ∈ <i>A</i> ∩ <i>B</i>，则 <i>x</i> ∈ <i>A</i>。两种情形 <i>x</i> ∈ <i>A</i>，故 (<i>A</i> ∩ <i>B</i>) ∪ <i>A</i> ⊆ <i>A</i>。</li><li>其次，我们证 <i>A</i> ⊆ (<i>A</i> ∩ <i>B</i>) ∪ <i>A</i>。</li><li>设 <i>x</i> ∈ <i>A</i>，则 <i>x</i> ∈ (<i>A</i> ∩ <i>B</i>) ∪ <i>A</i>，故 <i>A</i> ⊆ (<i>A</i> ∩ <i>B</i>) ∪ <i>A</i>。</li><li>综上，(<i>A</i> ∩ <i>B</i>) ∪ <i>A</i> = <i>A</i>。</li></ol></div></details>
+</li>
 
 <li>设 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>B</i> ⊆ <i>Y</i></span> 是陪域的一个子集。定义 <span class="m"><i>B</i></span> 在 <span class="m"><i>f</i></span> 下的<b>原像</b>为集合 <span class="m"><i>f</i><sup>−1</sup>(<i>B</i>) = {<i>x</i> ∈ <i>X</i> : <i>f</i>(<i>x</i>) ∈ <i>B</i>}</span>，即定义域中所有被映到 <span class="m"><i>B</i></span> 中元素的元素。<br>
 证明：若 <span class="m"><i>B</i><sub>1</sub> ⊆ <i>B</i><sub>2</sub></span> 是陪域的子集，则 <span class="m"><i>f</i><sup>−1</sup>(<i>B</i><sub>1</sub>) ⊆ <i>f</i><sup>−1</sup>(<i>B</i><sub>2</sub>)</span>。把下面若干语句排成正确的证明。
@@ -2834,36 +3163,62 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>• 这进而意味着 <span class="m"><i>a</i></span> 是 <span class="m"><i>f</i><sup>−1</sup>(<i>B</i><sub>2</sub>)</span> 的元素。</p>
 <p>• 设 <span class="m"><i>b</i></span> 是 <span class="m"><i>B</i><sub>1</sub></span> 的一个元素。</p>
 <p>• 设 <span class="m"><i>a</i></span> 是 <span class="m"><i>f</i><sup>−1</sup>(<i>B</i><sub>1</sub>)</span> 的一个元素。</p>
-</div></li>
+</div>
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>正确顺序：</p><ol class="ans-nums"><li>假定 <i>B</i><sub>1</sub> ⊆ <i>B</i><sub>2</sub>。</li><li>设 <i>a</i> ∈ <i>f</i><sup>−1</sup>(<i>B</i><sub>1</sub>)。</li><li>于是 <i>f</i>(<i>a</i>) ∈ <i>B</i><sub>1</sub>（按原像的定义）。</li><li>由于 <i>B</i><sub>1</sub> ⊆ <i>B</i><sub>2</sub>，<i>f</i>(<i>a</i>) ∈ <i>B</i><sub>2</sub>。</li><li>因此 <i>a</i> ∈ <i>f</i><sup>−1</sup>(<i>B</i><sub>2</sub>)。</li><li>所以 <i>f</i><sup>−1</sup>(<i>B</i><sub>1</sub>) ⊆ <i>f</i><sup>−1</sup>(<i>B</i><sub>2</sub>)。</li></ol></div></details>
+</li>
 </ol>
 
 <div class="subsec"><span class="n">1.5.8</span>补充习题</div>
 
 <ol class="ol-num">
-<li>证明：对任意两个集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，<span class="m"><i>A</i> ⊆ <i>B</i></span> 当且仅当 <span class="m"><i>A</i> ∪ <i>B</i> = <i>B</i></span>。</li>
+<li>证明：对任意两个集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，<span class="m"><i>A</i> ⊆ <i>B</i></span> 当且仅当 <span class="m"><i>A</i> ∪ <i>B</i> = <i>B</i></span>。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>To prove that <i>A</i> ⊆ <i>B</i> if and only if <i>A</i> ∪ <i>B</i> = <i>B</i>, you need to prove two implications:</p>
+<ol class="ans-nums"><li>If <i>A</i> ⊆ <i>B</i>, then <i>A</i> ∪ <i>B</i> = <i>B</i></li><li>If <i>A</i> ∪ <i>B</i> = <i>B</i>, then <i>A</i> ⊆ <i>B</i></li></ol>
+<p>To prove two sets are equal, we usually prove that each is a subset of the other.</p></div></details>
+</li>
 
-<li>集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的交集记作 <span class="m"><i>A</i> ∩ <i>B</i></span>，是同时属于 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的全体元素之集。证明：对任意两个集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，<span class="m"><i>A</i> ⊆ <i>B</i></span> 当且仅当 <span class="m"><i>A</i> ∩ <i>B</i> = <i>A</i></span>。</li>
+<li>集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的交集记作 <span class="m"><i>A</i> ∩ <i>B</i></span>，是同时属于 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的全体元素之集。证明：对任意两个集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，<span class="m"><i>A</i> ⊆ <i>B</i></span> 当且仅当 <span class="m"><i>A</i> ∩ <i>B</i> = <i>A</i></span>。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>要证对所有集合 <i>A</i>、<i>B</i> 有 <i>A</i> ∩ <i>B</i> ⊆ <i>A</i>。反证法的开头应否定结论「<i>A</i> ∩ <i>B</i> ⊆ <i>A</i>」，即假设存在 <i>a</i> ∈ <i>A</i> ∩ <i>B</i> 但 <i>a</i> ∉ <i>A</i>。</p><p>答案是 <strong>B</strong>。</p></div></details>
+</li>
 
-<li>证明：对任意集合 <span class="m"><i>A</i>, <i>B</i>, <i>C</i></span>，若 <span class="m"><i>A</i> ∪ <i>B</i> ⊆ <i>C</i></span>，则 <span class="m"><i>A</i> ⊆ <i>C</i></span> 且 <span class="m"><i>B</i> ⊆ <i>C</i></span>。</li>
+<li>证明：对任意集合 <span class="m"><i>A</i>, <i>B</i>, <i>C</i></span>，若 <span class="m"><i>A</i> ∪ <i>B</i> ⊆ <i>C</i></span>，则 <span class="m"><i>A</i> ⊆ <i>C</i></span> 且 <span class="m"><i>B</i> ⊆ <i>C</i></span>。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>正确顺序：</p><ol class="ans-nums"><li>假定 <i>B</i> ⊆ <i>A</i> ∩ <i>B</i>，并设 <i>b</i> 是 <i>B</i> 的一个元素。</li><li>于是 <i>b</i> 是 <i>A</i> ∩ <i>B</i> 的元素，因为 <i>B</i> ⊆ <i>A</i> ∩ <i>B</i>。</li><li>由于 <i>A</i> ∩ <i>B</i> 含所有同时属于 <i>A</i> 与 <i>B</i> 的元素，<i>b</i> 是 <i>A</i> 的元素。</li><li>因此 <i>B</i> ⊆ <i>A</i>。</li></ol></div></details>
+</li>
 
-<li>证明：对任意集合 <span class="m"><i>A</i>, <i>B</i>, <i>C</i></span>，若 <span class="m"><i>A</i> ⊆ <i>C</i></span> 且 <span class="m"><i>B</i> ⊆ <i>C</i></span>，则 <span class="m"><i>A</i> ∪ <i>B</i> ⊆ <i>C</i></span>。</li>
+<li>证明：对任意集合 <span class="m"><i>A</i>, <i>B</i>, <i>C</i></span>，若 <span class="m"><i>A</i> ⊆ <i>C</i></span> 且 <span class="m"><i>B</i> ⊆ <i>C</i></span>，则 <span class="m"><i>A</i> ∪ <i>B</i> ⊆ <i>C</i></span>。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>首先，我们证 (<i>A</i> ∩ <i>B</i>) ∪ <i>A</i> ⊆ <i>A</i>。</li><li>设 <i>x</i> 是 (<i>A</i> ∩ <i>B</i>) ∪ <i>A</i> 的一个元素。</li><li>于是 <i>x</i> 是 <i>A</i> 中的元素，或是 <i>A</i> ∩ <i>B</i> 中的元素。</li><li>若 <i>x</i> ∈ <i>A</i> 则已得；若 <i>x</i> ∈ <i>A</i> ∩ <i>B</i>，则 <i>x</i> ∈ <i>A</i>。两种情形 <i>x</i> ∈ <i>A</i>，故 (<i>A</i> ∩ <i>B</i>) ∪ <i>A</i> ⊆ <i>A</i>。</li><li>其次，我们证 <i>A</i> ⊆ (<i>A</i> ∩ <i>B</i>) ∪ <i>A</i>。</li><li>设 <i>x</i> ∈ <i>A</i>，则 <i>x</i> ∈ (<i>A</i> ∩ <i>B</i>) ∪ <i>A</i>，故 <i>A</i> ⊆ (<i>A</i> ∩ <i>B</i>) ∪ <i>A</i>。</li><li>综上，(<i>A</i> ∩ <i>B</i>) ∪ <i>A</i> = <i>A</i>。</li></ol></div></details>
+</li>
 
-<li>集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的<b>差集</b>记作 <span class="m"><i>A</i> \ <i>B</i></span>，是在 <span class="m"><i>A</i></span> 中但不在 <span class="m"><i>B</i></span> 中的全体元素之集。<b>空集</b>记作 ∅，是不含任何元素的集合。证明：若 <span class="m"><i>A</i> \ <i>B</i> = <i>A</i></span>，则 <span class="m"><i>A</i> ∩ <i>B</i> = ∅</span>。</li>
+<li>集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的<b>差集</b>记作 <span class="m"><i>A</i> \ <i>B</i></span>，是在 <span class="m"><i>A</i></span> 中但不在 <span class="m"><i>B</i></span> 中的全体元素之集。<b>空集</b>记作 ∅，是不含任何元素的集合。证明：若 <span class="m"><i>A</i> \ <i>B</i> = <i>A</i></span>，则 <span class="m"><i>A</i> ∩ <i>B</i> = ∅</span>。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>正确顺序：</p><ol class="ans-nums"><li>假定 <i>B</i><sub>1</sub> ⊆ <i>B</i><sub>2</sub>。</li><li>设 <i>a</i> ∈ <i>f</i><sup>−1</sup>(<i>B</i><sub>1</sub>)。</li><li>于是 <i>f</i>(<i>a</i>) ∈ <i>B</i><sub>1</sub>（按原像的定义）。</li><li>由于 <i>B</i><sub>1</sub> ⊆ <i>B</i><sub>2</sub>，<i>f</i>(<i>a</i>) ∈ <i>B</i><sub>2</sub>。</li><li>因此 <i>a</i> ∈ <i>f</i><sup>−1</sup>(<i>B</i><sub>2</sub>)。</li><li>所以 <i>f</i><sup>−1</sup>(<i>B</i><sub>1</sub>) ⊆ <i>f</i><sup>−1</sup>(<i>B</i><sub>2</sub>)。</li></ol></div></details>
+</li>
 
-<li>证明：若 <span class="m"><i>A</i> \ <i>B</i> = <i>B</i> \ <i>A</i></span>，则 <span class="m"><i>A</i> = <i>B</i></span>。</li>
+<li>证明：若 <span class="m"><i>A</i> \ <i>B</i> = <i>B</i> \ <i>A</i></span>，则 <span class="m"><i>A</i> = <i>B</i></span>。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>证明</b>：设 <i>A</i> \ <i>B</i> = <i>B</i> \ <i>A</i>。</p>
+<p>先证 <i>A</i> ⊆ <i>B</i>：任取 <i>x</i> ∈ <i>A</i>。若 <i>x</i> ∈ <i>B</i>，已得；若 <i>x</i> ∉ <i>B</i>，则 <i>x</i> ∈ <i>A</i> \ <i>B</i> = <i>B</i> \ <i>A</i>，于是 <i>x</i> ∈ <i>A</i> 且 <i>x</i> ∉ <i>A</i>，矛盾。故必有 <i>x</i> ∈ <i>B</i>，即 <i>A</i> ⊆ <i>B</i>。</p>
+<p>同理可证 <i>B</i> ⊆ <i>A</i>：任取 <i>y</i> ∈ <i>B</i>，若 <i>y</i> ∉ <i>A</i>，则 <i>y</i> ∈ <i>B</i> \ <i>A</i> = <i>A</i> \ <i>B</i>，得 <i>y</i> ∈ <i>A</i> 矛盾。故 <i>y</i> ∈ <i>A</i>。</p>
+<p>于是 <i>A</i> = <i>B</i>。∎（反过来若 <i>A</i> = <i>B</i>，则 <i>A</i> \ <i>B</i> = <i>B</i> \ <i>A</i> = ∅。）</p></div></details>
+</li>
 
 <li>设 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是 <span class="m"><i>X</i></span> 的子集。
 <div class="opts">
 <p>(a) 证明 <span class="m"><i>f</i>(<i>A</i> ∩ <i>B</i>) ⊆ <i>f</i>(<i>A</i>) ∩ <i>f</i>(<i>B</i>)</span>。</p>
 <p>(b) 找出一个函数与两个集合 <span class="m"><i>A</i></span>、<span class="m"><i>B</i></span>，使 <span class="m"><i>f</i>(<i>A</i> ∩ <i>B</i>) ≠ <i>f</i>(<i>A</i>) ∩ <i>f</i>(<i>B</i>)</span>。</p>
-</div></li>
+</div>
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li><b>(a)</b> 任取 <i>y</i> ∈ <i>f</i>(<i>A</i> ∩ <i>B</i>)。则存在 <i>x</i> ∈ <i>A</i> ∩ <i>B</i> 使 <i>y</i> = <i>f</i>(<i>x</i>)。由 <i>x</i> ∈ <i>A</i> 得 <i>y</i> ∈ <i>f</i>(<i>A</i>)；由 <i>x</i> ∈ <i>B</i> 得 <i>y</i> ∈ <i>f</i>(<i>B</i>)。故 <i>y</i> ∈ <i>f</i>(<i>A</i>) ∩ <i>f</i>(<i>B</i>)。所以 <i>f</i>(<i>A</i> ∩ <i>B</i>) ⊆ <i>f</i>(<i>A</i>) ∩ <i>f</i>(<i>B</i>)。</li>
+<li><b>(b)</b> 取 <i>X</i> = {1, 2}，<i>Y</i> = {5}，<i>f</i>(1) = 5，<i>f</i>(2) = 5；取 <i>A</i> = {1}，<i>B</i> = {2}。则 <i>A</i> ∩ <i>B</i> = ∅，<i>f</i>(<i>A</i> ∩ <i>B</i>) = ∅；而 <i>f</i>(<i>A</i>) = {5}，<i>f</i>(<i>B</i>) = {5}，<i>f</i>(<i>A</i>) ∩ <i>f</i>(<i>B</i>) = {5}。于是 <i>f</i>(<i>A</i> ∩ <i>B</i>) = ∅ ≠ {5} = <i>f</i>(<i>A</i>) ∩ <i>f</i>(<i>B</i>)。</li>
+</ol></div></details>
+</li>
 
 <li>设 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是 <span class="m"><i>X</i></span> 的子集。
 <div class="opts">
 <p>(a) 证明 <span class="m"><i>f</i>(<i>A</i> ∪ <i>B</i>) ⊆ <i>f</i>(<i>A</i>) ∪ <i>f</i>(<i>B</i>)</span>。</p>
 <p>(b) 证明 <span class="m"><i>f</i>(<i>A</i>) ∪ <i>f</i>(<i>B</i>) ⊆ <i>f</i>(<i>A</i> ∪ <i>B</i>)</span>。</p>
 <p>(c) 由上面两段证明你能得出什么结论？</p>
-</div></li>
+</div>
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>证：<i>A</i> ⊆ <i>B</i> ⇔ <i>A</i> ∩ <i>B</i> = <i>A</i>。</p><p>(⇒) 设 <i>A</i> ⊆ <i>B</i>。显然 <i>A</i> ∩ <i>B</i> ⊆ <i>A</i>；反之设 <i>x</i> ∈ <i>A</i>，由 <i>A</i> ⊆ <i>B</i> 得 <i>x</i> ∈ <i>B</i>，故 <i>x</i> ∈ <i>A</i> ∩ <i>B</i>，得 <i>A</i> ⊆ <i>A</i> ∩ <i>B</i>。故 <i>A</i> ∩ <i>B</i> = <i>A</i>。</p><p>(⇐) 设 <i>A</i> ∩ <i>B</i> = <i>A</i>。任取 <i>x</i> ∈ <i>A</i>，则 <i>x</i> ∈ <i>A</i> ∩ <i>B</i>，故 <i>x</i> ∈ <i>B</i>。所以 <i>A</i> ⊆ <i>B</i>。</p></div></details>
+</li>
 
 <li>给定函数 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 与集合 <span class="m"><i>B</i> ⊆ <i>Y</i></span>，定义 <span class="m"><i>B</i></span> 在 <span class="m"><i>f</i></span> 下的<b>原像</b>为 <span class="m"><i>f</i><sup>−1</sup>(<i>B</i>) = {<i>x</i> ∈ <i>X</i> : <i>f</i>(<i>x</i>) ∈ <i>B</i>}</span>，即定义域中所有被映到 <span class="m"><i>B</i></span> 中元素的元素。
 <div class="opts">
@@ -2872,11 +3227,17 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(c) 给出一个函数 <span class="m"><i>f</i></span> 与一个集合 <span class="m"><i>C</i></span>，使 <span class="m"><i>C</i> ≠ <i>f</i><sup>−1</sup>(<i>f</i>(<i>C</i>))</span>。</p>
 <p>(d) 证明：对任意集合 <span class="m"><i>D</i> ⊆ <i>Y</i></span>，<span class="m"><i>f</i>(<i>f</i><sup>−1</sup>(<i>D</i>)) ⊆ <i>D</i></span>。</p>
 <p>(e) 给出一个函数 <span class="m"><i>f</i></span> 与一个集合 <span class="m"><i>D</i></span>，使 <span class="m"><i>f</i>(<i>f</i><sup>−1</sup>(<i>D</i>)) ≠ <i>D</i></span>。</p>
-</div></li>
+</div>
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>证：若 <i>A</i> ∪ <i>B</i> ⊆ <i>C</i>，则 <i>A</i> ⊆ <i>C</i> 且 <i>B</i> ⊆ <i>C</i>。</p><p>设 <i>x</i> ∈ <i>A</i>，则 <i>x</i> ∈ <i>A</i> ∪ <i>B</i>，由 <i>A</i> ∪ <i>B</i> ⊆ <i>C</i> 得 <i>x</i> ∈ <i>C</i>，故 <i>A</i> ⊆ <i>C</i>。同理 <i>B</i> ⊆ <i>C</i>。</p></div></details>
+</li>
 
-<li>设 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是 <span class="m"><i>Y</i></span> 的子集。证明 <span class="m"><i>f</i><sup>−1</sup>(<i>A</i> ∩ <i>B</i>) = <i>f</i><sup>−1</sup>(<i>A</i>) ∩ <i>f</i><sup>−1</sup>(<i>B</i>)</span>。</li>
+<li>设 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是 <span class="m"><i>Y</i></span> 的子集。证明 <span class="m"><i>f</i><sup>−1</sup>(<i>A</i> ∩ <i>B</i>) = <i>f</i><sup>−1</sup>(<i>A</i>) ∩ <i>f</i><sup>−1</sup>(<i>B</i>)</span>。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>证：若 <i>A</i> ⊆ <i>C</i> 且 <i>B</i> ⊆ <i>C</i>，则 <i>A</i> ∪ <i>B</i> ⊆ <i>C</i>。</p><p>设 <i>x</i> ∈ <i>A</i> ∪ <i>B</i>。则 <i>x</i> ∈ <i>A</i> 或 <i>x</i> ∈ <i>B</i>。前一种情形由 <i>A</i> ⊆ <i>C</i> 得 <i>x</i> ∈ <i>C</i>；后一种由 <i>B</i> ⊆ <i>C</i> 得 <i>x</i> ∈ <i>C</i>。总之 <i>x</i> ∈ <i>C</i>，故 <i>A</i> ∪ <i>B</i> ⊆ <i>C</i>。</p></div></details>
+</li>
 
-<li>设 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是 <span class="m"><i>Y</i></span> 的子集。证明 <span class="m"><i>f</i><sup>−1</sup>(<i>A</i> ∪ <i>B</i>) = <i>f</i><sup>−1</sup>(<i>A</i>) ∪ <i>f</i><sup>−1</sup>(<i>B</i>)</span>。</li>
+<li>设 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 是 <span class="m"><i>Y</i></span> 的子集。证明 <span class="m"><i>f</i><sup>−1</sup>(<i>A</i> ∪ <i>B</i>) = <i>f</i><sup>−1</sup>(<i>A</i>) ∪ <i>f</i><sup>−1</sup>(<i>B</i>)</span>。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>证：若 <i>A</i> \ <i>B</i> = <i>A</i>，则 <i>A</i> ∩ <i>B</i> = ∅。</p><p>设存在 <i>x</i> ∈ <i>A</i> ∩ <i>B</i>。则 <i>x</i> ∈ <i>A</i> 且 <i>x</i> ∈ <i>B</i>，于是 <i>x</i> ∉ <i>A</i> \ <i>B</i>，这与 <i>A</i> \ <i>B</i> = <i>A</i> 且 <i>x</i> ∈ <i>A</i> 矛盾。故 <i>A</i> ∩ <i>B</i> 中没有元素，即 <i>A</i> ∩ <i>B</i> = ∅。</p></div></details>
+</li>
 
 <li>对下列每个关系，判断是否传递；若传递，给出证明；若不传递，给出反例。
 <div class="opts">
@@ -2884,7 +3245,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(b) ℝ 上的「≤」（小于等于）关系。</p>
 <p>(c) 平面上直线之集上的「⊥」（垂直于）关系。</p>
 <p>(d) 平面上三角形之集上的「∼」（相似于）关系（两个三角形相似指它们角相同，但大小未必相同）。</p>
-</div></li>
+</div>
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>证：若 <i>A</i> \ <i>B</i> = <i>B</i> \ <i>A</i>，则 <i>A</i> = <i>B</i>。</p><p>先证 <i>A</i> ⊆ <i>B</i>：设 <i>x</i> ∈ <i>A</i>。若 <i>x</i> ∈ <i>B</i> 则已得；若 <i>x</i> ∉ <i>B</i>，则 <i>x</i> ∈ <i>A</i> \ <i>B</i> = <i>B</i> \ <i>A</i>，这将给出 <i>x</i> ∈ <i>B</i>，矛盾。故 <i>x</i> ∈ <i>B</i>。</p><p>同理 <i>B</i> ⊆ <i>A</i>。所以 <i>A</i> = <i>B</i>。</p></div></details>
+</li>
 </ol>
 
 <div class="sec" id="sec16"><span class="n">1.6</span><h2>本章小结</h2><span class="tag">原书 p116–118</span></div>

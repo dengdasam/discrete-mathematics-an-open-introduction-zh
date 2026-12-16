@@ -685,6 +685,37 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 @media (max-width:900px){.intro .scope .row{flex-wrap:wrap}.intro .scope .ch{flex:0 0 100%}}
 
 
+/* ---- 答案折叠块（原书解答 / 原书提示 / 译者补写）：覆盖模板自带的 details 卡片样式 ---- */
+details.ans{margin:6px 0 2px;background:transparent;border:0;border-left:2px solid var(--line2);border-radius:0;padding:2px 0 2px 10px;font-size:.93em;color:var(--ink2);break-inside:auto}
+details.ans > summary{cursor:pointer;list-style:none;user-select:none;display:flex;align-items:baseline;gap:6px;font-size:.9em;color:var(--ink2);line-height:1.9;border:0;padding:0;margin:0}
+details.ans > summary::-webkit-details-marker{display:none}
+details.ans > summary::before{content:"▸";display:inline-block;font-size:.78em;color:var(--ink3);transition:transform .15s;line-height:1}
+details.ans[open] > summary::before{content:"▸";transform:rotate(90deg)}
+details.ans > summary + *{margin-top:2px}
+.ans-k{display:inline-block;border:1px solid var(--line);padding:0 5px;font-size:.86em;line-height:1.5;font-family:var(--sans);white-space:nowrap;border-radius:2px}
+.ans-sol > summary .ans-k{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ans-hint > summary .ans-k{border-color:var(--ink);color:var(--ink)}
+.ans-gen > summary .ans-k{border-style:dashed;color:var(--ink3);border-color:var(--ink3)}
+.ans-b{margin-top:6px;padding:4px 0 2px}
+details.ans .ans-b p{text-indent:0;margin:0 0 8px}
+details.ans .ans-b > :last-child{margin-bottom:0}
+details.ans .ans-b ol.ans-nums,details.ans .ans-b ol.ans-nums ul{margin:4px 0 8px;padding:0 0 0 4px;list-style:none;counter-reset:ac;color:inherit;font-size:1em}
+details.ans .ans-nums > li{position:relative;padding:2px 0 2px 26px;line-height:1.8;counter-increment:ac;text-indent:0;margin:0}
+details.ans .ans-nums > li::before{content:counter(ac) ".";position:absolute;left:0;top:2px;font-size:.92em;color:var(--ink2);font-variant-numeric:tabular-nums}
+details.ans .ans-b hr{margin:10px 0;border:0;border-top:1px solid var(--line2)}
+.ansimg{display:inline-block;margin:4px 6px 4px 0}
+.ansfig{max-width:100%;height:auto;max-height:240px;vertical-align:middle}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .12em;font-size:.92em}
+.frac > .num{border-bottom:1px solid var(--ink);padding:0 .16em}
+.frac > .den{padding:0 .16em}
+.ovl{position:relative;display:inline-block;line-height:1.2}
+.ovl > .ovl-top{position:absolute;left:0;top:-.06em;white-space:nowrap}
+@media print{
+  details.ans > .ans-b{display:block !important}
+  details.ans > summary{display:none}
+  details.ans{border-left:0;padding-left:0}
+}
+
 </style>
 </head>
 <body data-ch="apx">
@@ -718,9 +749,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="row"><span>作者</span><b>O. Levin</b></div>
 <div class="row"><span>已译页</span><b>420</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
-<div class="row"><span>状态</span><b>阶段 3 · 第 5 章</b></div>
+<div class="row"><span>状态</span><b>全译完 · 附答案</b></div>
 </div>
-<div class="side-status">阶段 3：第 0–4 章已全部译完；第 5 章「离散结构再探」集合与函数两节译完（累计 420 页）。</div>
+<div class="side-status">阶段 3：第 0–5 章全部译完（累计 420 页）；各习题后附折叠答案，分「原书解答」「原书提示」「译者补写」三类。</div>
 <div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–408、p389–420<br>非官方译本 · 按章分册 · 零外链</div>
 </aside>
 
@@ -791,7 +822,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>group / ring / matroid</td><td>群／环／拟阵</td><td></td></tr>
 <tr><td>POSet</td><td>偏序集</td><td></td></tr>
 <tr><td>Boolean algebra</td><td>布尔代数</td><td></td></tr>
-<tr><td>Investigate!</td><td>探究活动</td><td>保留原标签文字</td></tr>
+<tr><td>Investigate!</td><td>探究活动</td><td>已译为中文</td></tr>
 <tr><td>Try it</td><td>动手试一试</td><td>带编号的活动</td></tr>
 <tr><td>By the way...</td><td>顺便一说</td><td>旁注</td></tr>
 <tr><td>Reading Questions</td><td>阅读问题</td><td>每节末</td></tr>
@@ -1021,7 +1052,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>multiplicity</td><td>重数</td><td>元素在多重集中出现的次数</td></tr>
 <tr><td>sticks and stones / stars and bars</td><td>棍与石／星与杠</td><td>把多重集编码为位串的方法；亦称球与箱</td></tr>
 <tr><td>distinguished arrangements</td><td>区分排列</td><td>3.5.1 节分类表的行标题</td></tr>
-<tr><td>Section Preview</td><td>节前预览</td><td>每节开头的 Investigate! 与预览活动</td></tr>
+<tr><td>Section Preview</td><td>节前预览</td><td>每节开头的探究活动与预览活动</td></tr>
 <tr><td>combinatorial proof</td><td>组合证明</td><td>用两种方法数同一问题，3.6 节</td></tr>
 <tr><td>binomial identity</td><td>二项式恒等式</td><td>涉及二项式系数的恒等式</td></tr>
 <tr><td>combinatorial argument</td><td>组合论证</td><td>3.6.3 节三步法</td></tr>
@@ -1048,12 +1079,12 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>surjective / surjection</td><td>满射</td><td>陪域每个元素都在值域中；3.8.4 节</td></tr>
 <tr><td>full house</td><td>葫芦</td><td>三张同点数加两张另一点数；补充习题 3.7.1</td></tr>
 <tr><td>shell game</td><td>猜球游戏</td><td>三只杯子两色球；补充习题 3.7.8</td></tr>
-<tr><td>animal crackers</td><td>动物饼干</td><td>3.9 节 Investigate! 的计数对象</td></tr>
+<tr><td>animal crackers</td><td>动物饼干</td><td>3.9 节探究活动的计数对象</td></tr>
 <tr><td>enumerative combinatorics</td><td>枚举组合学</td><td>3.9 节结语提到的大领域</td></tr>
 <tr><td>Chapter Review</td><td>章末复习</td><td>3.9.1 节的 20 道复习题</td></tr>
 <tr><td>index / indices</td><td>下标／下标（复数）</td><td>表示项在序列中位置的变量；例 4.1.10</td></tr>
 <tr><td>recurrence relation</td><td>递推关系</td><td>把 <span class="m"><i>a</i><sub><i>n</i></sub></span> 写成前面若干项的函数；4.1.2 节</td></tr>
-<tr><td>Tower of Hanoi</td><td>汉诺塔</td><td>三根柱子搬圆盘的经典谜题；4.1.1 节 Investigate!</td></tr>
+<tr><td>Tower of Hanoi</td><td>汉诺塔</td><td>三根柱子搬圆盘的经典谜题；4.1.1 节探究活动</td></tr>
 <tr><td>Fibonacci sequence / numbers</td><td>斐波那契序列／斐波那契数</td><td><span class="m"><i>F</i><sub>0</sub> = 0</span>, <span class="m"><i>F</i><sub>1</sub> = 1</span>, <span class="m"><i>F</i><sub><i>n</i></sub> = <i>F</i><sub><i>n</i>−1</sub> + <i>F</i><sub><i>n</i>−2</sub></span>；例 4.1.6</td></tr>
 <tr><td>square numbers</td><td>平方数</td><td><span class="m"><i>a</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup></span>；4.1.2 节常见序列</td></tr>
 <tr><td>partial sums</td><td>部分和</td><td><span class="m"><i>b</i><sub><i>n</i></sub> = <i>a</i><sub>1</sub> + <i>a</i><sub>2</sub> + · · · + <i>a</i><sub><i>n</i></sub></span> 构成的序列；4.1.3 节</td></tr>
@@ -1084,7 +1115,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>dominoes</td><td>多米诺骨牌</td><td>归纳法的直观比喻；4.5.3 节</td></tr>
 <tr><td>strong induction</td><td>强归纳法</td><td>假定对所有 <span class="m"><i>j</i> ≤ <i>k</i></span> 有 <span class="m"><i>P</i>(<i>j</i>)</span> 为真；4.6 节</td></tr>
 <tr><td>prime number</td><td>素数</td><td>大于 1 且除 1 与自身外无其他正因数的自然数；例 4.6.4</td></tr>
-<tr><td>chocolate bar</td><td>巧克力</td><td>4.6 节 Investigate! 的掰巧克力谜题</td></tr>
+<tr><td>chocolate bar</td><td>巧克力</td><td>4.6 节探究活动的掰巧克力谜题</td></tr>
 <tr><td>double induction</td><td>双重归纳</td><td>对两个变量同时归纳；补充习题 4.6.7</td></tr>
 <tr><td>hockey stick theorem</td><td>曲棍球棒定理</td><td><span class="m"><span class="binom"><span><b>4</b><b>0</b></span></span> + <span class="binom"><span><b>5</b><b>1</b></span></span> + · · · = <span class="binom"><span><b>5 + <i>n</i></b><b><i>n</i></b></span></span></span>；补充习题 4.5.21</td></tr>
 <tr><td>power set</td><td>幂集</td><td>全部子集构成的集合 <span class="m">𝒫(<i>A</i>)</span>；5.1.2 节</td></tr>
@@ -1097,7 +1128,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>complete inverse image</td><td>完全逆像</td><td><span class="m"><i>f</i><sup>−1</sup>(<i>y</i>)</span> 是集合，不是反函数；5.2.3 节</td></tr>
 <tr><td>composition</td><td>复合</td><td><span class="m"><i>g</i> ∘ <i>f</i></span>；练习题 5.2.20</td></tr>
 <tr><td>Collatz conjecture</td><td>考拉兹猜想</td><td>3<i>n</i>+1 型映射最终都到 1；练习题 5.2.11</td></tr>
-<tr><td>Chocolate bar (investigation)</td><td>掰巧克力（探究）</td><td>4.6 节 Investigate! 的巧克力谜题</td></tr>
+<tr><td>Chocolate bar (investigation)</td><td>掰巧克力（探究）</td><td>4.6 节探究活动的巧克力谜题</td></tr>
 </table></div>
 
 <div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 3 验收数据 · 二十四批累计</span></div>
@@ -1112,7 +1143,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td><b>译文正文</b></td><td>6,450 汉字</td><td>7,043 汉字</td><td>6,234 汉字</td><td>6,882 汉字</td><td>9,287 汉字</td><td>6,485 汉字</td><td><b>42,381 汉字</b></td></tr>
 <tr><td><b>平均每页</b></td><td>425 词 → 586 汉字</td><td>346 词 → 414 汉字</td><td>353 词 → 445 汉字</td><td>327 词 → 382 汉字</td><td>371 词 → 442 汉字</td><td>369 词 → 405 汉字</td><td><b>361 词 → 437 汉字</b></td></tr>
 <tr><td><b>数学片段</b></td><td>95 处</td><td>214 处</td><td>140 处</td><td>262 处</td><td>476 处</td><td>556 处</td><td><b>1,743 处</b>行内 <span class="m">.m</span>；另有显示公式 9＋12＋2 处</td></tr>
-<tr><td><b>探究活动</b></td><td>3 个</td><td>3 个</td><td>2 个</td><td>3 个</td><td>2 个</td><td>1 个</td><td><b>14 个</b>；Investigate! 6、Try it 4、预习活动 4，另含 0.1 节讨论 1</td></tr>
+<tr><td><b>探究活动</b></td><td>3 个</td><td>3 个</td><td>2 个</td><td>3 个</td><td>2 个</td><td>1 个</td><td><b>14 个</b>；探究活动 6、动手试一试 4、预习活动 4，另含 0.1 节讨论 1</td></tr>
 <tr><td><b>定义 / 定理 / 例 / 注</b></td><td>3 个</td><td>15 个</td><td>14 个</td><td>18 个</td><td>25 个</td><td>18 个</td><td><b>93 个</b>；1.5 节含定义 1.5.2／1.5.6／1.5.10／1.5.13／1.5.16、命题 1.5.4／1.5.8／1.5.12／1.5.18、推论 1.5.9</td></tr>
 <tr><td><b>阅读问题</b></td><td>5 道</td><td>3 道</td><td>3 道</td><td>3 道</td><td>4 道</td><td>3 道</td><td><b>21 道</b></td></tr>
 <tr><td><b>练习 / 补充习题</b></td><td>0 道</td><td>10 ＋ 3 道</td><td>5 ＋ 6 道</td><td>9 ＋ 17 道</td><td>6 ＋ 22 道</td><td>5 ＋ 12 道</td><td><b>95 道</b>大题；另含 Chapter Review 11 道，合计 106 道</td></tr>
@@ -1336,7 +1367,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 </table>
 </div>
 
-<p>第 3 章 3.8 节「用容斥原理处理进阶计数」把容斥原理推广到三类进阶问题：上界限制的多重集（例 3.8.2–3.8.4，含 10 块饼干分 4 个孩子且每人不超过 2 块的「0 种分法」）、错排（例 3.8.6、3.8.7 的门牌与帽子）、满射函数（例 3.8.10–3.8.14，并由此得到 <span class="m"><i>n</i>!</span> 的恒等式证明）。3.9 节「本章小结」用动物饼干 Investigate!、计数技术选择建议、章末复习 20 道题收束整章。原文合计 6,800 词 → 译文 9,128 汉字。</p>
+<p>第 3 章 3.8 节「用容斥原理处理进阶计数」把容斥原理推广到三类进阶问题：上界限制的多重集（例 3.8.2–3.8.4，含 10 块饼干分 4 个孩子且每人不超过 2 块的「0 种分法」）、错排（例 3.8.6、3.8.7 的门牌与帽子）、满射函数（例 3.8.10–3.8.14，并由此得到 <span class="m"><i>n</i>!</span> 的恒等式证明）。3.9 节「本章小结」用动物饼干探究活动、计数技术选择建议、章末复习 20 道题收束整章。原文合计 6,800 词 → 译文 9,128 汉字。</p>
 
 <div class="qh">第 23 批（第 4 章 4.1–4.7 节，p331–408）</div>
 
@@ -1349,14 +1380,14 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td><b>平均每页</b></td><td>358 词 → 347 汉字</td><td><b>332 词 → 379 汉字</b></td><td>本批公式与符号较多，汉字数略低于词数</td></tr>
 <tr><td><b>数学片段</b></td><td>1,810 处</td><td><b>6,693 处</b></td><td>行内 <span class="m">.m</span>；另含组合数 <span class="m">.binom</span> 8 处</td></tr>
 <tr><td><b>定义 / 定理 / 例 / 注</b></td><td>42 个框</td><td><b>281 个</b></td><td>含定义 4.1.1、4.2.2、4.2.3、4.3.3、4.3.5、4.4.1、4.4.3、4.4.4、4.5.1、4.6.1 等；定理 4.3.6 等</td></tr>
-<tr><td><b>探究活动</b></td><td>13 个</td><td><b>27 个</b></td><td>Investigate! 与各节预览活动</td></tr>
+<tr><td><b>探究活动</b></td><td>13 个</td><td><b>27 个</b></td><td>探究活动与各节预览活动</td></tr>
 <tr><td><b>大题总数</b></td><td>75 道（另含子问）</td><td><b>477 道</b></td><td>阅读问题 21、练习题 67、补充习题 54、章末复习 17 道（4.7 另含大量子问）</td></tr>
 <tr><td><b>术语 / 脚注</b></td><td>新增 36 条、2 条</td><td><b>392 条</b>术语、<b>28 条</b>脚注</td><td>新增索引、递推关系、汉诺塔、斐波那契序列、部分和、差分序列、算术序列、几何序列、裂项相消、迭代、多项式拟合、逆序相加、分治法、特征方程、特征根、重根、数学归纳法、强归纳法、二重归纳、曲棍球棒定理等</td></tr>
 <tr><td><b>表格 / 分片</b></td><td>8 表、33 分片</td><td><b>219 表、174 分片</b></td><td>Python 代码表 3 张、SageMath/numpy 表 2 张、其余为题目信息表</td></tr>
 </table>
 </div>
 
-<p>第 4 章「序列」七节全部译完：4.1 序列（汉诺塔、常见序列、部分和与差分、Python 演示）、4.2 算术与几何序列（点阵 Investigate!、高斯求和脚注）、4.3 多项式拟合（颠倒相加、Δᵏ-常数、SageMath 与 numpy 解方程组）、4.4 递推关系求解（1×15 铺砖、特征根法、重根）、4.5 数学归纳法（6ⁿ 个位、递归推理、形式化）、4.6 强归纳法（巧克力 Investigate!、分而治之）、4.7 本章小结（魔法咖啡豆 Investigate!、章末复习 17 题）。原文 27,891 词 → 译文 27,058 汉字。</p>
+<p>第 4 章「序列」七节全部译完：4.1 序列（汉诺塔、常见序列、部分和与差分、Python 演示）、4.2 算术与几何序列（点阵探究活动、高斯求和脚注）、4.3 多项式拟合（颠倒相加、Δᵏ-常数、SageMath 与 numpy 解方程组）、4.4 递推关系求解（1×15 铺砖、特征根法、重根）、4.5 数学归纳法（6ⁿ 个位、递归推理、形式化）、4.6 强归纳法（巧克力探究活动、分而治之）、4.7 本章小结（魔法咖啡豆探究活动、章末复习 17 题）。原文 27,891 词 → 译文 27,058 汉字。</p>
 
 <div class="qh">第 24 批（第 5 章 5.1、5.2 节，p389–420）</div>
 
@@ -1369,7 +1400,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td><b>平均每页</b></td><td>335 词 → 343 汉字</td><td><b>348 词 → 394 汉字</b></td><td>本批符号与双行记号密集，汉字数与词数相近</td></tr>
 <tr><td><b>数学片段</b></td><td>1,005 处</td><td><b>7,698 处</b></td><td>行内 <span class="m">.m</span>；另含双行记号 <span class="m">.two</span> 15 处、组合数 <span class="m">.binom</span> 1 处</td></tr>
 <tr><td><b>定义 / 定理 / 例 / 注</b></td><td>23 个框</td><td><b>304 个</b></td><td>例 5.1.1–5.1.9、例 5.2.1–5.2.10；汇总框「特殊集合」「集合论记号」「递归定义的函数」「单射与满射」「函数定义汇总」</td></tr>
-<tr><td><b>探究活动</b></td><td>1 个</td><td><b>28 个</b></td><td>5.1 节 Investigate!（集合运算 5 小题）</td></tr>
+<tr><td><b>探究活动</b></td><td>1 个</td><td><b>28 个</b></td><td>5.1 节探究活动（集合运算 5 小题）</td></tr>
 <tr><td><b>大题总数</b></td><td>63 道</td><td><b>540 道</b></td><td>5.1 练习 30、5.2 练习 30、阅读问题 3</td></tr>
 <tr><td><b>术语 / 脚注</b></td><td>新增 11 条、1 条</td><td><b>403 条</b>术语、<b>29 条</b>脚注</td><td>新增幂集、集合描述式、考拉兹猜想等；并、交、补集、双射等术语前章已收录</td></tr>
 <tr><td><b>表格 / 分片</b></td><td>4 表、8 分片</td><td><b>223 表、182 分片</b></td><td>双行记号数值表与练习信息表</td></tr>
@@ -1388,9 +1419,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="box"><div class="k">译本</div>
 <p>本译本为<b>非官方中文译本</b>，译者邓达善，依据上述第 4 版译出；译本以 <b>CC BY-NC-SA 4.0</b> 发布（与原许可兼容，满足 SA 条款）。允许免费复制与分发，但须保留原作者与原书署名、不得用于任何商业用途、衍生版本须采用兼容许可；不得暗示本译本为官方中文版。本文件覆盖原书 p21–31、p33–118（第 1 章全部）与 p119–209（第 2 章全部，p210 为空白页），译稿随版本更新跟踪。</p></div>
 
-<p>本批对插图的处置：按体例约定，原书图以文字描述加页码替代，不复制受版权保护的图；原书 PDF 不入仓库。原书网上版折叠的提示与答案不在本文件范围内。</p>
+<p>本批对插图的处置：按体例约定，原书图以文字描述加页码替代，不复制受版权保护的图；原书 PDF 不入仓库。原书附录中的提示与解答按题附在正文各练习题之后（折叠显示，标注「原书解答」「原书提示」「译者补写」三类）。</p>
 
-<p>阶段 0 两项待定事项，在阶段 1 样章中按建议默认值落地：译本拟用许可取 <b>CC BY-NC-SA 4.0</b>；版式沿用 Book of Proof 私译那套「双栏文档站模板＋黑白衬线书页风覆盖层」，并按 DMOI 的探究式体例补充 Investigate!、Try it、Objectives、阅读问题等元素。若需改用其它许可或版式，后续批次可整体调整。</p>
+<p>阶段 0 两项待定事项，在阶段 1 样章中按建议默认值落地：译本拟用许可取 <b>CC BY-NC-SA 4.0</b>；版式沿用 Book of Proof 私译那套「双栏文档站模板＋黑白衬线书页风覆盖层」，并按 DMOI 的探究式体例补充探究活动、动手试一试、学习目标、阅读问题等元素。若需改用其它许可或版式，后续批次可整体调整。</p>
 
 <div class="callout"><b>边界</b>：以上为许可文本解读，不是法律意见。与 Book of Proof（CC BY-NC-<b>ND</b> 4.0，公开须书面授权）不同，DMOI 主线可以合法公开与推送 GitHub。</div>
 

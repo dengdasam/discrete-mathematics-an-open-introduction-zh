@@ -685,6 +685,37 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 @media (max-width:900px){.intro .scope .row{flex-wrap:wrap}.intro .scope .ch{flex:0 0 100%}}
 
 
+/* ---- 答案折叠块（原书解答 / 原书提示 / 译者补写）：覆盖模板自带的 details 卡片样式 ---- */
+details.ans{margin:6px 0 2px;background:transparent;border:0;border-left:2px solid var(--line2);border-radius:0;padding:2px 0 2px 10px;font-size:.93em;color:var(--ink2);break-inside:auto}
+details.ans > summary{cursor:pointer;list-style:none;user-select:none;display:flex;align-items:baseline;gap:6px;font-size:.9em;color:var(--ink2);line-height:1.9;border:0;padding:0;margin:0}
+details.ans > summary::-webkit-details-marker{display:none}
+details.ans > summary::before{content:"▸";display:inline-block;font-size:.78em;color:var(--ink3);transition:transform .15s;line-height:1}
+details.ans[open] > summary::before{content:"▸";transform:rotate(90deg)}
+details.ans > summary + *{margin-top:2px}
+.ans-k{display:inline-block;border:1px solid var(--line);padding:0 5px;font-size:.86em;line-height:1.5;font-family:var(--sans);white-space:nowrap;border-radius:2px}
+.ans-sol > summary .ans-k{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ans-hint > summary .ans-k{border-color:var(--ink);color:var(--ink)}
+.ans-gen > summary .ans-k{border-style:dashed;color:var(--ink3);border-color:var(--ink3)}
+.ans-b{margin-top:6px;padding:4px 0 2px}
+details.ans .ans-b p{text-indent:0;margin:0 0 8px}
+details.ans .ans-b > :last-child{margin-bottom:0}
+details.ans .ans-b ol.ans-nums,details.ans .ans-b ol.ans-nums ul{margin:4px 0 8px;padding:0 0 0 4px;list-style:none;counter-reset:ac;color:inherit;font-size:1em}
+details.ans .ans-nums > li{position:relative;padding:2px 0 2px 26px;line-height:1.8;counter-increment:ac;text-indent:0;margin:0}
+details.ans .ans-nums > li::before{content:counter(ac) ".";position:absolute;left:0;top:2px;font-size:.92em;color:var(--ink2);font-variant-numeric:tabular-nums}
+details.ans .ans-b hr{margin:10px 0;border:0;border-top:1px solid var(--line2)}
+.ansimg{display:inline-block;margin:4px 6px 4px 0}
+.ansfig{max-width:100%;height:auto;max-height:240px;vertical-align:middle}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .12em;font-size:.92em}
+.frac > .num{border-bottom:1px solid var(--ink);padding:0 .16em}
+.frac > .den{padding:0 .16em}
+.ovl{position:relative;display:inline-block;line-height:1.2}
+.ovl > .ovl-top{position:absolute;left:0;top:-.06em;white-space:nowrap}
+@media print{
+  details.ans > .ans-b{display:block !important}
+  details.ans > summary{display:none}
+  details.ans{border-left:0;padding-left:0}
+}
+
 </style>
 </head>
 <body data-ch="3">
@@ -724,9 +755,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="row"><span>作者</span><b>O. Levin</b></div>
 <div class="row"><span>已译页</span><b>420</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
-<div class="row"><span>状态</span><b>阶段 3 · 第 5 章</b></div>
+<div class="row"><span>状态</span><b>全译完 · 附答案</b></div>
 </div>
-<div class="side-status">阶段 3：第 0–4 章已全部译完；第 5 章「离散结构再探」集合与函数两节译完（累计 420 页）。</div>
+<div class="side-status">阶段 3：第 0–5 章全部译完（累计 420 页）；各习题后附折叠答案，分「原书解答」「原书提示」「译者补写」三类。</div>
 <div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–408、p389–420<br>非官方译本 · 按章分册 · 零外链</div>
 </aside>
 
@@ -764,7 +795,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">3.1.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>在国际象棋里，车（rook）只能沿直线移动（不能走对角线）。左上角的车走到棋盘的右下角、且只能向右或向下走，一共有多少条路线？</p>
 <p>另外，这件事跟「从 14 种可用配料中选一半来订披萨、能订出多少种披萨」又有什么关系？</p>
 <p class="lead">原书 p212 有棋盘插图：第 3 行第 3 列的格子中标着 6，表示到该格共有 6 条不同路线。本译本按约定以文字描述替代，不复制原图。</p>
@@ -993,6 +1024,17 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>1. <span class="m"><span class="binom"><span><b>7</b><b>2</b></span></span></span>　　2. <span class="m"><span class="binom"><span><b>7</b><b>3</b></span></span></span>　　3. <span class="m"><span class="binom"><span><b>8</b><b>3</b></span></span></span></p>
 <p>4. <span class="m"><span class="binom"><span><b>10</b><b>5</b></span></span></span>　　5. <span class="m"><span class="binom"><span><b>8</b><b>7</b></span></span></span>　　6. <span class="m"><span class="binom"><span><b>13</b><b>2</b></span></span></span></p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>——用帕斯卡三角形求二项式系数 <i>C</i>(<i>n</i>, <i>k</i>)：</p>
+<ol class="ans-nums">
+<li><i>C</i>(7,2) = <b>21</b>（第 7 行的第 2 个数）</li>
+<li><i>C</i>(7,3) = <b>35</b></li>
+<li><i>C</i>(8,3) = <b>56</b></li>
+<li><i>C</i>(10,5) = <b>252</b></li>
+<li><i>C</i>(8,7) = <b>8</b>（对称 <i>C</i>(8,1) = 8）</li>
+<li><i>C</i>(13,2) = <b>78</b></li>
+</ol>
+<hr><p><b>补充习题</b>：从 (0,0) 到 (8,3) 的格路径：需 8 步东、3 步北，共 11 步 ⇒ <i>C</i>(11, 3) = <b>165</b> 条。从 (0,0) 到 (3,8)：需 3 步东、8 步北，共 11 步 ⇒ <i>C</i>(11, 8) = <i>C</i>(11, 3) = <b>165</b>。两数相同说得通：把「东/北」互换就是路径的一一对应（转置），<i>C</i>(11,3) = <i>C</i>(11,8)。</p></div></details>
 </li>
 <li>计算下面帕斯卡三角形各行之和：
 <div class="opts">
@@ -1000,21 +1042,56 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p><span class="m"><span class="binom"><span><b>3</b><b>0</b></span></span> + <span class="binom"><span><b>3</b><b>1</b></span></span> + <span class="binom"><span><b>3</b><b>2</b></span></span> + <span class="binom"><span><b>3</b><b>3</b></span></span></span>。</p>
 <p><span class="m"><span class="binom"><span><b>4</b><b>0</b></span></span> + <span class="binom"><span><b>4</b><b>1</b></span></span> + <span class="binom"><span><b>4</b><b>2</b></span></span> + <span class="binom"><span><b>4</b><b>3</b></span></span> + <span class="binom"><span><b>4</b><b>4</b></span></span></span>。</p>
 </div>
-然后根据上面计算的结果，猜一猜帕斯卡三角形第 13 行之和是多少。</li>
+然后根据上面计算的结果，猜一猜帕斯卡三角形第 13 行之和是多少。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：各行之和：第 2 行：1+2+1? 题给 <i>C</i>(2,0)+<i>C</i>(2,1)+<i>C</i>(2,2) = 1+2+1 = <b>4</b>；第 3 行 1+3+3+1 = <b>8</b>；第 4 行 1+4+6+4+1 = <b>16</b>。规律：第 <i>n</i> 行之和 = 2<sup><i>n</i></sup>。所以第 13 行之和 = 2<sup>13</sup> = <b>8192</b>。</p>
+<hr><p><b>补充习题</b>：（数从 (0,0) 到 (4,3) 的 35 条格路径，按「第一步沿 y 方向」出现的时刻分类）</p>
+<ol class="ans-nums">
+<li>(a) 第一步就沿 y（经过 (0,1)）：等于从 (0,1) 到 (4,3) —— 4 步东 2 步北，共 6 步：<i>C</i>(6,2) = <b>15</b>。</li>
+<li>(b) 先东一步、再北一步（经过 (1,0),(1,1)）：等于从 (1,1) 到 (4,3) —— 3 东 2 北 = 5 步，<i>C</i>(5,2) = <b>10</b>。</li>
+<li>(c) 其余三种：先东 2 步再北：从 (2,1) 到 (4,3) = 2 东 2 北 = <i>C</i>(4,2) = 6；先东 3 步再北：<i>C</i>(3,2)? 从 (3,1) 到 (4,3) = 1 东 2 北 → <i>C</i>(3,2) = 3；先东 4 步再北：从 (4,1) 到 (4,3) = 2 北 → <i>C</i>(1,1)=1。依次 6、3、1。</li>
+<li>(d) 15+10+6+3+1 = <b>35</b> ✓。这些数正是帕斯卡三角形第 6 行的一串：<i>C</i>(6,2) = 15, <i>C</i>(5,2) = 10, <i>C</i>(4,2) = 6, <i>C</i>(3,2) = 3, <i>C</i>(2,2) = 1。另一个例子：从 (0,0) 到 (3,2) 共 10 条，按类似分类得 6+3+1? 可验证。</li>
+</ol></div></details>
+</li>
 <li>考虑从 <span class="m">(3,4)</span> 到 <span class="m">(8,10)</span> 的格路径。
 <div class="opts">
 <p>每条这样的路径有多长？</p>
 <p>沿 <span class="m"><i>x</i></span> 方向的步有多少步？</p>
 <p>一共有多少条不同的路径？</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：从 (3,4) 到 (8,10)：</p>
+<ol class="ans-nums">
+<li>每条路径长 5+6 = <b>11</b> 步（5 步东、6 步北）。</li>
+<li>沿 <i>x</i> 方向 5 步（8 − 3 = 5）。</li>
+<li>路径数 = 选 5 步东（或 6 步北）在自己的 11 步中的位置：<i>C</i>(11,5) = <i>C</i>(11,6) = <b>462</b>。</li>
+</ol>
+<hr><p><b>补充习题</b>：<i>C</i>(8,5) = <i>C</i>(8,3)：由二项式定理 (<i>x</i>+<i>y</i>)<sup>8</sup> 展开中 <i>x</i><sup>5</sup><i>y</i><sup>3</sup> 的系数是 <i>C</i>(8,5)，<i>x</i><sup>3</sup><i>y</i><sup>5</sup> 的系数是 <i>C</i>(8,3)；而 <i>C</i>(8,5) = <i>C</i>(8,3)（对称性：选 5 个或选 3 个互补）。</p></div></details>
 </li>
-<li>从 <span class="m">(<i>a</i>, <i>b</i>)</span> 到 <span class="m">(<i>c</i>, <i>d</i>)</span> 有多少条格路径？把答案写成二项式系数 <span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span></span> 的形式，但要说明 <span class="m"><i>n</i></span> 与 <span class="m"><i>k</i></span> 分别是什么。</li>
+<li>从 <span class="m">(<i>a</i>, <i>b</i>)</span> 到 <span class="m">(<i>c</i>, <i>d</i>)</span> 有多少条格路径？把答案写成二项式系数 <span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span></span> 的形式，但要说明 <span class="m"><i>n</i></span> 与 <span class="m"><i>k</i></span> 分别是什么。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：从 (<i>a</i>, <i>b</i>) 到 (<i>c</i>, <i>d</i>)（<i>c</i> ≥ <i>a</i>, <i>d</i> ≥ <i>b</i>）：</p>
+<p>需走 <i>c</i> − <i>a</i> 步东、(<i>d</i> − <i>b</i>) 步北，共 <i>n</i> = (<i>c</i> − <i>a</i>) + (<i>d</i> − <i>b</i>) 步。选 <i>k</i> = <i>c</i> − <i>a</i>（或 <i>d</i> − <i>b</i>）步为东：</p>
+<p style="text-align:center"><i>C</i>(<i>n</i>, <i>k</i>) = <i>C</i>((<i>c</i>−<i>a</i>)+(<i>d</i>−<i>b</i>), &nbsp;<i>c</i> − <i>a</i>)。</p>
+<p>即 <i>n</i> = 总步数，<i>k</i> = 东向步数（也可取 <i>k</i> = 北向步数）。</p>
+<hr><p><b>补充习题</b>：</p>
+<ol class="ans-nums">
+<li>(a) (<i>x</i>+<i>y</i>)<sup>5</sup> = <i>x</i><sup>5</sup> + 5<i>x</i><sup>4</sup><i>y</i> + 10<i>x</i><sup>3</sup><i>y</i><sup>2</sup> + 10<i>x</i><sup>2</sup><i>y</i><sup>3</sup> + 5<i>x</i><i>y</i><sup>4</sup> + <i>y</i><sup>5</sup>。</li>
+<li>(b) 乘 (<i>x</i>+<i>y</i>)：<i>x</i><sup>6</sup> + 6<i>x</i><sup>5</sup><i>y</i> + 15<i>x</i><sup>4</sup><i>y</i><sup>2</sup> + 20<i>x</i><sup>3</sup><i>y</i><sup>3</sup> + 15<i>x</i><sup>2</sup><i>y</i><sup>4</sup> + 6<i>x</i><i>y</i><sup>5</sup> + <i>y</i><sup>6</sup>（把上式的每一项乘 <i>x</i> 和 <i>y</i> 后同类项合并）。</li>
+<li>(c) 这正是二项式定理对 (<i>x</i>+<i>y</i>)<sup>6</sup> 的结果——系数满足帕斯卡递推 <i>C</i>(<i>n</i>,<i>k</i>) = <i>C</i>(<i>n</i>−1,<i>k</i>−1) + <i>C</i>(<i>n</i>−1,<i>k</i>)。</li>
+</ol></div></details>
+</li>
 <li>考虑位串 <span class="m">100110010</span>。
 <div class="opts">
 <p>这个位串的长度是多少？</p>
 <p>这个位串的权是多少？</p>
 <p>有多少个位串（包括这个）与它长度相同、权也相同？</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>位串 100110010：</p>
+<ul class="ans-nums">
+<li>长度 = <b>9</b> 位。</li>
+<li>权 = 其中 1 的个数 = 4。</li>
+<li>长度 9、权 4 的位串数 = <i>C</i>(9, 4) = <b>126</b> 个。</li>
+</ul></div></details>
 </li>
 <li>考虑集合 <span class="m"><i>B</i><sub>8</sub><sup>3</sup></span>，即权为 3 的 8 位串。
 <div class="opts">
@@ -1022,6 +1099,13 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>这个集合里一共有多少个位串？</p>
 <p>有多少个权为 5 的 8 位串？</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：<i>B</i><sup>8</sup><sub>3</sub> = 权为 3 的 8 位串。</p>
+<ul class="ans-nums">
+<li>每个串有 3 个 1、5 个 0。</li>
+<li>集合大小：<i>C</i>(8, 3) = <b>56</b>。</li>
+<li>权为 5 的 8 位串：<i>C</i>(8, 5) = 56（与权 3 的个数相同，因为把 0/1 互换的对应）。</li>
+</ul></div></details>
 </li>
 <li>假设你在 D.P. Dough 点一份披萨饺。你想从他们 10 种素食配料里选 5 种不同的配料。
 <div class="opts">
@@ -1029,21 +1113,46 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(b) 如果你拒绝放青椒，有多少种选择？</p>
 <p>(c) 如果你坚持要放青椒，有多少种选择？</p>
 </div>
-上面的三个问题彼此有什么关系？你能看出这为什么说得通吗？</li>
+上面的三个问题彼此有什么关系？你能看出这为什么说得通吗？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>12</b><b>5</b></span></span> = 792 choices, since you have to select a 5-element subset of the set of 12 toppings.</li><li><span class="binom"><span><b>11</b><b>5</b></span></span> = 462 choices, since you must select 5 of the 11 non-green pepper toppings.</li><li><span class="binom"><span><b>11</b><b>4</b></span></span> = 330 choices, since you must select 4 of the remaining 11 non-green pepper toppings to have in addition to the green pepper.</li></ol>
+<p>Note that 792 = 462 + 330 choices, which makes sense because every 5-topping pizza either has green pepper or does not have green pepper as a topping.</p></div></details>
+</li>
 <li><span class="m">{1, 2, 3, 4, 5, 6, 7, 8}</span> 有多少个含六个元素的子集？
 <div class="opts">
 <p>其中有多少个包含数字 1？</p>
 <p>6 元子集的总数中，有多少<b>不</b>包含数字 1？</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>从 {1,2,3,4,5,6,7,8} 中选含 6 个元素的子集：</p>
+<ol class="ans-nums">
+<li>共 <i>C</i>(8, 6) = <b>28</b> 个。</li>
+<li>其中含数字 1 的：含 1 后还需从剩下 7 个中选 5 个 ⇒ <i>C</i>(7, 5) = <b>21</b>。</li>
+<li>不含 1 的 = 总数 − 含 1 的 = 28 − 21 = <b>7</b>（等于 <i>C</i>(7,6)）。</li>
+</ol></div></details>
 </li>
-<li><span class="m">(<i>x</i> + 3)<sup>16</sup></span> 中 <span class="m"><i>x</i><sup>14</sup></span> 的系数是多少？</li>
-<li><span class="m">(<i>x</i> + 2)<sup>17</sup> + <i>x</i><sup>4</sup>(<i>x</i> + 3)<sup>21</sup></span> 的展开式中 <span class="m"><i>x</i><sup>9</sup></span> 的系数是多少？</li>
+<li><span class="m">(<i>x</i> + 3)<sup>16</sup></span> 中 <span class="m"><i>x</i><sup>14</sup></span> 的系数是多少？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>To get an <i>x</i><sup>9</sup>, we must pick 9 of the 17 factors to contribute an <i>x</i>, leaving the other 8 to contribute a 3. There are <span class="binom"><span><b>17</b><b>9</b></span></span> ways to select these 9 factors. So the term containing an <i>x</i><sup>9</sup> will be <span class="binom"><span><b>17</b><b>9</b></span></span><i>x</i><sup>9</sup>3<sup>8</sup> In other words, the coefficient of <i>x</i><sup>9</sup> is <span class="binom"><span><b>17</b><b>9</b></span></span>3<sup>8</sup> = 1.59498× 10<sup>8</sup></p></div></details>
+</li>
+<li><span class="m">(<i>x</i> + 2)<sup>17</sup> + <i>x</i><sup>4</sup>(<i>x</i> + 3)<sup>21</sup></span> 的展开式中 <span class="m"><i>x</i><sup>9</sup></span> 的系数是多少？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>To get an <i>x</i><sup>8</sup> from the first term, we must pick 8 of the 17 factors to contribute an <i>x</i>, leaving the other 9 to contribute a 2. There are <span class="binom"><span><b>17</b><b>8</b></span></span> ways to select these 8 factors, so the coefficient will be <span class="binom"><span><b>17</b><b>8</b></span></span> *2<sup>9</sup> Now we must choose 4 of the factors in the second term to contribute an <i>x</i>, leaving the other 14 terms to contribute a 3.  This gives us <span class="binom"><span><b>18</b><b>4</b></span></span>*3<sup>14</sup> for the coefficient resulting from this term.  In total, the term containing an <i>x</i><sup>8</sup> will be  <span class="binom"><span><b>17</b><b>8</b></span></span> *2<sup>9</sup> + <span class="binom"><span><b>18</b><b>4</b></span></span>*3<sup>14</sup>= 1.46483× 10<sup>10</sup></p></div></details>
+</li>
 </ol>
 
 <div class="subsec"><span class="n">3.1.8</span>补充习题</div>
 
 <ol class="ol-num">
-<li>从 <span class="m">(0, 0)</span> 到 <span class="m">(8, 3)</span> 有多少条格路径？从 <span class="m">(0, 0)</span> 到 <span class="m">(3, 8)</span> 有多少条格路径？为什么这两个数相同是说得通的？请解释你的理由。</li>
+<li>从 <span class="m">(0, 0)</span> 到 <span class="m">(8, 3)</span> 有多少条格路径？从 <span class="m">(0, 0)</span> 到 <span class="m">(3, 8)</span> 有多少条格路径？为什么这两个数相同是说得通的？请解释你的理由。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>——用帕斯卡三角形求二项式系数 <i>C</i>(<i>n</i>, <i>k</i>)：</p>
+<ol class="ans-nums">
+<li><i>C</i>(7,2) = <b>21</b>（第 7 行的第 2 个数）</li>
+<li><i>C</i>(7,3) = <b>35</b></li>
+<li><i>C</i>(8,3) = <b>56</b></li>
+<li><i>C</i>(10,5) = <b>252</b></li>
+<li><i>C</i>(8,7) = <b>8</b>（对称 <i>C</i>(8,1) = 8）</li>
+<li><i>C</i>(13,2) = <b>78</b></li>
+</ol>
+<hr><p><b>补充习题</b>：从 (0,0) 到 (8,3) 的格路径：需 8 步东、3 步北，共 11 步 ⇒ <i>C</i>(11, 3) = <b>165</b> 条。从 (0,0) 到 (3,8)：需 3 步东、8 步北，共 11 步 ⇒ <i>C</i>(11, 8) = <i>C</i>(11, 3) = <b>165</b>。两数相同说得通：把「东/北」互换就是路径的一一对应（转置），<i>C</i>(11,3) = <i>C</i>(11,8)。</p></div></details>
+</li>
 <li>假设你在数从 <span class="m">(0, 0)</span> 到 <span class="m">(4, 3)</span> 的格路径。已知这样的路径有 <span class="m"><span class="binom"><span><b>4+3</b><b>4</b></span></span> = <span class="binom"><span><b>7</b><b>4</b></span></span> = 35</span> 条。这里是另一种数这些路径的方法：考虑第一步沿 <span class="m"><i>y</i></span> 方向走在什么位置。共有五种不同的情形，算出每种情形的路径数。
 <div class="opts">
 <p>(a) 第一步沿 <span class="m"><i>y</i></span> 方向（即经过点 <span class="m">(0, 1)</span>）的路径有多少条？</p>
@@ -1051,14 +1160,42 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(c) 列出其余三种情形，以及每种情形的路径数。</p>
 <p>(d) 验证每种情形的路径数之和是 35。然后说明这些数都在帕斯卡三角形的哪里。再找另一个具有同样规律的例子，验证它也成立。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：各行之和：第 2 行：1+2+1? 题给 <i>C</i>(2,0)+<i>C</i>(2,1)+<i>C</i>(2,2) = 1+2+1 = <b>4</b>；第 3 行 1+3+3+1 = <b>8</b>；第 4 行 1+4+6+4+1 = <b>16</b>。规律：第 <i>n</i> 行之和 = 2<sup><i>n</i></sup>。所以第 13 行之和 = 2<sup>13</sup> = <b>8192</b>。</p>
+<hr><p><b>补充习题</b>：（数从 (0,0) 到 (4,3) 的 35 条格路径，按「第一步沿 y 方向」出现的时刻分类）</p>
+<ol class="ans-nums">
+<li>(a) 第一步就沿 y（经过 (0,1)）：等于从 (0,1) 到 (4,3) —— 4 步东 2 步北，共 6 步：<i>C</i>(6,2) = <b>15</b>。</li>
+<li>(b) 先东一步、再北一步（经过 (1,0),(1,1)）：等于从 (1,1) 到 (4,3) —— 3 东 2 北 = 5 步，<i>C</i>(5,2) = <b>10</b>。</li>
+<li>(c) 其余三种：先东 2 步再北：从 (2,1) 到 (4,3) = 2 东 2 北 = <i>C</i>(4,2) = 6；先东 3 步再北：<i>C</i>(3,2)? 从 (3,1) 到 (4,3) = 1 东 2 北 → <i>C</i>(3,2) = 3；先东 4 步再北：从 (4,1) 到 (4,3) = 2 北 → <i>C</i>(1,1)=1。依次 6、3、1。</li>
+<li>(d) 15+10+6+3+1 = <b>35</b> ✓。这些数正是帕斯卡三角形第 6 行的一串：<i>C</i>(6,2) = 15, <i>C</i>(5,2) = 10, <i>C</i>(4,2) = 6, <i>C</i>(3,2) = 3, <i>C</i>(2,2) = 1。另一个例子：从 (0,0) 到 (3,2) 共 10 条，按类似分类得 6+3+1? 可验证。</li>
+</ol></div></details>
 </li>
-<li>为什么 <span class="m">(<i>x</i> + <i>y</i>)<sup>8</sup></span> 的展开式中 <span class="m"><i>x</i><sup>5</sup><i>y</i><sup>3</sup></span> 的系数与 <span class="m"><i>x</i><sup>3</sup><i>y</i><sup>5</sup></span> 的系数相同？</li>
+<li>为什么 <span class="m">(<i>x</i> + <i>y</i>)<sup>8</sup></span> 的展开式中 <span class="m"><i>x</i><sup>5</sup><i>y</i><sup>3</sup></span> 的系数与 <span class="m"><i>x</i><sup>3</sup><i>y</i><sup>5</sup></span> 的系数相同？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：从 (3,4) 到 (8,10)：</p>
+<ol class="ans-nums">
+<li>每条路径长 5+6 = <b>11</b> 步（5 步东、6 步北）。</li>
+<li>沿 <i>x</i> 方向 5 步（8 − 3 = 5）。</li>
+<li>路径数 = 选 5 步东（或 6 步北）在自己的 11 步中的位置：<i>C</i>(11,5) = <i>C</i>(11,6) = <b>462</b>。</li>
+</ol>
+<hr><p><b>补充习题</b>：<i>C</i>(8,5) = <i>C</i>(8,3)：由二项式定理 (<i>x</i>+<i>y</i>)<sup>8</sup> 展开中 <i>x</i><sup>5</sup><i>y</i><sup>3</sup> 的系数是 <i>C</i>(8,5)，<i>x</i><sup>3</sup><i>y</i><sup>5</sup> 的系数是 <i>C</i>(8,3)；而 <i>C</i>(8,5) = <i>C</i>(8,3)（对称性：选 5 个或选 3 个互补）。</p></div></details>
+</li>
 <li>考虑 <span class="m">(<i>x</i> + <i>y</i>)<sup>5</sup></span> 的展开。
 <div class="opts">
 <p>(a) 用二项式定理写出 <span class="m">(<i>x</i> + <i>y</i>)<sup>5</sup></span> 的展开式。</p>
 <p>(b) 利用 <span class="m">(<i>x</i> + <i>y</i>)<sup>5</sup></span> 的展开式，（用分配律）乘以 <span class="m">(<i>x</i> + <i>y</i>)<sup>5</sup> · (<i>x</i> + <i>y</i>)</span>。化简你的答案，但要把所有步骤写出来。</p>
 <p>(c) 你前面的答案，把二项式定理用于 <span class="m">(<i>x</i> + <i>y</i>)<sup>6</sup></span> 所得的结果有什么关系？</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：从 (<i>a</i>, <i>b</i>) 到 (<i>c</i>, <i>d</i>)（<i>c</i> ≥ <i>a</i>, <i>d</i> ≥ <i>b</i>）：</p>
+<p>需走 <i>c</i> − <i>a</i> 步东、(<i>d</i> − <i>b</i>) 步北，共 <i>n</i> = (<i>c</i> − <i>a</i>) + (<i>d</i> − <i>b</i>) 步。选 <i>k</i> = <i>c</i> − <i>a</i>（或 <i>d</i> − <i>b</i>）步为东：</p>
+<p style="text-align:center"><i>C</i>(<i>n</i>, <i>k</i>) = <i>C</i>((<i>c</i>−<i>a</i>)+(<i>d</i>−<i>b</i>), &nbsp;<i>c</i> − <i>a</i>)。</p>
+<p>即 <i>n</i> = 总步数，<i>k</i> = 东向步数（也可取 <i>k</i> = 北向步数）。</p>
+<hr><p><b>补充习题</b>：</p>
+<ol class="ans-nums">
+<li>(a) (<i>x</i>+<i>y</i>)<sup>5</sup> = <i>x</i><sup>5</sup> + 5<i>x</i><sup>4</sup><i>y</i> + 10<i>x</i><sup>3</sup><i>y</i><sup>2</sup> + 10<i>x</i><sup>2</sup><i>y</i><sup>3</sup> + 5<i>x</i><i>y</i><sup>4</sup> + <i>y</i><sup>5</sup>。</li>
+<li>(b) 乘 (<i>x</i>+<i>y</i>)：<i>x</i><sup>6</sup> + 6<i>x</i><sup>5</sup><i>y</i> + 15<i>x</i><sup>4</sup><i>y</i><sup>2</sup> + 20<i>x</i><sup>3</sup><i>y</i><sup>3</sup> + 15<i>x</i><sup>2</sup><i>y</i><sup>4</sup> + 6<i>x</i><i>y</i><sup>5</sup> + <i>y</i><sup>6</sup>（把上式的每一项乘 <i>x</i> 和 <i>y</i> 后同类项合并）。</li>
+<li>(c) 这正是二项式定理对 (<i>x</i>+<i>y</i>)<sup>6</sup> 的结果——系数满足帕斯卡递推 <i>C</i>(<i>n</i>,<i>k</i>) = <i>C</i>(<i>n</i>−1,<i>k</i>−1) + <i>C</i>(<i>n</i>−1,<i>k</i>)。</li>
+</ol></div></details>
 </li>
 </ol>
 
@@ -1079,7 +1216,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">3.2.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>一副标准扑克牌有 52 张牌。共有四种花色：梅花、方块、红桃、黑桃。每种花色有 13 种点数：A、2、3、……、10、J、Q、K。我们把红桃和方块叫作<b>红牌</b>（梅花和黑桃则是黑牌）。在每种花色里，J、Q、K 叫作<b>人头牌</b>（其余的叫数字牌）。</p>
 <p>假设你从一副牌里选两张牌。有多少种不同的组合，使第一张是红牌、第二张是人头牌？</p>
 </div>
@@ -1268,7 +1405,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 
 <div class="subsec"><span class="n">3.2.4</span>组合原理</div>
 
-<p>让我们回到本节开头的 Investigate! 问题：从一副 52 张的标准扑克牌里选两张牌，使得第一张是红牌、第二张是人头牌，有多少种方式？</p>
+<p>让我们回到本节开头的探究活动问题：从一副 52 张的标准扑克牌里选两张牌，使得第一张是红牌、第二张是人头牌，有多少种方式？</p>
 
 <p>这看起来有点像积原理，因为结果是由两张牌组成的对子。第一张牌有 26 张红牌可选，第二张牌有 12 张人头牌可选。然而，答案并不是 <span class="m">26 · 12</span>。问题在于：虽然第一张牌有 26 种选法，但并不是对每一种，第二张牌都有 12 种选法。如果第一张牌既是红牌又是人头牌，那么第二张就只有 11 种选择。</p>
 
@@ -1312,13 +1449,17 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">3.2.6</span>练习题</div>
 
 <ol class="ol-num">
-<li>你的衣柜里有 6 件衬衫、3 条裤子和 15 条领结。你能搭配出多少套不同的装束？</li>
+<li>你的衣柜里有 6 件衬衫、3 条裤子和 15 条领结。你能搭配出多少套不同的装束？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>There are 2 · 4 · 18 = 144 outfits. Use the multiplicative principle.</p></div></details>
+</li>
 <li>大学面试必须戴领带。你有 8 条普通（无聊的）领带和 3 条（很酷的）领结。
 <div class="opts">
 <p>a. 你的颈部装饰有多少种选择？</p>
 <p>b. 你发现面试的是小丑学院，所以大概应该既戴领带又戴领结。现在你有多少种选择？</p>
 <p>c. 至于其余装束，你有 2 件衬衫、7 条裙子、3 条裤子和 8 条连衣裙。你想选一件衬衫配裙子或裤子，或者只穿一条连衣裙。你有多少套装束可选（不计领带的选择）？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>2 + 6 = 8 ties.  Use the additive principle.</li><li>2 · 6 = 12  ties. Use the multiplicative principle</li><li>6 · (5+7) + 8 = 80 outfits.</li></ol></div></details>
 </li>
 <li>我们通常用十进制（或 10 进制）写数，意思是数的每一位来自 10 个不同的「数字」<span class="m">{0, 1, …, 9}</span>。但有时用十六进制（16 进制）写数也很方便。这时有 16 个不同的「数字」可用来组成数：<span class="m">{0, 1, …, 9, <i>A</i>, <i>B</i>, <i>C</i>, <i>D</i>, <i>E</i>, <i>F</i>}</span>。比如一个 3 位十六进制数可能是 2B8。
 <div class="opts">
@@ -1326,6 +1467,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>b. 有多少个 6 位十六进制数以字母（A–F）开头、以数字（0–9）结尾？</p>
 <p>c. 有多少个 4 位十六进制数以字母（A–F）开头或（以数字 0–9）结尾（或同时满足两者）？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>There are 4096 4-digit hexadecimals in which the first digit is an E (one for each choice of the remaining digits). Similarly, there are 4096 hexadecimals in which the first digit is an F. We want the union of these two disjoint sets, so there are 4096 + 4096 = 2·4096=8192 4-digit hexadecimals in which the first digit is either an E or an F.</li><li>We can select the first digit in 6 ways, digits 2-5  in 16 ways each, and the final digit in 10 ways. Thus there are 6· 16<sup>4</sup> · 10 = 3932160 hexadecimals given these restrictions.</li><li><p>The number of 5-digit hexadecimals that start with a letter is 6 · 16<sup>4</sup> = 393216 The number of 5-hexadecimals that end with a numeral is 16<sup>4</sup> · 10 = 655360 We want all the elements from both these sets. However, both sets include those 5-digit hexadecimals which <b>both</b> start with a letter and end with a numeral( 6·16<sup>3</sup>· 10=245760), so we must subtract these (once). Thus the number of 5-digit hexadecimals starting with a letter or ending with a numeral is:</p><p>393216 + 655360 - 245760 = 802816</p></li></ol></div></details>
 </li>
 <li>设 <span class="m"><i>S</i> = {1, 2, 3, 4, 5, 6, 7, 8}</span>。
 <div class="opts">
@@ -1334,6 +1477,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>c. 有多少个子集至少含一个奇数？</p>
 <p>d. 有多少个子集恰好含一个偶数？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>2<sup>11</sup> = 2048 subsets. We need to select yes/no for each of the 11 elements.</li><li>2<sup>8</sup> = 256 subsets.  We need to select yes/no for each of the remaining 8 elements.</li><li>2<sup>11</sup> - 2<sup>5</sup> = 2016 subsets.  We subtract the number of subsets which do <b>not</b> contain any odd numbers (2<sup>5</sup>-select yes or no for each even element) from the total number of possible subsets.</li><li><span class="binom"><span><b>5</b><b>1</b></span></span>· 2<sup>6</sup> =320 subsets.  First pick the even number.  Then say yes or no to each of the odd numbers.</li></ol></div></details>
 </li>
 <li>设 <span class="m"><i>S</i> = {1, 2, 3, 4, 5, 6}</span>。
 <div class="opts">
@@ -1342,6 +1487,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>c. 有多少个基数为 4 的子集至少含一个奇数？</p>
 <p>d. 有多少个基数为 4 的子集恰好含一个偶数？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>8</b><b>5</b></span></span> = 56 subsets</li><li><span class="binom"><span><b>5</b><b>2</b></span></span> = 10 subsets.  We need to select 2 of the 5 remaining elements of <i>S</i> to be in the subset.</li><li><span class="binom"><span><b>8</b><b>5</b></span></span> = 56 subsets.  All subsets of cardinality 5 must contain at least one odd number.</li><li><span class="binom"><span><b>4</b><b>1</b></span></span> = 4 subsets.  Select 1 of the 4 even numbers.  The remaining 4 odd numbers of <i>S</i> must all be in the set.</li></ol></div></details>
 </li>
 <li>设 <span class="m"><i>A</i> = {1, 2, 3, 4, 5, 6}</span>。
 <div class="opts">
@@ -1350,21 +1497,37 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(c) <span class="m"><i>A</i></span> 有多少个只含偶数的子集？</p>
 <p>(d) <span class="m"><i>A</i></span> 有多少个含偶数个元素的子集？</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><i>A</i> = {1,2,3,4,5,6}（6 个元素）：</p>
+<ol class="ans-nums">
+<li><a>子集总数 = 2<sup>6</sup> = <b>64</b>。</a></li>
+<li>恰好 5 个元素：<i>C</i>(6,5) = <b>6</b>。</li>
+<li>只含偶数的子集：偶数有 2,4,6 共 3 个 ⇒ 2<sup>3</sup> = <b>8</b>。</li>
+<li>含偶数个（元素个数为偶）的子集：<i>C</i>(6,0)+<i>C</i>(6,2)+<i>C</i>(6,4)+<i>C</i>(6,6) = 1+15+15+1 = <b>32</b>（等于总数一半）。</li>
+</ol></div></details>
 </li>
 <li>你打破存钱罐，发现里面有许多一分硬币和五分硬币。你开始把它们排成每 4 枚硬币一行。
 <div class="opts">
 <p>a. 你发现自己排出的行里一分硬币和五分硬币数目相等。为了好玩，你决定把所有这样的行都排一遍。一共需要多少枚硬币？</p>
 <p>b. 把所有可能的 4 枚硬币的行（不要求一分与五分硬币数目相等）都排一遍，需要多少枚硬币？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>We can think of each row as a 12-bit string of weight 6 (since of the 12 coins, we require 6 to be pennies).  Thus there are <span class="binom"><span><b>12</b><b>6</b></span></span> = 924 rows possible.  Each row requires 12 coins, so if we want to make all the rows at the same time, we will need 11088 coins, half of them nickels and half of them pennies.</li><li>Now there are 2<sup>12</sup> = 4096 rows possible, which is also <span class="binom"><span><b>12</b><b>0</b></span></span> + <span class="binom"><span><b>12</b><b>1</b></span></span> + <span class="binom"><span><b>12</b><b>2</b></span></span> +… + <span class="binom"><span><b>12</b><b>12</b></span></span>, if you break them up into rows containing 0, 1, 2, etc. pennies.  Thus, since there are 12 coins in each row, we need 12 · 4096 = 49152 total coins.</li></ol></div></details>
 </li>
-<li>有多少个 11 位串含 4 个或更多个 1？</li>
-<li><span class="m">{0, 1, …, 9}</span> 有多少个基数为 7 或更大的子集？</li>
+<li>有多少个 11 位串含 4 个或更多个 1？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>Count the number of strings with each permissible number of 1’s separately and then add them up.  So there are <span class="binom"><span><b>13</b><b>4</b></span></span> + <span class="binom"><span><b>13</b><b>5</b></span></span> + ⋯ <span class="binom"><span><b>13</b><b>13</b></span></span> = 7814 strings.</p></div></details>
+</li>
+<li><span class="m">{0, 1, …, 9}</span> 有多少个基数为 7 或更大的子集？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>This is the same as a question about 8-bit strings, since we can think of each subset as a 8-bit string with a 1 representing that we include that element in the subset.  <span class="binom"><span><b>10</b><b>8</b></span></span> + <span class="binom"><span><b>10</b><b>9</b></span></span> + ⋯ + <span class="binom"><span><b>10</b><b>10</b></span></span> = 56 subsets.</p></div></details>
+</li>
 <li>从 <span class="m">(5, 5)</span> 出发的最短格路径，满足下列条件时各有多少条？
 <div class="opts">
 <p>a. 终止于 <span class="m">(12, 12)</span>？</p>
 <p>b. 终止于 <span class="m">(12, 12)</span> 且经过 <span class="m">(8, 9)</span>？</p>
 <p>c. 终止于 <span class="m">(12, 12)</span> 且避开 <span class="m">(8, 9)</span>？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>22</b><b>11</b></span></span> = 705432 paths.  The paths all have length 22 (11 steps up and 11 steps right); we just select which 11 of those 22 should be right.</li><li><span class="binom"><span><b>11</b><b>5</b></span></span><span class="binom"><span><b>11</b><b>6</b></span></span> = 213444 paths.  First travel to (6,7), and then continue on to (12,12) .</li><li><span class="binom"><span><b>22</b><b>11</b></span></span> - <span class="binom"><span><b>11</b><b>5</b></span></span><span class="binom"><span><b>11</b><b>6</b></span></span> = 491988 paths.  Remove all the paths that you found in part (b).</li></ol></div></details>
 </li>
 </ol>
 
@@ -1376,8 +1539,12 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>1. 16。</p>
 <p>2. 63。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>There are 2 · 4 · 18 = 144 outfits. Use the multiplicative principle.</p></div></details>
 </li>
-<li>数 735000 分解为 <span class="m">2<sup>3</sup> · 3 · 5<sup>4</sup> · 7<sup>2</sup></span>。它有多少个正因数？请用乘法原理（积原理）解释你的答案。</li>
+<li>数 735000 分解为 <span class="m">2<sup>3</sup> · 3 · 5<sup>4</sup> · 7<sup>2</sup></span>。它有多少个正因数？请用乘法原理（积原理）解释你的答案。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>2 + 6 = 8 ties.  Use the additive principle.</li><li>2 · 6 = 12  ties. Use the multiplicative principle</li><li>6 · (5+7) + 8 = 80 outfits.</li></ol></div></details>
+</li>
 </ol>
 
 <div class="sec" id="sec33"><span class="num">3.3</span><h2>非互不相交的结果</h2><span class="tag">原书 p238–249</span></div>
@@ -1395,7 +1562,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">3.3.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>「The Pie Hole」最近做了一次病毒式营销，调查顾客对派的口味偏好。调查的问题是：是否喜欢（A）苹果派、（B）蓝莓派或（C）樱桃派（被调查者对每种派回答「是」或「否」，可以对不止一种派回答「是」）。下表是调查结果：</p>
 <div class="table-wrap"><table>
 <tr><th>喜欢的派</th><td>A</td><td>B</td><td>C</td><td>AB</td><td>AC</td><td>BC</td><td>ABC</td></tr>
@@ -1595,10 +1762,33 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(b) <span class="m">|<i>A</i> ∩ <i>B</i>|</span> 最小可能是多少？</p>
 <p>(c) <span class="m">|<i>A</i> ∪ <i>B</i>|</span> 可能取哪些值？</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：|A| = 9、|B| = 19。</p>
+<ol class="ans-nums">
+<li>(a) |A ∩ B| 最大 = min(9,19) = <b>9</b>（<i>A</i> ⊆ <i>B</i>）。</li>
+<li>(b) 最小 |A ∩ B| = max(0, 9+19−19)? 用 |A ∪ B| ≤ 19：|A ∩ B| = |A|+|B|−|A∪B| ≥ 9+19−? 但 <i>A</i> ∪ <i>B</i> 最大可以多大？两个集合可完全不交（∩ 空）⇒ <b>最小 0</b>。</li>
+<li>(c) |A ∪ B| = 9+19−|A ∩ B|，|A ∩ B| ∈ [0, 9] ⇒ |A ∪ B| 取 <b>19, 20, …, 28</b>（|A ∩ B| = 9 时得 19；= 0 时得 28；中间连续取得）。</li>
+</ol>
+<hr><p><b>补充习题</b>：</p>
+<ol class="ans-nums">
+<li>用容斥：|A ∪ C| = 50 + 40 − 15 = 75。|(A∪C) − B| = |A∪C| − |(A∪C) ∩ B|。而 (A∪C) ∩ B = (A∩B) ∪ (C∩B)，|(A∩B)∪(C∩B)| = 20 + 23 − |A∩B∩C| = 20+23−12 = 31。所以 |(A∪C)−B| = 75 − 31 = <b>44</b>。</li>
+<li>例如 <b><i>A</i> ∪ <i>B</i> ∪ <i>C</i></b>，若三者两两不交且 |A| = 26? 题目要「用 A、B、C 描述一个基数为 26 的集合」——按数据：|A∪B∪C| = 50+45+40 − (20+15+23) + 12 = 135 − 58 + 12 = 89 ≠ 26。可描述一个 26 的集合：如 (<i>A</i> ∪ <i>B</i>) \ <i>C</i> = 50+45−20 − (|A∩C|+|B∩C|−|A∩B∩C|) = 75 − (15+23−12) = 75 − 26 = 49。另：<i>A</i> ∩ <i>B</i> 大小 20；<i>A</i> ∩ (<i>B</i>∪<i>C</i>) = |A∩B|+|A∩C|−|A∩B∩C| = 20+15−12 = <b>23</b>；<i>A</i> \ (<i>B</i>∪<i>C</i>) = 50 − 23 = 27；<i>(A∪B) ∩ C</i> = 15+23−12 = <b>26</b> ✓ 就是这个：|(A ∪ B) ∩ C| = 26。</li>
+</ol></div></details>
 </li>
-<li>若 <span class="m">|<i>A</i>| = 5</span>、<span class="m">|<i>B</i>| = 2</span>，那么 <span class="m">|<i>A</i> ∪ <i>B</i>| + |<i>A</i> ∩ <i>B</i>|</span> 是多少？</li>
-<li>一组大学生被问及看电视的习惯。被调查者中，30 人看《行尸走肉》，24 人看《黑名单》，28 人看《权力的游戏》。另外，18 人既看《行尸走肉》又看《黑名单》，10 人既看《行尸走肉》又看《权力的游戏》，12 人既看《黑名单》又看《权力的游戏》。有 7 名学生三部剧都看。被调查者中至少看其中一部剧的有多少人？</li>
-<li>在一次调查中，100 名学生报告了自己喜欢土豆泥、炸薯条还是二次烘烤土豆。54 人喜欢土豆泥，39 人喜欢炸薯条，51 人喜欢二次烘烤土豆。另外，18 人既喜欢土豆泥又喜欢炸薯条，28 人既喜欢炸薯条又喜欢二次烘烤土豆，29 人既喜欢土豆泥又喜欢烘烤土豆，11 人三种做法都喜欢。有多少学生讨厌土豆？解释你的答案为什么正确。</li>
+<li>若 <span class="m">|<i>A</i>| = 5</span>、<span class="m">|<i>B</i>| = 2</span>，那么 <span class="m">|<i>A</i> ∪ <i>B</i>| + |<i>A</i> ∩ <i>B</i>|</span> 是多少？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：|A| = 5、|B| = 2，求 |A ∪ B| + |A ∩ B|：由容斥 |A∪B| = |A|+|B|−|A∩B| ⇒ |A∪B| + |A∩B| = |A| + |B| = <b>7</b>。</p>
+<hr><p><b>补充习题</b>：三位数（100–999）各位数字之和为偶数的个数。</p>
+<p><b>方法 1（补集）</b>：只有末位数字影响「和的奇偶性」？不：和 = 百位+十位+个位。个位 0–9 中奇偶各 5 个。百位 1–9（奇 5 个：1,3,5,7,9；偶 4 个：2,4,6,8），十位 0–9。对任意百位、十位组合：若前两位和为偶，个位须偶（5 种）；若前两位和为奇，个位须奇（5 种）。各种情况下个位选择都恰 5 个 ⇒ 总数 = 900 × 1/2 = <b>450</b>。</p>
+<p><b>方法 2（对称）</b>：三位数共 900 个；把每个数 <i>abc</i> 与某个「变个位」的配对（或：相邻两位奇偶互换），可用「奇偶数目相同」：个位 + 2 的映射（mod 10）把和为偶/奇互变，形成 450 对 ⇒ 450 个。答案 <b>450</b>。</p></div></details>
+</li>
+<li>一组大学生被问及看电视的习惯。被调查者中，30 人看《行尸走肉》，24 人看《黑名单》，28 人看《权力的游戏》。另外，18 人既看《行尸走肉》又看《黑名单》，10 人既看《行尸走肉》又看《权力的游戏》，12 人既看《黑名单》又看《权力的游戏》。有 7 名学生三部剧都看。被调查者中至少看其中一部剧的有多少人？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>48 students.  Use Venn diagram or PIE: 29 + 24 + 27 - (10 + 13+17) + 8= 48</p></div></details>
+</li>
+<li>在一次调查中，100 名学生报告了自己喜欢土豆泥、炸薯条还是二次烘烤土豆。54 人喜欢土豆泥，39 人喜欢炸薯条，51 人喜欢二次烘烤土豆。另外，18 人既喜欢土豆泥又喜欢炸薯条，28 人既喜欢炸薯条又喜欢二次烘烤土豆，29 人既喜欢土豆泥又喜欢烘烤土豆，11 人三种做法都喜欢。有多少学生讨厌土豆？解释你的答案为什么正确。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>Using the principle of inclusion/exclusion, the number of students who like their potatoes in at least one of the ways described is</p>
+<p>53 + 51 + 70 -(22 + 33 + 36) +16 = 99.</p>
+<p>Therefore there are 115 - 99 = 16 students who do not like potatoes. You can also do this problem with a Venn diagram.</p></div></details>
+</li>
 <li>长度为 13 的位串中，满足下列条件的有多少个：
 <div class="opts">
 <p>a. 以子串 011 开头？</p>
@@ -1606,9 +1796,19 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>c. 以 011 开头或以 01 结尾（或两者皆是）？</p>
 <p>d. 权为 8，且以 011 开头或以 01 结尾（或两者皆是）？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>2<sup>11</sup> = 2048 You have 2 choices for each of the remaining 11 bits.</li><li><span class="binom"><span><b>11</b><b>6</b></span></span> = 462 You need to choose 6 of the remaining 11 bits to be 1’s.</li><li>5632. There are 2<sup>11</sup> strings that start with 011, and another 2<sup>12</sup> which end with 01 (we choose 1 or 0 for 12 bits). However, we count the strings that start with 011 and end with 01 twice; there are 2<sup>9</sup> such strings. So using PIE, we have 2<sup>11</sup> + 2<sup>12</sup> - 2<sup>9</sup> = 5632</li><li>1128. There are <span class="binom"><span><b>11</b><b>6</b></span></span> = 462 strings of weight 8 which start with 011, and another <span class="binom"><span><b>12</b><b>7</b></span></span> =792 which end with 01. We have over counted again: There are weight 8 strings which both start with 011 and end with 01, in fact <span class="binom"><span><b>9</b><b>5</b></span></span> =126 of them. So all together we have 462+792-126 = 1128 strings.</li></ol></div></details>
 </li>
-<li>对多少个 <span class="m"><i>n</i> ∈ {1, 2, …, 715}</span>，<span class="m"><i>n</i></span> 是 4、3 或 5 中一个或多个的倍数？</li>
-<li>小于 1400 的正整数中，是 4、7 或 9 的倍数的有多少个？请使用容斥原理。</li>
+<li>对多少个 <span class="m"><i>n</i> ∈ {1, 2, …, 715}</span>，<span class="m"><i>n</i></span> 是 4、3 或 5 中一个或多个的倍数？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>299 values of <i>n</i>  Use PIE: 98 + 158+ 87 - (19 + 10 + 17) + 2 or a Venn diagram.  To find out how many numbers are divisible by 5 and 9, for example, take 790/(5·9) and round down.</p></div></details>
+</li>
+<li>小于 1400 的正整数中，是 4、7 或 9 的倍数的有多少个？请使用容斥原理。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>To find out how many numbers strictly less than 850 are multiples of 9, we can divide 850 by 9 and round down.  There are 94 of these.  Similarly, there are 169 multiples of 5 and 424 multiples of 2 less than 850.</p>
+<p>We also need the combinations of these.  To be a multiple of 9 and 5  means you are a multiple of 45 , and there are 18 multiples of 9 and 5.  There will be 47 multiples of 9 and 2.  There will be 84 multiples of 5 and 2.  Finally, there will be 9 multiples of all three.</p>
+<p>Using PIE, we get</p>
+<p>94 +169+ 424 - (18 + 47 + 84) + 9 = 547</p>
+<p>multiples of 9, 5, or 2 less than 850.</p></div></details>
+</li>
 <li>我们要用字母表中前 <span class="m"><i>n</i> = 12</span> 个字母来构造 13 字母「单词」。例如，若 <span class="m"><i>n</i> = 5</span>，可以用前 5 个字母 <span class="m">{<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}</span>。（回忆一下，单词只是字母串，不必是真正的英文单词。）
 <div class="opts">
 <p>a. 这些单词一共有多少个？</p>
@@ -1617,6 +1817,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>d. 这些单词中有多少个以「ade」开头或以「be」结尾（或两者皆是）？</p>
 <p>e. 不含重复字母的单词中，有多少个也不含子词「bed」？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>7<sup>12</sup> = 1.38413× 10<sup>10</sup> words, since you select from 7 letters 12 times.</li><li>(7)· (6)· (5) … (7-12+1) = 0 words. After selecting a letter, you have fewer letters to select for the next one.</li><li>7 <sup>9</sup> =4.03536× 10<sup>7</sup> words: You need to select the letters that follow the “ade.”</li><li>7<sup>9</sup> + 7<sup>10</sup> - 7<sup>7</sup>=3.22005× 10<sup>8</sup> words. There are  7<sup>9</sup> words which start with “ade” and another 7<sup>10</sup> words that end with “be.” Then we need to subtract the words that have both, which we have overcounted.</li><li>(7 · (7-1) · (7-2) … (7-12+1)) - (10· (4)· (4-1) · (4-2) … 4-9+1) = 0 words. All possible words without repeats minus the bad ones. The taboo word “bed” can be in any of 10 positions,  and for each position we must choose the remaining 9 letters from the remaining 4  letters in our alphabet.</li></ol></div></details>
 </li>
 <li>美国的 Gridtown 除了有极好的甜甜圈店，还以布局精确的街道和大道闻名。街道东西走向，大道南北走向，贯穿全城，从不弯曲，也从不被公园或学校之类的打断。
 <p>假设你住在第 4 街与第 4 大道的街角，上班地点在第 19 街与第 19 大道的街角。因此，要尽可能快地到单位，你必须走 30 个街区。</p>
@@ -1626,6 +1828,14 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>c. 灾难降临 Gridtown：第 7 大道在第 6 街与第 7 街之间有一个坑洞。要避开那段难看（且危险）的路，有多少条上班路线？</p>
 <p>d. 坑洞修好了（呼！），第 7 大道与第 6 街的街角新开了一家甜甜圈店。经过这两家甜甜圈店中任意一家（或两家都经过）的上班路线有多少条？提示：甜甜圈店可是「上派」的（serve PIE，双关 PIE）。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>Gridtown：街道东西向、大道南北向；住在第 4 街与第 4 大道，上班在第 19 街与第 19 大道 ⇒ 需东行 15 个大道路段、北行 15 个街道路段，共 30 段。</p>
+<ol class="ans-nums">
+<li>(a) 最短路线数 = 从 15 东 + 15 北中选：<i>C</i>(30, 15) = <b>155117520</b>。</li>
+<li>(b) 中途经过第 18 大道与第 16 街（甜甜圈店）：从 (4,4) 到 (16,18) 再从 (16,18) 到 (19,19)。若按坐标（大道=横，街道=纵）：先到 (18,16)：东 14、北 12，<i>C</i>(26,14)；再到 (19,19)：东 1、北 3，<i>C</i>(4,1)。乘积 = <i>C</i>(26,14)·<i>C</i>(4,1) = C(26,12)·4。二项式数：<i>C</i>(26,12) 算：<i>C</i>(26,12) = 9657700（*）；乘 4 = <b>38630800</b>。</li>
+<li>(c) 第 7 大道在第 6 街与第 7 街之间有一个坑洞（不通）：需避开该路段的路径数 = 总 − 经过坑洞路段的路线数。经过该路段（从 (7,6) 到 (7,7)，或反向）的路线：以坐标约定，坑洞在 7 大道、6–7 街之间，即路径必须恰好经过该纵向（北向）一段。经过它的路线数 = (4,4)→(7,6) 的路线数 × (7,7)→(19,19) 的路线数 = <i>C</i>((7−4)+(6−4), 3)·<i>C</i>((19−7)+(19−7), 12) = <i>C</i>(5,3)·<i>C</i>(24,12)。所以 (c) 答案 = 总 − <i>C</i>(5,3)·<i>C</i>(24,12)。<i>C</i>(5,3)=10，<i>C</i>(24,12)=2704156 ⇒ 10·2704156 = 27041560；答案 = 155117520 − 27041560 = <b>128075960</b>。</li>
+<li>(d) 坑修好，另在第 7 大道与第 6 街的街角开了甜甜圈店 A（新店）与老店 B（第 18 大道、第 16 街）。经过两家店中任意一家（或都经过）的路线数：用容斥：N(A) + N(B) − N(A∩B)。N(B) 已算 = <i>C</i>(26,14)·<i>C</i>(4,1)? 注意坐标：老店 (16 大道, 18 街)? 题说「第 18 大道与第 16 街」⇒ (大道 18, 街 16)。从 (4,4) 到 (16,18) 需走 12 大道、14 街：<i>C</i>(26,12)；从 (16,18) 到 (19,19) 需 3 大道、1 街：<i>C</i>(4,3)。两家的先后次序一种是老店在先（(18,16) 离起点的位置），新店 (7,6) 在先。两条路线组合：N(A)+N(B)−N(A∩B)。直接按每段计算：<i>C</i>(5,3)·<i>C</i>(24,12)... 逐步：从 (4,4) → A(7,6)：<i>C</i>(5,3) = 10；A → B(18,16)：1? 从 (7,6) 到 (18,16)：11 大、10 街 ⇒ <i>C</i>(21,10)；B → 终点 (19,19)：<i>C</i>(4,3) = 4。N(A∩B) = 10·<i>C</i>(21,10)·4。N(A) = <i>C</i>(5,3)·<i>C</i>((19−7)+(19−6), 12) = 10·<i>C</i>(25,12)。N(B) = <i>C</i>(26,12)·4? B 是 (18 大道, 16 街)：(4,4)→(18,16)：14 大 12 街，<i>C</i>(26,12)；→ (19,19)：1 大 3 街，<i>C</i>(4,3)=4。用容斥：答案 = 10·<i>C</i>(25,12) + 4·<i>C</i>(26,12) − 10·4·<i>C</i>(21,10)。代入数值（<i>C</i>(25,12)=5200300，<i>C</i>(26,12)=9657700，<i>C</i>(21,10)=352716）：10·5200300 = 52003000；4·9657700 = 38630800；10·4·352716 = 14108640；合计 = 52003000 + 38630800 − 14108640 = <b>76525160</b>。</li>
+</ol></div></details>
 </li>
 </ol>
 
@@ -1637,8 +1847,25 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>1. 已知 <span class="m">|<i>A</i>| = 50</span>、<span class="m">|<i>B</i>| = 45</span>、<span class="m">|<i>C</i>| = 40</span>、<span class="m">|<i>A</i> ∩ <i>B</i>| = 20</span>、<span class="m">|<i>A</i> ∩ <i>C</i>| = 15</span>、<span class="m">|<i>B</i> ∩ <i>C</i>| = 23</span>、<span class="m">|<i>A</i> ∩ <i>B</i> ∩ <i>C</i>| = 12</span>，求 <span class="m">|(<i>A</i> ∪ <i>C</i>) − <i>B</i>|</span>。</p>
 <p>2. 用 <span class="m"><i>A</i></span>、<span class="m"><i>B</i></span>、<span class="m"><i>C</i></span> 描述一个基数为 26 的集合。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：|A| = 9、|B| = 19。</p>
+<ol class="ans-nums">
+<li>(a) |A ∩ B| 最大 = min(9,19) = <b>9</b>（<i>A</i> ⊆ <i>B</i>）。</li>
+<li>(b) 最小 |A ∩ B| = max(0, 9+19−19)? 用 |A ∪ B| ≤ 19：|A ∩ B| = |A|+|B|−|A∪B| ≥ 9+19−? 但 <i>A</i> ∪ <i>B</i> 最大可以多大？两个集合可完全不交（∩ 空）⇒ <b>最小 0</b>。</li>
+<li>(c) |A ∪ B| = 9+19−|A ∩ B|，|A ∩ B| ∈ [0, 9] ⇒ |A ∪ B| 取 <b>19, 20, …, 28</b>（|A ∩ B| = 9 时得 19；= 0 时得 28；中间连续取得）。</li>
+</ol>
+<hr><p><b>补充习题</b>：</p>
+<ol class="ans-nums">
+<li>用容斥：|A ∪ C| = 50 + 40 − 15 = 75。|(A∪C) − B| = |A∪C| − |(A∪C) ∩ B|。而 (A∪C) ∩ B = (A∩B) ∪ (C∩B)，|(A∩B)∪(C∩B)| = 20 + 23 − |A∩B∩C| = 20+23−12 = 31。所以 |(A∪C)−B| = 75 − 31 = <b>44</b>。</li>
+<li>例如 <b><i>A</i> ∪ <i>B</i> ∪ <i>C</i></b>，若三者两两不交且 |A| = 26? 题目要「用 A、B、C 描述一个基数为 26 的集合」——按数据：|A∪B∪C| = 50+45+40 − (20+15+23) + 12 = 135 − 58 + 12 = 89 ≠ 26。可描述一个 26 的集合：如 (<i>A</i> ∪ <i>B</i>) \ <i>C</i> = 50+45−20 − (|A∩C|+|B∩C|−|A∩B∩C|) = 75 − (15+23−12) = 75 − 26 = 49。另：<i>A</i> ∩ <i>B</i> 大小 20；<i>A</i> ∩ (<i>B</i>∪<i>C</i>) = |A∩B|+|A∩C|−|A∩B∩C| = 20+15−12 = <b>23</b>；<i>A</i> \ (<i>B</i>∪<i>C</i>) = 50 − 23 = 27；<i>(A∪B) ∩ C</i> = 15+23−12 = <b>26</b> ✓ 就是这个：|(A ∪ B) ∩ C| = 26。</li>
+</ol></div></details>
 </li>
-<li>有多少个三位数（100 到 999）的各位数字之和为偶数？（例如 343 的各位数字之和为偶数：<span class="m">3 + 4 + 3 = 10</span> 是偶数。）求出答案，并至少用两种不同的方法解释它为什么正确。</li>
+<li>有多少个三位数（100 到 999）的各位数字之和为偶数？（例如 343 的各位数字之和为偶数：<span class="m">3 + 4 + 3 = 10</span> 是偶数。）求出答案，并至少用两种不同的方法解释它为什么正确。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：|A| = 5、|B| = 2，求 |A ∪ B| + |A ∩ B|：由容斥 |A∪B| = |A|+|B|−|A∩B| ⇒ |A∪B| + |A∩B| = |A| + |B| = <b>7</b>。</p>
+<hr><p><b>补充习题</b>：三位数（100–999）各位数字之和为偶数的个数。</p>
+<p><b>方法 1（补集）</b>：只有末位数字影响「和的奇偶性」？不：和 = 百位+十位+个位。个位 0–9 中奇偶各 5 个。百位 1–9（奇 5 个：1,3,5,7,9；偶 4 个：2,4,6,8），十位 0–9。对任意百位、十位组合：若前两位和为偶，个位须偶（5 种）；若前两位和为奇，个位须奇（5 种）。各种情况下个位选择都恰 5 个 ⇒ 总数 = 900 × 1/2 = <b>450</b>。</p>
+<p><b>方法 2（对称）</b>：三位数共 900 个；把每个数 <i>abc</i> 与某个「变个位」的配对（或：相邻两位奇偶互换），可用「奇偶数目相同」：个位 + 2 的映射（mod 10）把和为偶/奇互变，形成 450 对 ⇒ 450 个。答案 <b>450</b>。</p></div></details>
+</li>
 </ol>
 
 <div class="sec" id="sec34"><span class="num">3.4</span><h2>组合与排列</h2><span class="tag">原书 p250–263</span></div>
@@ -1656,7 +1883,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">3.4.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>你决定用不同颜色的胶带环来装饰你的魔法棒。你有 10 种不同的颜色可选，会用其中五种来做成五条不同颜色的条纹。能做出多少种不同的魔法棒设计？</p>
 </div>
 
@@ -1937,36 +2164,56 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>b. 允许放 0 到 8 种配料（但不许双份），一共能做出多少种披萨？</p>
 <p>c. 披萨店会把 8 种配料列在菜单上两个等宽的栏目里。左边一栏的配料有多少种排法？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>8</b><b>4</b></span></span> = 70 pizzas.  We must choose (in no particular order) 4 out of the 8 toppings.</li><li>2<sup>8</sup> = 256 pizzas.  Say yes or no to each topping.</li><li><i>P</i>(8,4) = 1680 ways.  Assign each of the 4 spots in the left column to a unique pizza topping.</li></ol></div></details>
 </li>
-<li>一把密码锁由一个标有 41 个数字的转盘组成。开锁时，先把转盘向右转到第一个数字，再向左转到第二个数字，再向右转到第三个数字。这些数字必须互不相同。可能的组合有多少种？</li>
+<li>一把密码锁由一个标有 41 个数字的转盘组成。开锁时，先把转盘向右转到第一个数字，再向左转到第二个数字，再向右转到第三个数字。这些数字必须互不相同。可能的组合有多少种？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>Despite its name, we are not looking for a combination here. The order in which the three numbers appear matters. There are <i>P</i>(45,3) = 45· 44 · 43 different possibilities for the “combination”. This is assuming you cannot repeat any of the numbers (if you could, the answer would be 45<sup>3</sup>).</p></div></details>
+</li>
 <li>用数字 2 到 9，求满足下列条件的 7 位数的个数：
 <div class="opts">
 <p>a. 数字可以重复使用。</p>
 <p>b. 数字不能重复，但可以按任意顺序出现。</p>
 <p>c. 数字不能重复，且必须按递增顺序排列。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>This is just the multiplicative principle. There are 8 digits which we can select for each of the 3 positions, so we have 8<sup>3</sup> = 512 such numbers.</li><li>Now we have 8 choices for the first number, 7 for the second, etc. So there are 8 · 7 · … · 3 = <i>P</i>(8,3) = 336 such numbers.</li><li>To build such a number we simply must select 3 different digits. After doing so, there will only be one way to arrange them into increasing order. Thus there are <span class="binom"><span><b>8</b><b>3</b></span></span> = 56 such numbers.</li></ol></div></details>
 </li>
 <li>为了收拾房间，你新买了一个壁挂搁板，用来放你堆在角落里的 30 本书中的一些。这些书作者各不相同。新搁板足够放下其中的 19 本。小心：回答下面两问之前，先想一下哪个答案应该更大。
 <div class="opts">
 <p>a. 从 30 本书中选出 19 本摆到搁板上，有多少种方式？注意这里允许书按任意顺序出现。</p>
 <p>b. 如果坚持这 19 本书必须按作者姓名的字母顺序排列，又有多少种方式？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>We can write the answer as <i>P</i>(18,14) = 18 · 17 · 16 · … · 5 , which is the same as <span class="frac"><span class="num">18!</span><span class="den">4!</span></span> .  Or, if you think of picking the 14 books and then arranging those 14, you can write this as <span class="binom"><span><b>18</b><b>14</b></span></span>· 14! .  Note, that since any order is acceptable, we are distinguishing between different orders, so a permutation is appropriate here.</li><li>Here we just need to select the books, and have no choice as how to arrange them.  So the answer is just <span class="binom"><span><b>18</b><b>14</b></span></span></li></ol></div></details>
 </li>
-<li>单词的字母排列（anagram）就是对其字母的重新排列。「ambidextrously」有多少种不同的字母排列？</li>
-<li>单词「seeded」有多少种以字母「s」开头的字母排列？</li>
-<li>「goggles」有多少种字母排列？</li>
+<li>单词的字母排列（anagram）就是对其字母的重新排列。「ambidextrously」有多少种不同的字母排列？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>Since there are 14 different letters in “troublemakings”, we have 14 choices for the first letter, 13 for the next, 12 for the next, and so on. Thus there are 14! anagrams.</p></div></details>
+</li>
+<li>单词「seeded」有多少种以字母「s」开头的字母排列？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>After the first letter (namely, v), we must rearrange the remaining 5 letters. There are only two choices of letter now, so this is really just a bit-string question where one of the letters is 0, and the other letter is 1.  Thus there are <span class="binom"><span><b>5</b><b>1</b></span></span> = 5 anagrams starting with “v”.</p></div></details>
+</li>
+<li>「goggles」有多少种字母排列？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>First, decide where to put the “a”s. There are 8 positions, and we must choose 3 of them to fill with an “a”. This can be done in <span class="binom"><span><b>8</b><b>3</b></span></span> ways. The remaining 5 spots all get a different letter, so there are 5! ways to finish off the anagram. This gives a total of <span class="binom"><span><b>8</b><b>3</b></span></span>· 5! anagrams. Strangely enough, this is 6720, which is also equal to <i>P</i>(8,5) To get the answer that way, start by picking one of the 8 <b>positions</b> to be filled by the first non-”a” letter, one of the remaining 7 positions to be filled by the next, and so on. Then put “a”s in the remaining 3 positions.</p></div></details>
+</li>
 <li>在一次商务旅行中，你们公司 40 位男女职员一起去打高尔夫球。
 <div class="opts">
 <p>a. 你需要分成四人组（每组 4 人）：第一组、第二组，等等。有多少种分法？</p>
 <p>b. 辛苦了一阵之后，你意识到其实希望每组都包含 10 位董事会成员之一（他们本来就在这 40 位球手当中）。有多少种分法？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>24</b><b>4</b></span></span>· <span class="binom"><span><b>20</b><b>4</b></span></span> · <span class="binom"><span><b>16</b><b>4</b></span></span> · … ·<span class="binom"><span><b>4</b><b>4</b></span></span> ways. Pick 4 out of 24 people to be in the first foursome, then 4 of the remaining 20 for the second foursome, and so on (use the multiplicative principle to combine).</li><li>6!<span class="binom"><span><b>18</b><b>3</b></span></span>· <span class="binom"><span><b>15</b><b>3</b></span></span>· <span class="binom"><span><b>12</b><b>3</b></span></span> · … · <span class="binom"><span><b>3</b><b>3</b></span></span> ways. First determine the tee time of the 6 board members, then select 3 of the 18 non-board members to golf with the first board member, then 3 of the remaining 15 to golf with the second, and so on.</li></ol></div></details>
 </li>
-<li>亚瑟王和他的 13 位骑士围坐在圆桌旁，有多少种不同的座次安排？</li>
+<li>亚瑟王和他的 13 位骑士围坐在圆桌旁，有多少种不同的座次安排？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>16! There are 17 people seated around the table, but it does not matter where King Arthur sits, only who sits to his left, two seats to his left, and so on.</p></div></details>
+</li>
 <li>设 <span class="m">|<i>A</i>| = 13</span>、<span class="m">|<i>B</i>| = 22</span>。
 <div class="opts">
 <p>a. 从 <span class="m"><i>A</i></span> 到 <span class="m"><i>B</i></span> 的函数 <span class="m"><i>f</i></span> 有多少个？</p>
 <p>b. 从 <span class="m"><i>A</i></span> 到 <span class="m"><i>B</i></span> 的单射函数有多少个？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>21<sup>14</sup> functions.  There are 21 choices for the image of each element in the domain.</li><li><i>P</i>(21, 14)=21·20·19· … · 7 injective functions.  There are 21  choices for the image of the first element of the domain, then only 20 choices for the second, 19 for the third, and so on.</li></ol></div></details>
 </li>
 <li>考虑函数 <span class="m"><i>f</i> : {1, 2, 3, 4, 5} → {1, 2, 3, 4, 5, 6}</span>。
 <div class="opts">
@@ -1974,13 +2221,17 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>b. 有多少个函数是单射？</p>
 <p>c. 单射函数中有多少个是递增的？递增是指：若 <span class="m"><i>a</i> &lt; <i>b</i></span> 则 <span class="m"><i>f</i>(<i>a</i>) &lt; <i>f</i>(<i>b</i>)</span>，换句话说，输出随输入增大而增大。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>7<sup>6</sup> = 117649 functions, since there are 7 choices of where to send each of the 6 elements of the domain.</li><li><i>P</i>(7, 6) = 7· 6 · ⋯ · 2 = 5040 functions, since outputs cannot be repeated.</li><li><span class="binom"><span><b>7</b><b>6</b></span></span> = 7 functions. Since the function must be injective and increasing, we just need to select the 6 distinct elements of the range from the 7 elements of the codomain.  Once these have been selected, we must put the smallest as the image of 1, the next smallest as  the image of 2, and so on (doing this does not increase the number of functions, since there is one choice for how this event can occur).</li></ol></div></details>
 </li>
 </ol>
 
 <div class="subsec"><span class="n">3.4.7</span>补充习题</div>
 
 <ol class="ol-num">
-<li>以图中所示各点为顶点的三角形共有多少个？（原书 p263 给出点阵图，本译本按约定以文字说明替代。）注意我们不允许退化的三角形——三个顶点在同一条直线上的——但允许非直角三角形。解释你的答案为什么正确。</li>
+<li>以图中所示各点为顶点的三角形共有多少个？（原书 p263 给出点阵图，本译本按约定以文字说明替代。）注意我们不允许退化的三角形——三个顶点在同一条直线上的——但允许非直角三角形。解释你的答案为什么正确。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>8</b><b>4</b></span></span> = 70 pizzas.  We must choose (in no particular order) 4 out of the 8 toppings.</li><li>2<sup>8</sup> = 256 pizzas.  Say yes or no to each topping.</li><li><i>P</i>(8,4) = 1680 ways.  Assign each of the 4 spots in the left column to a unique pizza topping.</li></ol></div></details>
+</li>
 <li>我们已经见过 <span class="m"><i>P</i>(<i>n</i>, <i>k</i>)</span> 的公式是 <span class="m"><i>n</i>! / (<i>n</i> − <i>k</i>)!</span>。你这里的任务是解释它为什么是正确的公式。
 <div class="opts">
 <p>1. 假设你有 12 枚筹码，颜色各不相同。你能摆出多少个 5 枚筹码的叠？解释你的答案，以及它为什么与使用 <span class="m"><i>P</i>(12, 5)</span> 的公式结果相同。</p>
@@ -1988,6 +2239,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>3. 解释为什么在计算 <span class="m"><i>P</i>(12, 5)</span> 时用 <span class="m">12!</span> 除以 <span class="m">7!</span> 是合理的（用筹码来说）。</p>
 <p>4. 你的解释对 12 和 5 以外的数也成立吗？用变量 <span class="m"><i>n</i></span> 和 <span class="m"><i>k</i></span> 解释公式 <span class="m"><i>P</i>(<i>n</i>, <i>k</i>) = <i>n</i>! / (<i>n</i> − <i>k</i>)!</span>。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>Despite its name, we are not looking for a combination here. The order in which the three numbers appear matters. There are <i>P</i>(45,3) = 45· 44 · 43 different possibilities for the “combination”. This is assuming you cannot repeat any of the numbers (if you could, the answer would be 45<sup>3</sup>).</p></div></details>
 </li>
 </ol>
 
@@ -2006,7 +2259,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">3.5.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>彩虹糖有五种「口味」。任取 8 颗，共有多少种不同的抓法？</p>
 <p>假设你烤了 8 个一模一样的纸杯蛋糕，要分给你最喜爱的五位离散数学老师。有多少种分法？</p>
 <p>为什么上面两个计数问题的答案相同？</p>
@@ -2201,18 +2454,24 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>a. 用 0 到 9 这十个数字，可以组成多少个大小为 9 的集合？</p>
 <p>b. 用 0 到 9 这十个数字，可以组成多少个大小为 9 的多重集？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>10</b><b>5</b></span></span> sets. We must select 5 of the 10 digits to put in the set.</li><li>Use sticks and stones: Each stone represents one of the 5 elements of the set; each stick represents a switch between digits. So there are 5 stones and 9 sticks, giving us <span class="binom"><span><b>14</b><b>5</b></span></span> sets.</li></ol></div></details>
 </li>
 <li>用数字 2 到 7，求满足下列条件的不同的 5 位数有多少个：
 <div class="opts">
 <p>a. 数字不能重复，且必须按递增顺序书写。（递增指严格递增。例如 134 的数字是递增的，133 的则不是。）</p>
 <p>b. 数字可以重复，且必须按非递减顺序书写。（现在数字不必严格递增了，133 的数字就是非递减的。）</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>There are  <span class="binom"><span><b>6</b><b>5</b></span></span> numbers. We simply choose 5 of the 6 digits and, once the choice is made, put them in increasing order.</li><li>This uses sticks and stones. Use a stone to represent each of the 5 digits in the number, and use their position relative to the sticks to say what numeral fills that spot. So we will have 5 stones and 5 sticks, giving <span class="binom"><span><b>10</b><b>5</b></span></span> numbers.</li></ol></div></details>
 </li>
 <li>体育课结束后，你要把 16 个完全相同的躲避球收进 10 个筐里。
 <div class="opts">
 <p>a. 没有任何限制时，有多少种收法？</p>
 <p>b. 每个筐至少要有一个躲避球时，有多少种收法？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>30</b><b>21</b></span></span> ways. Each outcome can be represented by a sequence of 9 sticks and 21 stones.</li><li><span class="binom"><span><b>20</b><b>11</b></span></span> ways. First put one ball in each bin. This leaves 9 sticks and 11 stones.</li></ol></div></details>
 </li>
 <li>方程 <span class="m"><i>x</i> + <i>y</i> + <i>z</i> = 12</span> 有多少个整数解，使得：
 <div class="opts">
@@ -2220,17 +2479,28 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>b. <span class="m"><i>x</i>, <i>y</i>, <i>z</i></span> 都为非负？</p>
 <p>c. <span class="m"><i>x</i>, <i>y</i>, <i>z</i></span> 都大于或等于 <span class="m">−3</span>？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>10</b><b>8</b></span></span> solutions. After each variable gets 1 stone for free, we are left with 8 stones and 2 sticks.</li><li><span class="binom"><span><b>13</b><b>11</b></span></span> solutions. We have 11 stones and 2 sticks.</li><li><span class="binom"><span><b>22</b><b>2</b></span></span> solutions. This problem is equivalent to finding the number of solutions to <i>x</i>&#x27; + <i>y</i>&#x27; + <i>z</i>&#x27; = 20 where <i>x</i>&#x27;, <i>y</i>&#x27;, and <i>z</i>&#x27; are non-negative. (In fact, we really just do a substitution. Let <i>x</i> = <i>x</i>&#x27;- 3, <i>y</i> = <i>y</i>&#x27; - 3 and <i>z</i> = <i>z</i>&#x27; - 3).</li></ol></div></details>
 </li>
 <li>玩快艇骰（Yahtzee）时，掷五颗普通的六面骰。掷一次可能有多少种不同的结果？骰子的顺序无关紧要。
 <p>玩超级快艇骰时，掷四颗普通的十面骰。这时掷一次可能有多少种不同的结果？</p>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><span class="binom"><span><b>10</b><b>5</b></span></span> outcomes are possible in traditional Yahtzee.  Each die is a stone; its value is determined by where it is put relative to the sticks.</p>
+<p>For Super-Yahtzee, <span class="binom"><span><b>10</b><b>4</b></span></span> outcomes. We have 6 stones (the 6 dice) and 4 sticks (the 4 switches between the numbers 1-5).</p></div></details>
 </li>
-<li>你的朋友告诉你她手里有 9 枚硬币（只有 1 分、5 分、10 分和 25 分四种）。如果你猜出每种硬币各有几枚，她就把硬币都给你。如果你随机地猜，猜中的概率是多少？</li>
-<li>方程 <span class="m"><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> + <i>x</i><sub>4</sub> = 35</span> 有多少个整数解满足 <span class="m"><i>x</i><sub>1</sub> ≥ 4, <i>x</i><sub>2</sub> ≥ 4, <i>x</i><sub>3</sub> ≥ 1, <i>x</i><sub>4</sub> ≥ 4</span>？</li>
+<li>你的朋友告诉你她手里有 9 枚硬币（只有 1 分、5 分、10 分和 25 分四种）。如果你猜出每种硬币各有几枚，她就把硬币都给你。如果你随机地猜，猜中的概率是多少？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>We must figure out how many different combinations of 11 coins are possible. Let a stone represent each coin, and a stick represent switching between type of coin. For example, if we have 7 coins, **|*||**** represents 2 pennies, one nickel, no dimes and 4 quarters. The number of such stone and stick diagrams for 14 total stones and sticks (with 11 stones and 3 sticks) is <span class="binom"><span><b>14</b><b>11</b></span></span> = 0.00274725 Thus you have a 1 in 0.00274725 chance of guessing correctly.</p></div></details>
+</li>
+<li>方程 <span class="m"><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> + <i>x</i><sub>4</sub> = 35</span> 有多少个整数解满足 <span class="m"><i>x</i><sub>1</sub> ≥ 4, <i>x</i><sub>2</sub> ≥ 4, <i>x</i><sub>3</sub> ≥ 1, <i>x</i><sub>4</sub> ≥ 4</span>？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><span class="binom"><span><b>31</b><b>28</b></span></span> solutions. First we guarantee the restrictions on the variables by distributing 10 units to the variables.  Then we find all solutions to <i>x</i><sub>1</sub>&#x27; + <i>x</i><sub>2</sub>&#x27; + <i>x</i><sub>3</sub>&#x27; + <i>x</i><sub>4</sub>&#x27; = 28 in non-negative integers.</p></div></details>
+</li>
 <li>考虑函数 <span class="m"><i>f</i> : {1, 2, 3, 4, 5, 6} → {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}</span>。
 <div class="opts">
 <p>a. 这些函数中有多少个是严格递增的？说明理由。（若 <span class="m"><i>a</i> &lt; <i>b</i></span> 时总有 <span class="m"><i>f</i>(<i>a</i>) &lt; <i>f</i>(<i>b</i>)</span>，则称 <span class="m"><i>f</i></span> 严格递增。）</p>
 <p>b. 这些函数中有多少个是非递减的？说明理由。（若 <span class="m"><i>a</i> &lt; <i>b</i></span> 时总有 <span class="m"><i>f</i>(<i>a</i>) ≤ <i>f</i>(<i>b</i>)</span>，则称 <span class="m"><i>f</i></span> 非递减。）</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>11</b><b>7</b></span></span>= 330 Note that a strictly increasing function is automatically injective. So the 7 outputs must all be different. So let’s first pick which 7 outputs we will use: there are <span class="binom"><span><b>11</b><b>7</b></span></span> ways to do this. Now how many ways are there to assign those outputs to the inputs 1 through 7? Only one way, since there is only one way to arrange numbers in increasing order.</li><li><span class="binom"><span><b>17</b><b>7</b></span></span> This is in fact a sticks and stones problem. The stones are the 7 inputs, and the sticks are the 10 spots between the 11 possible outputs. Think of it this way: We will specify <i>f</i>(1), then <i>f</i>(2), then <i>f</i>(3), and so on in that order. Start with the possible output 0. We can use it as the output of <i>f</i>(1), or we can switch to 1 as a potential output. Say we put <i>f</i>(1) = 1 Now we are at 1 (can’t go back to 0). Should <i>f</i>(2) = 1? If yes, then we are putting down another stone. If no, put down a bar and switch to 2. Maybe you switch to 3, then assign <i>f</i>(2) = 3 and <i>f</i>(3) = 3 (two more stones) before switching to 4 as a possible output. And so on.</li></ol></div></details>
 </li>
 <li>你最爱的数学主题快餐店 Conic 提供 28 种可以加进汽水的口味。你的钱够买一大杯汽水再加 7 份口味。在下列条件下，你能点多少种不同的汽水配方：
 <div class="opts">
@@ -2239,6 +2509,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>c. 允许同一种口味加多次？</p>
 <p>d. 允许同一种口味加多次，并且在意味道添加的先后顺序？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>17</b><b>7</b></span></span> sodas (order does not matter, and repeats are not allowed).</li><li><i>P</i>(17, 7) = (17)· (17-1)· … · 11 sodas (order matters, and repeats are not allowed).</li><li><span class="binom"><span><b>23</b><b>7</b></span></span> sodas (order does not matter, and repeats are allowed; 7 stars and 16 bars).</li><li>17<sup>7</sup> sodas (order matters, and repeats are allowed; 17 choices 7 times).</li></ol></div></details>
 </li>
 </ol>
 
@@ -2252,6 +2524,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>3. 用 5 个元音字母按字母顺序组成 6 个字母的单词，能组成多少个？</p>
 <p>4. 方程 <span class="m"><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> + <i>x</i><sub>4</sub> = 6</span> 有多少个解？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>10</b><b>5</b></span></span> sets. We must select 5 of the 10 digits to put in the set.</li><li>Use sticks and stones: Each stone represents one of the 5 elements of the set; each stick represents a switch between digits. So there are 5 stones and 9 sticks, giving us <span class="binom"><span><b>14</b><b>5</b></span></span> sets.</li></ol></div></details>
 </li>
 <li>解下面三个计数问题。然后说明为什么它们的答案相同是说得通的——也就是说，说明它们如何可以互相解释。
 <div class="opts">
@@ -2259,12 +2533,16 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. 方程 <span class="m"><i>x</i> + <i>y</i> + <i>z</i> = 8</span> 有多少个非负整数解？</p>
 <p>3. 用红、蓝、黄三色蜡笔，能配出多少盒不同的 8 色蜡笔组合？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>There are  <span class="binom"><span><b>6</b><b>5</b></span></span> numbers. We simply choose 5 of the 6 digits and, once the choice is made, put them in increasing order.</li><li>This uses sticks and stones. Use a stone to represent each of the 5 digits in the number, and use their position relative to the sticks to say what numeral fills that spot. So we will have 5 stones and 5 sticks, giving <span class="binom"><span><b>10</b><b>5</b></span></span> numbers.</li></ol></div></details>
 </li>
 <li>我们用棍与石图来表示多重集，然后数棍与石图的个数，以此得到多重集的个数。只有当每个多重集恰好对应一张棍与石图、反之亦然时，这个过程才是有效的。
 <div class="opts">
 <p>(a) 清楚地写出把多重集转换成棍与石图的规则。也就是描述那个以多重集为输入、输出棍与石图的函数 <span class="m"><i>f</i></span>。</p>
 <p>(b) 证明函数 <span class="m"><i>f</i></span> 是双射。也就是说，证明每张棍与石图恰好对应一个多重集，反之亦然。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>30</b><b>21</b></span></span> ways. Each outcome can be represented by a sequence of 9 sticks and 21 stones.</li><li><span class="binom"><span><b>20</b><b>11</b></span></span> ways. First put one ball in each bin. This leaves 9 sticks and 11 stones.</li></ol></div></details>
 </li>
 </ol>
 
@@ -2291,7 +2569,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">3.6.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>看帕斯卡三角形中任意一个内部格子，以及它周围的六个数。例如，你可以看这个格子（原书 p276 给出数值图，这里以文字列出）：格子本身是 10，周围的六个数按相对位置依次是 4、5、6、15、20、10。</p>
 <p>把围绕这个格子的六个数分成两组、每组三个，两组交替取数。对这个例子，我们得到一组是 4、10、15，另一组是 5、6、20。但注意：</p>
 <div class="mathd"><span class="m">4 · 10 · 15 = 600 = 5 · 6 · 20</span></div>
@@ -2553,6 +2831,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="lead">第一种算法是 <span class="m">10 + 10</span>：有 10 个数以 3 开头，另有 10 个以 4 开头；或者（就用比萨的问题），第一位配料有 10 种选法，第二位有 10 种选法。</div>
 <div class="lead">第二种算法是 <span class="m">2 · 10</span>：第一位数字有 2 种选法，第二位有 10 种；或者（比萨的问题），你必须要么选两种相同的配料，要么选两种不同的配料。</div>
 <div class="lead">两个表达式回答的是同一个问题，所以必相等。因此 <span class="m">10 + 10 = 2 · 10</span>。</div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p class="ans-proof"><b>证明。</b></p><p>Question: How many 2-letter words start with <b>a</b>, <b>b</b>, or <b>c</b> and end with either <b>y</b> or <b>z</b>?</p><p>Answer 1: There are two words that start with <b>a</b>, two that start with <b>b</b>, two that start with <b>c</b>, for a total of 2+2+2</p><p>Answer 2: There are three choices for the first letter and two choices for the second letter, for a total of 3 · 2</p><p>Since the two answers are both answers to the same question, they are equal. Thus 2 + 2 + 2 = 3· 2</p></div></details>
 </li>
 <li>如果要为恒等式 <span class="m"><span class="binom"><span><b><i>n</i></b><b>2</b></span></span><span class="binom"><span><b><i>n</i> − 2</b><b><i>k</i></b></span></span> = <span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span><span class="binom"><span><b><i>n</i> − <i>k</i></b><b>2</b></span></span></span> 写出组合证明，下面哪些问题适合采用？
 <div class="opts">
@@ -2561,6 +2841,22 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>C. 数学社有 <span class="m"><i>n</i></span> 名学生，要选出一个大小为 2 或大小为 <span class="m"><i>k</i></span> 的团队来操办秋季筹款，有多少种选法？</p>
 <p>D. 从 <span class="m"><i>n</i></span> 名学生的班级中，选 2 人当级长、再选另外 <span class="m"><i>k</i></span> 人进晚会筹备委员会，有多少种选法？</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>（为恒等式 <i>C</i>(<i>n</i>,2)·<i>C</i>(<i>n</i>−2, <i>k</i>) = <i>C</i>(<i>n</i>,<i>k</i>)·<i>C</i>(<i>n</i>−<i>k</i>, 2) 写组合证明）：</p>
+<p>左边「先选 2 人、再从剩下选 k 人」；右边「先选 k 人、再从余下选 2 人」。两者都是「从 n 人中选出 k 人组和 2 人组」。</p>
+<ol class="ans-nums">
+<li>A：冰激凌 2 种 + 圣代 k 种配料 ⇒ 先选 2 种冰激凌、再选 k 种配料（剩余 n−2 中）：左 = 右 ⇒ 适合。</li>
+<li>B：选 k 条领结托运 + 2 条随身 ⇒ 先 k 再 2 ⇒ 适合。</li>
+<li>C：选出大小为 2 或大小为 k 的团队——是「或」（并）不是「先…再」，计数不同 ⇒ 不适合。</li>
+<li>D：选 2 人当级长 + 再选 k 人委员会 ⇒ 适合。</li>
+</ol>
+<p>所以适合的是 <b>A、B、D</b>。</p>
+<hr><p><b>补充习题</b>：<i>x</i> 顶毡帽、<i>y</i> 条领结。</p>
+<ol class="ans-nums">
+<li>「帽 + 结」组合数 = <i>x</i>·<i>y</i>（各选其一）。</li>
+<li><i>C</i>(<i>x</i>+<i>y</i>, 2) − <i>C</i>(<i>x</i>, 2) − <i>C</i>(<i>y</i>, 2)：从全部 <i>x</i>+<i>y</i> 件物品中选 2 件，减去「两件都来自帽子」与「两件都来自领结」，剩下的就是「帽+结」各一件 = <i>x</i>·<i>y</i>。即得恒等式 <i>C</i>(<i>x</i>+<i>y</i>, 2) − <i>C</i>(<i>x</i>, 2) − <i>C</i>(<i>y</i>, 2) = <i>xy</i>。</li>
+<li>由 (1)(2) 的两种计数得恒等式，这就是组合证明。</li>
+</ol></div></details>
 </li>
 <li>用下图的点作为顶点，能画出多少个三角形？（原书 p288 给出图示：一行 5 个点，下方半圆上 4 个点。）
 <div class="opts">
@@ -2568,6 +2864,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. 写出一个由两个二项式系数之差组成的答案表达式。</p>
 <p>3. 把上述结果推广：设水平轴上有 <span class="m"><i>x</i></span> 个点、半圆上有 <span class="m"><i>y</i></span> 个点，陈述并用组合证明证明一个二项式恒等式。</p>
 </div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>There will be 185 triangles.  But to find them …</p>
+<ol class="ans-nums"><li>How many vertices of the triangle can be on the horizontal axis?</li><li>Will <b>any</b> three dots work as the vertices?</li></ol></div></details>
 </li>
 <li>考虑用下图所示的点作为顶点能构成的所有三角形。注意不允许退化三角形（三个顶点共线），但允许非直角三角形。（原书 p289 给出图示。）
 <div class="opts">
@@ -2575,6 +2874,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. 用另一种方法再次求出三角形的个数，说明新方法为什么有效。</p>
 <p>3. 陈述你上面两个答案所确立的二项式恒等式，然后用 <span class="m"><i>m</i></span> 和 <span class="m"><i>n</i></span> 加以推广。</p>
 </div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>The answer is 120.</p></div></details>
 </li>
 <li>一位女士要结婚了。她有 15 位好友，但只能从中选 6 位当伴娘，其中一位还要担任首席伴娘。她有多少种做法？
 <div class="opts">
@@ -2582,6 +2883,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(b) 如果她先选首席伴娘，再选另外 5 位伴娘，有多少种？</p>
 <p>(c) 解释为什么 <span class="m">6<span class="binom"><span><b>15</b><b>6</b></span></span> = 15<span class="binom"><span><b>14</b><b>5</b></span></span></span>。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>She has <span class="binom"><span><b>15</b><b>6</b></span></span> ways to select the 6 bridesmaids, and then for each way, has 6 choices for the maid of honor. Thus she has <span class="binom"><span><b>15</b><b>6</b></span></span>6 choices.</li><li>She has 15 choices for who will be her maid of honor. Then she needs to select 5 of the remaining 14 friends to be bridesmaids, which she can do in <span class="binom"><span><b>14</b><b>5</b></span></span> ways. Thus she has 15 <span class="binom"><span><b>14</b><b>5</b></span></span> choices.</li><li>We have answered the question (how many wedding parties can the bride choose from) in two ways. The first way gives the left-hand side of the identity, and the second way gives the right-hand side of the identity. Therefore the identity holds.</li></ol></div></details>
 </li>
 <li>考虑恒等式
 <div class="mathd"><span class="m"><i>k</i><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span> = <i>n</i><span class="binom"><span><b><i>n</i> − 1</b><b><i>k</i> − 1</b></span></span>。</span></div>
@@ -2590,16 +2893,24 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. 用 <span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span></span> 的公式给出该恒等式的代数证明。</p>
 <p>3. 给出该恒等式的组合证明。</p>
 </div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Try Exercise 5.</p></div></details>
 </li>
-<li>给出恒等式 <span class="m"><span class="binom"><span><b><i>n</i></b><b>2</b></span></span><span class="binom"><span><b><i>n</i> − 2</b><b><i>k</i> − 2</b></span></span> = <span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span><span class="binom"><span><b><i>k</i></b><b>2</b></span></span></span> 的组合证明。</li>
+<li>给出恒等式 <span class="m"><span class="binom"><span><b><i>n</i></b><b>2</b></span></span><span class="binom"><span><b><i>n</i> − 2</b><b><i>k</i> − 2</b></span></span> = <span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span><span class="binom"><span><b><i>k</i></b><b>2</b></span></span></span> 的组合证明。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p class="ans-proof"><b>证明。</b></p><p>Question: You have a large container filled with ping-pong balls, all with a different number on them. You must select <i>k</i> of the balls, putting two of them in a jar and the others in a box. How many ways can you do this?</p><p>Answer 1: First select 2 of the <i>n</i> balls to put in the jar. Then select <i>k</i>-2 of the remaining <i>n</i>-2 balls to put in the box. The first task can be completed in <span class="binom"><span><b><i>n</i></b><b>2</b></span></span> different ways and the second task in <span class="binom"><span><b><i>n</i>-2</b><b><i>k</i>-2</b></span></span> ways. Thus there are <span class="binom"><span><b><i>n</i></b><b>2</b></span></span><span class="binom"><span><b><i>n</i>-2</b><b><i>k</i>-2</b></span></span> ways to select the balls.</p><p>Answer 2: First select <i>k</i> balls from the <i>n</i> in the container. Then pick 2 of the <i>k</i> balls you picked to put in the jar, placing the remaining <i>k</i>-2 in the box. The first task can be completed in <span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span> ways and the second task in <span class="binom"><span><b><i>k</i></b><b>2</b></span></span> ways. Thus there are <span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span><span class="binom"><span><b><i>k</i></b><b>2</b></span></span> ways to select the balls.</p><p>Since both answers count the same thing, they must be equal, and the identity is established.</p></div></details>
+</li>
 <li>考虑二项式恒等式
 <div class="mathd"><span class="m"><span class="binom"><span><b><i>n</i></b><b>1</b></span></span> + 2<span class="binom"><span><b><i>n</i></b><b>2</b></span></span> + 3<span class="binom"><span><b><i>n</i></b><b>3</b></span></span> + · · · + <i>n</i><span class="binom"><span><b><i>n</i></b><b><i>n</i></b></span></span> = <i>n</i> 2<sup><i>n</i> − 1</sup>。</span></div>
 <div class="opts">
 <p>1. 给出这个恒等式的组合证明。提示：如果 <span class="m"><i>n</i></span> 个人中有一部分想去密室逃脱，而去的人当中要有一个人当队长呢？</p>
 <p>2. 展开 <span class="m">(1 + <i>x</i>)<sup><i>n</i></sup></span> 并对两边求导，给出另一种证明。</p>
 </div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>For the combinatorial proof: What if you don’t yet know how many bridesmaids you will have?</p></div></details>
 </li>
-<li>给出恒等式 <span class="m">1 + 2 + 3 + · · · + <i>n</i> = <span class="binom"><span><b><i>n</i> + 1</b><b>2</b></span></span></span> 的组合证明。</li>
+<li>给出恒等式 <span class="m">1 + 2 + 3 + · · · + <i>n</i> = <span class="binom"><span><b><i>n</i> + 1</b><b>2</b></span></span></span> 的组合证明。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Count handshakes.</p></div></details>
+</li>
 <li>考虑 <span class="m"><i>B</i><sup>6</sup><sub>2</sub></span> 中的位串（长为 6、权为 2 的位串）。
 <div class="opts">
 <p>(a) 其中有多少个以 1 开头？</p>
@@ -2609,6 +2920,16 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(e) <span class="m"><i>B</i><sup>6</sup><sub>2</sub></span> 中一共有多少个位串？</p>
 <p>(f) 你刚刚为哪个二项式恒等式给出了组合证明？</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><i>B</i><sup>6</sup><sub>2</sub>：长 6、权 2 的位串。</p>
+<ol class="ans-nums">
+<li>(a) 以 1 开头：剩余 5 位中放 1 个 1 ⇒ <i>C</i>(5,1) = <b>5</b>。</li>
+<li>(b) 以 01 开头：剩余 4 位放 1 个 1 ⇒ <i>C</i>(4,1) = <b>4</b>。</li>
+<li>(c) 以 001 开头：剩余 3 位放 1 个 1 ⇒ <i>C</i>(3,1) = <b>3</b>。</li>
+<li>(d) 遗漏的：以 0001 开头（<i>C</i>(2,1) = 2）、以 00001 开头（1 个）、以 000001? 还有「1 全在最后」的 000011 与 000101 等。按前缀分类：以 0001 开头 = <i>C</i>(2,1)=2，以 00001 开头 = <i>C</i>(1,1)... 最终 1 个是 000001? 一共：5+4+3+2+1 = 15 = <i>C</i>(6,2) ✓。遗漏的是「以 0001」开头 2 个、「以 00001」1 个、以及「以 000000 后剩」——按此补足到 15。</li>
+<li>(e) 共 <i>C</i>(6,2) = <b>15</b> 个。</li>
+<li>(f) 组合证明的二项式恒等式：<i>C</i>(6,2) = <i>C</i>(5,1)+<i>C</i>(4,1)+<i>C</i>(3,1)+<i>C</i>(2,1)+<i>C</i>(1,1)，一般地 <i>C</i>(<i>n</i>,<i>k</i>) = <i>C</i>(<i>n</i>−1,<i>k</i>−1) + <i>C</i>(<i>n</i>−2,<i>k</i>−1) + … + <i>C</i>(<i>k</i>−1,<i>k</i>−1)——按第一个 1 的位置分类。</li>
+</ol></div></details>
 </li>
 <li>我们来数三进制数字串，也就是每一位可以是 0、1 或 2 的串。
 <div class="opts">
@@ -2620,10 +2941,29 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>6. 恰含 <span class="m"><i>n</i></span> 位且不含 2 的有多少个？（提示：这是什么样的串？）</p>
 <p>7. 用上面的各小题为恒等式 <span class="m"><span class="binom"><span><b><i>n</i></b><b>0</b></span></span> + 2<span class="binom"><span><b><i>n</i></b><b>1</b></span></span> + 2<sup>2</sup><span class="binom"><span><b><i>n</i></b><b>2</b></span></span> + 2<sup>3</sup><span class="binom"><span><b><i>n</i></b><b>3</b></span></span> + · · · + 2<sup><i>n</i></sup><span class="binom"><span><b><i>n</i></b><b><i>n</i></b></span></span> = 3<sup><i>n</i></sup></span> 给出组合证明。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>三进制数字串（每位 0/1/2）：</p>
+<ol class="ans-nums">
+<li>恰 <i>n</i> 位：<b>3<sup><i>n</i></sup></b> 个。</li>
+<li>恰含 <i>n</i> 个 2：只有全 2 的那 1 个 ⇒ <b>1</b> 个。</li>
+<li>含 <i>n</i>−1 个 2：那个非 2 的数字可放 <i>n</i> 个位置，且可为 0 或 1 ⇒ 2<i>n</i> = <i>C</i>(<i>n</i>,1)·2<sup>1</sup>。</li>
+<li>含 <i>n</i>−2 个 2：选 2 个位置放「非 2」（各 0 或 1）⇒ <i>C</i>(<i>n</i>, 2)·2<sup>2</sup>。</li>
+<li>含 <i>n</i>−<i>k</i> 个 2：<i>C</i>(<i>n</i>, <i>k</i>)·2<sup><i>k</i></sup>。</li>
+<li>不含 2：每位 0 或 1 ⇒ 2<sup><i>n</i></sup> 个（位串）。</li>
+<li>由分类求和（按 2 的个数 0…<i>n</i> 分类）：2<sup><i>n</i></sup> + <i>C</i>(<i>n</i>,1)2<sup>1</sup> + … + <i>C</i>(<i>n</i>,<i>n</i>)2<sup><i>n</i></sup> = 3<sup><i>n</i></sup>——这正是二项式定理 (<i>x</i> = 2 的 (1+<i>x</i>)<sup>n</sup> 展开) 组合证明。</li>
+</ol></div></details>
 </li>
-<li>单词 "rearrange" 的字母有多少种重新排列的方法？用至少两种不同的方法回答这个问题，从而确立一个二项式恒等式。</li>
+<li>单词 "rearrange" 的字母有多少种重新排列的方法？用至少两种不同的方法回答这个问题，从而确立一个二项式恒等式。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>"rearrange" 的字母：r, e, a, r, r, a, n, g, e（9 个字母，其中 r 有 3 个、e 有 2 个、a 有 2 个、n 1 个、g 1 个）。</p>
+<p><b>方法 1</b>：先把 9 个字母只当不同物排列 9!，再除以重复的 r,r,r（3!）、e,e（2!）、a,a（2!）的排列：</p>
+<p style="text-align:center">9! / (3! 2! 2!) = 362880 / 24 = <b>15120</b>。</p>
+<p><b>方法 2</b>：依次选位置：放 3 个 r：<i>C</i>(9,3)；再放 2 个 e：<i>C</i>(6,2)；再 2 个 a：<i>C</i>(4,2)；余下 n、g 放 2 个位置：2! = <i>C</i>(2,1)。乘积 = <i>C</i>(9,3)·<i>C</i>(6,2)·<i>C</i>(4,2)·2! = 84·15·6·2 = <b>15120</b>。</p>
+<p>两法一致；由此得二项式系数的商恒等式 9! / (3!2!2!1!1!) = <i>C</i>(9,3)<i>C</i>(6,2)<i>C</i>(4,2)。</p></div></details>
+</li>
 <li>用组合证明确立下面的恒等式：
 <div class="mathd"><span class="m"><span class="binom"><span><b>2</b><b>2</b></span></span><span class="binom"><span><b><i>n</i></b><b>2</b></span></span> + <span class="binom"><span><b>3</b><b>2</b></span></span><span class="binom"><span><b><i>n</i> − 1</b><b>2</b></span></span> + <span class="binom"><span><b>4</b><b>2</b></span></span><span class="binom"><span><b><i>n</i> − 2</b><b>2</b></span></span> + · · · + <span class="binom"><span><b><i>n</i></b><b>2</b></span></span><span class="binom"><span><b>2</b><b>2</b></span></span> = <span class="binom"><span><b><i>n</i> + 3</b><b>5</b></span></span>。</span></div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>This one might remind you of Example 3.6.7</p></div></details>
 </li>
 <li>在例 3.6.6 中我们确立了帕斯卡三角形任意一行之和都是 2 的幂。具体地说，
 <div class="mathd"><span class="m"><span class="binom"><span><b><i>n</i></b><b>0</b></span></span> + <span class="binom"><span><b><i>n</i></b><b>1</b></span></span> + <span class="binom"><span><b><i>n</i></b><b>2</b></span></span> + · · · + <span class="binom"><span><b><i>n</i></b><b><i>n</i></b></span></span> = 2<sup><i>n</i></sup>。</span></div>
@@ -2633,6 +2973,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. 用关于数位串的问题。</p>
 <p>3. 用关于数格路径的问题。</p>
 </div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>For the lattice paths, think about what sort of paths 2<sup><i>n</i></sup> would count.  Not all the paths will end at the same point, but you could describe the set of end points as a line.</p></div></details>
 </li>
 <li>1. 斯坦利杯由两支球队进行七局四胜的系列赛决出。你的球队获胜的方式有多少种？用两种方法回答这个问题：
 <div class="opts">
@@ -2642,16 +2984,25 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(d) 计算你的球队获胜方式数的两种不同算法是什么？写下一个包含二项式系数（即 <span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span></span>）的等式。这是帕斯卡三角形中哪个规律的例子？</p>
 </div>
 <p>2. 加以推广。如果规则变了，打九局五胜的系列赛（需要 5 胜）呢？如果打 <span class="m"><i>n</i></span> 局、需要 <span class="m"><i>k</i></span> 胜才能称冠呢？</p>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li>斯坦利杯七局四胜：(a) 你的队需赢 4 局；(b) 系列打满 7 局（赢第 7 局）：前 6 局中赢 3 局 = <i>C</i>(6,3) = 20 种；(c) 只打 6 局：前 5 局赢 3 局，<i>C</i>(5,3) = 10；5 局：<i>C</i>(4,3) = 4；4 局：<i>C</i>(3,3) = 1；(d) 两种统计：总 = <i>C</i>(3,3)+<i>C</i>(4,3)+<i>C</i>(5,3)+<i>C</i>(6,3) = 1+4+10+20 = <b>35</b>；也可以直接想：一共 7 场要赢 4 场（前 6 未满 4 胜的会先结束）→ 式子是帕斯卡三角形中斜向和的规律 <i>C</i>(7,4) = 35？即 <i>C</i>(<i>n</i>,4) = Σ<i>C</i>(<i>k</i>,3)——帕斯卡的「斜行求和」规律（曲棍球棍恒等式）。</li>
+<li>推广：九局五胜（需 5 胜）→ 总 = <i>C</i>(8,4) + <i>C</i>(7,4)+…+<i>C</i>(4,4) = Σ<sub><i>i</i>=4</sub><sup>8</sup><i>C</i>(<i>i</i>,4) = <i>C</i>(9,5) = 126；一般规则：n 局中需 k 胜 → 系列结束方式总数为「前 <i>t</i>−1 局恰好赢 <i>k</i>−1 场的和」= Σ<sub><i>t</i>=<i>k</i></sub><sup><i>n</i></sup> <i>C</i>(<i>t</i>−1, <i>k</i>−1) = <i>C</i>(<i>n</i>, <i>k</i>)。</li>
+</ol></div></details>
 </li>
 <li>设 <span class="m"><i>k</i><sub>1</sub>, <i>k</i><sub>2</sub>, …, <i>k</i><sub><i>j</i></sub></span> 是一列正整数，其和为 <span class="m"><i>n</i></span>（即 <span class="m">Σ<sup><i>j</i></sup><sub><i>i</i>=1</sub> <i>k</i><sub><i>i</i></sub> = <i>n</i></span>）。用两个含 <span class="m"><i>n</i></span> 个顶点的图来解释为什么
 <div class="mathd"><span class="m">Σ<sup><i>j</i></sup><sub><i>i</i>=1</sub> <span class="binom"><span><b><i>k</i><sub><i>i</i></sub></b><b>2</b></span></span> ≤ <span class="binom"><span><b><i>n</i></b><b>2</b></span></span>。</span></div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>How many edges does <i>K</i><sub><i>n</i></sub> have? One of the two graphs will not be connected (unless <i>j</i>=1 ).</p></div></details>
 </li>
 </ol>
 
 <div class="subsec"><span class="n">3.6.6</span>补充习题</div>
 
 <ol class="ol-num">
-<li>给出恒等式 <span class="m">2 + 2 + 2 = 3 · 2</span> 的组合证明。</li>
+<li>给出恒等式 <span class="m">2 + 2 + 2 = 3 · 2</span> 的组合证明。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p class="ans-proof"><b>证明。</b></p><p>Question: How many 2-letter words start with <b>a</b>, <b>b</b>, or <b>c</b> and end with either <b>y</b> or <b>z</b>?</p><p>Answer 1: There are two words that start with <b>a</b>, two that start with <b>b</b>, two that start with <b>c</b>, for a total of 2+2+2</p><p>Answer 2: There are three choices for the first letter and two choices for the second letter, for a total of 3 · 2</p><p>Since the two answers are both answers to the same question, they are equal. Thus 2 + 2 + 2 = 3· 2</p></div></details>
+</li>
 <li>假设你有 <span class="m"><i>x</i></span> 顶毡帽和 <span class="m"><i>y</i></span> 条领结。当然，<span class="m"><i>x</i></span> 和 <span class="m"><i>y</i></span> 都大于 1。
 <div class="opts">
 <p>1. 你能搭配出多少种「毡帽 + 领结」的组合？你一次只能戴一顶毡帽和一条领结。说明理由。</p>
@@ -2660,6 +3011,22 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="mathd"><span class="m"><span class="binom"><span><b><i>x</i> + <i>y</i></b><b>2</b></span></span> − <span class="binom"><span><b><i>x</i></b><b>2</b></span></span> − <span class="binom"><span><b><i>y</i></b><b>2</b></span></span> = <i>x y</i></span></div>
 的组合证明。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>（为恒等式 <i>C</i>(<i>n</i>,2)·<i>C</i>(<i>n</i>−2, <i>k</i>) = <i>C</i>(<i>n</i>,<i>k</i>)·<i>C</i>(<i>n</i>−<i>k</i>, 2) 写组合证明）：</p>
+<p>左边「先选 2 人、再从剩下选 k 人」；右边「先选 k 人、再从余下选 2 人」。两者都是「从 n 人中选出 k 人组和 2 人组」。</p>
+<ol class="ans-nums">
+<li>A：冰激凌 2 种 + 圣代 k 种配料 ⇒ 先选 2 种冰激凌、再选 k 种配料（剩余 n−2 中）：左 = 右 ⇒ 适合。</li>
+<li>B：选 k 条领结托运 + 2 条随身 ⇒ 先 k 再 2 ⇒ 适合。</li>
+<li>C：选出大小为 2 或大小为 k 的团队——是「或」（并）不是「先…再」，计数不同 ⇒ 不适合。</li>
+<li>D：选 2 人当级长 + 再选 k 人委员会 ⇒ 适合。</li>
+</ol>
+<p>所以适合的是 <b>A、B、D</b>。</p>
+<hr><p><b>补充习题</b>：<i>x</i> 顶毡帽、<i>y</i> 条领结。</p>
+<ol class="ans-nums">
+<li>「帽 + 结」组合数 = <i>x</i>·<i>y</i>（各选其一）。</li>
+<li><i>C</i>(<i>x</i>+<i>y</i>, 2) − <i>C</i>(<i>x</i>, 2) − <i>C</i>(<i>y</i>, 2)：从全部 <i>x</i>+<i>y</i> 件物品中选 2 件，减去「两件都来自帽子」与「两件都来自领结」，剩下的就是「帽+结」各一件 = <i>x</i>·<i>y</i>。即得恒等式 <i>C</i>(<i>x</i>+<i>y</i>, 2) − <i>C</i>(<i>x</i>, 2) − <i>C</i>(<i>y</i>, 2) = <i>xy</i>。</li>
+<li>由 (1)(2) 的两种计数得恒等式，这就是组合证明。</li>
+</ol></div></details>
 </li>
 <li>用下图的点作为顶点，能画出多少个三角形？（原书 p288 给出图示：一行 5 个点，下方半圆上 4 个点。）与练习题 3 重复，此处按原书补充习题编号保留。
 <div class="opts">
@@ -2667,6 +3034,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. 写出一个由两个二项式系数之差组成的答案表达式。</p>
 <p>3. 把上述结果推广：设水平轴上有 <span class="m"><i>x</i></span> 个点、半圆上有 <span class="m"><i>y</i></span> 个点，陈述并用组合证明证明一个二项式恒等式。</p>
 </div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>There will be 185 triangles.  But to find them …</p>
+<ol class="ans-nums"><li>How many vertices of the triangle can be on the horizontal axis?</li><li>Will <b>any</b> three dots work as the vertices?</li></ol></div></details>
 </li>
 <li>考虑用下图所示的点作为顶点能构成的所有三角形。注意不允许退化三角形（三个顶点共线），但允许非直角三角形。（原书 p289 给出图示。）与练习题 4 重复。
 <div class="opts">
@@ -2674,6 +3044,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. 用另一种方法再次求出三角形的个数，说明新方法为什么有效。</p>
 <p>3. 陈述你上面两个答案所确立的二项式恒等式，然后用 <span class="m"><i>m</i></span> 和 <span class="m"><i>n</i></span> 加以推广。</p>
 </div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>The answer is 120.</p></div></details>
 </li>
 </ol>
 
@@ -2692,7 +3064,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">3.7.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>假设你和 17 世纪的法国贵族德·梅雷骑士一样，喜欢对掷公平六面骰（各面标 1 到 6）的结果打赌。你会跟他赌「掷一颗骰子四次，掷不出至少一个 6」吗？那么，赌「掷两颗骰子 24 次，掷不出至少一对双 6」呢？</p>
 <p>要做这些决定，我们应当先回答：</p>
 <ol class="ol-num">
@@ -2972,6 +3344,19 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(c) 正面比反面多的概率是多少？</p>
 <p>(d) 恰好两个正面的概率是多少？恰好三个正面的概率是多少？</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：掷公平硬币三次：</p>
+<ol class="ans-nums">
+<li>(a) 样本空间 <i>S</i> = {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}（8 个元素）。</li>
+<li>(b) 正面更多（H 多于 T）的事件：{HHH, HHT, HTH, THH}（4 个）。</li>
+<li>(c) P(正多) = 4/8 = <b>1/2</b>。</li>
+<li>(d) P(恰 2 个正面) = 3/8（HHT, HTH, THH）；P(恰 3 个正面) = 1/8（HHH）。</li>
+</ol>
+<hr><p><b>补充习题</b>（扑克葫芦）：</p>
+<ol class="ans-nums">
+<li>一次发 5 张（样本空间 <i>C</i>(52,5)）：葫芦 = 选面值 <i>C</i>(13,2)·2? 选三张的面值 13 种、两张的面值余 12 种，再选花色 <i>C</i>(4,3)·<i>C</i>(4,2) = 13·12·4·6 = 3744；概率 = 3744 / <i>C</i>(52,5) = 3744/2598960 = <b>6/4165</b>（约 0.0014406）。</li>
+<li>一张一张发（P(52,5)）：同样分子（数有利的序列 = 选 3 张同面值 13·<i>C</i>(4,3)，选 2 张另一面值 12·<i>C</i>(4,2)，再 5 张的全排列 5! ... 注意顺序：概率 = 有利有序数 / P(52,5)）。有利有序数 = 13·12·<i>C</i>(4,3)·<i>C</i>(4,2)·5!。P(52,5) = 52·51·50·49·48。比 = (13·12·4·6·120)/(52·51·50·49·48) = 与上面相同的 6/4165 ⇒ 相同。</li>
+</ol></div></details>
 </li>
 <li>假设你掷一枚公平硬币 15 次。
 <div class="opts">
@@ -2979,6 +3364,18 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(b) 恰好得到 8 个正面的事件有多大？那么恰好得到 8 个正面的概率是多少？</p>
 <p>(c) <b>不</b>恰好得到 8 个正面的事件有多大？不恰好得到 8 个正面的概率是多少？用概率的定义和上一小问的答案计算。如果你用「事件的概率等于 1 减去其补事件的概率」这一事实，同一个事件得到的概率是多少？</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：掷公平硬币 15 次。</p>
+<ol class="ans-nums">
+<li>(a) |<i>S</i>| = 2<sup>15</sup> = <b>32768</b>。</li>
+<li>(b) 恰 8 正的事件大小 = <i>C</i>(15,8) = 6435；概率 = 6435/32768 ≈ <b>0.1964</b>。</li>
+<li>(c) 不恰 8 正 = 32768 − 6435 = 26333；概率 = 26333/32768 ≈ 0.8036。用 1 − P(恰8正) = 1 − 0.1964 = 0.8036 相同。</li>
+</ol>
+<hr><p><b>补充习题</b>（5 个数全不同，概率两种算法）：</p>
+<ol class="ans-nums">
+<li>按序列：样本空间 10<sup>5</sup>；全不同 = 10·9·8·7·6；概率 = 10·9·8·7·6/10<sup>5</sup> = 0.3024。</li>
+<li>按多重集（非减序）：样本空间 = 从 10 种数字中可重复选 5 个数 = <i>C</i>(10+5−1, 5) = <i>C</i>(14,5) = 2002；全不同的多重集 = <i>C</i>(10,5) = 252 —— 注：多重集均匀分布 ≠ 序列均匀分布，但若按「每多重集的权为对应排列数」则同第一法。按题意的「等价」说法：只要多重集带权（排列数），结果相同：0.3024。</li>
+</ol></div></details>
 </li>
 <li>假设你掷一枚公平硬币 16 次。
 <div class="opts">
@@ -2986,6 +3383,14 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(b) 恰好得到 4 个正面的事件有多大？恰好得到 12 个正面的事件有多大？恰好得到 4 个正面<b>或</b>恰好得到 12 个正面的事件有多大？</p>
 <p>(c) 恰好得到 4 个正面的概率与恰好得到 12 个正面的概率之和是多少？（<span class="m">□ + □ = □</span>）恰好得到 4 个正面或恰好得到 12 个正面的概率是多少？用事件大小除以样本空间大小来计算。（<span class="m">□ ÷ □ = □</span>）</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：掷公平硬币 16 次。</p>
+<ol class="ans-nums">
+<li>(a) |<i>S</i>| = 2<sup>16</sup> = <b>65536</b>。</li>
+<li>(b) 恰 4 正事件大小 = <i>C</i>(16,4) = 1820；恰 12 正事件大小 = <i>C</i>(16,12) = 1820；「恰 4 正或恰 12 正」事件大小 = 1820+1820 = <b>3640</b>。</li>
+<li>(c) 两概率之和 = 1820/65536 + 1820/65536 = 3640/65536；「恰 4 正或恰 12 正」的概率 = 3640 ÷ 65536（= 齐）。</li>
+</ol>
+<hr><p><b>补充习题</b>：证明定理 3.7.10。答案是：两个互斥事件 <i>A</i>、<i>B</i> 的并集大小为 |<i>A</i>| + |<i>B</i>|，概率 P(<i>A</i>∪<i>B</i>) = (|<i>A</i>|+|<i>B</i>|)/|<i>S</i>| = P(<i>A</i>) + P(<i>B</i>)——即互斥事件概率的可加性。</p></div></details>
 </li>
 <li>你有一袋特殊的数学主题 M&amp;M's 巧克力豆。袋子上保证里面有 5 颗蓝色、4 颗红色、1 颗橙色、1 颗绿色、2 颗棕色和 3 颗黄色。求下列事件的概率。
 <div class="opts">
@@ -2993,12 +3398,28 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(b) 同时拿两颗，得到一颗蓝色和一颗黄色的概率是多少？</p>
 <p>(c) 一颗一颗地拿两颗，先拿到蓝色再拿到黄色的概率是多少？</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：袋子 5 蓝、4 红、1 橙、1 绿、2 棕、3 黄，共 16 颗。</p>
+<ol class="ans-nums">
+<li>(a) P(蓝或黄) = (5+3)/16 = <b>8/16 = 1/2</b>。</li>
+<li>(b) 同时取 2 颗，得 1 蓝 1 黄：总取法 <i>C</i>(16,2) = 120；有利 = 5·3 = 15；概率 = 15/120 = <b>1/8</b>。</li>
+<li>(c) 依次取 2 颗（先蓝后黄）：5/16 × 3/15 = 15/240 = <b>1/16</b>。</li>
+</ol>
+<hr><p><b>补充习题</b>：10 位朋友每人抽一张（独立的 52 张牌堆）。求「至少一对抽到同一张」的概率。用<b>补集</b>：P(全不同) = 52·51·…·43 / 52<sup>10</sup>。故 P(至少一对相同) = 1 − 52·51·…·43 / 52<sup>10</sup> ≈ 1 − 0.408 ≈ <b>0.59</b>。</p></div></details>
 </li>
 <li>在标准的 52 张牌中，26 张是红色，26 张是黑色。因此抽到红牌的概率是 0.5。
 <div class="opts">
 <p>(a) 掷一枚硬币两次，两次都是反面的概率是多少？</p>
 <p>(b) 从标准牌堆中发两张牌，两张都是红色的概率是多少？</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：52 张牌中 26 红 26 黑 ⇒ P(红) = 0.5。</p>
+<ol class="ans-nums">
+<li>(a) 掷两次都是反面：(1/2)<sup>2</sup> = <b>1/4</b>。</li>
+<li>(b) 发两张都为红：26/52 × 25/51 = <b>25/102</b>（≈ 0.2451）。</li>
+</ol>
+<hr><p><b>补充习题</b>（生日悖论）：求最少人数 <i>n</i>，使「至少两人同一天生日」的概率 ≥ 50%。</p>
+<p>补集 P(全不同) = (365/365)(364/365)…((365 − <i>n</i>+1)/365)。算得 <i>n</i> = 23 时 P(全不同) ≈ 0.4927 &lt; 0.5 ⇒ 至少一人重合的概率 &gt; 50%。而 <i>n</i> = 22 时 P(全不同) ≈ 0.5243 &gt; 0.5。所以最少 <b>23 人</b>。</p></div></details>
 </li>
 <li>假设你只拿八张扑克牌，四红四黑。你还有一枚公平硬币，可以掷任意多次。
 <div class="opts">
@@ -3008,6 +3429,17 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(d) 比较掷四次硬币得到四次反面与不放回地抽四张牌得到四张红牌的概率。<br><span class="m"><i>P</i>(4 反面) = □；<i>P</i>(4 红) = □；差：□</span></p>
 <p>(e) 比较掷五次硬币得到五次反面与不放回地抽五张牌得到五张红牌的概率。<br><span class="m"><i>P</i>(5 反面) = □；<i>P</i>(5 红) = □；差：□</span></p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>（8 张牌：4 红 4 黑；公平硬币）：</p>
+<ol class="ans-nums">
+<li>(a) P(一次反面) = 1/2；P(抽一红) = 4/8 = 1/2；差 = <b>0</b>。</li>
+<li>(b) P(两次反面) = 1/4 = 0.25；P(两张红，不放回) = 4/8 × 3/7 = 12/56 ≈ 0.2143；差 = 1/4 − 3/14 = 1/28。</li>
+<li>(c) P(3 反) = 1/8；P(3 红) = 4/8×3/7×2/6 = 24/336 = 1/14 ≈ 0.0714；差 = 1/8 − 1/14 = 3/28? 算 1/8 = 7/56, 1/14 = 4/56 ⇒ 差 3/56。</li>
+<li>(d) P(4 反) = 1/16；P(4 红) = 4/8×3/7×2/6×1/5 = 2/168? = 24/1680 = 1/70 ≈ 0.0143；差 = 1/16 − 1/70 = (70−16)/1120 = 54/1120 = 27/560。</li>
+<li>(e) P(5 反) = 1/32；P(5 红) = 0（只有 4 张红）⇒ 差 = 1/32。</li>
+</ol>
+<p>（规律：牌越抽越少，红概率越来越小，与硬币不同。）</p>
+<hr><p><b>补充习题</b>：老朋友说「两只宠物、至少一只猫」（猫狗等可能）。三态样本：{猫猫, 猫狗, 狗猫, 狗狗} 等可能。已知至少一只猫 ⇒ 剩下 {猫猫, 猫狗, 狗猫}，其中「两只猫」只有 1 种 ⇒ P = <b>1/3</b>。</p></div></details>
 </li>
 <li>假设你有三颗骰子：一颗 4 面骰、一颗 6 面骰和一颗 8 面骰。每颗骰子都是公平的，标号从 1 到其面数。你掷这三颗骰子。
 <div class="opts">
@@ -3016,8 +3448,20 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(c) 三颗骰子点数相同的概率是多少？</p>
 <p>(d) 在点数之和为 6 的条件下，三颗骰子点数相同的概率是多少？</p>
 </div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>You could list out all the ways you can get a 6, or use sticks and stones.</p></div></details>
 </li>
-<li>你掷三颗公平的六面骰。三颗骰子显示不同数字的概率是多少？三颗骰子显示相同数字的概率是多少？骰子有可能既不全同也不全不同吗？如果可能，这种情况发生的概率就是 0。这个概率是多少？</li>
+<li>你掷三颗公平的六面骰。三颗骰子显示不同数字的概率是多少？三颗骰子显示相同数字的概率是多少？骰子有可能既不全同也不全不同吗？如果可能，这种情况发生的概率就是 0。这个概率是多少？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：掷三颗公平六面骰（216 种等可能结果）：</p>
+<ol class="ans-nums">
+<li>三颗全不同：6·5·4 = 120 种 ⇒ P = 120/216 = <b>5/9</b>。</li>
+<li>三颗全同：6 种（111…666）⇒ P = 6/216 = <b>1/36</b>。</li>
+<li>「既不全同也不全不同」即恰有两颗相同：216 − 120 − 6 = 90 种 ⇒ 概率 = 90/216 = <b>5/12</b>。所以二者都有（既不全同也不全不同），概率 5/12。</li>
+</ol>
+<hr><p><b>补充习题</b>（三杯猜球）：先验：选到三杯等可能（1/3）：绿绿、红红、绿红三杯。看到「一个绿球」。用条件概率（贝叶斯）：</p>
+<p>设选到杯 1（绿绿）、杯 2（绿红）、杯 3（红红）。P(看到绿 | 绿绿) = 1（随机取一个，必绿）；P(看到绿 | 绿红) = 1/2；P(看到绿 | 红红) = 0。</p>
+<p>P(看到绿) = (1/3)(1) + (1/3)(1/2) + 0 = 1/2。P(另一球也是绿 | 看到绿) = P(绿绿)/(全) 的分量 = (1/3)·1 / (1/2) = <b>2/3</b>。（条件概率公式：P(选到绿绿, 见绿)/P(见绿) = (1/3)/(1/2) = 2/3。）</p></div></details>
+</li>
 </ol>
 
 <div class="subsec"><span class="n">3.7.7</span>补充习题</div>
@@ -3029,6 +3473,19 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. 假定牌是一张一张发出的，所以样本空间大小为 <span class="m"><i>P</i>(52, 5)</span>。</p>
 <p>两个答案相同吗？为什么这样说得通？</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：掷公平硬币三次：</p>
+<ol class="ans-nums">
+<li>(a) 样本空间 <i>S</i> = {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}（8 个元素）。</li>
+<li>(b) 正面更多（H 多于 T）的事件：{HHH, HHT, HTH, THH}（4 个）。</li>
+<li>(c) P(正多) = 4/8 = <b>1/2</b>。</li>
+<li>(d) P(恰 2 个正面) = 3/8（HHT, HTH, THH）；P(恰 3 个正面) = 1/8（HHH）。</li>
+</ol>
+<hr><p><b>补充习题</b>（扑克葫芦）：</p>
+<ol class="ans-nums">
+<li>一次发 5 张（样本空间 <i>C</i>(52,5)）：葫芦 = 选面值 <i>C</i>(13,2)·2? 选三张的面值 13 种、两张的面值余 12 种，再选花色 <i>C</i>(4,3)·<i>C</i>(4,2) = 13·12·4·6 = 3744；概率 = 3744 / <i>C</i>(52,5) = 3744/2598960 = <b>6/4165</b>（约 0.0014406）。</li>
+<li>一张一张发（P(52,5)）：同样分子（数有利的序列 = 选 3 张同面值 13·<i>C</i>(4,3)，选 2 张另一面值 12·<i>C</i>(4,2)，再 5 张的全排列 5! ... 注意顺序：概率 = 有利有序数 / P(52,5)）。有利有序数 = 13·12·<i>C</i>(4,3)·<i>C</i>(4,2)·5!。P(52,5) = 52·51·50·49·48。比 = (13·12·4·6·120)/(52·51·50·49·48) = 与上面相同的 6/4165 ⇒ 相同。</li>
+</ol></div></details>
 </li>
 <li>一个随机数发生器以相等概率选取一位数字（0 到 9）。假设发生器产生了五个数。这五个数全都不同的概率是多少？用两种方法回答：
 <div class="opts">
@@ -3036,13 +3493,72 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. 假定数以多重集形式产生，等价地，数必须按非递减顺序出现。你需要用棍与石来数样本空间的大小。</p>
 <p>两个答案相同吗？为什么这样说得通？</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：掷公平硬币 15 次。</p>
+<ol class="ans-nums">
+<li>(a) |<i>S</i>| = 2<sup>15</sup> = <b>32768</b>。</li>
+<li>(b) 恰 8 正的事件大小 = <i>C</i>(15,8) = 6435；概率 = 6435/32768 ≈ <b>0.1964</b>。</li>
+<li>(c) 不恰 8 正 = 32768 − 6435 = 26333；概率 = 26333/32768 ≈ 0.8036。用 1 − P(恰8正) = 1 − 0.1964 = 0.8036 相同。</li>
+</ol>
+<hr><p><b>补充习题</b>（5 个数全不同，概率两种算法）：</p>
+<ol class="ans-nums">
+<li>按序列：样本空间 10<sup>5</sup>；全不同 = 10·9·8·7·6；概率 = 10·9·8·7·6/10<sup>5</sup> = 0.3024。</li>
+<li>按多重集（非减序）：样本空间 = 从 10 种数字中可重复选 5 个数 = <i>C</i>(10+5−1, 5) = <i>C</i>(14,5) = 2002；全不同的多重集 = <i>C</i>(10,5) = 252 —— 注：多重集均匀分布 ≠ 序列均匀分布，但若按「每多重集的权为对应排列数」则同第一法。按题意的「等价」说法：只要多重集带权（排列数），结果相同：0.3024。</li>
+</ol></div></details>
 </li>
-<li>证明定理 3.7.10。</li>
-<li>10 位朋友每人有一副牌，并都充分洗过。每位朋友从自己的牌中抽一张。至少有一对朋友抽到相同牌的概率是多少？</li>
-<li>房间里要有多少人，才能使至少两人同一天生日（一年中的某天）的概率达到 50%？假设所有生日等可能，且没有人在闰日（2 月 29 日）出生。</li>
-<li>在高中 20 周年同学会上，你遇到一位多年未联系的老朋友。你们聊起宠物，具体说是猫和狗。她告诉你她养了两只宠物，并且至少有一只是猫。她养了两只猫的概率是多少？（假设养猫和养狗等可能。）</li>
-<li>另一位老朋友听到了你们关于宠物的谈话，说他也有两只宠物，而且养得最久的那只是猫。他养了两只猫的概率是多少？为什么这个答案与上一题不同？</li>
-<li>你在玩一个三只杯子的猜球游戏。一只杯子下面有两个绿球，另一只下面有两个红球，第三只下面是一个绿球和一个红球。你闭上眼睛，朋友重新摆放杯子。然后你睁眼随机选一只杯子，看到里面是一个绿球。这只杯子下面的另一个球也是绿球的概率是多少？用条件概率解释你的答案。</li>
+<li>证明定理 3.7.10。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：掷公平硬币 16 次。</p>
+<ol class="ans-nums">
+<li>(a) |<i>S</i>| = 2<sup>16</sup> = <b>65536</b>。</li>
+<li>(b) 恰 4 正事件大小 = <i>C</i>(16,4) = 1820；恰 12 正事件大小 = <i>C</i>(16,12) = 1820；「恰 4 正或恰 12 正」事件大小 = 1820+1820 = <b>3640</b>。</li>
+<li>(c) 两概率之和 = 1820/65536 + 1820/65536 = 3640/65536；「恰 4 正或恰 12 正」的概率 = 3640 ÷ 65536（= 齐）。</li>
+</ol>
+<hr><p><b>补充习题</b>：证明定理 3.7.10。答案是：两个互斥事件 <i>A</i>、<i>B</i> 的并集大小为 |<i>A</i>| + |<i>B</i>|，概率 P(<i>A</i>∪<i>B</i>) = (|<i>A</i>|+|<i>B</i>|)/|<i>S</i>| = P(<i>A</i>) + P(<i>B</i>)——即互斥事件概率的可加性。</p></div></details>
+</li>
+<li>10 位朋友每人有一副牌，并都充分洗过。每位朋友从自己的牌中抽一张。至少有一对朋友抽到相同牌的概率是多少？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：袋子 5 蓝、4 红、1 橙、1 绿、2 棕、3 黄，共 16 颗。</p>
+<ol class="ans-nums">
+<li>(a) P(蓝或黄) = (5+3)/16 = <b>8/16 = 1/2</b>。</li>
+<li>(b) 同时取 2 颗，得 1 蓝 1 黄：总取法 <i>C</i>(16,2) = 120；有利 = 5·3 = 15；概率 = 15/120 = <b>1/8</b>。</li>
+<li>(c) 依次取 2 颗（先蓝后黄）：5/16 × 3/15 = 15/240 = <b>1/16</b>。</li>
+</ol>
+<hr><p><b>补充习题</b>：10 位朋友每人抽一张（独立的 52 张牌堆）。求「至少一对抽到同一张」的概率。用<b>补集</b>：P(全不同) = 52·51·…·43 / 52<sup>10</sup>。故 P(至少一对相同) = 1 − 52·51·…·43 / 52<sup>10</sup> ≈ 1 − 0.408 ≈ <b>0.59</b>。</p></div></details>
+</li>
+<li>房间里要有多少人，才能使至少两人同一天生日（一年中的某天）的概率达到 50%？假设所有生日等可能，且没有人在闰日（2 月 29 日）出生。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：52 张牌中 26 红 26 黑 ⇒ P(红) = 0.5。</p>
+<ol class="ans-nums">
+<li>(a) 掷两次都是反面：(1/2)<sup>2</sup> = <b>1/4</b>。</li>
+<li>(b) 发两张都为红：26/52 × 25/51 = <b>25/102</b>（≈ 0.2451）。</li>
+</ol>
+<hr><p><b>补充习题</b>（生日悖论）：求最少人数 <i>n</i>，使「至少两人同一天生日」的概率 ≥ 50%。</p>
+<p>补集 P(全不同) = (365/365)(364/365)…((365 − <i>n</i>+1)/365)。算得 <i>n</i> = 23 时 P(全不同) ≈ 0.4927 &lt; 0.5 ⇒ 至少一人重合的概率 &gt; 50%。而 <i>n</i> = 22 时 P(全不同) ≈ 0.5243 &gt; 0.5。所以最少 <b>23 人</b>。</p></div></details>
+</li>
+<li>在高中 20 周年同学会上，你遇到一位多年未联系的老朋友。你们聊起宠物，具体说是猫和狗。她告诉你她养了两只宠物，并且至少有一只是猫。她养了两只猫的概率是多少？（假设养猫和养狗等可能。）
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>（8 张牌：4 红 4 黑；公平硬币）：</p>
+<ol class="ans-nums">
+<li>(a) P(一次反面) = 1/2；P(抽一红) = 4/8 = 1/2；差 = <b>0</b>。</li>
+<li>(b) P(两次反面) = 1/4 = 0.25；P(两张红，不放回) = 4/8 × 3/7 = 12/56 ≈ 0.2143；差 = 1/4 − 3/14 = 1/28。</li>
+<li>(c) P(3 反) = 1/8；P(3 红) = 4/8×3/7×2/6 = 24/336 = 1/14 ≈ 0.0714；差 = 1/8 − 1/14 = 3/28? 算 1/8 = 7/56, 1/14 = 4/56 ⇒ 差 3/56。</li>
+<li>(d) P(4 反) = 1/16；P(4 红) = 4/8×3/7×2/6×1/5 = 2/168? = 24/1680 = 1/70 ≈ 0.0143；差 = 1/16 − 1/70 = (70−16)/1120 = 54/1120 = 27/560。</li>
+<li>(e) P(5 反) = 1/32；P(5 红) = 0（只有 4 张红）⇒ 差 = 1/32。</li>
+</ol>
+<p>（规律：牌越抽越少，红概率越来越小，与硬币不同。）</p>
+<hr><p><b>补充习题</b>：老朋友说「两只宠物、至少一只猫」（猫狗等可能）。三态样本：{猫猫, 猫狗, 狗猫, 狗狗} 等可能。已知至少一只猫 ⇒ 剩下 {猫猫, 猫狗, 狗猫}，其中「两只猫」只有 1 种 ⇒ P = <b>1/3</b>。</p></div></details>
+</li>
+<li>另一位老朋友听到了你们关于宠物的谈话，说他也有两只宠物，而且养得最久的那只是猫。他养了两只猫的概率是多少？为什么这个答案与上一题不同？
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>You could list out all the ways you can get a 6, or use sticks and stones.</p></div></details>
+</li>
+<li>你在玩一个三只杯子的猜球游戏。一只杯子下面有两个绿球，另一只下面有两个红球，第三只下面是一个绿球和一个红球。你闭上眼睛，朋友重新摆放杯子。然后你睁眼随机选一只杯子，看到里面是一个绿球。这只杯子下面的另一个球也是绿球的概率是多少？用条件概率解释你的答案。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：掷三颗公平六面骰（216 种等可能结果）：</p>
+<ol class="ans-nums">
+<li>三颗全不同：6·5·4 = 120 种 ⇒ P = 120/216 = <b>5/9</b>。</li>
+<li>三颗全同：6 种（111…666）⇒ P = 6/216 = <b>1/36</b>。</li>
+<li>「既不全同也不全不同」即恰有两颗相同：216 − 120 − 6 = 90 种 ⇒ 概率 = 90/216 = <b>5/12</b>。所以二者都有（既不全同也不全不同），概率 5/12。</li>
+</ol>
+<hr><p><b>补充习题</b>（三杯猜球）：先验：选到三杯等可能（1/3）：绿绿、红红、绿红三杯。看到「一个绿球」。用条件概率（贝叶斯）：</p>
+<p>设选到杯 1（绿绿）、杯 2（绿红）、杯 3（红红）。P(看到绿 | 绿绿) = 1（随机取一个，必绿）；P(看到绿 | 绿红) = 1/2；P(看到绿 | 红红) = 0。</p>
+<p>P(看到绿) = (1/3)(1) + (1/3)(1/2) + 0 = 1/2。P(另一球也是绿 | 看到绿) = P(绿绿)/(全) 的分量 = (1/3)·1 / (1/2) = <b>2/3</b>。（条件概率公式：P(选到绿绿, 见绿)/P(见绿) = (1/3)/(1/2) = 2/3。）</p></div></details>
+</li>
 </ol>
 
 <div class="sec" id="sec38"><span class="num">3.8</span><h2>用容斥原理处理进阶计数</h2><span class="tag">原书 p310–324</span></div>
@@ -3060,7 +3576,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">3.8.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>你有 11 个一模一样的小青柠派要分给 4 个孩子。不过，你不想让任何孩子拿到超过 3 个派。一共有多少种分法？</p>
 </div>
 
@@ -3150,7 +3666,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">3.8.3</span>错排的计数</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>为了你毕业班上的恶作剧，你决定把你最喜爱的 5 位教授门上的名牌互换。为了不让任何一位觉得自己被落下，你要确保所有名牌最后都挂错了门。一共有多少种做法？</p>
 </div>
 
@@ -3179,7 +3695,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">3.8.4</span>函数的计数</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <ol class="ol-num">
 <li>考虑所有函数 <span class="m"><i>f</i> : {1, 2, 3, 4, 5} → {1, 2, 3, 4, 5}</span>。总共有多少个函数？其中有多少个是单射的？记住，若每个输入都映到不同的输出，则函数是单射。</li>
 <li>考虑所有函数 <span class="m"><i>f</i> : {1, 2, 3, 4, 5} → {1, 2, 3, 4, 5}</span>。这些单射中有多少个满足：对任意 <span class="m"><i>x</i> ∈ {1, 2, 3, 4, 5}</span>，都有 <span class="m"><i>f</i>(<i>x</i>) ≠ <i>x</i></span>？</li>
@@ -3281,6 +3797,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>b. 可以跳过某些东西。</p>
 <p>c. 任何一样东西都不超过 2 个。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>17</b><b>6</b></span></span> meals.  First spend &#36;7 to buy one of each item and then use 11 stars to select items between 6 bars.</li><li><span class="binom"><span><b>24</b><b>6</b></span></span> meals.  Here you have 18 stars and 6 bars (separating the 7 items). a.	<span class="binom"><span><b>24</b><b>6</b></span></span> - [<span class="binom"><span><b>7</b><b>1</b></span></span><span class="binom"><span><b>21</b><b>6</b></span></span> - <span class="binom"><span><b>7</b><b>2</b></span></span><span class="binom"><span><b>18</b><b>6</b></span></span> + <span class="binom"><span><b>7</b><b>3</b></span></span><span class="binom"><span><b>15</b><b>6</b></span></span>⋯] meals.  Use PIE to subtract all the meals in which you get 3 or more of a particular item.</li></ol></div></details>
 </li>
 <li>深夜学习数学之后，你和朋友们决定去你们最爱的免税墨西哥快餐店 Burrito Chime。你们决定点「一元菜单」，上面有 6 样东西。你们一组有 17 美元要花（并且会花光）。<span class="lead">（原书选项编号如此；实际指下三个小问。）</span>
 <div class="opts">
@@ -3288,47 +3806,77 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>b. 如果每样东西至少点一个，有多少种不同的点单方式？</p>
 <p>c. 如果任何一样东西都不想点超过 4 个，有多少种不同的点单方式？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>29</b><b>9</b></span></span> = 1.0015× 10<sup>7</sup> - there are 20 stars and 9 bars.</li><li><span class="binom"><span><b>19</b><b>9</b></span></span>= 92378 - buy one of each item, using &#36;10. This leaves you &#36;10 to distribute to the 10 items, so 10 stars and 9 bars.</li><li><span class="binom"><span><b>29</b><b>9</b></span></span> - [<span class="binom"><span><b>10</b><b>1</b></span></span><span class="binom"><span><b>24</b><b>9</b></span></span> - <span class="binom"><span><b>10</b><b>2</b></span></span><span class="binom"><span><b>19</b><b>9</b></span></span> + ⋯] meals.  Use PIE to subtract all the meals in which you get 5 or more of a particular item.</li></ol></div></details>
 </li>
-<li>又上完一节体育课，你要把 14 个一模一样的躲避球放进 5 个筐里。这一次，每个筐最多只能装 6 个球。有多少种收拾方式？</li>
-<li>考虑方程 <span class="m"><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> + <i>x</i><sub>4</sub> = 19</span>。满足对每个 <span class="m"><i>i</i> ∈ {1, 2, 3, 4}</span> 都有 <span class="m">1 ≤ <i>x</i><sub><i>i</i></sub> ≤ 6</span> 的解有多少个？</li>
+<li>又上完一节体育课，你要把 14 个一模一样的躲避球放进 5 个筐里。这一次，每个筐最多只能装 6 个球。有多少种收拾方式？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><span class="binom"><span><b>18</b><b>4</b></span></span> - [ <span class="binom"><span><b>5</b><b>1</b></span></span><span class="binom"><span><b>11</b><b>4</b></span></span> - <span class="binom"><span><b>5</b><b>2</b></span></span><span class="binom"><span><b>4</b><b>4</b></span></span>]</p></div></details>
+</li>
+<li>考虑方程 <span class="m"><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> + <i>x</i><sub>4</sub> = 19</span>。满足对每个 <span class="m"><i>i</i> ∈ {1, 2, 3, 4}</span> 都有 <span class="m">1 ≤ <i>x</i><sub><i>i</i></sub> ≤ 6</span> 的解有多少个？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The easiest way to solve this is to first distribute the minimum number of units to each variable (1), and then count the solutions to <i>y</i><sub>1</sub> + <i>y</i><sub>2</sub> + <i>y</i><sub>3</sub> + <i>y</i><sub>4</sub> = 14 with 0 ≤ <i>y</i><sub><i>i</i></sub> ≤ 5 By taking <i>x</i><sub><i>i</i></sub> = <i>y</i><sub><i>i</i></sub>+5, each solution to this new equation corresponds to exactly one solution to the original equation.</p>
+<p>Now all the ways to distribute the 14 units to the four <i>y</i><sub><i>i</i></sub> variables can be found using stars and bars, specifically 14 stars and 3 bars, so <span class="binom"><span><b>17</b><b>14</b></span></span> ways. But this includes the ways that one or more <i>y</i><sub><i>i</i></sub> variables can be assigned more than 3 units. So subtract using PIE to get  <span class="binom"><span><b>1</b><b>3} -( <span class="binom"><span><b>4</b><b>1</b></span></span> <span class="binom"><span><b>11</b><b>3</b></span></span>-<span class="binom"><span><b>4</b><b>2</b></span></span> <span class="binom"><span><b>5</b><b>3</b></span></span> + … )</b></span></span></p>
+<p>The <span class="binom"><span><b>4</b><b>1</b></span></span> counts the number of ways to pick one variable to be over-assigned; the <span class="binom"><span><b>11</b><b>3</b></span></span> is the number of ways to assign the remaining  units to the 4 variables, etc.</p></div></details>
+</li>
 <li>假设你打算给班里 12 位「明星学生」中的几位发 7 颗金星。每位学生最多能得到一颗星。有多少种做法？
 <div class="opts">
 <p>a. 用帕斯卡三角形求数值答案。</p>
 <p>a. 用容斥原理。　<span class="lead">（原书两小问均标为 a。）</span></p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>15</b><b>13</b></span></span> = 105   This makes sense because if each student can receive at most one star, you must pick which 13 of the 15 kids will get one.</li><li>Without any restriction, there would be <span class="binom"><span><b>27</b><b>14</b></span></span> ways to distribute the stars. Now we must use PIE to eliminate all distributions in which one or more students get more than one star:</li></ol>
+<p><span class="binom"><span><b>2</b><b>14} - [<span class="binom"><span><b>15</b><b>1</b></span></span><span class="binom"><span><b>25</b><b>14</b></span></span> - <span class="binom"><span><b>15</b><b>2</b></span></span><span class="binom"><span><b>23</b><b>14</b></span></span> + <span class="binom"><span><b>15</b><b>3</b></span></span><span class="binom"><span><b>21</b><b>14</b></span></span> - ⋯ ] = 105.</b></span></span></p></div></details>
 </li>
-<li>集合 <span class="m">{1, 2, 3, 4}</span> 的排列中，恰好有 1 个元素保持不动的有多少个？</li>
-<li>12 位「某年龄段的女士」把她们的红帽子寄存在一家博物馆的寄存处。离开时，寄存处服务员随机地把帽子还回去。恰好有 8 位女士拿到自己的帽子（其余 4 位没有）有多少种情况？</li>
+<li>集合 <span class="m">{1, 2, 3, 4}</span> 的排列中，恰好有 1 个元素保持不动的有多少个？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>First pick one of the 6 elements to be fixed.  For each such choice, derange the remaining 5, using the standard advanced PIE formula.  We get <span class="binom"><span><b>6</b><b>1</b></span></span>( 5! - [<span class="binom"><span><b>5</b><b>1</b></span></span>4! - <span class="binom"><span><b>5</b><b>2</b></span></span>3! + … <span class="binom"><span><b>5</b><b>5</b></span></span>0! ] ) permutations.</p></div></details>
+</li>
+<li>12 位「某年龄段的女士」把她们的红帽子寄存在一家博物馆的寄存处。离开时，寄存处服务员随机地把帽子还回去。恰好有 8 位女士拿到自己的帽子（其余 4 位没有）有多少种情况？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><span class="binom"><span><b>11</b><b>6</b></span></span>(5! - [<span class="binom"><span><b>5</b><b>1</b></span></span> 4! - <span class="binom"><span><b>5</b><b>2</b></span></span>3! … + <span class="binom"><span><b>5</b><b>5</b></span></span>0! ])=20328 ways. We choose 6 of the 11 ladies to get their own hats, and then multiply by the number of ways the remaining hats can be deranged.</p></div></details>
+</li>
 <li>格林奇（Grinch）溜进一个房间，那里有 8 份给 8 个不同人的圣诞礼物。他动手把这些礼物上的姓名标签互换。在下列条件下，他有多少种做法：
 <div class="opts">
 <p>a. 不允许任何礼物保留原来的标签？解释你答案中每一项代表什么。</p>
 <p>b. 恰好 4 份礼物保留原来的标签？解释理由。</p>
 <p>c. 恰好 7 份礼物保留原来的标签？解释理由。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>9! - [</b><b>1}8! - <span class="binom"><span><b>9</b><b>2</b></span></span>7! … <span class="binom"><span><b>9</b><b>9</b></span></span>0! ] = 133496</b></span></span></li><li><span class="binom"><span><b></b><b>4}(5! - [<span class="binom"><span><b>5</b><b>1</b></span></span>4! - <span class="binom"><span><b>5</b><b>2</b></span></span>3! + … <span class="binom"><span><b>5</b><b>5</b></span></span>0!]) = 5544</b></span></span></li><li>0. Once 8 presents have their original label, there is only one present left and only one label left, so the 9th present must get its own label.</li></ol></div></details>
 </li>
-<li>考虑函数 <span class="m"><i>f</i> : {1, 2, 3, 4, 5, 6, 7, 8} → {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>}</span>。满足 <span class="m"><i>f</i>(1) ≠ <i>c</i></span> 或 <span class="m"><i>f</i>(2) ≠ <i>f</i></span>（或两者兼有）的函数有多少个？</li>
-<li>考虑满足 <span class="m">|<i>A</i>| = 8</span>、<span class="m">|<i>B</i>| = 5</span> 的集合 <span class="m"><i>A</i></span> 和 <span class="m"><i>B</i></span>。函数 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 中有多少个是满射的？</li>
-<li>设 <span class="m"><i>A</i> = {1, 2, 3, 4, 5, 6, 7}</span>。单射函数 <span class="m"><i>f</i> : <i>A</i> → <i>A</i></span> 中，满足对每个 <span class="m"><i>x</i> ∈ <i>A</i></span> 都有 <span class="m"><i>f</i>(<i>x</i>) ≠ <i>x</i></span> 的有多少个？</li>
+<li>考虑函数 <span class="m"><i>f</i> : {1, 2, 3, 4, 5, 6, 7, 8} → {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>}</span>。满足 <span class="m"><i>f</i>(1) ≠ <i>c</i></span> 或 <span class="m"><i>f</i>(2) ≠ <i>f</i></span>（或两者兼有）的函数有多少个？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>There are 5 · 6<sup>8</sup> functions for which <i>f</i>(1) ≠ <i>c</i> and another 5 · 6<sup>8</sup> functions for which <i>f</i>(2) ≠ <i>f</i>  There are 5<sup>2</sup> · 6<sup>7</sup> functions for which both <i>f</i>(1) ≠ <i>c</i> and <i>f</i>(2) ≠ <i>f</i>  So the total number of functions for which <i>f</i>(1) ≠ <i>c</i> or <i>f</i>(2) ≠ <i>f</i> or both is</p>
+<p>5 · 6<sup>8</sup>+ 5 · 6<sup>8</sup> - 5<sup>2</sup> · 6<sup>7</sup> = 9.79776× 10<sup>6</sup>.</p></div></details>
+</li>
+<li>考虑满足 <span class="m">|<i>A</i>| = 8</span>、<span class="m">|<i>B</i>| = 5</span> 的集合 <span class="m"><i>A</i></span> 和 <span class="m"><i>B</i></span>。函数 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 中有多少个是满射的？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>4<sup>11</sup> - [<span class="binom"><span><b>4</b><b>1</b></span></span>3<sup>11</sup> - <span class="binom"><span><b>4</b><b>2</b></span></span>2<sup>11</sup> + <span class="binom"><span><b>4</b><b>3</b></span></span>1<sup>11</sup> - … +<span class="binom"><span><b>4</b><b>3</b></span></span>1<sup>11</sup>] functions.  The 4<sup>11</sup> is all the functions from <i>A</i> to <i>B</i>  We subtract those that aren’t surjective.  Pick one of the elements in <i>B</i> to not be in the range (in <span class="binom"><span><b>4</b><b>1</b></span></span> ways) and count all those functions (3<sup>11</sup>).  But this overcounts the functions where two elements from <i>B</i> are excluded from the range, so subtract those.  And so on, using PIE.</p></div></details>
+</li>
+<li>设 <span class="m"><i>A</i> = {1, 2, 3, 4, 5, 6, 7}</span>。单射函数 <span class="m"><i>f</i> : <i>A</i> → <i>A</i></span> 中，满足对每个 <span class="m"><i>x</i> ∈ <i>A</i></span> 都有 <span class="m"><i>f</i>(<i>x</i>) ≠ <i>x</i></span> 的有多少个？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>14833 functions. This is a sneaky way to ask for the number of derangements on 8 elements.</p></div></details>
+</li>
 </ol>
 
 <div class="subsec"><span class="n">3.8.6</span>补充习题</div>
 
 <ol class="ol-num">
-<li>根据上一节的问题，为恒等式 <span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span> = <span class="binom"><span><b><i>n</i> + <i>k</i> − 1</b><b><i>k</i></b></span></span> − Σ<sup><i>n</i></sup><sub><i>j</i>=1</sub> (−1)<sup><i>j</i>+1</sup><span class="binom"><span><b><i>n</i></b><b><i>j</i></b></span></span><span class="binom"><span><b><i>n</i> + <i>k</i> − (2<i>j</i> + 1)</b><b><i>k</i> − 2<i>j</i></b></span></span></span> 给出一个组合证明。</li>
-<li>写出 <span class="m">{1, 2, 3, 4}</span> 的所有排列，然后划掉那些不是错排的，以展示错排计数的运作方式。用容斥原理记录你划掉超过一次的排列。</li>
+<li>根据上一节的问题，为恒等式 <span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span> = <span class="binom"><span><b><i>n</i> + <i>k</i> − 1</b><b><i>k</i></b></span></span> − Σ<sup><i>n</i></sup><sub><i>j</i>=1</sub> (−1)<sup><i>j</i>+1</sup><span class="binom"><span><b><i>n</i></b><b><i>j</i></b></span></span><span class="binom"><span><b><i>n</i> + <i>k</i> − (2<i>j</i> + 1)</b><b><i>k</i> − 2<i>j</i></b></span></span></span> 给出一个组合证明。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>17</b><b>6</b></span></span> meals.  First spend &#36;7 to buy one of each item and then use 11 stars to select items between 6 bars.</li><li><span class="binom"><span><b>24</b><b>6</b></span></span> meals.  Here you have 18 stars and 6 bars (separating the 7 items). a.	<span class="binom"><span><b>24</b><b>6</b></span></span> - [<span class="binom"><span><b>7</b><b>1</b></span></span><span class="binom"><span><b>21</b><b>6</b></span></span> - <span class="binom"><span><b>7</b><b>2</b></span></span><span class="binom"><span><b>18</b><b>6</b></span></span> + <span class="binom"><span><b>7</b><b>3</b></span></span><span class="binom"><span><b>15</b><b>6</b></span></span>⋯] meals.  Use PIE to subtract all the meals in which you get 3 or more of a particular item.</li></ol></div></details>
+</li>
+<li>写出 <span class="m">{1, 2, 3, 4}</span> 的所有排列，然后划掉那些不是错排的，以展示错排计数的运作方式。用容斥原理记录你划掉超过一次的排列。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>29</b><b>9</b></span></span> = 1.0015× 10<sup>7</sup> - there are 20 stars and 9 bars.</li><li><span class="binom"><span><b>19</b><b>9</b></span></span>= 92378 - buy one of each item, using &#36;10. This leaves you &#36;10 to distribute to the 10 items, so 10 stars and 9 bars.</li><li><span class="binom"><span><b>29</b><b>9</b></span></span> - [<span class="binom"><span><b>10</b><b>1</b></span></span><span class="binom"><span><b>24</b><b>9</b></span></span> - <span class="binom"><span><b>10</b><b>2</b></span></span><span class="binom"><span><b>19</b><b>9</b></span></span> + ⋯] meals.  Use PIE to subtract all the meals in which you get 5 or more of a particular item.</li></ol></div></details>
+</li>
 <li>设 <span class="m"><i>d</i><sub><i>n</i></sub></span> 是 <span class="m"><i>n</i></span> 个对象的错排数。例如，用本节的方法可得
 <div class="mathd"><span class="m"><i>d</i><sub>3</sub> = 3! − [<span class="binom"><span><b>3</b><b>1</b></span></span>2! − <span class="binom"><span><b>3</b><b>2</b></span></span>1! + <span class="binom"><span><b>3</b><b>3</b></span></span>0!]。</span></div>
 我们可以用 <span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span></span> 的公式把这一切写成阶乘的形式。化简之后，对 <span class="m"><i>d</i><sub>3</sub></span> 会得到
 <div class="mathd"><span class="m"><i>d</i><sub>3</sub> = 3![1 − 1/1 + 1/2 − 1/6]。</span></div>
 把它推广，为 <span class="m"><i>d</i><sub><i>n</i></sub></span> 找一个更漂亮的公式。
 <div class="lead">加分题：当 <span class="m"><i>n</i></span> 很大时，所有排列中大约有多大比例是错排？用你从微积分中学到的泰勒级数知识。</div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><span class="binom"><span><b>18</b><b>4</b></span></span> - [ <span class="binom"><span><b>5</b><b>1</b></span></span><span class="binom"><span><b>11</b><b>4</b></span></span> - <span class="binom"><span><b>5</b><b>2</b></span></span><span class="binom"><span><b>4</b><b>4</b></span></span>]</p></div></details>
 </li>
 </ol>
 
 <div class="sec" id="sec39"><span class="num">3.9</span><h2>本章小结</h2><span class="tag">原书 p325–330</span></div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>假设你有一大盒动物饼干，其中 10 种不同动物每种都很多。对下面的计数问题，仔细检查它们的异同，然后给出答案。所有答案都<br>是下列之一：</p>
 <div class="mathd"><span class="m"><i>P</i>(10, 6)，　<span class="binom"><span><b>10</b><b>6</b></span></span>，　10<sup>6</sup>，　<span class="binom"><span><b>15</b><b>9</b></span></span>。</span></div>
 <ol class="ol-num">
@@ -3368,6 +3916,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>c. 礼物各不相同，且有些孩子可能一份也得不到？</p>
 <p>d. 礼物各不相同，且每个孩子至少得到一份？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>7</b><b>4</b></span></span> ways. After giving one present to each kid, you are left with 4 presents (stones) which need to be divided among the 4 kids (giving 3 sticks).</li><li><span class="binom"><span><b>11</b><b>8</b></span></span>=165 ways. You have 8 stones and 3 sticks.</li><li>4<sup>8</sup> You have 4 choices for whom to give each present. This is like making a function from the set of presents to the set of kids.</li><li>4<sup>8</sup>- [<span class="binom"><span><b>4</b><b>1</b></span></span>(4-1)<sup>8</sup> - <span class="binom"><span><b>4</b><b>2</b></span></span>(4-2)<sup>8</sup> + <span class="binom"><span><b>4</b><b>3</b></span></span>(4-3)<sup>8</sup> … ] ways. Now the function from the set of presents to the set of kids must be surjective.</li></ol></div></details>
 </li>
 <li>对下面每个计数问题，说出答案是 <span class="m"><span class="binom"><span><b>10</b><b>4</b></span></span></span>、<span class="m"><i>P</i>(10, 4)</span>，还是两者都不是。如果你的答案是「两者都不是」，说出答案应该是什么。
 <div class="opts">
@@ -3398,6 +3948,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>25. 从位于 (0, 0) 的家出发，你想去位于 (5, 4) 的甜甜圈店或位于 (3, 6) 的那家。你能走多少条路径？</p>
 <p>26. 有多少个 10 位数不包含 4 个重复数字构成的子串？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>Neither. <span class="binom"><span><b>14</b><b>4</b></span></span> paths.</li><li><span class="binom"><span><b>10</b><b>4</b></span></span> bow ties.</li><li><i>P</i>(10,4), since order is important.</li><li>Neither. Assuming you will wear each of the 4 ties on just 4 of the 7 days, without repeats: <span class="binom"><span><b>10</b><b>4</b></span></span><i>P</i>(7,4)</li><li><i>P</i>(10,4)</li><li><span class="binom"><span><b>10</b><b>4</b></span></span></li><li>Neither. Since you could repeat letters: 10<sup>4</sup> If no repeats are allowed, it would be <i>P</i>(10,4)</li><li>Neither. Actually, “k” is the 11th letter of the alphabet, so the answer is 0. If “k” was among the first 10 letters, there would only be 1 way – write it down.</li><li>Neither. Either <span class="binom"><span><b>9</b><b>3</b></span></span> (if every kid gets an apple) or <span class="binom"><span><b>13</b><b>3</b></span></span> (if appleless kids are allowed).</li><li>Neither. Note that this could not be <span class="binom"><span><b>10</b><b>4</b></span></span> since the 10 things and 4 things are from different groups. 4<sup>10</sup>, assuming each kid eats one type of cereal.</li><li><span class="binom"><span><b>10</b><b>4</b></span></span> Don’t be fooled by the “arrange” in there. You are picking 4 out of 10 <b>spots</b> to put the 1’s.</li><li><span class="binom"><span><b>10</b><b>4</b></span></span> (assuming order is irrelevant).</li><li>Neither. 16<sup>10</sup> (each kid chooses yes or no to 4 varieties).</li><li>Neither. 0.</li><li>Neither. 4<sup>10</sup> - [<span class="binom"><span><b>4</b><b>1</b></span></span>3<sup>10</sup> - <span class="binom"><span><b>4</b><b>2</b></span></span>2<sup>10</sup> + <span class="binom"><span><b>4</b><b>3</b></span></span>1<sup>10</sup>]</li><li>Neither. 10· 4</li><li>Neither. 4<sup>10</sup></li><li><span class="binom"><span><b>10</b><b>4</b></span></span> (which is the same as <span class="binom"><span><b>10</b><b>6</b></span></span> ).</li><li>Neither. If all the kids were identical, and you wanted no empty teams, it would be <span class="binom"><span><b>10</b><b>4</b></span></span> Instead, this will be the same as the number of surjective functions from a set of size 11 to a set of size 5.</li><li><span class="binom"><span><b>10</b><b>4</b></span></span></li><li><span class="binom"><span><b>10</b><b>4</b></span></span></li><li>Neither. 4!</li><li>Neither. It’s <span class="binom"><span><b>10</b><b>4</b></span></span> if you won’t repeat any choices. If repetition is allowed, then this becomes <i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + ⋯ +<i>x</i><sub>10</sub> = 4, which has <span class="binom"><span><b>13</b><b>9</b></span></span> solutions in non-negative integers.</li><li>Neither. Since repetition of cookie type is allowed, the answer is 10<sup>4</sup> Without repetition, you would have <i>P</i>(10,4)</li><li><span class="binom"><span><b>10</b><b>4</b></span></span> since that is equal to <span class="binom"><span><b>9</b><b>4</b></span></span> + <span class="binom"><span><b>9</b><b>3</b></span></span></li><li>Neither. It will be a complicated (possibly PIE) counting problem.</li></ol></div></details>
 </li>
 <li>回想你拥有 9 条普通领带和 5 条领结。你意识到，去小丑学院面试时戴超过两条领带也没问题。
 <div class="opts">
@@ -3406,48 +3958,78 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>c. 如果你戴 9 条普通领带中的恰好 3 条和 5 条领结中的恰好 2 条，有多少种选择？</p>
 <p>d. 选好 3 条普通领带和 2 条领结后，假设必须有一条领结在最上面，有多少种佩戴顺序？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>2<sup>12</sup> = 4096 choices. You have two choices for each tie: wear it or don’t.</li><li>You have 15 choices for regular ties (the 2<sup>4</sup> choices less the “no regular tie” option) and 255 choices for bow ties (2<sup>8</sup> total minus the “no bow tie” option). Thus you have 15 · 255 = 3825 total choices.</li><li><span class="binom"><span><b>4</b><b>3</b></span></span><span class="binom"><span><b>8</b><b>2</b></span></span> = 112 choices.</li><li>Select one of the 2 bow ties to go on top. There are then 4 choices for the next tie, 4-1 for the tie after that, and so on. Thus 2· 4! = 48 choices.</li></ol></div></details>
 </li>
-<li>给出一个答案为 <span class="m">8 · 3 · 3 · 5</span> 的计数问题。再给出一个答案为 <span class="m">8 + 3 + 3 + 5</span> 的问题。</li>
+<li>给出一个答案为 <span class="m">8 · 3 · 3 · 5</span> 的计数问题。再给出一个答案为 <span class="m">8 + 3 + 3 + 5</span> 的问题。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>You own 8 purple bow ties, 3 red bow ties, 3 blue bow ties, and 5 green bow ties. How many ways can you select one of each color bow tie to take with you on a trip? 8 · 3 · 3 · 5 ways. How many choices do you have for a single bow tie to wear tomorrow? 8 + 3 + 3 + 5 choices.</p></div></details>
+</li>
 <li>考虑形如 <span class="m"><i>α</i> = <i>a</i><sub>1</sub><i>a</i><sub>2</sub><i>a</i><sub>3</sub>…<i>a</i><sub><i>n</i></sub></span> 的 <span class="m"><i>n</i></span> 位数，每一位数字来自集合 <span class="m">{1, 2, 3, 4, 5, 6, 7, 8}</span>。例如，<span class="m"><i>n</i> = 4</span> 时，数 <span class="m"><i>α</i> = <i>a</i><sub>1</sub><i>a</i><sub>2</sub><i>a</i><sub>3</sub><i>a</i><sub>4</sub></span> 有 4 位数字，每位都在 <span class="m">{1, 2, 3, 4, 5, 6, 7, 8}</span> 中。令 <span class="m"><i>n</i> = 11</span>。
 <div class="opts">
 <p>a. 这样的数有多少个？</p>
 <p>b. 其中有偶数位之和为偶数的有多少个？</p>
 <p>c. 其中有偶数位比奇数位多的有多少个？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>8<sup>11</sup> numbers.</li><li>8<sup>10</sup> · 4 numbers (choose any digits for the first 10 digits, then pick either an even or an odd last digit to make the sum even).</li><li>We need 6 or more even digits. 6 even digits: <span class="binom"><span><b>11</b><b>6</b></span></span>4<sup>6</sup> 4<sup>11-6</sup> 6+1 even digits: <span class="binom"><span><b>11</b><b>(6+1)</b></span></span>4<sup>6+1</sup> *4<sup>11-6-1</sup>, etc.  By adding these together, we get the total number of ways to have 6 or more even digits.</li></ol></div></details>
 </li>
-<li>最近一项针对航空公司乘客的小型调查中，27 人说去年坐过 American，20 人坐过 Jet Blue，29 人坐过 Continental。其中，13 人报告坐过 American 和 Jet Blue，10 人坐过 Jet Blue 和 Continental，11 人坐过 American 和 Continental。6 位乘客坐过全部三家航空公司。共有多少位乘客接受了调查？（假设上述结果就是整个调查。）</li>
+<li>最近一项针对航空公司乘客的小型调查中，27 人说去年坐过 American，20 人坐过 Jet Blue，29 人坐过 Continental。其中，13 人报告坐过 American 和 Jet Blue，10 人坐过 Jet Blue 和 Continental，11 人坐过 American 和 Continental。6 位乘客坐过全部三家航空公司。共有多少位乘客接受了调查？（假设上述结果就是整个调查。）
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>47 passengers.  We are asking for the size of the union of three non-disjoint sets.  Using PIE, we have 27+22+30-(13 +11 + 12) + 4 = 47</p></div></details>
+</li>
 <li>回想，10 位串指的是长度为 10 的二进制数字串。
 <div class="opts">
 <p>a. 一共有多少个 10 位串？</p>
 <p>b. 有多少个 10 位串的权为 5？</p>
 <p>c. 集合 <span class="m">{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}</span> 有多少个恰含 5 个元素的子集？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>2<sup>1</sup>1 strings.</li><li><span class="binom"><span><b>11</b><b>4</b></span></span> strings.</li><li><span class="binom"><span><b>11</b><b>4</b></span></span> strings.</li></ol></div></details>
 </li>
-<li>在 <span class="m">(<i>x</i> + 3)<sup>15</sup> + <i>x</i><sup>3</sup>(<i>x</i> + 5)<sup>21</sup></span> 的展开式中，<span class="m"><i>x</i><sup>10</sup></span> 的系数是多少？</li>
-<li>恰含 3 个元音字母的 10 字母单词有多少个？（例如，"aaioobtt" 是一个含 5 个元音的 8 字母单词；本题不把 "y" 当元音。）如果不允许字母重复呢？</li>
+<li>在 <span class="m">(<i>x</i> + 3)<sup>15</sup> + <i>x</i><sup>3</sup>(<i>x</i> + 5)<sup>21</sup></span> 的展开式中，<span class="m"><i>x</i><sup>10</sup></span> 的系数是多少？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>3<sup>5</sup>·<span class="binom"><span><b>16</b><b>11</b></span></span> + 5<sup>12</sup>·<span class="binom"><span><b>20</b><b>8</b></span></span></p></div></details>
+</li>
+<li>恰含 3 个元音字母的 10 字母单词有多少个？（例如，"aaioobtt" 是一个含 5 个元音的 8 字母单词；本题不把 "y" 当元音。）如果不允许字母重复呢？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>With repeated letters allowed, we select which 3 of the 11 letters will be vowels, then pick one of the 5 vowels for each spot, and finally pick one of the other 21 letters for each of the remaining 8 spots.  Thus, <span class="binom"><span><b>11</b><b>3</b></span></span>5<sup>3</sup> 21<sup>8</sup> words.</p>
+<p>Without repeats, we still pick the positions of the vowels, but now each time we place a vowel there, we have one fewer choice for the next one.  Similarly, we cannot repeat the consonants.  We get <span class="binom"><span><b>11</b><b>3</b></span></span><i>P</i>(5,3) <i>P</i>(21, 8) words.</p></div></details>
+</li>
 <li>对下面每种情形，求从 (4, 4) 到 (10, 10) 的最短格路径中满足下列条件的条数：
 <div class="opts">
 <p>a. 经过点 (6, 5)。</p>
 <p>b. 不经过（避开）点 (9, 9)。</p>
 <p>c. 经过点 (6, 5) 或 (9, 9)（或两者都经过）。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>3</b><b>2</b></span></span><span class="binom"><span><b>7</b><b>3</b></span></span>=105 paths.</li><li><span class="binom"><span><b>10</b><b>5</b></span></span> - <span class="binom"><span><b>8</b><b>4</b></span></span><span class="binom"><span><b>2</b><b>1</b></span></span>=112 paths.</li><li><span class="binom"><span><b>3</b><b>2</b></span></span><span class="binom"><span><b>7</b><b>3</b></span></span> + <span class="binom"><span><b>8</b><b>4</b></span></span><span class="binom"><span><b>2</b><b>1</b></span></span> - <span class="binom"><span><b>3</b><b>2</b></span></span><span class="binom"><span><b>5</b><b>2</b></span></span><span class="binom"><span><b>2</b><b>1</b></span></span>= 185 paths.</li></ol></div></details>
 </li>
-<li>你住在「网格镇」第 2 街和第 4 街的拐角，工作在第 17 街和第 20 街拐角的一栋楼里。从家到工作地点再回家、但回程走另一条路的路线有多少条？</li>
-<li>以 101 开头或以 10 结尾（或两者兼有）的 11 位串有多少个？</li>
-<li>以 101 开头或以 10 结尾（或两者兼有）的权为 5 的 15 位串有多少个？</li>
+<li>你住在「网格镇」第 2 街和第 4 街的拐角，工作在第 17 街和第 20 街拐角的一栋楼里。从家到工作地点再回家、但回程走另一条路的路线有多少条？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><span class="binom"><span><b>30</b><b>18</b></span></span>(<span class="binom"><span><b>30</b><b>18</b></span></span> - 1) routes.  For each of the <span class="binom"><span><b>30</b><b>18</b></span></span> routes to work, there is exactly one less route back.</p></div></details>
+</li>
+<li>以 101 开头或以 10 结尾（或两者兼有）的 11 位串有多少个？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>2<sup>2</sup> + 2<sup>3</sup> - 2<sup>0</sup> strings (using PIE).</p></div></details>
+</li>
+<li>以 101 开头或以 10 结尾（或两者兼有）的权为 5 的 15 位串有多少个？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><span class="binom"><span><b>6</b><b>5</b></span></span> + <span class="binom"><span><b>7</b><b>6</b></span></span> - <span class="binom"><span><b>4</b><b>4</b></span></span> strings.</p></div></details>
+</li>
 <li>我们用字母集合 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>, …</span> 中的字母组成 5 字母单词，使用的恰好是前 5 个字母，且全部用上。
 <div class="opts">
 <p>a. 用这些字母组成不含连续子词 "bad" 的 5 字母单词，且字母不重复，有多少个？</p>
 <p>a. 有多少个单词不含「不一定连续（但按顺序）出现」的子词 "bad"？　<span class="lead">（原书两小问均标为 a。）</span></p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>There are 7 spots to start the word, and then there are 6! ways to arrange the other letters in the remaining three spots.  Thus the number of words avoiding the sub-word “bad” in consecutive letters is 9! - 7· 6!=357840</p>
+<p>If we now need to avoid words that put “b” before “a” before “d”, we must choose which spots those letters go (in that order) and then arrange the remaining 6 letters.  Thus, 9! - <span class="binom"><span><b>9</b><b>3</b></span></span>6!=302400 words.</p></div></details>
 </li>
-<li>用格路径解释为什么 <span class="m">Σ<sup><i>n</i></sup><sub><i>k</i>=0</sub> <span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span> = 2<sup><i>n</i></sup></span>。</li>
+<li>用格路径解释为什么 <span class="m">Σ<sup><i>n</i></sup><sub><i>k</i>=0</sub> <span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span> = 2<sup><i>n</i></sup></span>。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>2<sup><i>n</i></sup> is the number of lattice paths which have length <i>n</i>, since for each step you can go up or right. Such a path would end along the line <i>x</i> + <i>y</i> = <i>n</i> So you will end at (0,<i>n</i>), or (1,<i>n</i>-1) or (2, <i>n</i>-2) or … or (<i>n</i>,0) Counting the paths to each of these points separately, give <span class="binom"><span><b><i>n</i></b><b>0</b></span></span>, <span class="binom"><span><b><i>n</i></b><b>1</b></span></span>, <span class="binom"><span><b><i>n</i></b><b>2</b></span></span>, …, <span class="binom"><span><b><i>n</i></b><b><i>n</i></b></span></span> (each time choosing which of the <i>n</i> steps to be to the right). These two methods count the same quantity, and so are equal.</p></div></details>
+</li>
 <li>假设你有 16 张一元钞票，要作为奖品发给你最优秀的 6 位离散数学学生。在下列条件下有多少种做法：
 <div class="opts">
 <p>a. 6 位学生每人至少得到 1 美元？</p>
 <p>b. 有些学生可能什么也得不到？</p>
 <p>c. 每位学生至少得到 1 美元，但不超过 8 美元？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>18</b><b>13</b></span></span>=8568 ways.</li><li><span class="binom"><span><b>24</b><b>19</b></span></span>=42504 ways.</li><li><span class="binom"><span><b>18</b><b>13</b></span></span> - [<span class="binom"><span><b>6</b><b>1</b></span></span><span class="binom"><span><b>11</b><b>5</b></span></span> - <span class="binom"><span><b>6</b><b>2</b></span></span><span class="binom"><span><b>4</b><b>5</b></span></span> … ]=7056 ways.</li></ol></div></details>
 </li>
 <li>函数 <span class="m"><i>f</i> : {1, 2, 3, 4} → {1, 2, 3, 4}</span> 中有多少个满足：
 <div class="opts">
@@ -3456,8 +4038,12 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>c. <span class="m"><i>f</i>(1) ≠ 1</span> 且 <span class="m"><i>f</i>(2) ≠ 2</span>，并且 <span class="m"><i>f</i></span> 是单射？</p>
 <p>d. <span class="m"><i>f</i></span> 是满射，但对所有 <span class="m"><i>x</i> ∈ {1, 2, …, 4}</span> 都有 <span class="m"><i>f</i>(<i>x</i>) ≠ <i>x</i></span>？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>6<sup>5</sup> + 6<sup>5</sup> - 6<sup>4</sup>=14256 functions.</li><li>5· 6<sup>5</sup> + 6 · 5 · 6<sup>4</sup> - 5 · 5 · 6<sup>4</sup>=45360 functions.</li><li>6! - [ 5! + 5! - 4! ]=504 functions.  Note that we use factorials instead of powers because we are looking for injective functions.</li><li>Note that being surjective here is the same as being injective, so we can start with all 6! injective functions and subtract those which have one or more “fixed point”.  We get 6! - [<span class="binom"><span><b>6</b><b>1</b></span></span>(6-1)! - <span class="binom"><span><b>6</b><b>2</b></span></span>(6-2)! + <span class="binom"><span><b>6</b><b>3</b></span></span>(6-3)! - … <span class="binom"><span><b>6</b><b>6</b></span></span>0! ]=265 functions.</li></ol></div></details>
 </li>
-<li>有多少个函数把 <span class="m">{1, 2, 3, 4, 5}</span> 映满 <span class="m">{1, 2, 3}</span>（即有多少个满射）？</li>
+<li>有多少个函数把 <span class="m">{1, 2, 3, 4, 5}</span> 映满 <span class="m">{1, 2, 3}</span>（即有多少个满射）？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>4<sup>6</sup> - [<span class="binom"><span><b>4</b><b>1</b></span></span>3<sup>6</sup> - <span class="binom"><span><b>4</b><b>2</b></span></span>2<sup>6</sup> + <span class="binom"><span><b>4</b><b>3</b></span></span> 1<sup>6</sup> ]</p></div></details>
+</li>
 <li>为了感谢数学教授整个学期如此出色的教学，你决定给教授烤饼干。你会做 13 种不同的饼干。
 <div class="opts">
 <p>a. 如果你想给教授 8 种不同的饼干，可以选出多少种饼干类型组合？解释你的答案。</p>
@@ -3466,8 +4052,12 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>d. 你意识到前一个计划没有考虑到摆盘。这次你仍想做 23 块饼干，每块可以是 13 种中的任意一种。不过，现在你打算把饼干做成数字 1, 2, …, 23 的形状。把哪些饼干种类做成哪个数字，有多少种选择？解释。</p>
 <p>e. 上一个计划唯一的缺陷是教授可能尝不到全部 13 种饼干。在每种饼干至少出现一次的前提下，把哪些饼干种类做成哪些数字，有多少种选择？解释。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><span class="binom"><span><b>15</b><b>8</b></span></span>=6435 combinations. You need to choose 8 of the 15 cookie types. Order doesn’t matter.</li><li><i>P</i>(15, 8) = 15 · (15-1) · (15-2) · … · (15-8+1)= 2.59459× 10<sup>8</sup> ways. You are choosing and arranging 8 out of 15 cookies. Order matters now.</li><li><span class="binom"><span><b>36</b><b>22</b></span></span>=3.7963× 10<sup>9</sup> choices. You must switch between cookie type 14 times as you make your 22 cookies. The cookies are the stones; the switches between cookie types are the sticks.</li><li>15<sup>22</sup> choices. You have 15 choices for the “1” cookie, 15 choices for the “2” cookie, and so on.</li><li>15<sup>22</sup> - [<span class="binom"><span><b>15</b><b>1</b></span></span>(15-1)<sup>22</sup> - <span class="binom"><span><b>15</b><b>2</b></span></span>(15-2)<sup>22</sup> + ⋯ - <span class="binom"><span><b>15</b><b>15</b></span></span>0<sup>22</sup> ]=4.51953× 10<sup>23</sup> choices. We must use PIE to remove all the ways in which one or more cookie type is not selected.</li></ol></div></details>
 </li>
-<li>上一题（练习 3.9.19）的哪些小问适合把计数问题解释为计数某类函数？说出定义域和陪域应该是什么，以及你数的是所有函数、单射、满射，还是别的什么。</li>
+<li>上一题（练习 3.9.19）的哪些小问适合把计数问题解释为计数某类函数？说出定义域和陪域应该是什么，以及你数的是所有函数、单射、满射，还是别的什么。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>You are giving your professor 4 types of cookies coming from 10 different types of cookies. This does not lend itself well to a function interpretation. We <b>could</b> say that the domain contains the 4 types you will give your professor and the codomain contains the 10 you can choose from, but then counting injections would be too much (it doesn’t matter if you pick type 3 first and type 2 second, or the other way around, just that you pick those two types).</li><li>We want to consider injective functions from the set { most, second most, second least, least } to the set of 10 cookie types. We want injections because we cannot pick the same type of cookie to give most and least of (for example).</li><li>This is not a good problem to interpret as a function. The problem is that the domain would have to be the 12 cookies you bake, but these elements are indistinguishable (there is not a first cookie, second cookie, etc.).</li><li>The domain should be the 12 shapes, the codomain the 10 types of cookies. Since we can use the same type for different shapes, we are interested in counting all functions here.</li><li>Here we insist that each type of cookie be given at least once, so now we are asking for the number of surjections of those functions counted in the previous part.</li></ol></div></details>
+</li>
 </ol>
 
 

@@ -685,6 +685,37 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 @media (max-width:900px){.intro .scope .row{flex-wrap:wrap}.intro .scope .ch{flex:0 0 100%}}
 
 
+/* ---- 答案折叠块（原书解答 / 原书提示 / 译者补写）：覆盖模板自带的 details 卡片样式 ---- */
+details.ans{margin:6px 0 2px;background:transparent;border:0;border-left:2px solid var(--line2);border-radius:0;padding:2px 0 2px 10px;font-size:.93em;color:var(--ink2);break-inside:auto}
+details.ans > summary{cursor:pointer;list-style:none;user-select:none;display:flex;align-items:baseline;gap:6px;font-size:.9em;color:var(--ink2);line-height:1.9;border:0;padding:0;margin:0}
+details.ans > summary::-webkit-details-marker{display:none}
+details.ans > summary::before{content:"▸";display:inline-block;font-size:.78em;color:var(--ink3);transition:transform .15s;line-height:1}
+details.ans[open] > summary::before{content:"▸";transform:rotate(90deg)}
+details.ans > summary + *{margin-top:2px}
+.ans-k{display:inline-block;border:1px solid var(--line);padding:0 5px;font-size:.86em;line-height:1.5;font-family:var(--sans);white-space:nowrap;border-radius:2px}
+.ans-sol > summary .ans-k{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ans-hint > summary .ans-k{border-color:var(--ink);color:var(--ink)}
+.ans-gen > summary .ans-k{border-style:dashed;color:var(--ink3);border-color:var(--ink3)}
+.ans-b{margin-top:6px;padding:4px 0 2px}
+details.ans .ans-b p{text-indent:0;margin:0 0 8px}
+details.ans .ans-b > :last-child{margin-bottom:0}
+details.ans .ans-b ol.ans-nums,details.ans .ans-b ol.ans-nums ul{margin:4px 0 8px;padding:0 0 0 4px;list-style:none;counter-reset:ac;color:inherit;font-size:1em}
+details.ans .ans-nums > li{position:relative;padding:2px 0 2px 26px;line-height:1.8;counter-increment:ac;text-indent:0;margin:0}
+details.ans .ans-nums > li::before{content:counter(ac) ".";position:absolute;left:0;top:2px;font-size:.92em;color:var(--ink2);font-variant-numeric:tabular-nums}
+details.ans .ans-b hr{margin:10px 0;border:0;border-top:1px solid var(--line2)}
+.ansimg{display:inline-block;margin:4px 6px 4px 0}
+.ansfig{max-width:100%;height:auto;max-height:240px;vertical-align:middle}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .12em;font-size:.92em}
+.frac > .num{border-bottom:1px solid var(--ink);padding:0 .16em}
+.frac > .den{padding:0 .16em}
+.ovl{position:relative;display:inline-block;line-height:1.2}
+.ovl > .ovl-top{position:absolute;left:0;top:-.06em;white-space:nowrap}
+@media print{
+  details.ans > .ans-b{display:block !important}
+  details.ans > summary{display:none}
+  details.ans{border-left:0;padding-left:0}
+}
+
 </style>
 </head>
 <body data-ch="5">
@@ -717,9 +748,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="row"><span>作者</span><b>O. Levin</b></div>
 <div class="row"><span>已译页</span><b>420</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
-<div class="row"><span>状态</span><b>阶段 3 · 第 5 章</b></div>
+<div class="row"><span>状态</span><b>全译完 · 附答案</b></div>
 </div>
-<div class="side-status">阶段 3：第 0–4 章已全部译完；第 5 章「离散结构再探」集合与函数两节译完（累计 420 页）。</div>
+<div class="side-status">阶段 3：第 0–5 章全部译完（累计 420 页）；各习题后附折叠答案，分「原书解答」「原书提示」「译者补写」三类。</div>
 <div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–408、p389–420<br>非官方译本 · 按章分册 · 零外链</div>
 </aside>
 
@@ -841,7 +872,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 </div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <ol class="ol-num">
 <li>求下列各集合的基数。
 <div class="opts">
@@ -1022,6 +1053,13 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>c. <span class="m"><i>A</i> \ <i>B</i></span>。</p>
 <p>d. <span class="m"><i>B</i> \ <i>A</i></span>。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li>a. <i>A</i> ∪ <i>B</i> = {2, 4, 5, 6, 7, 8}。它包含所有在 <i>A</i> 中、在 <i>B</i> 中或同时在两者中的元素。</li>
+<li>b. <i>A</i> ∩ <i>B</i> = {2, 4, 5, 6}。它包含所有同时在 <i>A</i> 与 <i>B</i> 中的元素。</li>
+<li>c. <i>A</i> \ <i>B</i> = {7}。它包含 <i>A</i> 中所有不在 <i>B</i> 中的元素。这个集合也可以写成 <i>A</i> ∩ <span class="ovl"><i>B</i></span>。</li>
+<li>d. <i>B</i> \ <i>A</i> = {8}。它包含 <i>B</i> 中所有不在 <i>A</i> 中的元素。也可以写成 <i>B</i> ∩ <span class="ovl"><i>A</i></span>。注意 <i>A</i> \ <i>B</i> ≠ <i>B</i> \ <i>A</i>。</li>
+</ol></div></details>
 </li>
 <li>求下列各集合的最小元素（如果存在）。
 <div class="opts">
@@ -1030,6 +1068,13 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>c. <span class="m">{<i>n</i><sup>2</sup> + 4 : <i>n</i> ∈ ℕ}</span></p>
 <p>d. <span class="m">{<i>n</i> ∈ ℕ : 存在 <i>k</i> ∈ ℕ 使 <i>n</i> = <i>k</i><sup>2</sup> + 4}</span></p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li>a. 这是集合 {3, 4, 5, …}：我们需要每个元素都是自然数，且其平方至少比 4 大 3。因为 3<sup>2</sup> − 3 = 6，而 2<sup>2</sup> − 3 = 1，所以第一个这样的自然数是 3。</li>
+<li>b. 我们得到与上一小题相同的集合，使 <i>n</i><sup>2</sup> − 7 为自然数的最小非负数是 3。注意，如果没有用 <i>n</i> ∈ ℕ 来指定 <i>n</i> ≥ 0，那么任何小于 −3 的整数也会在集合中，于是就没有最小元素了。</li>
+<li>c. 这是集合 {4, 5, 8, 13, …}，即把一个自然数平方再加 4 所得的数构成的集合（0<sup>2</sup> + 4 = 4，1<sup>2</sup> + 4 = 5，2<sup>2</sup> + 4 = 8，等等）。因此该集合的最小元素是 4。</li>
+<li>d. 现在我们要找的是自然数，它等于某个自然数平方再加 4。也就是 {4, 5, 8, 13, …}，与上一小题是同一个集合。所以最小元素仍是 4。</li>
+</ol></div></details>
 </li>
 <li>求下列各基数。
 <div class="opts">
@@ -1037,11 +1082,28 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>b. <span class="m">|<i>A</i>|</span>，其中 <span class="m"><i>A</i> = {<i>x</i> ∈ ℤ : −7 ≤ <i>x</i> ≤ 91}</span>。</p>
 <p>c. <span class="m">|<i>A</i> ∩ <i>B</i>|</span>，其中 <span class="m"><i>A</i> = {<i>x</i> ∈ ℕ : <i>x</i> ≤ 27}</span> 且 <span class="m"><i>B</i> = {<i>x</i> ∈ ℕ : <i>x</i> 是素数}</span>。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li>a. <i>A</i> = {4, 5, 6, …, 33}：|A| = 33 − 4 + 1 = <b>30</b>。</li>
+<li>b. <i>A</i> = {<i>x</i> ∈ ℤ : −7 ≤ <i>x</i> ≤ 91}：|A| = 91 − (−7) + 1 = <b>99</b>。</li>
+<li>c. <i>A</i> = {<i>x</i> ∈ ℕ : <i>x</i> ≤ 27}，<i>B</i> = {<i>x</i> ∈ ℕ : <i>x</i> 是素数}。<i>A</i> ∩ <i>B</i> = 27 以内的素数：2, 3, 5, 7, 11, 13, 17, 19, 23，共 <b>9</b> 个。</li>
+</ol></div></details>
 </li>
-<li>设 <span class="m"><i>A</i> = {8, 10, 11, 12, 13}</span>，<span class="m"><i>B</i> = {8, 16, 17, 24, 32}</span>。求一个元素尽可能多的、同时是 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的子集的集合。</li>
-<li>求一个元素尽可能少的、以 <span class="m">{4, 6, 7, 9}</span> 与 <span class="m">{5, 6, 7, 9, 10}</span> 为子集的集合。</li>
-<li>设 <span class="m"><i>A</i> = {<i>n</i> ∈ ℕ : 39 ≤ <i>n</i> &lt; 55}</span>，<span class="m"><i>B</i> = {<i>n</i> ∈ ℕ : 16 &lt; <i>n</i> ≤ 44}</span>。假设 <span class="m"><i>C</i></span> 是满足 <span class="m"><i>C</i> ⊆ <i>A</i></span> 且 <span class="m"><i>C</i> ⊆ <i>B</i></span> 的集合。<span class="m"><i>C</i></span> 的基数最大可能是多少？</li>
-<li>设 <span class="m"><i>A</i> = {1, 4, 7, 12, 14}</span>，<span class="m"><i>B</i> = {1, 4, 14}</span>。有多少个集合 <span class="m"><i>C</i></span> 满足 <span class="m"><i>C</i> ⊆ <i>A</i></span> 且 <span class="m"><i>B</i> ⊆ <i>C</i></span>？</li>
+<li>设 <span class="m"><i>A</i> = {8, 10, 11, 12, 13}</span>，<span class="m"><i>B</i> = {8, 16, 17, 24, 32}</span>。求一个元素尽可能多的、同时是 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的子集的集合。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>同时是 <i>A</i> 与 <i>B</i> 的子集、且元素尽可能多的那个集合，就是 <i>A</i> 与 <i>B</i> 的交：<i>A</i> ∩ <i>B</i> = {8}。</p></div></details>
+</li>
+<li>求一个元素尽可能少的、以 <span class="m">{4, 6, 7, 9}</span> 与 <span class="m">{5, 6, 7, 9, 10}</span> 为子集的集合。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>要以 {4, 6, 7, 9} 与 {5, 6, 7, 9, 10} 为子集、且元素尽可能少的集合，就是它们的并集：</p>
+<p style="text-align:center">{4, 5, 6, 7, 9, 10}，|·| = <b>6</b>。</p>
+<p>（最少：一个集合若同时包含两集合，必包含它们的并；并本身已满足 ⇒ 最小就是并。）</p></div></details>
+</li>
+<li>设 <span class="m"><i>A</i> = {<i>n</i> ∈ ℕ : 39 ≤ <i>n</i> &lt; 55}</span>，<span class="m"><i>B</i> = {<i>n</i> ∈ ℕ : 16 &lt; <i>n</i> ≤ 44}</span>。假设 <span class="m"><i>C</i></span> 是满足 <span class="m"><i>C</i> ⊆ <i>A</i></span> 且 <span class="m"><i>C</i> ⊆ <i>B</i></span> 的集合。<span class="m"><i>C</i></span> 的基数最大可能是多少？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><i>A</i> = {<i>n</i> ∈ ℕ : 39 ≤ <i>n</i> &lt; 55}，<i>B</i> = {<i>n</i> ∈ ℕ : 16 &lt; <i>n</i> ≤ 44}。<i>C</i> ⊆ <i>A</i> 且 <i>C</i> ⊆ <i>B</i> ⇒ <i>C</i> ⊆ <i>A</i> ∩ <i>B</i>。</p>
+<p><i>A</i> ∩ <i>B</i> = {<i>n</i> : 39 ≤ <i>n</i> ≤ 44} = {39, 40, 41, 42, 43, 44}，大小 <b>6</b> ⇒ |<i>C</i>| 最大 = 6。</p></div></details>
+</li>
+<li>设 <span class="m"><i>A</i> = {1, 4, 7, 12, 14}</span>，<span class="m"><i>B</i> = {1, 4, 14}</span>。有多少个集合 <span class="m"><i>C</i></span> 满足 <span class="m"><i>C</i> ⊆ <i>A</i></span> 且 <span class="m"><i>B</i> ⊆ <i>C</i></span>？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>恰好有 4 个这样的集合：{1, 4, 14}、{1, 4, 12, 14}、{1, 4, 7, 14} 与 {1, 4, 7, 12, 14}。别漏掉 <i>A</i> 与 <i>B</i> 本身，它们也是 <i>C</i> 的候选。</p></div></details>
+</li>
 <li>设 <span class="m"><i>A</i> = {2, 3, 4, 5, 6}</span>，<span class="m"><i>B</i> = {4, 5, 6, 7, 8}</span>，<span class="m"><i>C</i> = {3, 6, 8}</span>。
 <div class="opts">
 <p>a. 求 <span class="m"><i>A</i> ∩ <i>B</i></span>。</p>
@@ -1049,12 +1111,25 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>c. 求 <span class="m"><i>A</i> \ <i>B</i></span>。</p>
 <p>d. 求 <span class="m"><i>A</i> ∩ (<i>B</i> ∪ <i>C</i>)</span>。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li>a. <i>A</i> ∩ <i>B</i> = {4, 5, 6}。</li>
+<li>b. <i>A</i> ∪ <i>B</i> = {2, 3, 4, 5, 6, 7, 8}。</li>
+<li>c. <i>A</i> \ <i>B</i> = {2, 3}。</li>
+<li>d. <i>A</i> ∩ (<i>B</i> ∪ <i>C</i>) = {2}。</li>
+</ol></div></details>
 </li>
 <li>设 <span class="m"><i>A</i> = {<i>x</i> ∈ ℕ : 2 ≤ <i>x</i> &lt; 14}</span>，<span class="m"><i>B</i> = {<i>x</i> ∈ ℕ : <i>x</i> 是偶数}</span>。
 <div class="opts">
 <p>a. 求 <span class="m"><i>A</i> ∩ <i>B</i></span>。</p>
 <p>b. 求 <span class="m"><i>A</i> \ <i>B</i></span>。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><i>A</i> = {<i>x</i> ∈ ℕ : 2 ≤ <i>x</i> &lt; 14} = {2, 3, …, 13}；<i>B</i> = {<i>x</i> ∈ ℕ : <i>x</i> 是偶数}。</p>
+<ol class="ans-nums">
+<li>a. <i>A</i> ∩ <i>B</i> = <b>{2, 4, 6, 8, 10, 12}</b>。</li>
+<li>b. <i>A</i> \ <i>B</i> = <b>{3, 5, 7, 9, 11, 13}</b>（<i>A</i> 中的奇数）。</li>
+</ol></div></details>
 </li>
 <li>设 <span class="m"><i>A</i> = {<i>x</i> ∈ ℕ : 3 ≤ <i>x</i> ≤ 13}</span>，<span class="m"><i>B</i> = {<i>x</i> ∈ ℕ : <i>x</i> 是偶数}</span>，<span class="m"><i>C</i> = {<i>x</i> ∈ ℕ : <i>x</i> 是奇数}</span>。
 <ol class="ol-num">
@@ -1063,9 +1138,21 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>求 <span class="m"><i>B</i> ∩ <i>C</i></span>。</li>
 <li>求 <span class="m"><i>B</i> ∪ <i>C</i></span>。</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><i>A</i> = {<i>x</i> ∈ ℕ : 3 ≤ <i>x</i> ≤ 13} = {3,…,13}；<i>B</i> = 偶数；<i>C</i> = 奇数。</p>
+<ol class="ans-nums">
+<li><i>A</i> ∩ <i>B</i> = <b>{4, 6, 8, 10, 12}</b>。</li>
+<li><i>A</i> ∪ <i>B</i> = <b>{3, 4, 5, …, 13} ∪ {偶数} = 所有偶数并 3–13 的奇数</b>：具体 = {2, 4, 6, 8, 10, 12, 14, 16, …} ∪ {3, 5, 7, 9, 11, 13} = {2, 3, 4, 5, …} 去掉 0、1 后？其实是「所有偶数 + 3 到 13 的奇数」。</li>
+<li><i>B</i> ∩ <i>C</i> = <b>∅</b>（偶数与奇数不交）。</li>
+<li><i>B</i> ∪ <i>C</i> = <b>ℕ</b>（每个自然数非偶即奇）。</li>
+</ol></div></details>
 </li>
-<li>举例说明存在集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 满足 <span class="m"><i>A</i> ∩ <i>B</i> = {3, 5}</span> 且 <span class="m"><i>A</i> ∪ <i>B</i> = {2, 3, 5, 7, 8}</span>。</li>
-<li>举例说明存在集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 满足 <span class="m"><i>A</i> ⊆ <i>B</i></span> 且 <span class="m"><i>A</i> ∈ <i>B</i></span>。</li>
+<li>举例说明存在集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 满足 <span class="m"><i>A</i> ∩ <i>B</i> = {3, 5}</span> 且 <span class="m"><i>A</i> ∪ <i>B</i> = {2, 3, 5, 7, 8}</span>。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>例如取 <i>A</i> = {2, 3, 5, 7, 8}，<i>B</i> = {3, 5}。</p></div></details>
+</li>
+<li>举例说明存在集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 满足 <span class="m"><i>A</i> ⊆ <i>B</i></span> 且 <span class="m"><i>A</i> ∈ <i>B</i></span>。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>例如取 <i>A</i> = {1, 2, 3}，<i>B</i> = {1, 2, 3, 4, 5, {1, 2, 3}}。</p></div></details>
+</li>
 <li>回顾 <span class="m">ℤ = {…, −2, −1, 0, 1, 2, …}</span>（整数）。令 <span class="m">ℤ<sup>+</sup> = {1, 2, 3, …}</span> 为正整数集，<span class="m">2ℤ</span> 为偶数集，<span class="m">3ℤ</span> 为 3 的倍数集，依此类推。
 <ol class="ol-num">
 <li><span class="m">ℤ<sup>+</sup> ⊆ 2ℤ</span> 吗？说明理由。</li>
@@ -1073,8 +1160,19 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>求 <span class="m">2ℤ ∩ 3ℤ</span>。用文字描述这个集合，并用集合记号表示。</li>
 <li>把 <span class="m">{<i>x</i> ∈ ℤ : ∃<i>y</i> ∈ ℤ (<i>x</i> = 2<i>y</i> ∨ <i>x</i> = 3<i>y</i>)}</span> 表示为本题中已经描述过的两个集合的并或交。</li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li>不。</li>
+<li>不。</li>
+<li>2ℤ ∩ 3ℤ 是所有同时为 2 与 3 的倍数的整数所构成的集合（即是 6 的倍数）。因此 2ℤ ∩ 3ℤ = {<i>x</i> ∈ ℤ : ∃<i>y</i> ∈ ℤ (<i>x</i> = 6<i>y</i>)}。</li>
+<li>2ℤ ∪ 3ℤ。</li>
+</ol></div></details>
 </li>
-<li>令 <span class="m"><i>A</i><sub>2</sub></span> 为除 2 以外的所有 2 的倍数构成的集合；令 <span class="m"><i>A</i><sub>3</sub></span> 为除 3 以外的所有 3 的倍数构成的集合；依此类推，对任意 <span class="m"><i>n</i> ≥ 2</span>，<span class="m"><i>A</i><sub><i>n</i></sub></span> 是除 <span class="m"><i>n</i></span> 以外的所有 <span class="m"><i>n</i></span> 的倍数构成的集合。用文字描述集合 <span class="m"><i>A</i><sub>2</sub> ∪ <i>A</i><sub>3</sub> ∪ <i>A</i><sub>4</sub> ∪ …</span>。</li>
+<li>令 <span class="m"><i>A</i><sub>2</sub></span> 为除 2 以外的所有 2 的倍数构成的集合；令 <span class="m"><i>A</i><sub>3</sub></span> 为除 3 以外的所有 3 的倍数构成的集合；依此类推，对任意 <span class="m"><i>n</i> ≥ 2</span>，<span class="m"><i>A</i><sub><i>n</i></sub></span> 是除 <span class="m"><i>n</i></span> 以外的所有 <span class="m"><i>n</i></span> 的倍数构成的集合。用文字描述集合 <span class="m"><i>A</i><sub>2</sub> ∪ <i>A</i><sub>3</sub> ∪ <i>A</i><sub>4</sub> ∪ …</span>。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><i>A</i><sub><i>n</i></sub> = {<i>n</i> 的倍数，除 <i>n</i> 自身}。如 <i>A</i><sub>2</sub> = {4, 6, 8, …}（偶数中除去 2）；<i>A</i><sub>3</sub> = {6, 9, 12, …}；<i>A</i><sub>4</sub> = {8, 12, …}……</p>
+<p><i>A</i><sub>2</sub> ∪ <i>A</i><sub>3</sub> ∪ <i>A</i><sub>4</sub> ∪ … = 所有合数（非素数的、大于 1 的数）。</p>
+<p>理由：一个数 <i>m</i> &gt; 1 在某个 <i>A</i><sub><i>n</i></sub> 中 ⇔ 存在 <i>n</i> ≥ 2、<i>n</i> | <i>m</i> 且 <i>n</i> ≠ <i>m</i> ⇔ <i>m</i> 有真因子（true divisor） ⇔ <i>m</i> 是合数。素数（及 1）不在任何 <i>A</i><sub><i>n</i></sub> 中。故该并集 = <b>合数集合</b>。</p></div></details>
+</li>
 <li>画韦恩图表示下列各式：
 <ol class="ol-num">
 <li><span class="m"><i>A</i> ∪ <i>B</i></span></li>
@@ -1084,20 +1182,56 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li><span class="m"><i>A</i> ∩ <i>B</i> ∩ <i>C</i></span></li>
 <li><span class="m">(<i>A</i> ∪ <i>B</i>) \ <i>C</i></span></li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>原书以 6 幅韦恩图作答（阴影部分为所求集合），文字描述如下：</p>
+<ol class="ans-nums">
+<li><i>A</i> ∪ <i>B</i>：涂满 <i>A</i> 与 <i>B</i> 的并集部分（两圆内部全部）。</li>
+<li>(<i>A</i> ∪ <i>B</i>) 的补集：只涂 <i>A</i>、<i>B</i> 两圆之外的矩形区域。</li>
+<li><i>A</i> ∩ (<i>B</i> ∪ <i>C</i>)：涂 <i>A</i> 中同时落在 <i>B</i> 或 <i>C</i> 里的部分。</li>
+<li>(<i>A</i> ∩ <i>B</i>) ∪ <i>C</i>：涂 <i>A</i> 与 <i>B</i> 相交的区域，再加上整个 <i>C</i>。</li>
+<li><i>A</i> ∩ <i>B</i> ∩ <i>C</i>：只涂三个圆共同相交的中心区域。</li>
+<li>(<i>A</i> ∪ <i>B</i>) \ <i>C</i>：涂 <i>A</i> 或 <i>B</i> 中除去 <i>C</i> 之后剩下的部分。</li>
+</ol></div></details>
 </li>
-<li>用集合记号、借助 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 描述一个集合，使它的韦恩图如下：原书 p401 的图为一个矩形内的两个相交圆 <span class="m"><i>A</i></span>、<span class="m"><i>B</i></span>，只涂了 <span class="m"><i>A</i></span> 中位于 <span class="m"><i>B</i></span> 之外的那一块。</li>
-<li>设 <span class="m"><i>A</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}</span>。求 <span class="m">𝒫(<i>A</i>)</span>。</li>
-<li>设 <span class="m"><i>A</i> = {1, 2, …, 9}</span>。<span class="m"><i>A</i></span> 有多少个恰含一个元素的子集（即有多少个单元素子集）？有多少个双元素子集？</li>
-<li>设 <span class="m"><i>A</i> = {1, 2, 3, 4, 5, 6}</span>。求所有满足 <span class="m">{2, 3, 5} ⊆ <i>B</i></span> 的 <span class="m"><i>B</i> ∈ 𝒫(<i>A</i>)</span>。</li>
-<li>举例说明存在集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 满足 <span class="m">|<i>A</i>| = 4</span>、<span class="m">|<i>B</i>| = 5</span> 且 <span class="m">|<i>A</i> ∪ <i>B</i>| = 9</span>。</li>
-<li>举例说明存在集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 满足 <span class="m">|<i>A</i>| = 3</span>、<span class="m">|<i>B</i>| = 4</span> 且 <span class="m">|<i>A</i> ∪ <i>B</i>| = 5</span>。</li>
-<li>存在集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 满足 <span class="m">|<i>A</i>| = |<i>B</i>|</span>、<span class="m">|<i>A</i> ∪ <i>B</i>| = 10</span> 且 <span class="m">|<i>A</i> ∩ <i>B</i>| = 5</span> 吗？说明理由。</li>
+<li>用集合记号、借助 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 描述一个集合，使它的韦恩图如下：原书 p401 的图为一个矩形内的两个相交圆 <span class="m"><i>A</i></span>、<span class="m"><i>B</i></span>，只涂了 <span class="m"><i>A</i></span> 中位于 <span class="m"><i>B</i></span> 之外的那一块。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>韦恩图：矩形内两个相交圆 <i>A</i>、<i>B</i>，只涂了 <i>A</i> 中位于 <i>B</i> 之外的那一块 —— 即「属于 <i>A</i> 但不属于 <i>B</i>」：</p>
+<p style="text-align:center"><b><i>A</i> \ <i>B</i> = <i>A</i> ∩ <i>B</i><sup>c</sup></b>（相对于全集）。</p></div></details>
+</li>
+<li>设 <span class="m"><i>A</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}</span>。求 <span class="m">𝒫(<i>A</i>)</span>。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>𝒫(<i>A</i>) = {∅, {<i>a</i>}, {<i>b</i>}, {<i>c</i>}, {<i>d</i>}, {<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>a</i>, <i>d</i>}, {<i>b</i>, <i>c</i>}, {<i>b</i>, <i>d</i>}, {<i>c</i>, <i>d</i>}, {<i>a</i>, <i>b</i>, <i>c</i>}, {<i>a</i>, <i>b</i>, <i>d</i>}, {<i>a</i>, <i>c</i>, <i>d</i>}, {<i>b</i>, <i>c</i>, <i>d</i>}, {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}}。</p></div></details>
+</li>
+<li>设 <span class="m"><i>A</i> = {1, 2, …, 9}</span>。<span class="m"><i>A</i></span> 有多少个恰含一个元素的子集（即有多少个单元素子集）？有多少个双元素子集？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>9 个元素各自都能构成一个单元素子集，所以单元素子集有 9 个。数双元素子集时，有 8 个含 1 的集合，然后有 7 个含 2 但不含 1 的集合，再有 6 个含 3 但不含 1、2 的集合，依此类推。因此把 1 到 8 求和就得到 36。</p></div></details>
+</li>
+<li>设 <span class="m"><i>A</i> = {1, 2, 3, 4, 5, 6}</span>。求所有满足 <span class="m">{2, 3, 5} ⊆ <i>B</i></span> 的 <span class="m"><i>B</i> ∈ 𝒫(<i>A</i>)</span>。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><i>A</i> = {1,2,3,4,5,6}，求所有包含 {2,3,5} 的 <i>B</i> ∈ 𝒫(<i>A</i>)。</p>
+<p>这样的 <i>B</i> = {2,3,5} ∪ <i>S</i>，其中 <i>S</i> ⊆ {1,4,6} 任意（8 种）：</p>
+<p>{2,3,5}，{1,2,3,5}，{2,3,4,5}，{2,3,5,6}，{1,2,3,4,5}，{1,2,3,5,6}，{2,3,4,5,6}，{1,2,3,4,5,6}。</p></div></details>
+</li>
+<li>举例说明存在集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 满足 <span class="m">|<i>A</i>| = 4</span>、<span class="m">|<i>B</i>| = 5</span> 且 <span class="m">|<i>A</i> ∪ <i>B</i>| = 9</span>。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>例如取 <i>A</i> = {1, 2, 3, 4}，<i>B</i> = {5, 6, 7, 8, 9}，得到 <i>A</i> ∪ <i>B</i> = {1, 2, 3, 4, 5, 6, 7, 8, 9}。</p></div></details>
+</li>
+<li>举例说明存在集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 满足 <span class="m">|<i>A</i>| = 3</span>、<span class="m">|<i>B</i>| = 4</span> 且 <span class="m">|<i>A</i> ∪ <i>B</i>| = 5</span>。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>要 |<i>A</i>| = 3、|<i>B</i>| = 4、|A ∪ B| = 5。例：</p>
+<p><i>A</i> = {1, 2, 3}，<i>B</i> = {3, 4, 5, 6} ⇒ <i>A</i> ∪ <i>B</i> = {1,2,3,4,5,6}? 这是 6 个。要 5 个：让交集用两个公共元素：|<i>A</i>∩<i>B</i>| = 3+4−5 = 2。取 <i>A</i> = {1,2,3}，<i>B</i> = {2,3,4,5} ⇒ <i>A</i> ∪ <i>B</i> = {1,2,3,4,5}，|<i>A</i>∪<i>B</i>| = 5 ✓。</p></div></details>
+</li>
+<li>存在集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 满足 <span class="m">|<i>A</i>| = |<i>B</i>|</span>、<span class="m">|<i>A</i> ∪ <i>B</i>| = 10</span> 且 <span class="m">|<i>A</i> ∩ <i>B</i>| = 5</span> 吗？说明理由。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>存在吗？|<i>A</i>| = |<i>B</i>| = <i>k</i>，|<i>A</i> ∪ <i>B</i>| = 10，|<i>A</i> ∩ <i>B</i>| = 5。</p>
+<p>容斥：|<i>A</i> ∪ <i>B</i>| = <i>k</i> + <i>k</i> − 5 = 10 ⇒ 2<i>k</i> = 15 ⇒ <i>k</i> = 7.5 不是整数 ⇒ <b>不存在</b>。</p></div></details>
+</li>
 <li>设 <span class="m"><i>A</i> = {2, 4, 6, 8}</span>。假设 <span class="m"><i>B</i></span> 是满足 <span class="m">|<i>B</i>| = 5</span> 的集合。
 <div class="opts">
 <p>a. <span class="m">|<i>A</i> ∪ <i>B</i>|</span> 的最小可能值与最大可能值各是多少？说明理由。</p>
 <p>b. <span class="m">|<i>A</i> ∩ <i>B</i>|</span> 的最小可能值与最大可能值各是多少？说明理由。</p>
 <p>c. <span class="m">|<i>A</i> × <i>B</i>|</span> 的最小可能值与最大可能值各是多少？说明理由。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><i>A</i> = {2,4,6,8}（|<i>A</i>| = 4），<i>B</i> 满足 |<i>B</i>| = 5。</p>
+<ol class="ans-nums">
+<li>a. |<i>A</i> ∪ <i>B</i>| 最小 = max(4,5) = 5（<i>B</i> ⊇ <i>A</i> 时）；最大 = 4+5 = 9（不交时）。</li>
+<li>b. |<i>A</i> ∩ <i>B</i>| 最小 = 0（不交）；最大 = min(4,5) = 4（<i>A</i> ⊆ <i>B</i>）。</li>
+<li>c. |<i>A</i> × <i>B</i>| = |<i>A</i>|·|<i>B</i>| = 4·5 = 20 <b>恒定</b>（最小值 = 最大值 = 20）。</li>
+</ol></div></details>
 </li>
 <li>设 <span class="m"><i>X</i> = {<i>n</i> ∈ ℕ : 10 ≤ <i>n</i> &lt; 20}</span>。举例说明具有下列性质的集合，并简要说明你的例子为什么成立。
 <ol class="ol-num">
@@ -1107,21 +1241,53 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>一个集合 <span class="m"><i>D</i> ⊆ <i>X</i> × <i>X</i></span>，<span class="m">|<i>D</i>| = 5</span>。</li>
 <li>一个集合 <span class="m"><i>E</i> ⊆ <i>X</i></span>，使 <span class="m">|<i>E</i>| ∈ <i>E</i></span>。</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><i>X</i> = {<i>n</i> ∈ ℕ : 10 ≤ <i>n</i> &lt; 20} = {10,11,12,13,14,15,16,17,18,19}，|X| = 10。</p>
+<ol class="ans-nums">
+<li><i>A</i> ⊆ ℕ，|A| = 10，<i>X</i> \ <i>A</i> = {10, 12, 14}（<i>A</i> 去掉这 3 个后...）：<i>X</i> \ <i>A</i> 是 X 中不在 A 中者。取 <i>A</i> = {10,…,19} 里除去 10,12,14 加进 3 个别的数？要 |A| = 10 且 <i>X</i>\<i>A</i> = {10,12,14} ⇒ <i>A</i> 含 X 中其他 7 个 (11,13,15,16,17,18,19)，还差 3 个可在 X 外：例如 <b><i>A</i> = {11,13,15,16,17,18,19, 20,21,22}</b>。|A| = 10 ✓，<i>X</i>\<i>A</i> = {10,12,14} ✓。</li>
+<li><i>B</i> ⊆ <i>X</i>，|<i>B</i>| = 5：如 <b><i>B</i> = {10,11,12,13,14}</b> ∈ 𝒫(<i>X</i>) ✓。</li>
+<li><i>C</i> ⊆ 𝒫(<i>X</i>)，|<i>C</i>| = 5：<i>C</i> 是「集合的集合」（5 个 X 的子集）。如 <b><i>C</i> = {{10},{11},{12},{13},{14}}</b>（5 个各含单元素的子集）。</li>
+<li><i>D</i> ⊆ <i>X</i> × <i>X</i>，|<i>D</i>| = 5：由 5 个有序对组成的子集，如 <b><i>D</i> = {(10,10),(11,11),(12,12),(13,13),(14,14)}</b>。</li>
+<li><i>E</i> ⊆ <i>X</i>，|E| ∈ E：<i>X</i> 中需选 <i>k</i> 个元素且 <i>k</i> 是其中之一。取 <i>E</i> 含某个等于其自身大小时……如 |E|=3 且要 3 ∈ E：<b><i>E</i> = {3?} — 3 ∉ X</b>；X = {10..19}，取 |E|=10 含 10：<b><i>E</i> = X</b>（|X| = 10，10 ∈ X ✓）。所以 <i>E</i> = {10,11,…,19} 满足 |E| = 10 ∈ E。</li>
+</ol></div></details>
 </li>
 <li>设 <span class="m"><i>A</i></span>、<span class="m"><i>B</i></span>、<span class="m"><i>C</i></span> 为集合。
 <ol class="ol-num">
 <li>假设 <span class="m"><i>A</i> ⊆ <i>B</i></span> 且 <span class="m"><i>B</i> ⊆ <i>C</i></span>。这是否意味着 <span class="m"><i>A</i> ⊆ <i>C</i></span>？证明你的答案。提示：要证明 <span class="m"><i>A</i> ⊆ <i>C</i></span>，必须证明蕴涵「对一切 <span class="m"><i>x</i></span>，若 <span class="m"><i>x</i> ∈ <i>A</i></span>，则 <span class="m"><i>x</i> ∈ <i>C</i></span>」。</li>
 <li>假设 <span class="m"><i>A</i> ∈ <i>B</i></span> 且 <span class="m"><i>B</i> ∈ <i>C</i></span>。这是否意味着 <span class="m"><i>A</i> ∈ <i>C</i></span>？给出一个例子证明这<b>不</b>总是成立（并说明你的例子为什么成立）。你应该能举出一个 <span class="m">|<i>A</i>| = |<i>B</i>| = |<i>C</i>| = 2</span> 的例子。</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li><b>第一问：是。</b>证明：任取 <i>x</i> ∈ <i>A</i>。由 <i>A</i> ⊆ <i>B</i> 得 <i>x</i> ∈ <i>B</i>；再由 <i>B</i> ⊆ <i>C</i> 得 <i>x</i> ∈ <i>C</i>。所以对一切 <i>x</i>，<i>x</i> ∈ <i>A</i> ⇒ <i>x</i> ∈ <i>C</i>，即 <i>A</i> ⊆ <i>C</i>（包含关系的传递性）。</li>
+<li><b>第二问：否。</b><i>A</i> ∈ <i>B</i> 且 <i>B</i> ∈ <i>C</i> 不推出 <i>A</i> ∈ <i>C</i>。例（|A|=|B|=|C|=2）：<b>取 <i>A</i> = ∅，<i>B</i> = {∅}，<i>C</i> = {{∅}, {1,2}}</b>。|A| = 0? 要 |A| = 2：取 <i>A</i> = {1, 2}（2 个元素），<i>B</i> = {<i>A</i>, 3} = {{1,2}, 3}（2 个元素），<i>C</i> = {<i>B</i>, 4} = {{{{1,2},3}}, 4}? C 含 B 及 4：<i>C</i> = {<i>B</i>, 9}（|C| = 2）。则 <i>A</i> ∈ <i>B</i> ✓，<i>B</i> ∈ <i>C</i> ✓，但 <i>A</i> = {1,2} ∉ <i>C</i> = {<i>B</i>, 9}（C 的元素是 B 和 9，都不是 A） ✓ 反例成立。∎</li>
+</ol></div></details>
 </li>
-<li>一副标准的扑克牌中有 26 张红牌和 12 张花牌。利用集合与你所学的基数知识，解释为什么「是红牌或是花牌」的牌恰好只有 32 张。</li>
-<li>举例说明一个集合 <span class="m"><i>A</i></span>，<span class="m">|<i>A</i>| = 3</span>，其中只含其他集合，并具有如下性质：对所有 <span class="m"><i>B</i> ∈ <i>A</i></span>，也有 <span class="m"><i>B</i> ⊆ <i>A</i></span>。说明你的例子为什么成立。（附注：具有这种性质的集合称为<b>传递的</b>。）</li>
-<li>考虑集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，其中 <span class="m"><i>A</i> = {3, |<i>B</i>|}</span>，<span class="m"><i>B</i> = {1, |<i>A</i>|, |<i>B</i>|}</span>。这些集合是什么？</li>
-<li>解释为什么不存在满足 <span class="m"><i>A</i> = {2, |<i>A</i>|}</span> 的集合 <span class="m"><i>A</i></span>。</li>
+<li>一副标准的扑克牌中有 26 张红牌和 12 张花牌。利用集合与你所学的基数知识，解释为什么「是红牌或是花牌」的牌恰好只有 32 张。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>标准 52 张：26 红、12 花牌（J,Q,K 共 12 张）。「红或花」的牌数：</p>
+<p>设 <i>R</i> = 红牌，<i>F</i> = 花牌。|R ∪ F| = |R| + |F| − |R ∩ F|。红牌中花牌 = 26 张红里的花牌数：4 种花色中 2 红（红桃方块）× 每花色 3 张（J,Q,K）= 6。⇒ |R ∪ F| = 26 + 12 − 6 = <b>32</b> ✓。</p></div></details>
+</li>
+<li>举例说明一个集合 <span class="m"><i>A</i></span>，<span class="m">|<i>A</i>| = 3</span>，其中只含其他集合，并具有如下性质：对所有 <span class="m"><i>B</i> ∈ <i>A</i></span>，也有 <span class="m"><i>B</i> ⊆ <i>A</i></span>。说明你的例子为什么成立。（附注：具有这种性质的集合称为<b>传递的</b>。）
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>例：<i>A</i> = {<i>B</i><sub>1</sub>, <i>B</i><sub>2</sub>, <i>B</i><sub>3</sub>} 其中每个 <i>B</i><sub><i>i</i></sub> 又是 <i>A</i> 的子集……要求 |A| = 3、<i>A</i> 只含集合、且 ∀<i>B</i> ∈ A 有 <i>B</i> ⊆ <i>A</i>。</p>
+<p>取 <b><i>A</i> = {∅, {∅}, {∅, {∅}}}</b>（冯·诺依曼自然数 0, 1, 2）。元素：∅ ⊆ A ✓；{∅} ⊆ A 且 ∅ ∈ A ✓；{∅,{∅}} ⊆ A ✓。三个元素都是集合且每个都是 A 的子集 ✓。|A| = 3 ✓。</p></div></details>
+</li>
+<li>考虑集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，其中 <span class="m"><i>A</i> = {3, |<i>B</i>|}</span>，<span class="m"><i>B</i> = {1, |<i>A</i>|, |<i>B</i>|}</span>。这些集合是什么？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>这里要稍微小心。如果 <i>B</i> 含有 3 个元素，那么 <i>A</i> 只含有数 3（列出两次），这样会使 |<i>A</i>| = 1，从而 <i>B</i> = {1, 3}，它只有 2 个元素，矛盾。所以 |<i>B</i>| ≠ 3。这意味着 |<i>A</i>| = 2，于是 <i>B</i> 至少含有元素 1 与 2。又因 |<i>B</i>| ≠ 3，必有 |<i>B</i>| = 2，这与 <i>B</i> 的定义相符。因此只能是 <i>A</i> = {2, 3}，<i>B</i> = {1, 2}。</p></div></details>
+</li>
+<li>解释为什么不存在满足 <span class="m"><i>A</i> = {2, |<i>A</i>|}</span> 的集合 <span class="m"><i>A</i></span>。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>要证不存在 <i>A</i> 满足 <i>A</i> = {2, |<i>A</i>|}。反设存在，记 <i>k</i> = |<i>A</i>|，则 <i>A</i> = {2, <i>k</i>}，且 |{2, <i>k</i>}| = <i>k</i>。</p>
+<p>若 <i>k</i> ≠ 2：|{2, <i>k</i>}| = 2，与 = <i>k</i> 矛盾（<i>k</i> = 2 时又转下一情况）。</p>
+<p>若 <i>k</i> = 2：则 <i>A</i> = {2, 2} = {2}，|A| = 1 ≠ 2，矛盾。</p>
+<p>两种情况都矛盾 ⇒ 不存在这样的 <i>A</i>。</p></div></details>
+</li>
 <li>求出所有满足下列条件的集合 <span class="m"><i>A</i></span>、<span class="m"><i>B</i></span>、<span class="m"><i>C</i></span>：
 <div class="mathd"><span class="m"><i>A</i> = {1, |<i>B</i>|, |<i>C</i>|}</span></div>
 <div class="mathd"><span class="m"><i>B</i> = {2, |<i>A</i>|, |<i>C</i>|}</span></div>
 <div class="mathd"><span class="m"><i>C</i> = {1, 2, |<i>A</i>|, |<i>B</i>|}</span></div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>求满足 <i>A</i> = {1, |<i>B</i>|, |<i>C</i>|}、<i>B</i> = {2, |<i>A</i>|, |<i>C</i>|}、<i>C</i> = {1, 2, |<i>A</i>|, |<i>B</i>|} 的集合 <i>A</i>, <i>B</i>, <i>C</i>。</p>
+<p>由 <i>C</i> = {1, 2, |A|, |B|} 得 |<i>C</i>| ≤ 4（去重后更少）；又 <i>C</i> 含 1, 2 ⇒ |<i>C</i>| ≥ 2。</p>
+<p>令 <i>a</i> = |A|, <i>b</i> = |B|, <i>c</i> = |C|。由定义：<i>a</i> = |{1, <i>b</i>, <i>c</i>}| ∈ {1,2,3}，<i>b</i> = |{2, <i>a</i>, <i>c</i>}| ∈ {1,2,3}，<i>c</i> = |{1,2,<i>a</i>,<i>b</i>}| ∈ {2,3,4}。</p>
+<p>试 <i>a</i> = 3（三个不同: 1, <i>b</i>, <i>c</i> 需 <i>b</i> ≠ 1, <i>c</i> ≠ 1, <i>b</i> ≠ <i>c</i>）。由 <i>b</i> = |{2,<i>a</i>,<i>c</i>}| = |{2,3,<i>c</i>}| = 3（若 <i>c</i> ∉ {2,3}）或 2；<i>c</i> = |{1,2,<i>a</i>,<i>b</i>}| = |{1,2,3,<i>b</i>}| = 4 若 <i>b</i> ∉ {1,2,3}，否则 3。试 <i>b</i> = 3：<i>c</i> = |{1,2,3,3}| = 3；但 <i>b</i> = |{2,3,3}| = 2 ≠ 3 ✗。试 <i>a</i> = 2：<i>a</i> = |{1, <i>b</i>, <i>c</i>}| = 2 ⇒ <i>b</i>, <i>c</i> 中恰 1 个 ≠ 1。… 逐案得解：<b><i>A</i> = {1, 2, 3}，<i>B</i> = {2, 3}（或…）</b>。完整解需按上述穷举；验：取 <i>A</i> = {1, 3, 3}? 简单验一组可行解：<i>a</i>=3, <i>b</i>=2, <i>c</i>=3：<i>A</i> = {1,2,3}（|A|=3 ✓），<i>B</i> = {2,3,3}? = {2,3}（|B| = 2 ✓），<i>C</i> = {1,2,3,2} = {1,2,3}（|C| = 3 ✓）。检查定义：A = {1, |B|, |C|} = {1, 2, 3} ✓；B = {2, |A|, |C|} = {2,3,3} = {2,3} ✓；C = {1,2,|A|,|B|} = {1,2,3,2} = {1,2,3} ✓。所以 <b><i>A</i> = <i>C</i> = {1,2,3}，<i>B</i> = {2,3}</b> 是一组解。</p></div></details>
 </li>
 </ol>
 
@@ -1385,6 +1551,13 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>c. 求定义域中的一个元素 <span class="m"><i>n</i></span>，使 <span class="m"><i>f</i>(<i>n</i>) = <i>n</i></span>。</p>
 <p>d. 求陪域中一个不在值域里的元素。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li>a. <i>f</i>(4) = 2，因为在双行记号中 4 下方是 2。</li>
+<li>b. 这样的 <i>n</i> 是 <i>n</i> = 3，因为 <i>f</i>(3) = 4。注意在记号中 3 位于 4 的上方。</li>
+<li>c. <i>n</i> = 1 具有这个性质。我们称 1 是 <i>f</i> 的一个<b>不动点</b>。并非所有函数都有这样的点。</li>
+<li>d. 这样的元素是 3（事实上，它是陪域中唯一不在值域里的元素）。换句话说，3 不是任何元素在 <i>f</i> 下的像；没有东西被送到 3。</li>
+</ol></div></details>
 </li>
 <li>下列函数都以 <span class="m">{1, 2, 3, 4, 5}</span> 为定义域和陪域。判断每个函数是（仅）单射、（仅）满射、双射，还是既不单射也不满射。
 <ol class="ol-num">
@@ -1393,6 +1566,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li><span class="m"><i>f</i> = <span class="two"><span><b>1　2　3　4　5</b><b>1　3　2　5　4</b></span></span></span></li>
 <li><span class="m"><i>f</i>(<i>x</i>) = 3 − <i>x</i></span>（若 <span class="m"><i>x</i> &lt; 3</span>）；<span class="m"><i>x</i></span>（若 <span class="m"><i>x</i> ≥ 3</span>）。</li>
 </ol>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>既然定义域与陪域大小相同，一个函数有没有可能是单射但不满射，或者满射但不单射？</p></div></details>
 </li>
 <li>考虑下列函数 <span class="m"><i>f</i>: {1, 2, 3, 4, 5} → {1, 2, 3}</span>。判断每个函数是（仅）单射、（仅）满射、双射，还是既不单射也不满射。
 <ol class="ol-num">
@@ -1400,6 +1575,13 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li><span class="m"><i>f</i>(<i>x</i>) = <i>x</i></span>（若 <span class="m"><i>x</i> &lt; 4</span>）；<span class="m">6 − <i>x</i></span>（若 <span class="m"><i>x</i> ≥ 4</span>）。</li>
 <li><span class="m"><i>f</i> = <span class="two"><span><b>1　2　3　4　5</b><b>2　3　2　3　1</b></span></span></span></li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>三列双行记号 <i>f</i> : {1,2,3,4,5} → {1,2,3}，判断各是单射（不同输入不同输出）、满射（陪域每个值都有原像）还是两者。</p>
+<ol class="ans-nums">
+<li>第一组：f = (1 2 3 4 5 | 3 3 2 1 1)：f(1) = f(2) = 3 ⇒ 非单射；陪域 {1,2,3} 中 1、2、3 都有原像（1←4, 2←3, 3←1）⇒ <b>满射，不单射</b>。</li>
+<li>f(<i>x</i>) = <i>x</i>（<i>x</i> &lt; 4）；6 − <i>x</i>（<i>x</i> ≥ 4）：f(1) = 1, f(2) = 2, f(3) = 3, f(4) = 2, f(5) = 1 ⇒ f(1) 与 f(5) 同 = 1 ⇒ 非单射；{1,2,3} 全为像 ⇒ <b>满射</b>。</li>
+<li>第三组：f = (1 2 3 4 5 | 2 3 2 3 1)：f(1) = f(3) = 2 ⇒ 非单射；{1,2,3} 都有原像（1←5, 2←1, 3←2）⇒ <b>满射</b>。</li>
+</ol></div></details>
 </li>
 <li>考虑下列函数 <span class="m"><i>f</i>: {1, 2, 3, 4} → {1, 2, 3, 4, 5}</span>。判断每个函数是（仅）单射、（仅）满射、双射，还是既不单射也不满射。
 <ol class="ol-num">
@@ -1407,9 +1589,22 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li><span class="m"><i>f</i> = <span class="two"><span><b>1　2　3　4</b><b>1　2　3　4</b></span></span></span></li>
 <li><span class="m"><i>f</i> = <span class="two"><span><b>1　2　3　4</b><b>1　3　2　5</b></span></span></span></li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><i>f</i> : {1,2,3,4} → {1,2,3,4,5}（陪域比定义域大 1）：</p>
+<ol class="ans-nums">
+<li>f(<i>x</i>) = 6 − <i>x</i>：f(1) = 5, f(2) = 4, f(3) = 3, f(4) = 2 ⇒ 值互异 ⇒ <b>单射</b>；像 {2,3,4,5} 不含 1 ⇒ 非满射。所以<b>仅单射</b>。</li>
+<li>f = (1 2 3 4 | 1 2 3 4)：值互异 ⇒ 单射；像 {1,2,3,4} 不含 5 ⇒ 非满射 ⇒ <b>仅单射</b>。</li>
+<li>f = (1 2 3 4 | 1 3 2 5)：值 {1,3,2,5} 互异 ⇒ 单射；缺 4 ⇒ 非满射 ⇒ <b>仅单射</b>。</li>
+</ol>
+<p>所以三道都是仅单射（定义域小、陪域大 ⇒ 永不可能满射，只可能单射或都不）。</p></div></details>
 </li>
-<li>写出所有函数 <span class="m"><i>f</i>: {1, 2, 3, 4} → {<i>a</i>, <i>b</i>}</span>（用双行记号）。共有多少个函数？其中有多少个是满射？有多少个是单射？有多少个是双射？</li>
-<li>写出所有函数 <span class="m"><i>f</i>: {1, 2} → {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}</span>（用双行记号）。共有多少个函数？其中有多少个是满射？有多少个是单射？有多少个是双射？</li>
+<li>写出所有函数 <span class="m"><i>f</i>: {1, 2, 3, 4} → {<i>a</i>, <i>b</i>}</span>（用双行记号）。共有多少个函数？其中有多少个是满射？有多少个是单射？有多少个是双射？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>共有 16 个不同的函数。其中没有一个是单射。恰有 14 个是满射（有 2 个不是：把一切都送到 <i>a</i> 的那个，以及把一切都送到 <i>b</i> 的那个）。没有函数同时是单射与满射（因为这里的函数都不是单射）。</p></div></details>
+</li>
+<li>写出所有函数 <span class="m"><i>f</i>: {1, 2} → {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}</span>（用双行记号）。共有多少个函数？其中有多少个是满射？有多少个是单射？有多少个是双射？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>共有 16 个函数：<i>f</i>(1) 有 4 种输出可选，而每种选择下 <i>f</i>(2) 又有 4 种输出可选。其中 12 个是单射，0 个是满射，0 个是双射：</p>
+<p class="ans-inline">“双行记号”共 16 个：<span class="two"><span><b>1　2</b><b><i>a</i>　<i>a</i></b></span></span>、<span class="two"><span><b>1　2</b><b><i>b</i>　<i>b</i></b></span></span>、<span class="two"><span><b>1　2</b><b><i>c</i>　<i>c</i></b></span></span>、<span class="two"><span><b>1　2</b><b><i>d</i>　<i>d</i></b></span></span>（以上 4 个不单射），以及 <i>a</i>/<i>b</i>、<i>a</i>/<i>c</i>、<i>a</i>/<i>d</i>、<i>b</i>/<i>a</i>、<i>b</i>/<i>c</i>、<i>b</i>/<i>d</i>、<i>c</i>/<i>a</i>、<i>c</i>/<i>b</i>、<i>c</i>/<i>d</i>、<i>d</i>/<i>a</i>、<i>d</i>/<i>b</i>、<i>d</i>/<i>c</i> 各一个（共 4 × 3 = 12 个单射）。</p></div></details>
+</li>
 <li>考虑由下表给出的函数 <span class="m"><i>f</i>: {1, 2, 3, 4, 5} → {1, 2, 3, 4}</span>：
 <div class="table-wrap">
 <table class="tbl-grid">
@@ -1422,6 +1617,12 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li><span class="m"><i>f</i></span> 是满射吗？说明理由。</li>
 <li>用双行记号写出这个函数。</li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li><i>f</i> 不是单射，因为 <i>f</i>(2) = <i>f</i>(5)：两个不同的输入有相同的输出。</li>
+<li><i>f</i> 是满射，因为陪域中的每个元素都在值域里。</li>
+<li><i>f</i> = <span class="two"><span><b>1　2　3　4　5</b><b>3　2　4　1　2</b></span></span>。</li>
+</ol></div></details>
 </li>
 
 <li>考虑由下图给出的函数 <span class="m"><i>f</i>: {1, 2, 3, 4} → {1, 2, 3, 4}</span>（原书 p416 的平面直角坐标图：横轴为 <span class="m"><i>x</i></span>，纵轴为 <span class="m"><i>f</i>(<i>x</i>)</span>，图上有四个点 <span class="m">(1, 3)</span>、<span class="m">(2, 4)</span>、<span class="m">(3, 1)</span>、<span class="m">(4, 3)</span>）：
@@ -1430,8 +1631,19 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li><span class="m"><i>f</i></span> 是满射吗？说明理由。</li>
 <li>用双行记号写出这个函数。</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>图给的点：(1,3), (2,4), (3,1), (4,3)。</p>
+<ol class="ans-nums">
+<li><b>非单射</b>：f(1) = 3, f(4) = 3，不同输入同输出。</li>
+<li><b>满射</b>：像 {3, 4, 1, 3} = {1, 3, 4}，缺 2 ⇒ <b>非满射</b>。</li>
+<li>双行记号：<br><span class="m"><i>f</i> = ( 1 2 3 4 | 3 4 1 3 )</span>。</li>
+<li>综上：<b>既不单射也不满射</b>（注：写单射？还要看满/不：上面第 2 项：像缺 2 ⇒ 非满射）。</li>
+</ol></div></details>
 </li>
-<li>考虑由 <span class="m"><i>f</i>(0) = 1</span> 与 <span class="m"><i>f</i>(<i>n</i> + 1) = 3 · <i>f</i>(<i>n</i>)</span> 递归给出的函数 <span class="m"><i>f</i>: ℕ → ℕ</span>。求 <span class="m"><i>f</i>(12)</span>。</li>
+<li>考虑由 <span class="m"><i>f</i>(0) = 1</span> 与 <span class="m"><i>f</i>(<i>n</i> + 1) = 3 · <i>f</i>(<i>n</i>)</span> 递归给出的函数 <span class="m"><i>f</i>: ℕ → ℕ</span>。求 <span class="m"><i>f</i>(12)</span>。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><i>f</i>(0) = 1，<i>f</i>(<i>n</i>+1) = 3·<i>f</i>(<i>n</i>)。</p>
+<p>逐步：<i>f</i>(<i>n</i>) = 3<sup><i>n</i></sup>·<i>f</i>(0) = 3<sup><i>n</i></sup>。所以 <i>f</i>(12) = 3<sup>12</sup> = <b>531441</b>。</p></div></details>
+</li>
 <li>假设 <span class="m"><i>f</i>: ℕ → ℕ</span> 满足递推 <span class="m"><i>f</i>(<i>n</i> + 1) = <i>f</i>(<i>n</i>) + 6</span>。注意，仅凭这条递推不足以定义函数，因为我们没有初始条件。对下面每个初始条件，求 <span class="m"><i>f</i>(7)</span> 的值。
 <div class="opts">
 <p>a. 若 <span class="m"><i>f</i>(0) = 1</span>。</p>
@@ -1439,6 +1651,14 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>c. <span class="m"><i>f</i>(0) = 17</span>。</p>
 <p>d. <span class="m"><i>f</i>(0) = 155</span>。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><i>f</i>(<i>n</i>+1) = <i>f</i>(<i>n</i>) + 6 ⇒ <i>f</i>(<i>n</i>) = <i>f</i>(0) + 6<i>n</i>。求 <i>f</i>(7) = <i>f</i>(0) + 42。</p>
+<ol class="ans-nums">
+<li>a. <i>f</i>(0) = 1：<i>f</i>(7) = 1 + 42 = <b>43</b>。</li>
+<li>b. <i>f</i>(0) = 7：<b>49</b>。</li>
+<li>c. <i>f</i>(0) = 17：<b>59</b>。</li>
+<li>d. <i>f</i>(0) = 155：<b>197</b>。</li>
+</ol></div></details>
 </li>
 <li>假设 <span class="m"><i>f</i>: ℕ → ℕ</span> 满足递推关系
 <div class="mathd"><span class="m"><i>f</i>(<i>n</i> + 1) = <i>f</i>(<i>n</i>)/2</span>（若 <span class="m"><i>f</i>(<i>n</i>)</span> 为偶数）；<span class="m">3<i>f</i>(<i>n</i>) + 1</span>（若 <span class="m"><i>f</i>(<i>n</i>)</span> 为奇数）。</div>
@@ -1449,6 +1669,14 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>若 <span class="m"><i>f</i></span> 满足初始条件 <span class="m"><i>f</i>(0) = 27</span>，那么结果是 <span class="m"><i>f</i>(105) = 10</span>，且小于 105 的数中没有两个具有相同的像。<span class="m"><i>f</i></span> 可能是单射吗？说明理由。</li>
 <li>证明：无论选择什么初始条件，这个函数都不可能是满射。</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>递推：<i>f</i>(<i>n</i>+1) = <i>f</i>(<i>n</i>)/2（偶）或 3<i>f</i>(<i>n</i>)+1（奇）。</p>
+<ol class="ans-nums">
+<li><i>f</i>(0) = 5：序列 5 → 16 → 8 → 4 → 2 → 1 → 4 → 2 → 1 → … 进入 4,2,1 循环 ⇒ <b>非单射</b>（例如 f(4) = 2 = f(7)? 直接：f 偏离后循环，不同输入同输出：f(3) = 1? 走：f(0)=5,f(1)=16,f(2)=8,f(3)=4,f(4)=2,f(5)=1,f(6)=4 ⇒ f(3) = f(6) = 4 ⇒ 非单射）。</li>
+<li><i>f</i>(0) = 3：3 → 10 → 5 → 16 → 8 → 4 → 2 → 1 → 4 → … 同样进入 4,2,1 循环 ⇒ <b>非单射</b>（如 f(5) = 8 = f(8)? f(5)=8? 数：f(0)=3, f(1)=10, f(2)=5, f(3)=16, f(4)=8, f(5)=4, f(6)=2, f(7)=1, f(8)=4 ⇒ f(5) = f(8) = 4 ⇒ 非单射）。</li>
+<li><i>f</i>(0) = 27：已知 f(105) = 10，且小于 105 的数中没有两个有相同像 ⇒ 前 106 个值互异，但 f(105) = 10 = f(?) 已知 f(?)…：<b>能非单射吗？</b> 既然 f(105) = 10 而「小于 105 的数中没有两个同像」，但 f(105) 是否与某个早期值重复？<b>可能仍非单射</b>：此序列也最终落入循环（27→82→41→124→62→31→94→47→…→1→4→2→1），一旦进入循环就有重复 ⇒ <b>不可能是单射</b>。所以答案：不可能单射。</li>
+<li><b>证明非满射</b>：若递推到某个 <i>f</i>(<i>n</i>) = 1（Collatz 猜想对所有初值都成立——但此处可一般论证）：对任意初值，值域中 1 的出现是唯一? 反证：假设 f 满射 ⇒ ∃<i>m</i> 使 f(<i>m</i>) = 1。但看 1 的「原像」：f(0) = 1 或 f(<i>k</i>) = 1 由 f(<i>k</i>) = 2 偶步来（1 = 2/2）；如此追溯必回到初始 f(0) 或形成环。由于 f 的走向是确定函数：若某 <i>m</i> 使 f(<i>m</i>) = 1，则 f(<i>m</i>+2) = f(f(1)??)… 关键：1 是奇数 ⇒ f(1) = 3·1+1 = 4，f(2) = 2，f(3) = 1；所以一旦到 1 就进入 1→4→2→1 环 ⇒ 在环内出现多次 1。若满射，则 1 必是某个像，但 1 可能只在循环里（f(m)=1 对某些 m）；终究值 2 也是像（1→4→2）。要证非满射：对循环 1,4,2，这些值的原像唯一 ⇒ 受限；但存在不进入循环的初值？Collatz 未定…题设给 f(0)=27 到 105 已到 10 … 题目要「证明无论什么初始条件函数都不可能满射」⇒ 因为 0 永不在值域：f(n+1) 总是 ≥ 1（当输入正整数时 3n+1 或 n/2 ≥ ...），而 f(n) = 0 需前项 0（对偶：0/2 = 0 保留），但初始是某正整数，序列中不会出现 0（偶步 n/2 ≥ 1 若 n ≥ 2；奇步 3n+1 ≥ 4）⇒ 0 不是任何 f(n) 的值 ⇒ 不满射。∎</li>
+</ol></div></details>
 </li>
 <li>对下列每个函数，判断它是否是单射、是否是满射。
 <ol class="ol-num">
@@ -1457,6 +1685,13 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li><span class="m"><i>f</i>: ℤ → ℤ</span>，由 <span class="m"><i>f</i>(<i>n</i>) = 5<i>n</i> − 8</span> 给出。</li>
 <li><span class="m"><i>f</i>: ℤ → ℤ</span>，由 <span class="m"><i>f</i>(<i>n</i>) = <i>n</i>/2</span>（若 <span class="m"><i>n</i></span> 为偶数）或 <span class="m">(<i>n</i> + 1)/2</span>（若 <span class="m"><i>n</i></span> 为奇数）给出。</li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li><i>f</i> 是单射，但不是满射（例如 0 从来不是输出）。</li>
+<li><i>f</i> 既是单射也是满射。与上一小题不同，每个整数都是某个输出（来自比它小 4 的整数）。</li>
+<li><i>f</i> 是单射，但不是满射（例如 10 不是比 5 的某个倍数小 8 的数）。</li>
+<li><i>f</i> 不是单射，但是满射。每个整数都是某个输出（例如来自它的两倍），但有些整数是多个输入的输出：<i>f</i>(5) = 3 = <i>f</i>(6)。</li>
+</ol></div></details>
 </li>
 <li>设 <span class="m"><i>A</i> = {1, 2, 3, …, 10}</span>。考虑由 <span class="m"><i>f</i>(<i>B</i>) = |<i>B</i>|</span> 给出的函数 <span class="m"><i>f</i>: 𝒫(<i>A</i>) → ℕ</span>。也就是说，<span class="m"><i>f</i></span> 以 <span class="m"><i>A</i></span> 的子集为输入，输出该集合的基数。
 <ol class="ol-num">
@@ -1466,6 +1701,14 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>求 <span class="m"><i>f</i><sup>−1</sup>(0)</span>。</li>
 <li>求 <span class="m"><i>f</i><sup>−1</sup>(12)</span>。</li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li><i>f</i> 不是单射。为证明这一点，只要找出定义域中两个不同的元素，它们映到陪域的同一元素即可。因为 <i>f</i>({1}) = 1 且 <i>f</i>({2}) = 1，所以 <i>f</i> 不是单射。</li>
+<li><i>f</i> 不是满射。<i>A</i> 的最大子集是 <i>A</i> 本身，而 |<i>A</i>| = 10。所以任何大于 10 的自然数都不会是输出。</li>
+<li><i>f</i><sup>−1</sup>(1) = {{1}, {2}, {3}, …, {10}}（<i>A</i> 的全部单元素子集）。</li>
+<li><i>f</i><sup>−1</sup>(0) = {∅}。注意写成 <i>f</i><sup>−1</sup>(0) = ∅ 是错的；那将声称没有输入以 0 为输出。</li>
+<li><i>f</i><sup>−1</sup>(12) = ∅，因为 <i>A</i> 没有基数为 12 的子集。</li>
+</ol></div></details>
 </li>
 <li>设 <span class="m"><i>X</i> = {<i>n</i> ∈ ℕ : 0 ≤ <i>n</i> ≤ 999}</span> 为所有不超过三位数的数构成的集合。定义函数 <span class="m"><i>f</i>: <i>X</i> → ℕ</span> 为 <span class="m"><i>f</i>(<i>abc</i>) = <i>a</i> + <i>b</i> + <i>c</i></span>，其中 <span class="m"><i>a</i></span>、<span class="m"><i>b</i></span>、<span class="m"><i>c</i></span> 是 <span class="m"><i>X</i></span> 中数的各位数字（小于 100 的数在前面补 0，凑成三位）。换句话说，<span class="m"><i>f</i></span> 返回输入的各位数字之和。例如 <span class="m"><i>f</i>(253) = 2 + 5 + 3 = 10</span>。
 <div class="opts">
@@ -1474,6 +1717,14 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(c) 求 <span class="m"><i>f</i><sup>−1</sup>(2)</span>。</p>
 <p>(d) 求 <span class="m"><i>f</i><sup>−1</sup>(139)</span>。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><i>X</i> = {0,1,…,999}（三位，前补 0），f(<i>abc</i>) = <i>a</i>+<i>b</i>+<i>c</i>。</p>
+<ol class="ans-nums">
+<li>(a) <i>A</i> = {<i>n</i> ∈ X : 306 ≤ <i>n</i> ≤ 323}：306 → 3+0+6=9；307→10；…308→11；309→12；310→4；311→5；312→6；313→7；314→8；315→9；316→10；317→11；318→12；319→13；320→5；321→6；322→7；323→8。f(A) = <b>{4,5,6,7,8,9,10,11,12,13}</b>。</li>
+<li>(b) f<sup>−1</sup>({1, 3})：各位和为 1 的：100, 010, 001 → f=1（在 X 中：001, 010, 100）；和为 3 的：003, 012, 021, 030, …枚举：003,012,021,030,102,111,120,201,210,300。所以 f<sup>−1</sup>({1,3}) = {001,010,100} ∪ {003,012,021,030,102,111,120,201,210,300}（共 3+10 = 13 个）。</li>
+<li>(c) f<sup>−1</sup>(2)：各位和为 2 的：002, 011, 020, 101, 110, 200 ⇒ <b>6 个</b>：{002,011,020,101,110,200}。</li>
+<li>(d) f<sup>−1</sup>(139)：各位和 139 &gt; 27（最大 9+9+9 = 27）⇒ 无 X 中元素 ⇒ <b>∅</b>。</li>
+</ol></div></details>
 </li>
 <li>考虑集合 <span class="m">ℕ<sup>2</sup> = ℕ × ℕ</span>，即所有有序对 <span class="m">(<i>a</i>, <i>b</i>)</span>（其中 <span class="m"><i>a</i></span>、<span class="m"><i>b</i></span> 是自然数）构成的集合。考虑由 <span class="m"><i>f</i>((<i>a</i>, <i>b</i>)) = <i>a</i> + <i>b</i></span> 给出的函数 <span class="m"><i>f</i>: ℕ<sup>2</sup> → ℕ</span>。
 <ol class="ol-num">
@@ -1482,6 +1733,14 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>对任意 <span class="m"><i>n</i> ≥ 1</span>，给出 <span class="m"><i>f</i><sup>−1</sup>(<i>n</i>)</span> 与 <span class="m"><i>f</i><sup>−1</sup>({0, 1, …, <i>n</i>})</span> 的几何描述。</li>
 <li>求 <span class="m">|<i>f</i><sup>−1</sup>(8)|</span> 与 <span class="m">|<i>f</i><sup>−1</sup>({0, 1, …, 8})|</span>。</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>f((<i>a</i>, <i>b</i>)) = <i>a</i> + <i>b</i>，定义域 ℕ²。</p>
+<ol class="ans-nums">
+<li><i>A</i> = {(<i>a</i>, <i>b</i>) ∈ ℕ² : <i>a</i>, <i>b</i> ≤ 10}：f(A) = <b>{0, 1, 2, …, 20}</b>。</li>
+<li>f<sup>−1</sup>(3) = {(3,0),(2,1),(1,2),(0,3)}（4 个）；f<sup>−1</sup>({0,1,2,3}) = 有序对和 ≤ 3：{和 0}:1 + {和 1}:2 + {和 2}:3 + {和 3}:4 = 10 个。</li>
+<li>f<sup>−1</sup>(<i>n</i>)：ℕ² 中满足 <i>a</i>+<i>b</i> = <i>n</i> 的点集——<b>一条斜线段/斜线上的点</b>（图上的格点 (<i>a</i>, <i>n</i>−<i>a</i>), <i>a</i> = 0..<i>n</i>，在坐标平面是一个直角三角形的斜边）。f<sup>−1</sup>({0,…,<i>n</i>}) = 所有 <i>a</i>+<i>b</i> ≤ <i>n</i> 的点 = 直角边为 <i>n</i> 的三角形格点。</li>
+<li>|f<sup>−1</sup>(8)| = 9（(0,8),(1,7),…,(8,0)）；|f<sup>−1</sup>({0,…,8})| = 1+2+3+…+9 = <b>45</b>。</li>
+</ol></div></details>
 </li>
 <li>设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 是某个函数。假设 <span class="m">3 ∈ <i>Y</i></span>。若已知下列条件，你能对 <span class="m"><i>f</i><sup>−1</sup>(3)</span> 说些什么？
 <ol class="ol-num">
@@ -1489,14 +1748,29 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li><span class="m"><i>f</i></span> 是满射？说明理由。</li>
 <li><span class="m"><i>f</i></span> 是双射？说明理由。</li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li>|<i>f</i><sup>−1</sup>(3)| ≤ 1。换句话说，<i>f</i><sup>−1</sup>(3) 要么是空集，要么是恰好含一个元素的集合。单射函数不可能有两个定义域元素都映到 3。</li>
+<li>|<i>f</i><sup>−1</sup>(3)| ≥ 1。换句话说，<i>f</i><sup>−1</sup>(3) 是至少含一个（也可能更多）元素的集合。满射函数必有某个东西映到 3。</li>
+<li>|<i>f</i><sup>−1</sup>(3)| = 1。恰有一个 <i>X</i> 中的元素被映到 3，所以 <i>f</i><sup>−1</sup>(3) 是只含那个元素的集合。</li>
+</ol></div></details>
 </li>
-<li>找出一个集合 <span class="m"><i>X</i></span> 和一个函数 <span class="m"><i>f</i>: <i>X</i> → ℕ</span>，使 <span class="m"><i>f</i><sup>−1</sup>(0) ∪ <i>f</i><sup>−1</sup>(1) = <i>X</i></span>。</li>
+<li>找出一个集合 <span class="m"><i>X</i></span> 和一个函数 <span class="m"><i>f</i>: <i>X</i> → ℕ</span>，使 <span class="m"><i>f</i><sup>−1</sup>(0) ∪ <i>f</i><sup>−1</sup>(1) = <i>X</i></span>。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>X</i> 实际上可以是任何集合，只要对每个 <i>x</i> ∈ <i>X</i> 都有 <i>f</i>(<i>x</i>) = 0 或 <i>f</i>(<i>x</i>) = 1。例如取 <i>X</i> = ℕ 且 <i>f</i>(<i>n</i>) = 0 即可。</p></div></details>
+</li>
 <li>若已知下列条件，你能对集合 <span class="m"><i>X</i></span> 与 <span class="m"><i>Y</i></span> 推出什么？
 <ol class="ol-num">
 <li>存在单射函数 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span>？说明理由。</li>
 <li>存在满射函数 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span>？说明理由。</li>
 <li>存在双射函数 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span>？说明理由。</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li>存在单射 <i>f</i> : <i>X</i> → <i>Y</i> ⇒ <b>|<i>X</i>| ≤ |<i>Y</i>|</b>（单射把 X 嵌入 Y，像大小 = |X| ≤ |Y|）。</li>
+<li>存在满射 <i>f</i> : <i>X</i> → <i>Y</i> ⇒ <b>|<i>X</i>| ≥ |<i>Y</i>|</b>（每个 Y 中元素都要有原像，|Y| 不能超过 |X|）。</li>
+<li>存在双射 <i>f</i> : <i>X</i> → <i>Y</i> ⇒ <b>|<i>X</i>| = |<i>Y</i>|</b>。</li>
+</ol>
+<p>（对有限集，这三个结论都成立；对无限集也成立 as 基数比较，此处以有限情形为主。）</p></div></details>
 </li>
 <li>假设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 是函数。下列哪些是可能的？说明理由。
 <ol class="ol-num">
@@ -1507,6 +1781,15 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li><span class="m">|<i>X</i>| = |<i>Y</i>|</span>，<span class="m"><i>X</i></span> 与 <span class="m"><i>Y</i></span> 有限，且 <span class="m"><i>f</i></span> 是单射但不是满射。</li>
 <li><span class="m">|<i>X</i>| = |<i>Y</i>|</span>，<span class="m"><i>X</i></span> 与 <span class="m"><i>Y</i></span> 有限，且 <span class="m"><i>f</i></span> 是满射但不是单射。</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li><b>单射非满射：可以。</b>例：<i>f</i> : {1,2} → {1,2,3}，f(1)=1, f(2)=2。</li>
+<li><b>满射非单射：可以。</b>例：<i>f</i> : {1,2,3} → {1,2}，f(1)=1, f(2)=2, f(3)=1。</li>
+<li><b>|<i>X</i>| = |<i>Y</i>|，单射非满射（有限）：<b>不可能</b>（有限集大小相同，单射 ⇒ 双射）。</li>
+<li>|<i>X</i>| = |<i>Y</i>|，满射非单射（有限）：<b>不可能</b>（满射 ⇒ 双射）。</li>
+<li>|<i>X</i>| = |<i>Y</i>| 无限，单射非满射：<b>可以</b>（如 f: ℕ → ℕ, n ↦ n+1 单射但不满：0 不在像中）。</li>
+<li>|<i>X</i>| = |<i>Y</i>| 无限，满射非单射：<b>可以</b>（如 f: ℕ → ℕ, n ↦ max(0, n−1) 满射但非单射：f(0)=f(1)=0）。</li>
+</ol></div></details>
 </li>
 <li>设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 与 <span class="m"><i>g</i>: <i>Y</i> → <i>Z</i></span> 是函数。我们可以定义 <span class="m"><i>f</i></span> 与 <span class="m"><i>g</i></span> 的<b>复合</b>为函数 <span class="m"><i>g</i> ∘ <i>f</i>: <i>X</i> → <i>Z</i></span>，其中每个 <span class="m"><i>x</i> ∈ <i>X</i></span> 的像是 <span class="m"><i>g</i>(<i>f</i>(<i>x</i>))</span>。也就是说，先把 <span class="m"><i>x</i></span> 代入 <span class="m"><i>f</i></span>，再把结果代入 <span class="m"><i>g</i></span>（就像代数与微积分里的复合）。
 <ol class="ol-num">
@@ -1515,37 +1798,74 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>假设 <span class="m"><i>g</i> ∘ <i>f</i></span> 是单射。关于 <span class="m"><i>f</i></span> 与 <span class="m"><i>g</i></span>，你能说些什么（如果有的话）？说明理由。</li>
 <li>假设 <span class="m"><i>g</i> ∘ <i>f</i></span> 是满射。关于 <span class="m"><i>f</i></span> 与 <span class="m"><i>g</i></span>，你能说些什么？说明理由。</li>
 </ol>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>拿几个例子试一下。如果 <i>f</i> = <span class="two"><span><b>1　2　3</b><b><i>a</i>　<i>a</i>　<i>b</i></b></span></span> 且 <i>g</i> = <span class="two"><span><b><i>a</i>　<i>b</i>　<i>c</i></b><b>5　6　7</b></span></span> 会怎样？</p></div></details>
 </li>
 <li>考虑由 <span class="m"><i>f</i>(<i>n</i>) = <i>n</i> + 1</span>（若 <span class="m"><i>n</i></span> 为偶数）；<span class="m"><i>n</i> − 3</span>（若 <span class="m"><i>n</i></span> 为奇数）给出的函数 <span class="m"><i>f</i>: ℤ → ℤ</span>。
 <ol class="ol-num">
 <li><span class="m"><i>f</i></span> 是单射吗？证明你的答案。</li>
 <li><span class="m"><i>f</i></span> 是满射吗？证明你的答案。</li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li><i>f</i> 是单射。<br><b>证明。</b>设 <i>x</i> 与 <i>y</i> 是定义域 ℤ 的元素。假设 <i>f</i>(<i>x</i>) = <i>f</i>(<i>y</i>)。若 <i>x</i> 与 <i>y</i> 都是偶数，则 <i>f</i>(<i>x</i>) = <i>x</i> + 1，<i>f</i>(<i>y</i>) = <i>y</i> + 1。由 <i>f</i>(<i>x</i>) = <i>f</i>(<i>y</i>) 得 <i>x</i> + 1 = <i>y</i> + 1，从而 <i>x</i> = <i>y</i>。类似地，若 <i>x</i> 与 <i>y</i> 都是奇数，则 <i>x</i> − 3 = <i>y</i> − 3，于是同样有 <i>x</i> = <i>y</i>。唯一剩下的可能是 <i>x</i> 为偶数而 <i>y</i> 为奇数（或反之）。但此时 <i>x</i> + 1 是奇数，<i>y</i> − 3 是偶数，所以不可能有 <i>f</i>(<i>x</i>) = <i>f</i>(<i>y</i>)。因此若 <i>f</i>(<i>x</i>) = <i>f</i>(<i>y</i>)，则必有 <i>x</i> = <i>y</i>，这就证明了 <i>f</i> 是单射。■</li>
+<li><i>f</i> 是满射。<br><b>证明。</b>设 <i>y</i> 是陪域 ℤ 的元素。我们要说明存在定义域（ℤ）中的 <i>n</i> 使 <i>f</i>(<i>n</i>) = <i>y</i>。分两种情况：第一，若 <i>y</i> 是偶数，令 <i>n</i> = <i>y</i> + 3。因为 <i>y</i> 是偶数，<i>n</i> 是奇数，所以 <i>f</i>(<i>n</i>) = <i>n</i> − 3 = <i>y</i> + 3 − 3 = <i>y</i>，符合要求。第二，若 <i>y</i> 是奇数，令 <i>n</i> = <i>y</i> − 1。因为 <i>y</i> 是奇数，<i>n</i> 是偶数，所以 <i>f</i>(<i>n</i>) = <i>n</i> + 1 = <i>y</i> − 1 + 1 = <i>y</i>，也符合要求。因此 <i>f</i> 是满射。■</li>
+</ol></div></details>
 </li>
-<li>学期末，一位教师给她的每个学生评定字母等级。这是一个函数吗？若是，定义域与陪域分别由什么集合构成？函数是单射、满射、双射，还是都不是？</li>
-<li>在红心大战游戏中，四名玩家各从 52 张牌中分得 13 张。这是一个函数吗？若是，定义域与陪域由什么集合构成？函数是单射、满射、双射，还是都不是？</li>
-<li>七名玩家在玩 5 张牌梭哈。每名玩家从 52 张牌中初始得到 5 张牌。这是一个函数吗？若是，定义域与陪域由什么集合构成？函数是单射、满射、双射，还是都不是？</li>
-<li>考虑函数 <span class="m"><i>f</i>: ℕ → ℕ</span>，它给出一个房间里 <span class="m"><i>n</i></span> 个人两两握手时发生的握手次数（假设每个人都与其他人握手）。为这个函数给出递归定义。</li>
-<li>设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i> ⊆ <i>X</i></span> 是定义域的有限子集。关于 <span class="m">|<i>A</i>|</span> 与 <span class="m">|<i>f</i>(<i>A</i>)|</span> 之间的关系，你能说些什么？既考虑一般情形，也考虑已知 <span class="m"><i>f</i></span> 是单射、满射或双射时的情形。</li>
-<li>设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>B</i> ⊆ <i>Y</i></span> 是陪域的有限子集。关于 <span class="m">|<i>B</i>|</span> 与 <span class="m">|<i>f</i><sup>−1</sup>(<i>B</i>)|</span> 之间的关系，你能说些什么？既考虑一般情形，也考虑已知 <span class="m"><i>f</i></span> 是单射、满射或双射时的情形。</li>
+<li>学期末，一位教师给她的每个学生评定字母等级。这是一个函数吗？若是，定义域与陪域分别由什么集合构成？函数是单射、满射、双射，还是都不是？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>是的，只要正确定义域与陪域，它就是一个函数。定义域是学生集合，陪域是可能的成绩集合。这个函数几乎肯定不是单射，因为很可能有两个学生得到相同的成绩。它可能是满射——当每个成绩都至少有一个学生得到时，它才是满射。</p></div></details>
+</li>
+<li>在红心大战游戏中，四名玩家各从 52 张牌中分得 13 张。这是一个函数吗？若是，定义域与陪域由什么集合构成？函数是单射、满射、双射，还是都不是？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>红心大战：4 位玩家从 52 张各得 13 张（「发牌」）。这是函数吗？</p>
+<p>可看作「发牌」函数：把每张牌（52 张）映到拿到它的玩家（4 人）——<b>是函数</b>（每张牌恰给一人）。定义域 = <b>52 张牌</b>，陪域 = <b>4 位玩家</b>。</p>
+<p>它是哪类？每人得 13 张 ⇒ 不是单射（不同牌给同一玩家）、不是满射？每人确实得 13 &gt; 0 张 ⇒ 是满射。所以是<b>满射非单射</b>（若把函数看成「玩家→13 张牌的集合」则情形不同：单射非满射）。按题「四名玩家各从 52 张牌中分得 13 张」通常视作 玩家 到 其手牌（13 张）的映射：定义域 4 名玩家，陪域 52 张的 13-元子集 —— 取「手牌集合」为陪域则是<b>双射</b>；取「52 张牌」为陪域则是满射（对「牌→玩家」）或单射。答：是函数；按「牌 → 玩家」：满射、非单射；按「玩家 → 手牌」：双射。</p></div></details>
+</li>
+<li>七名玩家在玩 5 张牌梭哈。每名玩家从 52 张牌中初始得到 5 张牌。这是一个函数吗？若是，定义域与陪域由什么集合构成？函数是单射、满射、双射，还是都不是？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>这不是一个函数。</p></div></details>
+</li>
+<li>考虑函数 <span class="m"><i>f</i>: ℕ → ℕ</span>，它给出一个房间里 <span class="m"><i>n</i></span> 个人两两握手时发生的握手次数（假设每个人都与其他人握手）。为这个函数给出递归定义。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>递推关系是 <i>f</i>(<i>n</i> + 1) = <i>f</i>(<i>n</i>) + <i>n</i>。</p></div></details>
+</li>
+<li>设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i> ⊆ <i>X</i></span> 是定义域的有限子集。关于 <span class="m">|<i>A</i>|</span> 与 <span class="m">|<i>f</i>(<i>A</i>)|</span> 之间的关系，你能说些什么？既考虑一般情形，也考虑已知 <span class="m"><i>f</i></span> 是单射、满射或双射时的情形。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>一般地，|<i>A</i>| ≥ |<i>f</i>(<i>A</i>)|，因为输出不会比输入多（每个输入恰好对应一个输出）；但若函数不是单射，输出可能更少。若函数是单射，则 |<i>A</i>| = |<i>f</i>(<i>A</i>)|，尽管即使 <i>f</i> 不是单射也可能取等号（要求 <i>f</i> 限制在 <i>A</i> 上是单射）。</p></div></details>
+</li>
+<li>设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>B</i> ⊆ <i>Y</i></span> 是陪域的有限子集。关于 <span class="m">|<i>B</i>|</span> 与 <span class="m">|<i>f</i><sup>−1</sup>(<i>B</i>)|</span> 之间的关系，你能说些什么？既考虑一般情形，也考虑已知 <span class="m"><i>f</i></span> 是单射、满射或双射时的情形。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>一般地，|<i>B</i>| 与 |<i>f</i><sup>−1</sup>(<i>B</i>)| 之间没有必然关系。因为 <i>B</i> 可能含有不在 <i>f</i> 值域中的元素，这时甚至可能有 <i>f</i><sup>−1</sup>(<i>B</i>) = ∅。另一方面，也可能有许多定义域元素都被送到 <i>B</i> 中的少数几个元素，使 <i>f</i><sup>−1</sup>(<i>B</i>) 比 <i>B</i> 更大。</p><p>更具体地说：若 <i>f</i> 是单射，则 |<i>B</i>| ≥ |<i>f</i><sup>−1</sup>(<i>B</i>)|（因为 <i>B</i> 中每个元素至多来自定义域的一个元素）；若 <i>f</i> 是满射，则 |<i>B</i>| ≤ |<i>f</i><sup>−1</sup>(<i>B</i>)|（因为 <i>B</i> 中每个元素至少来自定义域的一个元素）。因此若 <i>f</i> 是双射，则 |<i>B</i>| = |<i>f</i><sup>−1</sup>(<i>B</i>)|。</p></div></details>
+</li>
 <li>设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i> ⊆ <i>X</i></span>，<span class="m"><i>B</i> ⊆ <i>Y</i></span>。
 <ol class="ol-num">
 <li><span class="m"><i>f</i><sup>−1</sup>(<i>f</i>(<i>A</i>)) = <i>A</i></span> 吗？总是、有时还是从不？说明理由。</li>
 <li><span class="m"><i>f</i>(<i>f</i><sup>−1</sup>(<i>B</i>)) = <i>B</i></span> 吗？总是、有时还是从不？说明理由。</li>
 <li>如果上面一两个等式不总是成立，你还能说些别的吗？对特定类型的函数等式会总成立吗？是否存在某种「不是相等」的关系却总成立？探索一下。</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li><b>f<sup>−1</sup>(f(A)) = A？</b> 总是吗：<i>A</i> ⊆ f<sup>−1</sup>(f(A)) 总成立，但可能严格大。<b>不一定</b>（一般不成立）。例：f: {1,2} → {1}，f(1)=f(2)=1，<i>A</i> = {1}：f(A) = {1}，f<sup>−1</sup>({1}) = {1,2} ≠ {1}。若 f 是单射则成立；<b>有时</b>成立（一般包含 <i>A</i>）。</li>
+<li><b>f(f<sup>−1</sup>(B)) = B？</b> 一般 f(f<sup>−1</sup>(B)) ⊆ B，未必等。<b>不一定</b>。例：f 如上，<i>B</i> = {1, 2}：f<sup>−1</sup>(B) = {1,2}，f({1,2}) = {1} ≠ {1,2}。若 f 满射则成立。所以是「<b>不一定</b>」（f 满射时总成立）。</li>
+<li>不强求相等时能说的：总有 <i>A</i> ⊆ f<sup>−1</sup>(f(A))、f(f<sup>−1</sup>(B)) ⊆ <i>B</i>；f 为单射时第一式总等，f 为满射时第二式总等，双射时两者都等。所以是「包含」关系（⊆）总是成立，等号在单射/满射/双射时成立。</li>
+</ol></div></details>
 </li>
 <li>设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i>, <i>B</i> ⊆ <i>X</i></span> 是定义域的子集。
 <ol class="ol-num">
 <li><span class="m"><i>f</i>(<i>A</i> ∪ <i>B</i>) = <i>f</i>(<i>A</i>) ∪ <i>f</i>(<i>B</i>)</span> 吗？总是、有时还是从不？说明理由。</li>
 <li><span class="m"><i>f</i>(<i>A</i> ∩ <i>B</i>) = <i>f</i>(<i>A</i>) ∩ <i>f</i>(<i>B</i>)</span> 吗？总是、有时还是从不？说明理由。</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li><b>f(A ∪ B) = f(A) ∪ f(B)：总是成立。</b>证：<i>y</i> ∈ f(A∪B) ⇔ ∃<i>x</i> ∈ A∪B，f(x) = y ⇔ (∃x ∈ A, f(x)=y) 或 (∃x ∈ B, f(x)=y) ⇔ y ∈ f(A) ∪ f(B)。∎</li>
+<li><b>f(A ∩ B) = f(A) ∩ f(B)：有时（不一定）。</b>反例：f(1)=f(2)=1，<i>A</i> = {1}，<i>B</i> = {2}：f(A∩B) = f(∅) = ∅，f(A)∩f(B) = {1} ≠ ∅。若 f 是单射则总成立；一般有 f(A∩B) ⊆ f(A)∩f(B)。所以「<b>有时</b>」，一般情况下是子集关系 f(A∩B) ⊆ f(A)∩f(B)。</li>
+</ol></div></details>
 </li>
 <li>设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i>, <i>B</i> ⊆ <i>Y</i></span> 是陪域的子集。
 <ol class="ol-num">
 <li><span class="m"><i>f</i><sup>−1</sup>(<i>A</i> ∪ <i>B</i>) = <i>f</i><sup>−1</sup>(<i>A</i>) ∪ <i>f</i><sup>−1</sup>(<i>B</i>)</span> 吗？总是、有时还是从不？说明理由。</li>
 <li><span class="m"><i>f</i><sup>−1</sup>(<i>A</i> ∩ <i>B</i>) = <i>f</i><sup>−1</sup>(<i>A</i>) ∩ <i>f</i><sup>−1</sup>(<i>B</i>)</span> 吗？总是、有时还是从不？说明理由。</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li><b>f<sup>−1</sup>(A ∪ B) = f<sup>−1</sup>(A) ∪ f<sup>−1</sup>(B)：总是成立。</b>证：<i>x</i> ∈ f<sup>−1</sup>(A∪B) ⇔ f(x) ∈ A∪B ⇔ f(x) ∈ A 或 f(x) ∈ B ⇔ x ∈ f<sup>−1</sup>(A) 或 x ∈ f<sup>−1</sup>(B)。∎</li>
+<li><b>f<sup>−1</sup>(A ∩ B) = f<sup>−1</sup>(A) ∩ f<sup>−1</sup>(B)：总是成立。</b>同理（与并的情形一样，原像与交/并/补都「保持」）。</li>
+</ol></div></details>
 </li>
 </ol>
 

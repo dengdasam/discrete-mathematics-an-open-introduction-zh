@@ -685,6 +685,37 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 @media (max-width:900px){.intro .scope .row{flex-wrap:wrap}.intro .scope .ch{flex:0 0 100%}}
 
 
+/* ---- 答案折叠块（原书解答 / 原书提示 / 译者补写）：覆盖模板自带的 details 卡片样式 ---- */
+details.ans{margin:6px 0 2px;background:transparent;border:0;border-left:2px solid var(--line2);border-radius:0;padding:2px 0 2px 10px;font-size:.93em;color:var(--ink2);break-inside:auto}
+details.ans > summary{cursor:pointer;list-style:none;user-select:none;display:flex;align-items:baseline;gap:6px;font-size:.9em;color:var(--ink2);line-height:1.9;border:0;padding:0;margin:0}
+details.ans > summary::-webkit-details-marker{display:none}
+details.ans > summary::before{content:"▸";display:inline-block;font-size:.78em;color:var(--ink3);transition:transform .15s;line-height:1}
+details.ans[open] > summary::before{content:"▸";transform:rotate(90deg)}
+details.ans > summary + *{margin-top:2px}
+.ans-k{display:inline-block;border:1px solid var(--line);padding:0 5px;font-size:.86em;line-height:1.5;font-family:var(--sans);white-space:nowrap;border-radius:2px}
+.ans-sol > summary .ans-k{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ans-hint > summary .ans-k{border-color:var(--ink);color:var(--ink)}
+.ans-gen > summary .ans-k{border-style:dashed;color:var(--ink3);border-color:var(--ink3)}
+.ans-b{margin-top:6px;padding:4px 0 2px}
+details.ans .ans-b p{text-indent:0;margin:0 0 8px}
+details.ans .ans-b > :last-child{margin-bottom:0}
+details.ans .ans-b ol.ans-nums,details.ans .ans-b ol.ans-nums ul{margin:4px 0 8px;padding:0 0 0 4px;list-style:none;counter-reset:ac;color:inherit;font-size:1em}
+details.ans .ans-nums > li{position:relative;padding:2px 0 2px 26px;line-height:1.8;counter-increment:ac;text-indent:0;margin:0}
+details.ans .ans-nums > li::before{content:counter(ac) ".";position:absolute;left:0;top:2px;font-size:.92em;color:var(--ink2);font-variant-numeric:tabular-nums}
+details.ans .ans-b hr{margin:10px 0;border:0;border-top:1px solid var(--line2)}
+.ansimg{display:inline-block;margin:4px 6px 4px 0}
+.ansfig{max-width:100%;height:auto;max-height:240px;vertical-align:middle}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .12em;font-size:.92em}
+.frac > .num{border-bottom:1px solid var(--ink);padding:0 .16em}
+.frac > .den{padding:0 .16em}
+.ovl{position:relative;display:inline-block;line-height:1.2}
+.ovl > .ovl-top{position:absolute;left:0;top:-.06em;white-space:nowrap}
+@media print{
+  details.ans > .ans-b{display:block !important}
+  details.ans > summary{display:none}
+  details.ans{border-left:0;padding-left:0}
+}
+
 </style>
 </head>
 <body data-ch="index">
@@ -718,9 +749,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="row"><span>作者</span><b>O. Levin</b></div>
 <div class="row"><span>已译页</span><b>420</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
-<div class="row"><span>状态</span><b>阶段 3 · 第 5 章</b></div>
+<div class="row"><span>状态</span><b>全译完 · 附答案</b></div>
 </div>
-<div class="side-status">阶段 3：第 0–4 章已全部译完；第 5 章「离散结构再探」集合与函数两节译完（累计 420 页）。</div>
+<div class="side-status">阶段 3：第 0–5 章全部译完（累计 420 页）；各习题后附折叠答案，分「原书解答」「原书提示」「译者补写」三类。</div>
 <div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–408、p389–420<br>非官方译本 · 按章分册 · 零外链</div>
 </aside>
 
@@ -740,8 +771,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>第 0 章「导论与预备」全部两节；第 1 章「逻辑与证明」1.1–1.6 全部六节；第 2 章「图论」2.1–2.8 全部八节；第 3 章「计数」3.1–3.9 全部九节；第 4 章「序列」4.1–4.7 全部七节；第 5 章「离散结构再探」5.1 集合、5.2 函数两节。共 420 页（原书 p21–31、p33–209、p211–330、p331–408、p389–420；p32、p210 为空白页）。正文、探究活动、学习目标、预习活动、例题、阅读问题、练习题与补充习题全译，章节号、子节号、定义与例题号、题号与原书一致，便于逐字对照。</p>
 <p class="lead-b">译本体例</p>
 <ol>
-<li><b>Investigate!</b>（探究活动）、<b>Try it</b>（动手试一试）、<b>By the way...</b>（顺便一说）、<b>Reading Questions</b>（阅读问题）、<b>Practice Problems</b>（练习题）、<b>Additional Exercises</b>（补充习题）均以原书的行内粗体标签呈现；定义、注、例沿用「行内粗体标签＋正文」的书页样式，不使用卡片框。</li>
-<li>原书插图按约定以文字描述加页码替代，不复制受版权保护的图；真值表、邻接表、邻接矩阵、双行记号、词汇表、冲突表与配色表按原书数据重排为可离线阅读的表格，抽取中丢失列对齐的矩阵只给文字描述、不臆造数据；原书网上版折叠的提示与答案不在本译本范围内，后续按第 8 批统一处理。</li>
+<li>原书的各类活动与习题标签在译文中一律改用中文名称——<b>探究活动</b>、<b>动手试一试</b>（带编号）、<b>顺便一说</b>、<b>阅读问题</b>、<b>练习题</b>、<b>补充习题</b>、<b>学习目标</b>，均以行内粗体标签呈现；定义、注、例沿用「行内粗体标签＋正文」的书页样式，不使用卡片框。</li>
+<li>原书插图按约定以文字描述加页码替代，不复制受版权保护的图；真值表、邻接表、邻接矩阵、双行记号、词汇表、冲突表与配色表按原书数据重排为可离线阅读的表格，抽取中丢失列对齐的矩阵只给文字描述、不臆造数据；原书附录中的提示与解答按题附在各练习题、补充习题之后（折叠显示）：标注「原书解答」者为原书附录 B 的解答，标注「原书提示」者为原书附录 A 的提示，原书未提供答案的题目则附标注「译者补写」的简解，三类标签可辨。</li>
 <li>数学符号优先用本机字体直排（<span class="m">ℕ, ∈, ⊆, &lt;, ≥, ≠, ∞, ∅, ∀, ∃, ∧, ∨, →, ↔, ¬</span>），上下标用 HTML 上下标标签，斜体字母用无衬线斜体；不使用外部字体、CDN 或脚本。按章拆分为若干分册，每册均为可离线双击打开的零外链单文件 HTML，另备全文合订本（<code>DMOI_合订本_全文.html</code>）。</li>
 </ol>
 <p class="lead-b">全书范围与对应分册</p>
@@ -755,7 +786,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 </div>
 </div>
 
-<div class="sec" id="toc"><h2>全书目录</h2><span class="tag">已译 420 页 · 5 章 34 节</span></div>
+<div class="sec" id="toc"><h2>全书目录</h2><span class="tag">已译 420 页 · 5 章 34 节 · 附习题答案</span></div>
 <div class="toc-grp">
 <div class="toc-h"><a href="DMOI_第0章_导论与预备.html">第 0 章　导论与预备</a><span>分册</span></div>
 <div class="toc-list">
@@ -826,14 +857,14 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>正文按章拆为独立 HTML，每册自带该章目录与滚动高亮，册首册尾可前后翻页；各文件均内联完整样式与脚本，双击即可离线阅读。合订本保留全部内容，便于全文检索与打印。</p>
 <div class="toc-grp"><div class="toc-list files">
 <a href="index.html"><span class="t">index.html</span><span class="d">总目录页：译本说明、全书目录、分册索引</span><span class="p">—</span></a>
-<a href="DMOI_第0章_导论与预备.html"><span class="t">DMOI_第0章_导论与预备.html</span><span class="d">第 0 章 导论与预备（0.1–0.2）</span><span class="p">77 KB</span></a>
-<a href="DMOI_第1章_逻辑与证明.html"><span class="t">DMOI_第1章_逻辑与证明.html</span><span class="d">第 1 章 逻辑与证明（1.1–1.6）</span><span class="p">279 KB</span></a>
-<a href="DMOI_第2章_图论.html"><span class="t">DMOI_第2章_图论.html</span><span class="d">第 2 章 图论（2.1–2.8）</span><span class="p">259 KB</span></a>
-<a href="DMOI_第3章_计数.html"><span class="t">DMOI_第3章_计数.html</span><span class="d">第 3 章 计数（3.1–3.9，已译完）</span><span class="p">358 KB</span></a>
-<a href="DMOI_第4章_序列.html"><span class="t">DMOI_第4章_序列.html</span><span class="d">第 4 章 序列（4.1–4.7，已译完）</span><span class="p">270 KB</span></a>
-<a href="DMOI_第5章_离散结构再探.html"><span class="t">DMOI_第5章_离散结构再探.html</span><span class="d">第 5 章 离散结构再探（5.1–5.2，进行中）</span><span class="p">144 KB</span></a>
-<a href="DMOI_附录_术语与许可.html"><span class="t">DMOI_附录_术语与许可.html</span><span class="d">附录：术语对照表、工作量实测、许可说明</span><span class="p">125 KB</span></a>
-<a href="DMOI_合订本_全文.html"><span class="t">DMOI_合订本_全文.html</span><span class="d">合订本：全部内容，离线全文阅读 / 打印</span><span class="p">1211 KB</span></a>
+<a href="DMOI_第0章_导论与预备.html"><span class="t">DMOI_第0章_导论与预备.html</span><span class="d">第 0 章 导论与预备（0.1–0.2）</span><span class="p">80 KB</span></a>
+<a href="DMOI_第1章_逻辑与证明.html"><span class="t">DMOI_第1章_逻辑与证明.html</span><span class="d">第 1 章 逻辑与证明（1.1–1.6）</span><span class="p">331 KB</span></a>
+<a href="DMOI_第2章_图论.html"><span class="t">DMOI_第2章_图论.html</span><span class="d">第 2 章 图论（2.1–2.8）</span><span class="p">396 KB</span></a>
+<a href="DMOI_第3章_计数.html"><span class="t">DMOI_第3章_计数.html</span><span class="d">第 3 章 计数（3.1–3.9，已译完）</span><span class="p">463 KB</span></a>
+<a href="DMOI_第4章_序列.html"><span class="t">DMOI_第4章_序列.html</span><span class="d">第 4 章 序列（4.1–4.7，已译完）</span><span class="p">379 KB</span></a>
+<a href="DMOI_第5章_离散结构再探.html"><span class="t">DMOI_第5章_离散结构再探.html</span><span class="d">第 5 章 离散结构再探（5.1–5.2，已译完）</span><span class="p">187 KB</span></a>
+<a href="DMOI_附录_术语与许可.html"><span class="t">DMOI_附录_术语与许可.html</span><span class="d">附录：术语对照表、工作量实测、许可说明</span><span class="p">128 KB</span></a>
+<a href="DMOI_合订本_全文.html"><span class="t">DMOI_合订本_全文.html</span><span class="d">合订本：全部内容，离线全文阅读 / 打印</span><span class="p">1648 KB</span></a>
 </div></div>
 
 <div class="pager">

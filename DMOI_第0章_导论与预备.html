@@ -685,6 +685,37 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 @media (max-width:900px){.intro .scope .row{flex-wrap:wrap}.intro .scope .ch{flex:0 0 100%}}
 
 
+/* ---- 答案折叠块（原书解答 / 原书提示 / 译者补写）：覆盖模板自带的 details 卡片样式 ---- */
+details.ans{margin:6px 0 2px;background:transparent;border:0;border-left:2px solid var(--line2);border-radius:0;padding:2px 0 2px 10px;font-size:.93em;color:var(--ink2);break-inside:auto}
+details.ans > summary{cursor:pointer;list-style:none;user-select:none;display:flex;align-items:baseline;gap:6px;font-size:.9em;color:var(--ink2);line-height:1.9;border:0;padding:0;margin:0}
+details.ans > summary::-webkit-details-marker{display:none}
+details.ans > summary::before{content:"▸";display:inline-block;font-size:.78em;color:var(--ink3);transition:transform .15s;line-height:1}
+details.ans[open] > summary::before{content:"▸";transform:rotate(90deg)}
+details.ans > summary + *{margin-top:2px}
+.ans-k{display:inline-block;border:1px solid var(--line);padding:0 5px;font-size:.86em;line-height:1.5;font-family:var(--sans);white-space:nowrap;border-radius:2px}
+.ans-sol > summary .ans-k{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ans-hint > summary .ans-k{border-color:var(--ink);color:var(--ink)}
+.ans-gen > summary .ans-k{border-style:dashed;color:var(--ink3);border-color:var(--ink3)}
+.ans-b{margin-top:6px;padding:4px 0 2px}
+details.ans .ans-b p{text-indent:0;margin:0 0 8px}
+details.ans .ans-b > :last-child{margin-bottom:0}
+details.ans .ans-b ol.ans-nums,details.ans .ans-b ol.ans-nums ul{margin:4px 0 8px;padding:0 0 0 4px;list-style:none;counter-reset:ac;color:inherit;font-size:1em}
+details.ans .ans-nums > li{position:relative;padding:2px 0 2px 26px;line-height:1.8;counter-increment:ac;text-indent:0;margin:0}
+details.ans .ans-nums > li::before{content:counter(ac) ".";position:absolute;left:0;top:2px;font-size:.92em;color:var(--ink2);font-variant-numeric:tabular-nums}
+details.ans .ans-b hr{margin:10px 0;border:0;border-top:1px solid var(--line2)}
+.ansimg{display:inline-block;margin:4px 6px 4px 0}
+.ansfig{max-width:100%;height:auto;max-height:240px;vertical-align:middle}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .12em;font-size:.92em}
+.frac > .num{border-bottom:1px solid var(--ink);padding:0 .16em}
+.frac > .den{padding:0 .16em}
+.ovl{position:relative;display:inline-block;line-height:1.2}
+.ovl > .ovl-top{position:absolute;left:0;top:-.06em;white-space:nowrap}
+@media print{
+  details.ans > .ans-b{display:block !important}
+  details.ans > summary{display:none}
+  details.ans{border-left:0;padding-left:0}
+}
+
 </style>
 </head>
 <body data-ch="0">
@@ -717,9 +748,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="row"><span>作者</span><b>O. Levin</b></div>
 <div class="row"><span>已译页</span><b>420</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
-<div class="row"><span>状态</span><b>阶段 3 · 第 5 章</b></div>
+<div class="row"><span>状态</span><b>全译完 · 附答案</b></div>
 </div>
-<div class="side-status">阶段 3：第 0–4 章已全部译完；第 5 章「离散结构再探」集合与函数两节译完（累计 420 页）。</div>
+<div class="side-status">阶段 3：第 0–5 章全部译完（累计 420 页）；各习题后附折叠答案，分「原书解答」「原书提示」「译者补写」三类。</div>
 <div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–408、p389–420<br>非官方译本 · 按章分册 · 零外链</div>
 </aside>
 
@@ -749,8 +780,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>先感受一下这门学科：看看在离散数学里你要解决的是哪类问题。下面是几个简单的例子。</p>
 
 <div class="act">
-<div class="k">Investigate!</div>
-<p class="lead">说明：全书都会出现像这样的 Investigate! 活动。尽量回答其中的问题，好对接下来的内容先有个感觉。</p>
+<div class="k">探究活动</div>
+<p class="lead">说明：全书都会出现像这样的探究活动。尽量回答其中的问题，好对接下来的内容先有个感觉。</p>
 <ol class="ol-num">
 <li>世界上最受欢迎的数学家为所有朋友办了一场聚会。开场时大家决定每个人都该握一次手。假设聚会上 10 个人每人都与其他每个人（显然不和自己）恰好握一次手，一共发生多少次握手？</li>
 <li>在「奥斯卡全明星吃热狗大赛」的热身赛上，Al 吃了 1 个热狗；接着 Bob 吃了 3 个，压过他；Carl 不甘示弱吃了 5 个。如此继续，每位选手都比前一位多吃 2 个热狗。第 26 位也是最后一位选手 Zeno 吃了多少个？总共吃掉多少个热狗？</li>
@@ -791,7 +822,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">0.2.1</span>引言</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>一副「双六」多米诺骨牌由这样的牌组成：每张牌上有一对数，每个数都在 0 到 6 之间。一副双六骨牌有多少张牌？双九骨牌有多少张？双 <span class="m"><i>n</i></span> 骨牌呢？</p>
 </div>
 

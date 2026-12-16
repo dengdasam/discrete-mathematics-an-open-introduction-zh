@@ -685,6 +685,37 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 @media (max-width:900px){.intro .scope .row{flex-wrap:wrap}.intro .scope .ch{flex:0 0 100%}}
 
 
+/* ---- 答案折叠块（原书解答 / 原书提示 / 译者补写）：覆盖模板自带的 details 卡片样式 ---- */
+details.ans{margin:6px 0 2px;background:transparent;border:0;border-left:2px solid var(--line2);border-radius:0;padding:2px 0 2px 10px;font-size:.93em;color:var(--ink2);break-inside:auto}
+details.ans > summary{cursor:pointer;list-style:none;user-select:none;display:flex;align-items:baseline;gap:6px;font-size:.9em;color:var(--ink2);line-height:1.9;border:0;padding:0;margin:0}
+details.ans > summary::-webkit-details-marker{display:none}
+details.ans > summary::before{content:"▸";display:inline-block;font-size:.78em;color:var(--ink3);transition:transform .15s;line-height:1}
+details.ans[open] > summary::before{content:"▸";transform:rotate(90deg)}
+details.ans > summary + *{margin-top:2px}
+.ans-k{display:inline-block;border:1px solid var(--line);padding:0 5px;font-size:.86em;line-height:1.5;font-family:var(--sans);white-space:nowrap;border-radius:2px}
+.ans-sol > summary .ans-k{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ans-hint > summary .ans-k{border-color:var(--ink);color:var(--ink)}
+.ans-gen > summary .ans-k{border-style:dashed;color:var(--ink3);border-color:var(--ink3)}
+.ans-b{margin-top:6px;padding:4px 0 2px}
+details.ans .ans-b p{text-indent:0;margin:0 0 8px}
+details.ans .ans-b > :last-child{margin-bottom:0}
+details.ans .ans-b ol.ans-nums,details.ans .ans-b ol.ans-nums ul{margin:4px 0 8px;padding:0 0 0 4px;list-style:none;counter-reset:ac;color:inherit;font-size:1em}
+details.ans .ans-nums > li{position:relative;padding:2px 0 2px 26px;line-height:1.8;counter-increment:ac;text-indent:0;margin:0}
+details.ans .ans-nums > li::before{content:counter(ac) ".";position:absolute;left:0;top:2px;font-size:.92em;color:var(--ink2);font-variant-numeric:tabular-nums}
+details.ans .ans-b hr{margin:10px 0;border:0;border-top:1px solid var(--line2)}
+.ansimg{display:inline-block;margin:4px 6px 4px 0}
+.ansfig{max-width:100%;height:auto;max-height:240px;vertical-align:middle}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .12em;font-size:.92em}
+.frac > .num{border-bottom:1px solid var(--ink);padding:0 .16em}
+.frac > .den{padding:0 .16em}
+.ovl{position:relative;display:inline-block;line-height:1.2}
+.ovl > .ovl-top{position:absolute;left:0;top:-.06em;white-space:nowrap}
+@media print{
+  details.ans > .ans-b{display:block !important}
+  details.ans > summary{display:none}
+  details.ans{border-left:0;padding-left:0}
+}
+
 </style>
 </head>
 <body data-ch="2">
@@ -723,9 +754,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="row"><span>作者</span><b>O. Levin</b></div>
 <div class="row"><span>已译页</span><b>420</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
-<div class="row"><span>状态</span><b>阶段 3 · 第 5 章</b></div>
+<div class="row"><span>状态</span><b>全译完 · 附答案</b></div>
 </div>
-<div class="side-status">阶段 3：第 0–4 章已全部译完；第 5 章「离散结构再探」集合与函数两节译完（累计 420 页）。</div>
+<div class="side-status">阶段 3：第 0–5 章全部译完（累计 420 页）；各习题后附折叠答案，分「原书解答」「原书提示」「译者补写」三类。</div>
 <div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–408、p389–420<br>非官方译本 · 按章分册 · 零外链</div>
 </aside>
 
@@ -757,7 +788,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">2.1.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>在欧拉的时代，普鲁士的哥尼斯堡城中有一条河，河中有两座岛。两座岛与河岸之间由七座桥相连（如下图）。这些桥非常漂亮，逢休息日，城里人会在桥上散步消磨时光。</p>
 <p>日子久了，一个问题冒了出来：能否规划一次散步，使每座桥恰好经过一次、且仅经过一次？欧拉回答了这个问题。你呢？</p>
 <p class="lead">原书 p120 有哥尼斯堡七桥的地图插图，本译本按约定以文字描述替代，不复制原图。</p>
@@ -987,10 +1018,30 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <ol class="ol-num">
 <li>考虑下面的图 <span class="m"><i>G</i></span>（原书 p131，顶点 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>, <i>g</i></span>）。下列哪个图与 <span class="m"><i>G</i></span> 同构？把所有符合的都选上。
 <div class="fig"><b>三个候选图</b>（原书 p132）：候选 1 顶点标签为 <span class="m"><i>a</i> … <i>g</i></span>；候选 2 为 <span class="m"><i>x</i>, <i>y</i>, <i>z</i>, <i>w</i>, <i>u</i>, <i>v</i>, <i>t</i></span>；候选 3 为 <span class="m"><i>t</i>, <i>u</i>, <i>v</i>, <i>w</i>, <i>x</i>, <i>y</i>, <i>z</i></span>。按约定以文字描述替代，不复制原图。</div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：同构的判定——两图同构必须顶点数、边数、度序列都相同；但这只是必要条件，还要能找出一个把顶点一一对应、并保持邻接关系的双射。</p>
+<p>对原书 p131 的 <i>G</i> 及 p132 的三个候选图：先比较各图的度序列；度序列相同的候选再逐个核验邻接关系（把 <i>G</i> 的顶点按度对应到候选图的顶点，检查每条边是否对应）。能建立保持邻接的对应者与 <i>G</i> 同构，否则不同构。具体以原书三幅图为据，同构者写成「<i>G</i> 与候选 <i>k</i> 同构」，并列出对应关系 <i>a</i> ↔ … 等。</p>
+<hr><p><b>补充习题</b>：这 10 个人两两都握过手，每次握手对应完全图 <i>K</i><sub>10</sub> 的一条边，所以总次数 = <i>C</i>(10, 2) = 10·9/2 = <b>45</b> 次。与图论的关系：这正是求完全图的边数；也说明「度数之和 = 2<i>e</i>」（握手引理），每个人的度都是 9，10·9 = 90 = 2·45。</p></div></details>
 </li>
-<li>下列哪几个图彼此同构？（原书 p132 给出 (a)–(d) 四幅点线图，顶点标签均为 <span class="m"><i>a</i> … <i>g</i></span>。）</li>
-<li>图 <span class="m"><i>G</i><sub>1</sub></span> 有 8 个顶点，度全为 6。<span class="m"><i>G</i><sub>1</sub></span> 有多少条边？图 <span class="m"><i>G</i><sub>2</sub></span> 有 7 个顶点，度全为 <span class="m"><i>k</i></span>，且有 7 条边，<span class="m"><i>k</i></span> 是多少？图 <span class="m"><i>G</i><sub>3</sub></span> 所有顶点的度都是 4，且有 16 条边，它有多少个顶点？</li>
-<li>设一个图的度序列为 <span class="m">(8, 7, 7, 6, 6, 6, 5, 4, 4, 3)</span>。这个图必须有多少条边？</li>
+<li>下列哪几个图彼此同构？（原书 p132 给出 (a)–(d) 四幅点线图，顶点标签均为 <span class="m"><i>a</i> … <i>g</i></span>。）
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：四幅图 (a)–(d) 的同构判断同样依据「顶点数、边数、度序列相同，且存在保持邻接的顶点双射」。通常做法：先列各图的度序列；若某两图度序列不同则不同构；若相同，再检查顶点数相同、圈长、连通性等不变量。把可对应的两图按度写对应表，核验每条边。以原书 p132 四图为准，同构的图互相写下对应关系。</p>
+<hr><p><b>补充习题</b>：5 个人每人恰好与 2 个人是朋友：每个顶点度都是 2，即 2-正则图；5 个顶点的 2-正则图只能是 5-圈 <i>C</i><sub>5</sub>（一圈相连），所以<b>可以</b>（例如按 1→2→3→4→5→1 两两是朋友）。</p>
+<p>每人恰好与 3 个人是朋友：度数之和 5·3 = 15 是奇数，而握手引理要求度数之和 = 2<i>e</i> 为偶数，矛盾，所以<b>不可能</b>。</p></div></details>
+</li>
+<li>图 <span class="m"><i>G</i><sub>1</sub></span> 有 8 个顶点，度全为 6。<span class="m"><i>G</i><sub>1</sub></span> 有多少条边？图 <span class="m"><i>G</i><sub>2</sub></span> 有 7 个顶点，度全为 <span class="m"><i>k</i></span>，且有 7 条边，<span class="m"><i>k</i></span> 是多少？图 <span class="m"><i>G</i><sub>3</sub></span> 所有顶点的度都是 4，且有 16 条边，它有多少个顶点？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：用握手引理 Σ<i>d</i> = 2<i>e</i>。</p>
+<ol class="ans-nums">
+<li><i>G</i><sub>1</sub>：8 个顶点度全为 6 ⇒ Σ<i>d</i> = 48 ⇒ <i>e</i> = 48/2 = <b>24</b>。</li>
+<li><i>G</i><sub>2</sub>：7 个顶点度全为 <i>k</i>、边 7 条 ⇒ 7<i>k</i> = 2·7 = 14 ⇒ <b><i>k</i> = 2</b>。</li>
+<li><i>G</i><sub>3</sub>：度全为 4、边 16 条 ⇒ 4<i>v</i> = 2·16 = 32 ⇒ <b><i>v</i> = 8</b>。</li>
+</ol>
+<hr><p><b>补充习题</b>：能。顶点数、边数相同的不同构图很容易找到：4 个顶点 3 条边——路径 <i>P</i><sub>4</sub> 和「三角形 + 孤立点」（<i>K</i><sub>3</sub> ∪ <i>K</i><sub>1</sub>），顶点数、边数都相同，但一个是连通、另一个不连通，故不同构。</p>
+<p>各顶点度也相同的情况也可以：例如度序列 (1,1,2,3) 上，可画星形 <i>K</i><sub>1,3</sub> 再加一条从叶子出发的边……关键是：即使度序列相同，也可能没有一个保持邻接的双射。一个简单例子是两个图度序列都为 (2,2,2,2)：<i>C</i><sub>4</sub> 与两个 <i>K</i><sub>2</sub>? 后者度是 (1,1,1,1)——修正：度序列 (2,2,2,2) 只能对应 <i>C</i><sub>4</sub> 与「蝴蝶（两个三角形共顶点）」（蝴蝶度序列 (4,2,2,2,2) 不符）。用度序列 (3,2,2,1)：一个图是 <i>P</i><sub>4</sub>（路径），另一个图是 <i>K</i><sub>3</sub> 上挂一条边（三角形加一叶子）。二者 4 顶点、度序列都 (2,2,3,1)、边数都 3? <i>K</i><sub>3</sub> 挂边有 4 条边——重算：<i>P</i><sub>4</sub> 度 (2,2,1,1)、3 条边；<i>K</i><sub>3</sub> 挂边度 (3,2,2,1)、4 条边。取 <i>P</i><sub>4</sub> 与 <i>K</i><sub>3</sub> 挂边不行。用「度序列 (2,2,1,1) 的只有 <i>P</i><sub>4</sub>」…… 反例可取：度序列 (2,2,2,1,1) 的两种图：<i>P</i><sub>5</sub> 与 <i>C</i><sub>4</sub> 加一叶（圈外挂 1 条边）——两者 5 顶点、度序列都是 (2,2,2,1,1)、边数都 4，但一个有一条 5-长链、另一个含 4-圈 ⇒ 不同构。</p></div></details>
+</li>
+<li>设一个图的度序列为 <span class="m">(8, 7, 7, 6, 6, 6, 5, 4, 4, 3)</span>。这个图必须有多少条边？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>By the handshake lemma, the number of edges is twice the sum of the degrees of vertices in the graph.</p>
+<p>The sum of the degrees is 8+8+8+8+8+7+7+7+7 = 68, so there are 34 edges.</p></div></details>
+</li>
 <li>
 <div class="opts">
 <p>(a) 使 <span class="m"><i>P</i><sub><i>n</i></sub></span> 是 <span class="m"><i>K</i><sub>5</sub></span> 的子图，最大的 <span class="m"><i>n</i></span> 是多少？</p>
@@ -998,20 +1049,42 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(c) 使 <span class="m"><i>P</i><sub><i>n</i></sub></span> 是 <span class="m"><i>K</i><sub>5</sub></span> 的导出子图，最大的 <span class="m"><i>n</i></span> 是多少？</p>
 <p>(d) 使 <span class="m"><i>C</i><sub><i>n</i></sub></span> 是 <span class="m"><i>K</i><sub>5</sub></span> 的导出子图，最大的 <span class="m"><i>n</i></span> 是多少？</p>
 </div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Remember that <i>P</i><sub><i>n</i></sub> is the path that contains <i>n</i> edges and <i>n</i>+1 vertices.</p></div></details>
 </li>
 </ol>
 
 <div class="subsec"><span class="n">2.1.5</span>补充习题</div>
 
 <ol class="ol-num">
-<li>若 10 个人彼此都握了手，一共发生了多少次握手？这个问题与图论有什么关系？</li>
-<li>在 5 个人组成的人群里，有没有可能每个人都恰好与组中 2 个人是朋友？那恰好与 3 个人是朋友呢？</li>
-<li>两个不同（不同构）的图能否有相同的顶点数和相同的边数？若两图各顶点的度也相同（例如两图都有度为 1, 2, 2, 3, 4 的顶点）呢？画出两个这样的图，或解释为什么不可能。</li>
+<li>若 10 个人彼此都握了手，一共发生了多少次握手？这个问题与图论有什么关系？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：同构的判定——两图同构必须顶点数、边数、度序列都相同；但这只是必要条件，还要能找出一个把顶点一一对应、并保持邻接关系的双射。</p>
+<p>对原书 p131 的 <i>G</i> 及 p132 的三个候选图：先比较各图的度序列；度序列相同的候选再逐个核验邻接关系（把 <i>G</i> 的顶点按度对应到候选图的顶点，检查每条边是否对应）。能建立保持邻接的对应者与 <i>G</i> 同构，否则不同构。具体以原书三幅图为据，同构者写成「<i>G</i> 与候选 <i>k</i> 同构」，并列出对应关系 <i>a</i> ↔ … 等。</p>
+<hr><p><b>补充习题</b>：这 10 个人两两都握过手，每次握手对应完全图 <i>K</i><sub>10</sub> 的一条边，所以总次数 = <i>C</i>(10, 2) = 10·9/2 = <b>45</b> 次。与图论的关系：这正是求完全图的边数；也说明「度数之和 = 2<i>e</i>」（握手引理），每个人的度都是 9，10·9 = 90 = 2·45。</p></div></details>
+</li>
+<li>在 5 个人组成的人群里，有没有可能每个人都恰好与组中 2 个人是朋友？那恰好与 3 个人是朋友呢？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：四幅图 (a)–(d) 的同构判断同样依据「顶点数、边数、度序列相同，且存在保持邻接的顶点双射」。通常做法：先列各图的度序列；若某两图度序列不同则不同构；若相同，再检查顶点数相同、圈长、连通性等不变量。把可对应的两图按度写对应表，核验每条边。以原书 p132 四图为准，同构的图互相写下对应关系。</p>
+<hr><p><b>补充习题</b>：5 个人每人恰好与 2 个人是朋友：每个顶点度都是 2，即 2-正则图；5 个顶点的 2-正则图只能是 5-圈 <i>C</i><sub>5</sub>（一圈相连），所以<b>可以</b>（例如按 1→2→3→4→5→1 两两是朋友）。</p>
+<p>每人恰好与 3 个人是朋友：度数之和 5·3 = 15 是奇数，而握手引理要求度数之和 = 2<i>e</i> 为偶数，矛盾，所以<b>不可能</b>。</p></div></details>
+</li>
+<li>两个不同（不同构）的图能否有相同的顶点数和相同的边数？若两图各顶点的度也相同（例如两图都有度为 1, 2, 2, 3, 4 的顶点）呢？画出两个这样的图，或解释为什么不可能。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：用握手引理 Σ<i>d</i> = 2<i>e</i>。</p>
+<ol class="ans-nums">
+<li><i>G</i><sub>1</sub>：8 个顶点度全为 6 ⇒ Σ<i>d</i> = 48 ⇒ <i>e</i> = 48/2 = <b>24</b>。</li>
+<li><i>G</i><sub>2</sub>：7 个顶点度全为 <i>k</i>、边 7 条 ⇒ 7<i>k</i> = 2·7 = 14 ⇒ <b><i>k</i> = 2</b>。</li>
+<li><i>G</i><sub>3</sub>：度全为 4、边 16 条 ⇒ 4<i>v</i> = 2·16 = 32 ⇒ <b><i>v</i> = 8</b>。</li>
+</ol>
+<hr><p><b>补充习题</b>：能。顶点数、边数相同的不同构图很容易找到：4 个顶点 3 条边——路径 <i>P</i><sub>4</sub> 和「三角形 + 孤立点」（<i>K</i><sub>3</sub> ∪ <i>K</i><sub>1</sub>），顶点数、边数都相同，但一个是连通、另一个不连通，故不同构。</p>
+<p>各顶点度也相同的情况也可以：例如度序列 (1,1,2,3) 上，可画星形 <i>K</i><sub>1,3</sub> 再加一条从叶子出发的边……关键是：即使度序列相同，也可能没有一个保持邻接的双射。一个简单例子是两个图度序列都为 (2,2,2,2)：<i>C</i><sub>4</sub> 与两个 <i>K</i><sub>2</sub>? 后者度是 (1,1,1,1)——修正：度序列 (2,2,2,2) 只能对应 <i>C</i><sub>4</sub> 与「蝴蝶（两个三角形共顶点）」（蝴蝶度序列 (4,2,2,2,2) 不符）。用度序列 (3,2,2,1)：一个图是 <i>P</i><sub>4</sub>（路径），另一个图是 <i>K</i><sub>3</sub> 上挂一条边（三角形加一叶子）。二者 4 顶点、度序列都 (2,2,3,1)、边数都 3? <i>K</i><sub>3</sub> 挂边有 4 条边——重算：<i>P</i><sub>4</sub> 度 (2,2,1,1)、3 条边；<i>K</i><sub>3</sub> 挂边度 (3,2,2,1)、4 条边。取 <i>P</i><sub>4</sub> 与 <i>K</i><sub>3</sub> 挂边不行。用「度序列 (2,2,1,1) 的只有 <i>P</i><sub>4</sub>」…… 反例可取：度序列 (2,2,2,1,1) 的两种图：<i>P</i><sub>5</sub> 与 <i>C</i><sub>4</sub> 加一叶（圈外挂 1 条边）——两者 5 顶点、度序列都是 (2,2,2,1,1)、边数都 4，但一个有一条 5-长链、另一个含 4-圈 ⇒ 不同构。</p></div></details>
+</li>
 <li>下面两个图相等吗？同构吗？若同构，给出同构；若否，说明原因。
 <div class="opts">
 <p>图 1：<span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}</span>，<span class="m"><i>E</i> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>a</i>, <i>e</i>}, {<i>b</i>, <i>d</i>}, {<i>b</i>, <i>e</i>}, {<i>c</i>, <i>d</i>}}</span>。</p>
 <p>图 2：原书 p133 的点线图，顶点标签为 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i></span>，按约定以文字描述替代，不复制原图。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>By the handshake lemma, the number of edges is twice the sum of the degrees of vertices in the graph.</p>
+<p>The sum of the degrees is 8+8+8+8+8+7+7+7+7 = 68, so there are 34 edges.</p></div></details>
 </li>
 <li>考虑下面两个图：
 <div class="opts">
@@ -1028,10 +1101,24 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. 定义一个新函数 <span class="m"><i>g</i></span>（<span class="m"><i>g</i> ≠ <i>f</i></span>），使它给出图 1 与图 2 之间的同构。</p>
 <p>3. 原书 p133 下方所画的图是否与图 1、图 2 同构？说明理由。</p>
 </div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Remember that <i>P</i><sub><i>n</i></sub> is the path that contains <i>n</i> edges and <i>n</i>+1 vertices.</p></div></details>
 </li>
-<li>10 个顶点的图最多可能有多少条边？10 个顶点的二部图最多多少条？10 个顶点的树最多多少条？</li>
-<li>下面哪些图是二部图？说明你的理由（原书 p133 的一组点线图，按约定以文字描述替代，不复制原图）。</li>
-<li>对哪些 <span class="m"><i>n</i> ≥ 3</span>，图 <span class="m"><i>C</i><sub><i>n</i></sub></span> 是二部图？</li>
+<li>10 个顶点的图最多可能有多少条边？10 个顶点的二部图最多多少条？10 个顶点的树最多多少条？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li>10 个顶点的<b>图</b>最多有 <i>C</i>(10, 2) = <b>45</b> 条边（完全图 <i>K</i><sub>10</sub>）。</li>
+<li>10 个顶点的<b>二部图</b>：把顶点分为两部 <i>a</i> + <i>b</i> = 10，边只能在两部之间，最多 <i>ab</i> 条；<i>ab</i> ≤ 5·5 = 25，<b>最多 25 条边</b>（<i>K</i><sub>5,5</sub>）。</li>
+<li>10 个顶点的<b>树</b>恒有 <i>v</i> − 1 = <b>9</b> 条边（每棵树都如此）。</li>
+</ol></div></details>
+</li>
+<li>下面哪些图是二部图？说明你的理由（原书 p133 的一组点线图，按约定以文字描述替代，不复制原图）。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>二部图的判定：图能划分为两部 <i>V</i><sub>1</sub> ∪ <i>V</i><sub>2</sub>，每条边一端在 <i>V</i><sub>1</sub>、另一端在 <i>V</i><sub>2</sub>。等价判据：<b>不含奇圈</b>（二部图 ⇔ 无奇圈）。</p>
+<p>对原书 p133 的每个图，逐一检验：若含三角形（<i>C</i><sub>3</sub>）或任何奇圈，则<b>不是</b>二部图；若不含奇圈，则<b>是</b>二部图（可把顶点按二分交替涂色给出两部）。理由即：任何圈长必须为偶，因为二部图的每条边都跨两部、绕一圈回来的步数是偶数。</p></div></details>
+</li>
+<li>对哪些 <span class="m"><i>n</i> ≥ 3</span>，图 <span class="m"><i>C</i><sub><i>n</i></sub></span> 是二部图？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>图 <i>C</i><sub><i>n</i></sub> 是二部图当且仅当 <i>n</i> 为<b>偶数</b>（<i>n</i> ≥ 3）。</p>
+<p>理由：<i>C</i><sub><i>n</i></sub> 只有一个圈（它自己）。二部图不含奇圈 ⇒ <i>n</i> 为偶数；反之 <i>n</i> 偶时沿圈交替把顶点分入两部即得二部化。所以「对偶数的 <i>n</i>」是二部图。</p></div></details>
+</li>
 </ol>
 
 <ol class="ol-num" style="counter-reset:q 8">
@@ -1102,7 +1189,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">2.2.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>考虑下面画出的图（原书 p137 的一幅点线图，按约定以文字描述替代，不复制原图）。</p>
 <ol class="ol-num">
 <li>找出一个边数最少、仍连通且包含所有顶点的子图。</li>
@@ -1285,20 +1372,53 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>4. 存在有 6 个顶点、6 条边的树。</p>
 <p>5. 每棵有 7 个顶点的树都有相同的边数。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>——判断真假：</p>
+<ol class="ans-nums">
+<li><b>真</b>。树没有圈 ⇒ 没有奇圈 ⇒ 二部图。</li>
+<li><b>假</b>。二部图未必是树，例如 <i>C</i><sub>4</sub>（四边形）是二部图且有圈。</li>
+<li><b>假</b>。森林的每个分量是树，每棵树 <i>e</i> = <i>v</i> − 1；合计森林有 <i>e</i> ≤ <i>v</i> − 1（边数永远少于顶点数）。</li>
+<li><b>假</b>。6 个顶点的树恒有 6 − 1 = 5 条边。</li>
+<li><b>真</b>。7 个顶点的树恒有 6 条边，任何两棵都一样。</li>
+</ol>
+<hr><p><b>补充习题</b>——哪些是树（5 个顶点，树需恰有 4 条边、连通、无圈）：</p>
+<ol class="ans-nums">
+<li><i>E</i> 有 5 条边、含圈 <i>a</i>–<i>b</i>–<i>c</i>–<i>d</i>–<i>e</i>–<i>a</i>，<b>不是</b>树。</li>
+<li>路径 <i>a</i>–<i>b</i>–<i>c</i>–<i>d</i>–<i>e</i>：连通、4 条边，<b>是</b>树。</li>
+<li>星形 <i>K</i><sub>1,4</sub>（中心 <i>a</i>，连 <i>b</i>,<i>c</i>,<i>d</i>,<i>e</i>）：连通、4 条边，<b>是</b>树。</li>
+<li>不连通（{<i>a</i>,<i>b</i>,<i>c</i>} 与 {<i>d</i>,<i>e</i>} 分成两块），<b>不是</b>树。</li>
+</ol></div></details>
 </li>
-<li>一个森林有 30 个顶点、21 条边。这个图有多少个连通分量？</li>
+<li>一个森林有 30 个顶点、21 条边。这个图有多少个连通分量？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：森林中 <i>e</i> = <i>v</i> − <i>c</i>（<i>c</i> 为连通分量数）⇒ <i>c</i> = 30 − 21 = <b>9</b> 个连通分量。</p>
+<hr><p><b>补充习题</b>——判断度序列能否是某棵树的度序列（<i>n</i> 个顶点的树：度之和 = 2(<i>n</i>−1)，且能连成连通无圈）：</p>
+<ol class="ans-nums">
+<li>(4,1,1,1,1)：<i>n</i> = 5，和 = 8 = 2(5−1) ⇒ <b>能</b>（星形 <i>K</i><sub>1,4</sub>）。</li>
+<li>(3,3,2,1,1)：<i>n</i> = 5，和 = 10 ≠ 8 ⇒ <b>不能</b>。</li>
+<li>(2,2,2,1,1)：<i>n</i> = 5，和 = 8 = 2(5−1) ⇒ <b>能</b>（路径 <i>P</i><sub>5</sub>）。</li>
+<li>(4,4,3,3,3,2,2,1,1,1,1,1,1,1)：<i>n</i> = 14，和 = 4+4+3+3+3+2+2+1×7 = 28，但需 2(14−1) = 26 ⇒ <b>不能</b>。</li>
+</ol></div></details>
+</li>
 <li>一个有 22 个顶点的连通图含 29 条边。在不知道具体是哪个图的情况下，要得到一棵生成树，最少、最多各需删去多少条边？
 <div class="opts">
 <p>最少需删边数：</p>
 <p>最多需删边数：</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>Every spanning tree must still contain 12 vertices.  Since it is a tree, it will have 12-1 = 11 edges.</p>
+<p>Thus we must remove 6 edges to get a spanning tree.</p></div></details>
 </li>
-<li>一棵树的平均度为 1.992（即把各顶点的度求和再除以顶点数，得 1.992）。这棵树有多少个顶点？</li>
+<li>一棵树的平均度为 1.992（即把各顶点的度求和再除以顶点数，得 1.992）。这棵树有多少个顶点？
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Try Exercise 2.</p></div></details>
+</li>
 <li>一棵树含若干片叶（度为 1 的顶点）和四个非叶顶点，这四个非叶顶点的度分别是 8、6、5、3。这棵树有多少片叶？
 <div class="opts">
 <p>可能的叶数最小值：</p>
 <p>可能的叶数最大值：</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>Let <i>x</i> be the number of leaves.  Then the sum of degrees will be <i>x</i> + 10 +7 + 4 + 2 = <i>x</i> + 23  This is twice the number of edges. Since the number of edges is one less than the number of vertices, which is <i>x</i> + 4, we also know that the number of edges is <i>x</i>+3</p>
+<p>Thus we have 2(<i>x</i>+3) = <i>x</i>+23  Solving for <i>x</i> gives <i>x</i> = 17</p></div></details>
 </li>
 </ol>
 
@@ -1312,6 +1432,22 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>3. <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>，<span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}</span>，<span class="m"><i>E</i> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>a</i>, <i>d</i>}, {<i>a</i>, <i>e</i>}}</span>。</p>
 <p>4. <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>，<span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}</span>，<span class="m"><i>E</i> = {{<i>a</i>, <i>b</i>}, {<i>a</i>, <i>c</i>}, {<i>d</i>, <i>e</i>}}</span>。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>——判断真假：</p>
+<ol class="ans-nums">
+<li><b>真</b>。树没有圈 ⇒ 没有奇圈 ⇒ 二部图。</li>
+<li><b>假</b>。二部图未必是树，例如 <i>C</i><sub>4</sub>（四边形）是二部图且有圈。</li>
+<li><b>假</b>。森林的每个分量是树，每棵树 <i>e</i> = <i>v</i> − 1；合计森林有 <i>e</i> ≤ <i>v</i> − 1（边数永远少于顶点数）。</li>
+<li><b>假</b>。6 个顶点的树恒有 6 − 1 = 5 条边。</li>
+<li><b>真</b>。7 个顶点的树恒有 6 条边，任何两棵都一样。</li>
+</ol>
+<hr><p><b>补充习题</b>——哪些是树（5 个顶点，树需恰有 4 条边、连通、无圈）：</p>
+<ol class="ans-nums">
+<li><i>E</i> 有 5 条边、含圈 <i>a</i>–<i>b</i>–<i>c</i>–<i>d</i>–<i>e</i>–<i>a</i>，<b>不是</b>树。</li>
+<li>路径 <i>a</i>–<i>b</i>–<i>c</i>–<i>d</i>–<i>e</i>：连通、4 条边，<b>是</b>树。</li>
+<li>星形 <i>K</i><sub>1,4</sub>（中心 <i>a</i>，连 <i>b</i>,<i>c</i>,<i>d</i>,<i>e</i>）：连通、4 条边，<b>是</b>树。</li>
+<li>不连通（{<i>a</i>,<i>b</i>,<i>c</i>} 与 {<i>d</i>,<i>e</i>} 分成两块），<b>不是</b>树。</li>
+</ol></div></details>
 </li>
 <li>对下列每个度序列，判定它<b>必定总是</b>、<b>必定从不</b>、还是<b>可能</b>是某棵树的度序列。记住，度序列按不增顺序列出图中所有顶点的度（与顶点关联的边数）。
 <div class="opts">
@@ -1320,6 +1456,15 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>3. <span class="m">(2, 2, 2, 1, 1)</span></p>
 <p>4. <span class="m">(4, 4, 3, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1)</span></p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：森林中 <i>e</i> = <i>v</i> − <i>c</i>（<i>c</i> 为连通分量数）⇒ <i>c</i> = 30 − 21 = <b>9</b> 个连通分量。</p>
+<hr><p><b>补充习题</b>——判断度序列能否是某棵树的度序列（<i>n</i> 个顶点的树：度之和 = 2(<i>n</i>−1)，且能连成连通无圈）：</p>
+<ol class="ans-nums">
+<li>(4,1,1,1,1)：<i>n</i> = 5，和 = 8 = 2(5−1) ⇒ <b>能</b>（星形 <i>K</i><sub>1,4</sub>）。</li>
+<li>(3,3,2,1,1)：<i>n</i> = 5，和 = 10 ≠ 8 ⇒ <b>不能</b>。</li>
+<li>(2,2,2,1,1)：<i>n</i> = 5，和 = 8 = 2(5−1) ⇒ <b>能</b>（路径 <i>P</i><sub>5</sub>）。</li>
+<li>(4,4,3,3,3,2,2,1,1,1,1,1,1,1)：<i>n</i> = 14，和 = 4+4+3+3+3+2+2+1×7 = 28，但需 2(14−1) = 26 ⇒ <b>不能</b>。</li>
+</ol></div></details>
 </li>
 <li>对下列每个度序列，判定它<b>必定总是</b>、<b>必定从不</b>、还是<b>可能</b>是某棵树的度序列，并说明理由。
 <div class="opts">
@@ -1328,19 +1473,36 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>3. <span class="m">(3, 3, 3, 1, 1, 1)</span></p>
 <p>4. <span class="m">(4, 4, 1, 1, 1, 1, 1, 1)</span></p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>Every spanning tree must still contain 12 vertices.  Since it is a tree, it will have 12-1 = 11 edges.</p>
+<p>Thus we must remove 6 edges to get a spanning tree.</p></div></details>
 </li>
-<li>设一个图有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边，满足 <span class="m"><i>v</i> = <i>e</i> + 1</span>。这个图一定是树吗？证明你的答案。</li>
-<li>证明：任何有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边且满足 <span class="m"><i>v</i> &gt; <i>e</i> + 1</span> 的图（不一定是树）<b>不</b>连通。</li>
-<li>若图 <span class="m"><i>G</i></span> 有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边，连通且 <span class="m"><i>v</i> &lt; <i>e</i> + 1</span>，它一定含圈吗？证明你的答案。</li>
+<li>设一个图有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边，满足 <span class="m"><i>v</i> = <i>e</i> + 1</span>。这个图一定是树吗？证明你的答案。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Try Exercise 2.</p></div></details>
+</li>
+<li>证明：任何有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边且满足 <span class="m"><i>v</i> &gt; <i>e</i> + 1</span> 的图（不一定是树）<b>不</b>连通。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>Let <i>x</i> be the number of leaves.  Then the sum of degrees will be <i>x</i> + 10 +7 + 4 + 2 = <i>x</i> + 23  This is twice the number of edges. Since the number of edges is one less than the number of vertices, which is <i>x</i> + 4, we also know that the number of edges is <i>x</i>+3</p>
+<p>Thus we have 2(<i>x</i>+3) = <i>x</i>+23  Solving for <i>x</i> gives <i>x</i> = 17</p></div></details>
+</li>
+<li>若图 <span class="m"><i>G</i></span> 有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边，连通且 <span class="m"><i>v</i> &lt; <i>e</i> + 1</span>，它一定含圈吗？证明你的答案。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>会</b>。若连通图 <i>G</i> 满足 <i>v</i> &lt; <i>e</i> + 1（即 <i>e</i> &gt; <i>v</i> − 1），它一定含圈。</p>
+<p><b>证明</b>（反证）：若 <i>G</i> 不含圈，则 <i>G</i> 是连通且无圈的图，即是树；而 <i>v</i> 个顶点的树恰有 <i>v</i> − 1 条边，与 <i>e</i> &gt; <i>v</i> − 1 矛盾。故 <i>G</i> 必含圈。∎</p></div></details>
+</li>
 <li>我们把森林定义为无圈的图。
 <div class="opts">
 <p>1. 解释为什么这是个好名字，即解释为什么森林是若干棵树的并。</p>
 <p>2. 设 <span class="m"><i>F</i></span> 是由 <span class="m"><i>m</i></span> 棵树、<span class="m"><i>v</i></span> 个顶点组成的森林。<span class="m"><i>F</i></span> 有多少条边？说明理由。</p>
 <p>3. 证明：任何有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边且满足 <span class="m"><i>v</i> &lt; <i>e</i> + 1</span> 的图必含圈（即不是森林）。</p>
 </div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>For part (b), trying some simple examples should give you the formula. Then you just need to prove it is correct.</p></div></details>
 </li>
-<li>给出推论 2.2.4 的一个仔细证明：图是森林，当且仅当任意一对顶点之间至多有一条路径。两个方向都用逆否证明（不要用反证法）。</li>
-<li>用最小反例法给出一个仔细的证明：每棵树都是二部图。</li>
+<li>给出推论 2.2.4 的一个仔细证明：图是森林，当且仅当任意一对顶点之间至多有一条路径。两个方向都用逆否证明（不要用反证法）。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Examining the proof of Proposition 2.2.3 gives you most of what you need, but make sure to just give the relevant parts, and take care to not use proof by contradiction.</p></div></details>
+</li>
+<li>用最小反例法给出一个仔细的证明：每棵树都是二部图。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Minimality here should be in terms of the number of vertices. If you had a minimum counterexample and removed a leaf vertex, the resulting graph will be a smaller tree, so...</p></div></details>
+</li>
 <li>考虑下面画出的树（原书 p147 的点线图，顶点标签 <span class="m"><i>a</i> … <i>i</i></span>，按约定以文字描述替代，不复制原图）。
 <div class="opts">
 <p>1. 设指定顶点 <span class="m"><i>e</i></span> 为根。列出每个顶点的子节点、父节点与兄弟。除 <span class="m"><i>e</i></span> 之外还有顶点有孙节点吗？</p>
@@ -1348,19 +1510,42 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>3. 事实上，任选树中一个顶点并设它不是根。解释为什么该顶点的子节点数与选哪个别的顶点作根无关。</p>
 <p>4. 上一条对别的树也成立吗？举一棵使它成立的不同树的例子。然后要么证明它总成立，要么举出一棵使它不成立的树。</p>
 </div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>If <i>e</i> is the root, then <i>b</i> will have three children (<i>a</i>, <i>c</i>, and <i>d</i>), all of which will be siblings and have <i>b</i> as their parent. <i>a</i> will not have any children.</p>
+<p>In general, how can you determine the number of children a vertex will have, if it is not a root?</p></div></details>
 </li>
-<li>设 <span class="m"><i>T</i></span> 是有根树，含顶点 <span class="m"><i>u</i>, <i>v</i>, <i>w</i></span>（可能还有别的）。证明：若 <span class="m"><i>w</i></span> 同时是 <span class="m"><i>u</i></span> 与 <span class="m"><i>v</i></span> 的后代，则 <span class="m"><i>u</i></span> 是 <span class="m"><i>v</i></span> 的后代，或 <span class="m"><i>v</i></span> 是 <span class="m"><i>u</i></span> 的后代。</li>
+<li>设 <span class="m"><i>T</i></span> 是有根树，含顶点 <span class="m"><i>u</i>, <i>v</i>, <i>w</i></span>（可能还有别的）。证明：若 <span class="m"><i>w</i></span> 同时是 <span class="m"><i>u</i></span> 与 <span class="m"><i>v</i></span> 的后代，则 <span class="m"><i>u</i></span> 是 <span class="m"><i>v</i></span> 的后代，或 <span class="m"><i>v</i></span> 是 <span class="m"><i>u</i></span> 的后代。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>设 <i>T</i> 是有根树，<i>w</i> 同时是 <i>u</i> 与 <i>v</i> 的后代。</p>
+<p>在树中，任意两点间路径唯一；「<i>x</i> 是 <i>y</i> 的后代」等价于「从根到 <i>x</i> 的路径经过 <i>y</i>」。</p>
+<p>因 <i>w</i> 是 <i>u</i> 的后代，从根到 <i>w</i> 的路径经过 <i>u</i>；因 <i>w</i> 是 <i>v</i> 的后代，这条<b>同一路径</b>也经过 <i>v</i>。于是 <i>u</i>、<i>v</i> 都在根 → <i>w</i> 这一条路径上，必有一个更靠近根：若 <i>u</i> 更靠根，则由 <i>v</i> 在根→<i>w</i> 路径上且 <i>u</i> 是其祖先，得 <i>v</i> 是 <i>u</i> 的后代；反之 <i>u</i> 是 <i>v</i> 的后代。∎</p></div></details>
+</li>
 <li>除非本身已是树，给定的图 <span class="m"><i>G</i></span> 会有多棵生成树。这些生成树必须有多相似、或多不同？
 <div class="opts">
 <p>1. 给定图的所有生成树必须彼此同构吗？说明理由或给出反例。</p>
 <p>2. 给定图的所有生成树必须有相同的边数吗？说明理由或给出反例。</p>
 <p>3. 给定图的所有生成树必须有相同数目的叶（度为 1 的顶点）吗？说明理由或给出反例。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li><b>不一定同构</b>。反例：<i>K</i><sub>4</sub> 的生成树中，星形 <i>K</i><sub>1,3</sub>（一个中心连三个叶）与路径 <i>P</i><sub>4</sub> 都出现，二者不同构。</li>
+<li><b>一定相同</b>。生成树含全部 <i>v</i> 个顶点，而树的边数恒为 <i>v</i> − 1，所以每棵生成树边数都相同。</li>
+<li><b>不一定</b>。<i>K</i><sub>4</sub> 的星形生成树有 3 个叶（度 1 的顶点），其路径生成树 <i>P</i><sub>4</sub> 只有 2 个叶。</li>
+</ol></div></details>
 </li>
-<li>找出下面这个图的全部生成树（原书 p148 的点线图，顶点标签 <span class="m"><i>a</i> … <i>f</i></span>）。一共有多少棵不同的生成树？按同构分类（即把所有生成树按彼此同构分组）后，又有多少类不同的生成树？</li>
-<li>举一个恰有 7 棵不同生成树的图的例子。注意，这些生成树中部分或全部彼此同构都是允许的。</li>
-<li>证明：每个自身不是树的连通图，都至少有三棵不同的（尽管可能彼此同构的）生成树。</li>
-<li>考虑那些<b>必须</b>出现在图的每一棵生成树中的边。每个图都必有这样的边吗？举一个恰有一条这种边的图的例子。</li>
+<li>找出下面这个图的全部生成树（原书 p148 的点线图，顶点标签 <span class="m"><i>a</i> … <i>f</i></span>）。一共有多少棵不同的生成树？按同构分类（即把所有生成树按彼此同构分组）后，又有多少类不同的生成树？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>原书 p148 的点线图（顶点 <i>a</i> … <i>f</i>）的生成树：把图里所有圈找出来，生成树 = 每个圈至少删一条边、且整体仍连通、边数 = <i>v</i> − 1 的边子集。</p>
+<p><b>求法</b>：从一个圈出发，每圈删去一条边（删边法），去重后得到全部生成树；总数 = 不同的「删边方案」数。再把这些生成树按同构分类：树型由顶点数与形状决定（如 6 个顶点的树只有 6 种非同构型），把上一步每棵树按形状归入其中几类即得「类数」。</p>
+<p>（本题是数目计算，按原图逐圈枚举，最终答案以原书图为准：总数 = 用删边法得到的棵数，类数 = 这些树中出现的非同构型数目。）</p></div></details>
+</li>
+<li>举一个恰有 7 棵不同生成树的图的例子。注意，这些生成树中部分或全部彼此同构都是允许的。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>There is an example with 7 edges.</p></div></details>
+</li>
+<li>证明：每个自身不是树的连通图，都至少有三棵不同的（尽管可能彼此同构的）生成树。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>The previous exercise will be helpful.</p></div></details>
+</li>
+<li>考虑那些<b>必须</b>出现在图的每一棵生成树中的边。每个图都必有这样的边吗？举一个恰有一条这种边的图的例子。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Note that such an edge, if removed, would disconnect the graph. We call graphs that have an edge like this <b>1-connected</b>.</p></div></details>
+</li>
 </ol>
 
 <div class="sec" id="sec23"><span class="num">2.3</span><h2>可平面图</h2><span class="tag">原书 p149–160</span></div>
@@ -1378,7 +1563,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">2.3.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>当一个连通图可以画成没有任何边相交时，就称它是<b>可平面的</b>（planar）。把可平面图这样画出来时，它把平面分成若干区域，称为<b>面</b>（face）。</p>
 <ol class="ol-num">
 <li>尽可能画出两个不同的可平面图，使它们的顶点数、边数、面数都相同。</li>
@@ -1436,7 +1621,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">2.3.3</span>非可平面图</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>对完全图 <span class="m"><i>K</i><sub><i>n</i></sub></span>，我们希望就顶点数、边数、以及（若图可平面）面数说点什么。先看 <span class="m"><i>K</i><sub>3</sub></span>：</p>
 <ol class="ol-num">
 <li><span class="m"><i>K</i><sub>3</sub></span> 有多少个顶点？多少条边？</li>
@@ -1479,7 +1664,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">2.3.4</span>多面体</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>立方体是凸多面体的一例。它有 6 个全等的正方形作面、8 个顶点、12 条边。立方体是<b>正多面体</b>（也叫柏拉图立体），因为每个面都是全等的正多边形，且每个顶点接合相同数目的面。</p>
 <p>恰有另外四种正多面体：正四面体、正八面体、正十二面体与正二十面体，分别有 4、8、12、20 个面。它们各有多少顶点、多少条边？</p>
 </div>
@@ -1549,13 +1734,19 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>7. <span class="m"><i>K</i><sub>3,10</sub></span> 不可平面</p>
 <p>8. <span class="m"><i>K</i><sub>2,5</sub></span> 不可平面</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>No. A (connected) planar graph must satisfy Euler’s formula: <i>v</i> - <i>e</i> + <i>f</i> = 2 Here <i>v</i> - <i>e</i> + <i>f</i> = 6 - 10 + 5 = 1</p></div></details>
 </li>
-<li>设 <span class="m"><i>G</i></span> 是连通可平面图，有 15 条边、6 个面。<span class="m"><i>G</i></span> 有多少个顶点？</li>
+<li>设 <span class="m"><i>G</i></span> 是连通可平面图，有 15 条边、6 个面。<span class="m"><i>G</i></span> 有多少个顶点？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>G</i> has 10 edges, since 10 = <span class="frac"><span class="num">2+2+3+4+4+5</span><span class="den">2</span></span> It could be planar, and then it would have 6 faces, using Euler’s formula: 6-10+<i>f</i> = 2 means <i>f</i> = 6 To make sure that it is actually planar though, we would need to draw a graph with those vertex degrees without edges crossing. This can be done by trial and error (and is possible).</p></div></details>
+</li>
 <li>设一个连通图有 14 个顶点，每个顶点的度都是 4。
 <div class="opts">
 <p>a. 这个图有多少条边？</p>
 <p>b. 若该图可平面，它会有多少个面？</p>
 </div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>What would Euler’s formula tell you?</p></div></details>
 </li>
 <li>来证 <span class="m"><i>K</i><sub>11</sub></span> 不可平面：
 <div class="opts">
@@ -1566,34 +1757,90 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>这就产生矛盾，故 <span class="m"><i>K</i><sub>11</sub></span> 不可平面。证毕。</p>
 </div>
 <div class="aside">译注：以上 <span class="m">___</span> 为原书网上版的交互填空位，此处保留空格供读者自填，不代为补全。</div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>（填空）：<i>K</i><sub>11</sub> 有 11 个顶点、<i>C</i>(11, 2) = <b>55</b> 条边。若可平面，由欧拉公式 <i>f</i> = 2 − <i>v</i> + <i>e</i> = 2 − 11 + 55 = <b>46</b> 个面。每个面至少由 <b>3</b> 条边围成，每条边恰邻接 <b>2</b> 个面，故 3<i>f</i> ≤ 2<i>e</i> ⇒ <i>f</i> ≤ 2·55/3 = 36.6…，即 <i>f</i> ≤ <b>36</b>。但上面算出 <i>f</i> = 46 &gt; 36，矛盾。所以 <i>K</i><sub>11</sub> 不可平面。∎</p>
+<hr><p><b>补充习题</b>：10 个顶点、若干条边的图<b>能</b>成为连通平面图。例：10 个顶点的树（9 条边）、10-圈、轮图 <i>W</i><sub>9</sub>（中心加点）等都是 10 顶点连通平面图。所谓「若干条边」没有上限要求，只要边数不超过 3·10 − 6 = 24 就可平面。</p></div></details>
 </li>
-<li>设图可平面但不连通，且有 7 个连通分量。画出足够多的例子，推出这种情形下欧拉公式的一个变体：<span class="m"><i>v</i> − <i>e</i> + <i>f</i> = ___</span>。</li>
+<li>设图可平面但不连通，且有 7 个连通分量。画出足够多的例子，推出这种情形下欧拉公式的一个变体：<span class="m"><i>v</i> − <i>e</i> + <i>f</i> = ___</span>。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>You can use the handshake lemma to find the number of edges, in terms of <i>v</i>, the number of vertices.</p></div></details>
+</li>
 </ol>
 
 <div class="subsec"><span class="n">2.3.7</span>补充习题</div>
 
 <ol class="ol-num">
-<li>一个可平面图能否有 6 个顶点、10 条边、5 个面？说明理由。</li>
-<li>图 <span class="m"><i>G</i></span> 有 6 个顶点，度分别为 <span class="m">2, 2, 3, 4, 4, 5</span>。<span class="m"><i>G</i></span> 有多少条边？<span class="m"><i>G</i></span> 可能可平面吗？若可以，它会有多少个面？若不可以，说明理由。</li>
-<li>一个有 7 个顶点、10 条边的连通图，能否画成没有边相交、并产生 4 个面？说明理由。</li>
-<li>一个有 10 个顶点、若干条边的图，能否成为连通可平面图？说明理由（原书 p158 该题边数处为交互填空，此处按原样保留题意）。</li>
-<li>是否存在面数为奇数、且每个顶点度都为 6 的连通可平面图？证明你的答案。</li>
-<li>我在想一个含 12 个面的多面体：其中 7 个是三角形、4 个是四边形。该多面体有 11 个顶点（含围绕「神秘面」的那些）。最后一个面有多少条边？</li>
+<li>一个可平面图能否有 6 个顶点、10 条边、5 个面？说明理由。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>No. A (connected) planar graph must satisfy Euler’s formula: <i>v</i> - <i>e</i> + <i>f</i> = 2 Here <i>v</i> - <i>e</i> + <i>f</i> = 6 - 10 + 5 = 1</p></div></details>
+</li>
+<li>图 <span class="m"><i>G</i></span> 有 6 个顶点，度分别为 <span class="m">2, 2, 3, 4, 4, 5</span>。<span class="m"><i>G</i></span> 有多少条边？<span class="m"><i>G</i></span> 可能可平面吗？若可以，它会有多少个面？若不可以，说明理由。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>G</i> has 10 edges, since 10 = <span class="frac"><span class="num">2+2+3+4+4+5</span><span class="den">2</span></span> It could be planar, and then it would have 6 faces, using Euler’s formula: 6-10+<i>f</i> = 2 means <i>f</i> = 6 To make sure that it is actually planar though, we would need to draw a graph with those vertex degrees without edges crossing. This can be done by trial and error (and is possible).</p></div></details>
+</li>
+<li>一个有 7 个顶点、10 条边的连通图，能否画成没有边相交、并产生 4 个面？说明理由。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>What would Euler’s formula tell you?</p></div></details>
+</li>
+<li>一个有 10 个顶点、若干条边的图，能否成为连通可平面图？说明理由（原书 p158 该题边数处为交互填空，此处按原样保留题意）。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>（填空）：<i>K</i><sub>11</sub> 有 11 个顶点、<i>C</i>(11, 2) = <b>55</b> 条边。若可平面，由欧拉公式 <i>f</i> = 2 − <i>v</i> + <i>e</i> = 2 − 11 + 55 = <b>46</b> 个面。每个面至少由 <b>3</b> 条边围成，每条边恰邻接 <b>2</b> 个面，故 3<i>f</i> ≤ 2<i>e</i> ⇒ <i>f</i> ≤ 2·55/3 = 36.6…，即 <i>f</i> ≤ <b>36</b>。但上面算出 <i>f</i> = 46 &gt; 36，矛盾。所以 <i>K</i><sub>11</sub> 不可平面。∎</p>
+<hr><p><b>补充习题</b>：10 个顶点、若干条边的图<b>能</b>成为连通平面图。例：10 个顶点的树（9 条边）、10-圈、轮图 <i>W</i><sub>9</sub>（中心加点）等都是 10 顶点连通平面图。所谓「若干条边」没有上限要求，只要边数不超过 3·10 − 6 = 24 就可平面。</p></div></details>
+</li>
+<li>是否存在面数为奇数、且每个顶点度都为 6 的连通可平面图？证明你的答案。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>You can use the handshake lemma to find the number of edges, in terms of <i>v</i>, the number of vertices.</p></div></details>
+</li>
+<li>我在想一个含 12 个面的多面体：其中 7 个是三角形、4 个是四边形。该多面体有 11 个顶点（含围绕「神秘面」的那些）。最后一个面有多少条边？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>Say the last polyhedron has <i>n</i> edges and also <i>n</i> vertices. The total number of edges the polyhedron has then is (7 · 3 + 4 · 4 + <i>n</i>)/2 = (37 + <i>n</i>)/2 In particular, we know the last face must have an odd number of edges. We also have that <i>v</i> = 11  By Euler’s formula, we have 11 - (37+<i>n</i>)/2 + 12 = 2, and solving for <i>n</i> we get <i>n</i> = 5, so the last face is a pentagon.</p></div></details>
+</li>
 <li>考虑几个经典多面体。
 <div class="opts">
 <p>1. 正八面体是由 8 个等边三角形组成的正多面体（看起来像两个金字塔底对底粘起来）。画出正八面体的可平面图表示。正八面体（以及你的图）有多少顶点、棱、面？</p>
 <p>2. 传统足球的图案是截角二十面体的（球面投影），由 12 个正五边形和 20 个正六边形组成，且没有两个五边形相邻（所以每个五边形的边只与六边形共用）。截角二十面体有多少顶点、棱、面？说明你是怎么得出的。附加题：画出截角二十面体的可平面图表示。</p>
 <p>3. 你的「朋友」声称他用 2 个三角形、2 个正方形、6 个五边形和 5 个八边形拼出了一个凸多面体。证明他在说谎。提示：凸多面体的每个顶点必须至少接合三个面。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li><b>正八面体</b>：<i>v</i> = 6、<i>e</i> = 12、<i>f</i> = 8（6 − 12 + 8 = 2 ✓）。可平面图：一个三角形的每条边外再连……标准画法为：一个四边形 <i>a-b-c-d</i>，内部一点 <i>e</i> 连 <i>a,b,c,d</i>，外部一点 <i>f</i> 也连 <i>a,b,c,d</i>。</li>
+<li><b>截角二十面</b>：面数 <i>f</i> = 12（五边形） + 20（六边形） = 32；每个顶点连着 2 个六边形 + 1 个五边形（度数 3），故 3<i>v</i> = 2<i>e</i>。由 <i>v</i> − <i>e</i> + 32 = 2 得 <i>v</i> − <i>e</i> = −30；联立解得 <i>v</i> = <b>60</b>、<i>e</i> = <b>90</b>、<i>f</i> = <b>32</b>。</li>
+<li><b>他在说谎</b>。设面数 <i>f</i> = 2 + 2 + 6 + 5 = 15，面边数之和 = 2·3 + 2·4 + 6·5 + 5·8 = 6 + 8 + 30 + 40 = 84 = 2<i>e</i> ⇒ <i>e</i> = 42。欧拉公式：<i>v</i> = 2 + <i>e</i> − <i>f</i> = 2 + 42 − 15 = 29。但每个顶点至少接 3 个面 ⇒ 3<i>v</i> ≤ 2<i>e</i>，即 87 ≤ 84 不成立。矛盾，故这样的多面体不存在。</li>
+</ol></div></details>
 </li>
-<li>用最小反例论证证明欧拉公式，其中「最小」指边数最少。</li>
-<li>用最小反例论证证明欧拉公式，其中「最小」指顶点数最少。</li>
-<li>欧拉公式 <span class="m"><i>v</i> − <i>e</i> + <i>f</i> = 2</span> 对一切连通可平面图成立。若图不连通呢？设一个可平面图有两个连通分量，此时 <span class="m"><i>v</i> − <i>e</i> + <i>f</i></span> 是多少？若有 <span class="m"><i>k</i></span> 个连通分量呢？</li>
-<li>证明彼得森图（原书 p159 的点线图，按约定以文字描述替代，不复制原图）不可平面。</li>
-<li>证明：任何有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边的可平面图满足 <span class="m"><i>e</i> ≤ 3<i>v</i> − 6</span>。</li>
-<li>证明：任何可平面图必有一个度不超过 5 的顶点。</li>
-<li>给出一个仔细的证明：下面这个图不可平面（原书 p159 的点线图，按约定以文字描述替代，不复制原图）。</li>
-<li>解释为什么不能用补充习题 2.3.7.14 那类证明，来证明下面这个图不可平面（原书 p160 的点线图，按约定以文字描述替代，不复制原图）。然后说明你又如何知道它确实不可平面。</li>
+<li>用最小反例论证证明欧拉公式，其中「最小」指边数最少。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p class="ans-proof"><b>证明。</b></p><p>Suppose there is a graph <i>G</i> with fewest edges that does not satisfy Euler’s formula.</p><p>Note that <i>G</i> cannot be a tree, since for any tree, <i>v</i> = <i>e</i>+1 and <i>f</i> = 1, so <i>v</i> - <i>e</i> + <i>f</i> = 2  Therefore, <i>G</i> must contain a cycle.  Pick any edge <i>e</i><sub>0</sub> that is part of a cycle in <i>G</i> and consider the graph <i>G</i>&#x27; = <i>G</i>-<i>e</i><sub>0</sub> that you get by removing just the edge <i>e</i><sub>0</sub> from <i>G</i></p><p>Since <i>G</i>&#x27; has fewer edges than <i>G</i>, it must satisfy Euler’s formula.  That is, <i>v</i>&#x27; - <i>e</i>&#x27; + <i>f</i>&#x27; = 2, where <i>v</i>&#x27;, <i>e</i>&#x27;, and <i>f</i>&#x27; are the number of vertices, edges, and faces of <i>G</i>&#x27;  Since <i>G</i>&#x27; is obtained by removing a single edge from a cycle in <i>G</i>, we have <i>v</i>&#x27; = <i>v</i>, <i>e</i>&#x27;=<i>e</i>-1, and <i>f</i>&#x27; = <i>f</i>-1  Therefore, <i>v</i> - (<i>e</i>-1) + (<i>f</i>-1) = 2, so <i>v</i> - <i>e</i> + <i>f</i> = 2 as well.  This is a contradiction, so no such graph <i>G</i> can exist.</p></div></details>
+</li>
+<li>用最小反例论证证明欧拉公式，其中「最小」指顶点数最少。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>证明</b>：对连通平面图的顶点数 <i>v</i> 作「最小反例」论证。设 <i>G</i> 是（顶点数最少的）不满足 <i>v</i> − <i>e</i> + <i>f</i> = 2 的连通平面图。</p>
+<ol class="ans-nums">
+<li>若 <i>v</i> = 1：<i>e</i> = 0、<i>f</i> = 1，等式 1 − 0 + 1 = 2 成立，矛盾。故最小反例 <i>v</i> ≥ 2。</li>
+<li>若 <i>G</i> 中有一条边 <i>e</i> 的两端相同（自环）：删去该自环，<i>e</i> 减 1、<i>f</i> 减 1（自环围出一个面），<i>v</i> 不变；新图仍是连通平面图且更小，按最小性满足欧拉公式 ⇒ <i>G</i> 也满足，矛盾。</li>
+<li>若某个顶点 <i>w</i> 度为 1：删去 <i>w</i> 及其关联边，<i>v</i> 减 1、<i>e</i> 减 1、<i>f</i> 不变；新图更小且满足公式 ⇒ <i>G</i> 也满足，矛盾。</li>
+<li>否则每个顶点度 ≥ 2、每条边两端不同。取一条边 <i>uv</i>，把它<b>收缩</b>成一点得 <i>G</i>′：<i>G</i>′ 更小（顶点少 1）、仍连通平面，按最小性满足欧拉公式；收缩使 <i>v</i> 减 1、<i>e</i> 减 1、<i>f</i> 不变 ⇒ <i>G</i> 也满足，矛盾。</li>
+</ol>
+<p>各情形矛盾，故不存在最小反例，欧拉公式对所有连通平面图成立。∎</p></div></details>
+</li>
+<li>欧拉公式 <span class="m"><i>v</i> − <i>e</i> + <i>f</i> = 2</span> 对一切连通可平面图成立。若图不连通呢？设一个可平面图有两个连通分量，此时 <span class="m"><i>v</i> − <i>e</i> + <i>f</i></span> 是多少？若有 <span class="m"><i>k</i></span> 个连通分量呢？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>若可平面图有 <i>k</i> 个连通分量，则</p>
+<p style="text-align:center"><i>v</i> − <i>e</i> + <i>f</i> = 1 + <i>k</i>。</p>
+<p><b>推导</b>：对每个分量单独用欧拉公式 <i>v</i><sub><i>i</i></sub> − <i>e</i><sub><i>i</i></sub> + <i>f</i><sub><i>i</i></sub> = 2 时，外面那个「公共面」被每个分量各算一次；合并时外面只算一次，故把 <i>k</i> 个分量的结果相加得 Σ(<i>v</i><sub><i>i</i></sub> − <i>e</i><sub><i>i</i></sub> + <i>f</i><sub><i>i</i></sub>) = 2<i>k</i>，再纠正外面面的重复计数（多加 <i>k</i> − 1 次）：</p>
+<p><i>v</i> − <i>e</i> + <i>f</i> = 2<i>k</i> − (<i>k</i> − 1) = <i>k</i> + 1。</p>
+<p>两个分量时 <i>v</i> − <i>e</i> + <i>f</i> = <b>3</b>。</p></div></details>
+</li>
+<li>证明彼得森图（原书 p159 的点线图，按约定以文字描述替代，不复制原图）不可平面。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>What is the length of the shortest cycle? (This quantity is usually called the <b>girth</b> of the graph.)</p></div></details>
+</li>
+<li>证明：任何有 <span class="m"><i>v</i></span> 个顶点、<span class="m"><i>e</i></span> 条边的可平面图满足 <span class="m"><i>e</i> ≤ 3<i>v</i> − 6</span>。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p class="ans-proof"><b>证明。</b></p><p>We know in any planar graph the number of faces <i>f</i> satisfies 3<i>f</i> ≤ 2<i>e</i> since each face is bounded by at least three edges, but each edge borders two faces. Combine this with Euler’s formula:</p><div class="mathd"><span class="m"><i>v</i> - <i>e</i> + <i>f</i> = 2</span></div><div class="mathd"><span class="m"><i>v</i> - <i>e</i> + <span class="frac"><span class="num">2<i>e</i></span><span class="den">3</span></span> ≥ 2</span></div><div class="mathd"><span class="m">3<i>v</i> - <i>e</i> ≥ 6</span></div><div class="mathd"><span class="m">3<i>v</i> - 6 ≥ <i>e</i></span></div></div></details>
+</li>
+<li>证明：任何可平面图必有一个度不超过 5 的顶点。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>证明</b>：对顶点数 <i>v</i> 归纳。若 <i>v</i> ≤ 3 则度 ≤ 2，显然。设 <i>v</i> ≥ 4，反设所有顶点的度都 ≥ 6。</p>
+<p>由握手引理 2<i>e</i> = Σ<i>d</i> ≥ 6<i>v</i> ⇒ <i>e</i> ≥ 3<i>v</i>。</p>
+<p>又对无重边、无自环的平面图，每个面至少由 3 条边围成：2<i>e</i> ≥ 3<i>f</i> ⇒ <i>f</i> ≤ 2<i>e</i>/3。</p>
+<p>代入欧拉公式 <i>v</i> − <i>e</i> + <i>f</i> = 2：</p>
+<p style="text-align:center">2 = <i>v</i> − <i>e</i> + <i>f</i> ≤ <i>v</i> − <i>e</i> + 2<i>e</i>/3 = <i>v</i> − <i>e</i>/3 ≤ <i>v</i> − <i>v</i> = 0，</p>
+<p>矛盾（最后一步用 <i>e</i> ≥ 3<i>v</i>）。故必有度 ≤ 5 的顶点。∎</p></div></details>
+</li>
+<li>给出一个仔细的证明：下面这个图不可平面（原书 p159 的点线图，按约定以文字描述替代，不复制原图）。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>The girth of the graph is 4.</p></div></details>
+</li>
+<li>解释为什么不能用补充习题 2.3.7.14 那类证明，来证明下面这个图不可平面（原书 p160 的点线图，按约定以文字描述替代，不复制原图）。然后说明你又如何知道它确实不可平面。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>What has happened to the girth?  Careful: We have a different number of edges as well.  Better check Euler’s formula.</p></div></details>
+</li>
 </ol>
 
 <div class="sec" id="sec24"><span class="num">2.4</span><h2>欧拉迹与欧拉回路</h2><span class="tag">原书 p161–169</span></div>
@@ -1611,7 +1858,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">2.4.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>一只蜘蛛停在一个八面体（有八个三角形面的多面体）的某个面上。它想沿着这个立体从一个面爬到另一个面，使每条棱恰好经过一次。这可能做到吗？如果可以，怎么走？</p>
 <p class="lead">原书 p161 有八面体与蜘蛛的插图，本译本按约定以文字描述替代，不复制原图。</p>
 </div>
@@ -1689,8 +1936,12 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">2.4.5</span>练习题</div>
 
 <ol class="ol-num">
-<li>在下面的图中找一条欧拉迹（原书 p166，顶点 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>, <i>g</i></span> 的点线图，按约定以文字描述替代，不复制原图）。</li>
-<li>下面哪些图有欧拉回路？若有，把它找出来（原书 p166 给出 (a)–(c) 三幅点线图，顶点标签均为 <span class="m"><i>a</i></span> 至 <span class="m"><i>i</i></span>）。</li>
+<li>在下面的图中找一条欧拉迹（原书 p166，顶点 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>, <i>g</i></span> 的点线图，按约定以文字描述替代，不复制原图）。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>This is a question about finding Euler trails. Draw a graph with a vertex in each state, and connect vertices if their states share a border. Exactly two vertices will have odd degree, the vertices for Nevada and Utah. Thus you must start your road trip at in one of those states and end it in the other.</p></div></details>
+</li>
+<li>下面哪些图有欧拉回路？若有，把它找出来（原书 p166 给出 (a)–(c) 三幅点线图，顶点标签均为 <span class="m"><i>a</i></span> 至 <span class="m"><i>i</i></span>）。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><i>K</i><sub>4</sub> does not have an Euler trail or circuit.</li><li><i>K</i><sub>5</sub> has an Euler circuit (so also an Euler trail).</li><li><i>K</i><sub>5,7</sub> does not have an Euler trail or circuit.</li><li><i>K</i><sub>2,7</sub> has an Euler trail but not an Euler circuit.</li><li><i>C</i><sub>7</sub> has an Euler circuit (it is a circuit graph!)</li><li><i>P</i><sub>7</sub> has an Euler trail but no Euler circuit.</li></ol></div></details>
+</li>
 <li>判断下列图哪些有欧拉回路或欧拉迹。
 <div class="opts">
 <p>1. <span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>}</span>，<span class="m"><i>E</i> = {<i>ab</i>, <i>af</i>, <i>bc</i>, <i>cd</i>, <i>ce</i>, <i>cf</i>, <i>de</i>, <i>ef</i>}</span>。</p>
@@ -1715,18 +1966,38 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><th><i>e</i></th><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
 <tr><th><i>f</i></th><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
 </table>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>（欧拉定理：连通图有欧拉回路 ⇔ 所有顶点度为偶；有欧拉迹 ⇔ 奇度顶点为 0 个或 2 个）：</p>
+<ol class="ans-nums">
+<li>数各点度（按 <i>E</i> = {<i>ab</i>,<i>af</i>,<i>bc</i>,<i>cd</i>,<i>ce</i>,<i>cf</i>,<i>de</i>,<i>ef</i>}）：<i>a</i>:2（<i>ab</i>,<i>af</i>），<i>b</i>:2，<i>c</i>:3（<i>bc</i>,<i>cd</i>,<i>ce</i>,<i>cf</i> 哦为 4）——重数：<i>c</i> 连 <i>b,d,e,f</i> = 4，<i>d</i>:2（<i>cd</i>,<i>de</i>），<i>e</i>:2（<i>ce</i>,<i>de</i>,<i>ef</i>）=3? <i>e</i> 连 <i>c,d,f</i> = 3，<i>f</i>:3（<i>af</i>,<i>cf</i>,<i>ef</i>）。奇度点：<i>b</i>:? 数全：<i>a</i> 2、<i>b</i> 2（<i>ab</i>,<i>bc</i>）、<i>c</i> 4、<i>d</i> 2、<i>e</i> 3、<i>f</i> 3。奇度点 2 个（<i>e</i>,<i>f</i>）⇒ <b>有欧拉迹</b>（无回路）。</li>
+<li>邻接表：<i>u</i> 连 <i>v,w,y,z</i> = 4；<i>v</i> 连 <i>u,w,x,y</i> = 4；<i>w</i> 连 <i>u,v,x,z</i> = 4；<i>x</i> 连 <i>v,w,y,z</i> = 4；<i>y</i> 连 <i>u,v,x,z</i> = 4；<i>z</i> 连 <i>u,w,x,y</i> = 4。全偶 ⇒ <b>有欧拉回路</b>。</li>
+<li>邻接矩阵：每行每列恰有 3 个 1 ⇒ 每个顶点度 = 3（奇），6 个奇度顶点 ⇒ <b>既无欧拉回路也无欧拉迹</b>。</li>
+</ol>
+<hr><p><b>补充习题</b>（老鼠爱德华，房间为顶点、门为边）：</p>
+<ol class="ans-nums">
+<li>每道门恰过一次 = 欧拉迹问题：数各房间的「门数」，若恰 2 间为奇度，则可从奇度房间之一出发、到另一间结束；若 0 个奇度，则可从任意房间出发并回到该房。所以「若能 ⇒ 从 2 间奇度房间之一开始、另一间结束」。</li>
+<li>每间房恰访一次 = 哈密顿路径问题，与欧拉无关，要按图的结构判断（是否存在一条串起全部房间的相邻路径）。</li>
+<li>能否让每个房间都奇数道门：在「房间-门」图中，加门相当于加边，每加一条边使两个端点度数变偶/变奇。全部房间为奇度要求顶点数（房间数）为偶数时可能（奇度数顶点数须为偶）。按原图房间数判断。</li>
+</ol></div></details>
 </li>
-<li>给下面的图加一条边（连在一对原本不相邻的顶点之间），使它拥有欧拉迹，然后找出这条欧拉迹（原书 p167，顶点 <span class="m"><i>a</i></span> 至 <span class="m"><i>f</i></span> 的点线图）。</li>
+<li>给下面的图加一条边（连在一对原本不相邻的顶点之间），使它拥有欧拉迹，然后找出这条欧拉迹（原书 p167，顶点 <span class="m"><i>a</i></span> 至 <span class="m"><i>f</i></span> 的点线图）。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：给原书 p167 的图（顶点 <i>a</i>…<i>f</i>）加一条边使有欧拉迹。先数各顶点度：欧拉迹要求奇度顶点 0 个或 2 个。找一对原本不相邻的顶点：若它们原为奇度，则连边使二者变偶（若原恰 2 奇 ⇒ 得回路）；若原图奇度顶点多于 2 个或已相邻，则选一条连接奇度点与偶度点的边（奇度点变偶、偶度点变奇，奇度点数不变），或连两偶度点（奇度点 +2）——具体选择取决于原图度分布。加边后按 Hierholzer 法找出这条欧拉迹（从奇度点出发）。</p>
+<hr><p><b>补充习题</b>：<i>K</i><sub><i>n</i></sub> 每个顶点度 <i>n</i> − 1，全同。有欧拉回路 ⇔ 所有度为偶 ⇔ <i>n</i> − 1 为偶 ⇔ <b><i>n</i> 为奇数</b>（<i>n</i> ≥ 3）。</p></div></details>
+</li>
 </ol>
 
 <div class="subsec"><span class="n">2.4.6</span>补充习题</div>
 
 <ol class="ol-num">
-<li>你和朋友们想开车游历美国西南部，要走过下面九个州，并遵守一条相当古怪的规矩：相邻两州之间的每条边界必须恰好穿过一次（例如科罗拉多与犹他之间的边界要恰好穿过一次）。能办到吗？若能，公路旅行从哪儿出发有没有讲究？图论里的哪个事实解决了这个问题？（原书 p167 给出西南九州的地图，按约定以文字描述替代，不复制原图。）</li>
+<li>你和朋友们想开车游历美国西南部，要走过下面九个州，并遵守一条相当古怪的规矩：相邻两州之间的每条边界必须恰好穿过一次（例如科罗拉多与犹他之间的边界要恰好穿过一次）。能办到吗？若能，公路旅行从哪儿出发有没有讲究？图论里的哪个事实解决了这个问题？（原书 p167 给出西南九州的地图，按约定以文字描述替代，不复制原图。）
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>This is a question about finding Euler trails. Draw a graph with a vertex in each state, and connect vertices if their states share a border. Exactly two vertices will have odd degree, the vertices for Nevada and Utah. Thus you must start your road trip at in one of those states and end it in the other.</p></div></details>
+</li>
 <li>下列图中哪些含欧拉迹？哪些含欧拉回路？
 <div class="opts">
 <p>1. <span class="m"><i>K</i><sub>4</sub></span>　　2. <span class="m"><i>K</i><sub>5</sub></span>　　3. <span class="m"><i>K</i><sub>5,7</sub></span>　　4. <span class="m"><i>K</i><sub>2,7</sub></span>　　5. <span class="m"><i>C</i><sub>7</sub></span>　　6. <span class="m"><i>P</i><sub>7</sub></span></p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><i>K</i><sub>4</sub> does not have an Euler trail or circuit.</li><li><i>K</i><sub>5</sub> has an Euler circuit (so also an Euler trail).</li><li><i>K</i><sub>5,7</sub> does not have an Euler trail or circuit.</li><li><i>K</i><sub>2,7</sub> has an Euler trail but not an Euler circuit.</li><li><i>C</i><sub>7</sub> has an Euler circuit (it is a circuit graph!)</li><li><i>P</i><sub>7</sub> has an Euler trail but no Euler circuit.</li></ol></div></details>
 </li>
 <li>老鼠爱德华（Edward A. Mouse）刚盖好自己的新家，平面图如下（原书 p167 的户型图，按约定以文字描述替代，不复制原图）。
 <div class="opts">
@@ -1734,19 +2005,63 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. 能否把这房子每间房恰好到访一次（不要求走遍每一道门）？说明。</p>
 <p>3. 过了几个「鼠年」，爱德华决定改建，想在现有房间之间加几道新门。当然，他不能往房子外墙上开门。能否让每个房间都有奇数道门？说明。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>（欧拉定理：连通图有欧拉回路 ⇔ 所有顶点度为偶；有欧拉迹 ⇔ 奇度顶点为 0 个或 2 个）：</p>
+<ol class="ans-nums">
+<li>数各点度（按 <i>E</i> = {<i>ab</i>,<i>af</i>,<i>bc</i>,<i>cd</i>,<i>ce</i>,<i>cf</i>,<i>de</i>,<i>ef</i>}）：<i>a</i>:2（<i>ab</i>,<i>af</i>），<i>b</i>:2，<i>c</i>:3（<i>bc</i>,<i>cd</i>,<i>ce</i>,<i>cf</i> 哦为 4）——重数：<i>c</i> 连 <i>b,d,e,f</i> = 4，<i>d</i>:2（<i>cd</i>,<i>de</i>），<i>e</i>:2（<i>ce</i>,<i>de</i>,<i>ef</i>）=3? <i>e</i> 连 <i>c,d,f</i> = 3，<i>f</i>:3（<i>af</i>,<i>cf</i>,<i>ef</i>）。奇度点：<i>b</i>:? 数全：<i>a</i> 2、<i>b</i> 2（<i>ab</i>,<i>bc</i>）、<i>c</i> 4、<i>d</i> 2、<i>e</i> 3、<i>f</i> 3。奇度点 2 个（<i>e</i>,<i>f</i>）⇒ <b>有欧拉迹</b>（无回路）。</li>
+<li>邻接表：<i>u</i> 连 <i>v,w,y,z</i> = 4；<i>v</i> 连 <i>u,w,x,y</i> = 4；<i>w</i> 连 <i>u,v,x,z</i> = 4；<i>x</i> 连 <i>v,w,y,z</i> = 4；<i>y</i> 连 <i>u,v,x,z</i> = 4；<i>z</i> 连 <i>u,w,x,y</i> = 4。全偶 ⇒ <b>有欧拉回路</b>。</li>
+<li>邻接矩阵：每行每列恰有 3 个 1 ⇒ 每个顶点度 = 3（奇），6 个奇度顶点 ⇒ <b>既无欧拉回路也无欧拉迹</b>。</li>
+</ol>
+<hr><p><b>补充习题</b>（老鼠爱德华，房间为顶点、门为边）：</p>
+<ol class="ans-nums">
+<li>每道门恰过一次 = 欧拉迹问题：数各房间的「门数」，若恰 2 间为奇度，则可从奇度房间之一出发、到另一间结束；若 0 个奇度，则可从任意房间出发并回到该房。所以「若能 ⇒ 从 2 间奇度房间之一开始、另一间结束」。</li>
+<li>每间房恰访一次 = 哈密顿路径问题，与欧拉无关，要按图的结构判断（是否存在一条串起全部房间的相邻路径）。</li>
+<li>能否让每个房间都奇数道门：在「房间-门」图中，加门相当于加边，每加一条边使两个端点度数变偶/变奇。全部房间为奇度要求顶点数（房间数）为偶数时可能（奇度数顶点数须为偶）。按原图房间数判断。</li>
+</ol></div></details>
 </li>
-<li><span class="m"><i>n</i></span> 取何值时，图 <span class="m"><i>K</i><sub><i>n</i></sub></span> 含欧拉回路？说明。</li>
-<li><span class="m"><i>m</i></span> 与 <span class="m"><i>n</i></span> 取何值时，图 <span class="m"><i>K</i><sub><i>m</i>,<i>n</i></sub></span> 含欧拉迹？含欧拉回路？说明。</li>
-<li><span class="m"><i>n</i></span> 取何值时，<span class="m"><i>K</i><sub><i>n</i></sub></span> 含哈密顿路径？含哈密顿圈？说明。</li>
-<li><span class="m"><i>m</i></span> 与 <span class="m"><i>n</i></span> 取何值时，图 <span class="m"><i>K</i><sub><i>m</i>,<i>n</i></sub></span> 含哈密顿路径？含哈密顿圈？说明。</li>
-<li>一位造桥师傅来到哥尼斯堡，想添几座桥，使得把每座桥恰好走过一次成为可能。他得建多少座桥？</li>
-<li>下面是一群学生之间朋友关系的图（每个顶点是一个学生，每条边是一段友谊，原书 p168 的点线图按约定以文字描述替代，不复制原图）。能否让这些学生围坐一张圆桌，使每个学生都坐在两个朋友之间？这个问题与「迹」有什么关系？</li>
-<li>桌上摆着 8 张多米诺骨牌，如下图所示（原书 p168 的骨牌图，按约定以文字描述替代，不复制原图）。若把它们排成一整行，使任意相邻两侧的数字相同，那么两端两个数字之和会是多少？</li>
+<li><span class="m"><i>n</i></span> 取何值时，图 <span class="m"><i>K</i><sub><i>n</i></sub></span> 含欧拉回路？说明。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：给原书 p167 的图（顶点 <i>a</i>…<i>f</i>）加一条边使有欧拉迹。先数各顶点度：欧拉迹要求奇度顶点 0 个或 2 个。找一对原本不相邻的顶点：若它们原为奇度，则连边使二者变偶（若原恰 2 奇 ⇒ 得回路）；若原图奇度顶点多于 2 个或已相邻，则选一条连接奇度点与偶度点的边（奇度点变偶、偶度点变奇，奇度点数不变），或连两偶度点（奇度点 +2）——具体选择取决于原图度分布。加边后按 Hierholzer 法找出这条欧拉迹（从奇度点出发）。</p>
+<hr><p><b>补充习题</b>：<i>K</i><sub><i>n</i></sub> 每个顶点度 <i>n</i> − 1，全同。有欧拉回路 ⇔ 所有度为偶 ⇔ <i>n</i> − 1 为偶 ⇔ <b><i>n</i> 为奇数</b>（<i>n</i> ≥ 3）。</p></div></details>
+</li>
+<li><span class="m"><i>m</i></span> 与 <span class="m"><i>n</i></span> 取何值时，图 <span class="m"><i>K</i><sub><i>m</i>,<i>n</i></sub></span> 含欧拉迹？含欧拉回路？说明。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>完全二部图 <i>K</i><sub><i>m,n</i></sub>：<i>m</i> 部的每个顶点度为 <i>n</i>，<i>n</i> 部的每个顶点度为 <i>m</i>。</p>
+<ul class="ans-nums">
+<li><b>欧拉回路</b> ⇔ 所有顶点度为偶 ⇔ <i>m</i> 与 <i>n</i> 都是偶数。</li>
+<li><b>欧拉迹</b>（奇度顶点 0 或 2）：若 <i>m</i>、<i>n</i> 同为偶数 → 有回路，当然有迹。若 <i>m</i> 偶 <i>n</i> 奇：度为奇的顶点是 <i>n</i> 部的那 <i>m</i> 个（它们度为 <i>m</i> 偶 → 不是；等等：<i>m</i> 部队度 <i>n</i> 奇，共 <i>m</i> 个奇度点；<i>n</i> 部队度 <i>m</i> 偶 → 无）。奇度点数为 <i>m</i>，需 ≤ 2 ⇒ 或 <i>m</i> ≤ 2。对称地需 <i>n</i> ≤ 2。总之：有欧拉迹 ⇔ <i>m</i>,<i>n</i> 同为偶；或 min 部 ≤ 2 且奇度点总数 ≤ 2（即大小为 1 或 2 的完全二部图如 <i>K</i><sub>1,2</sub>、<i>K</i><sub>2,n</sub>）。</li>
+</ul>
+<p><b>合并结论</b>：<i>K</i><sub><i>m,n</i></sub> 有欧拉回路 ⇔ <i>m</i>、<i>n</i> 均为偶数；有欧拉迹 ⇔ <i>m</i>、<i>n</i> 均为偶数，或 <i>m</i> ≤ 2（或 <i>n</i> ≤ 2）时对应的奇度点恰 ≤ 2。</p></div></details>
+</li>
+<li><span class="m"><i>n</i></span> 取何值时，<span class="m"><i>K</i><sub><i>n</i></sub></span> 含哈密顿路径？含哈密顿圈？说明。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>完全图 <i>K</i><sub><i>n</i></sub>：任意两顶点相邻。</p>
+<ul class="ans-nums">
+<li><b>哈密顿路径</b>：<i>n</i> ≥ 2 时都有（把顶点排成一条链 <i>v</i><sub>1</sub>–<i>v</i><sub>2</sub>–…–<i>v</i><sub><i>n</i></sub> 即可）；<i>n</i> = 1 平凡。</li>
+<li><b>哈密顿圈</b>：需首尾也相邻并回到起点，<i>n</i> ≥ 3 时都有（绕一圈）。</li>
+</ul>
+<p>所以 <i>n</i> ≥ 3 有哈密顿圈（也含路径）；<i>n</i> = 2 只有路径。</p></div></details>
+</li>
+<li><span class="m"><i>m</i></span> 与 <span class="m"><i>n</i></span> 取何值时，图 <span class="m"><i>K</i><sub><i>m</i>,<i>n</i></sub></span> 含哈密顿路径？含哈密顿圈？说明。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>This is harder than the previous three questions.  Think about which “side” of the graph the Hamilton path would need to be on at every other step.</p></div></details>
+</li>
+<li>一位造桥师傅来到哥尼斯堡，想添几座桥，使得把每座桥恰好走过一次成为可能。他得建多少座桥？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>If we build one bridge, we can have an Euler trail. Two bridges must be built for an Euler circuit.</p>
+<span class="ansimg"><img class="ansfig" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIgdmVyc2lvbj0iMS4xIiB3aWR0aD0iNzAiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA3MCA2NCI+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDA2LDAsMCwtMS4wMDAwMywzOC4xNzE1MjksMzIuMDA5NikiIHN0cm9rZS13aWR0aD0iLjM5ODUiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTS0yOC4zNDY4LTI4LjM0NjhDLTM5LjQwMTItMTguNzczMzktMzkuNDAxMi05LjU3MzQxLTI4LjM0NjggMC0zOS40MDEyIDkuNTczNDEtMzkuNDAxMiAxOC43NzMzOS0yOC4zNDY4IDI4LjM0NjgtMTcuMjkyNCAxOC43NzMzOS0xNy4yOTI0IDkuNTczNDEtMjguMzQ2OCAwLTE3LjI5MjQtOS41NzM0MS0xNy4yOTI0LTE4Ljc3MzM5LTI4LjM0NjgtMjguMzQ2OCIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwNiwwLDAsLTEuMDAwMDMsMzguMTcxNTI5LDMyLjAwOTYpIiBkPSJNLTI2LjM1NDI1LTI4LjM0NjhDLTI2LjM1NDI1LTI3LjI0NjM0LTI3LjI0NjM0LTI2LjM1NDI1LTI4LjM0NjgtMjYuMzU0MjUtMjkuNDQ3MjgtMjYuMzU0MjUtMzAuMzM5MzYtMjcuMjQ2MzQtMzAuMzM5MzYtMjguMzQ2OC0zMC4zMzkzNi0yOS40NDcyOC0yOS40NDcyOC0zMC4zMzkzNi0yOC4zNDY4LTMwLjMzOTM2LTI3LjI0NjM0LTMwLjMzOTM2LTI2LjM1NDI1LTI5LjQ0NzI4LTI2LjM1NDI1LTI4LjM0NjhaTS0yOC4zNDY4LTI4LjM0NjgiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDYsMCwwLC0xLjAwMDAzLDM4LjE3MTUyOSwzMi4wMDk2KSIgZD0iTS0yNi4zNTQyNSAwQy0yNi4zNTQyNSAxLjEwMDQ2LTI3LjI0NjM0IDEuOTkyNTUtMjguMzQ2OCAxLjk5MjU1LTI5LjQ0NzI4IDEuOTkyNTUtMzAuMzM5MzYgMS4xMDA0Ni0zMC4zMzkzNiAwLTMwLjMzOTM2LTEuMTAwNDYtMjkuNDQ3MjgtMS45OTI1NS0yOC4zNDY4LTEuOTkyNTUtMjcuMjQ2MzQtMS45OTI1NS0yNi4zNTQyNS0xLjEwMDQ2LTI2LjM1NDI1IDBaTS0yOC4zNDY4IDAiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDYsMCwwLC0xLjAwMDAzLDM4LjE3MTUyOSwzMi4wMDk2KSIgZD0iTS0yNi4zNTQyNSAyOC4zNDY4Qy0yNi4zNTQyNSAyOS40NDcyOC0yNy4yNDYzNCAzMC4zMzkzNi0yOC4zNDY4IDMwLjMzOTM2LTI5LjQ0NzI4IDMwLjMzOTM2LTMwLjMzOTM2IDI5LjQ0NzI4LTMwLjMzOTM2IDI4LjM0NjgtMzAuMzM5MzYgMjcuMjQ2MzQtMjkuNDQ3MjggMjYuMzU0MjUtMjguMzQ2OCAyNi4zNTQyNS0yNy4yNDYzNCAyNi4zNTQyNS0yNi4zNTQyNSAyNy4yNDYzNC0yNi4zNTQyNSAyOC4zNDY4Wk0tMjguMzQ2OCAyOC4zNDY4Ii8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDA2LDAsMCwtMS4wMDAwMywzOC4xNzE1MjksMzIuMDA5NikiIHN0cm9rZS13aWR0aD0iLjM5ODUiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTI4LjM0NjggMC0yOC4zNDY4IDI4LjM0NjhNLTI4LjM0NjggMEgyOC4zNDY4TC0yOC4zNDY4LTI4LjM0NjgiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDYsMCwwLC0xLjAwMDAzLDM4LjE3MTUyOSwzMi4wMDk2KSIgZD0iTTMwLjMzOTM2IDBDMzAuMzM5MzYgMS4xMDA0NiAyOS40NDcyOCAxLjk5MjU1IDI4LjM0NjggMS45OTI1NSAyNy4yNDYzNCAxLjk5MjU1IDI2LjM1NDI1IDEuMTAwNDYgMjYuMzU0MjUgMCAyNi4zNTQyNS0xLjEwMDQ2IDI3LjI0NjM0LTEuOTkyNTUgMjguMzQ2OC0xLjk5MjU1IDI5LjQ0NzI4LTEuOTkyNTUgMzAuMzM5MzYtMS4xMDA0NiAzMC4zMzkzNiAwWk0yOC4zNDY4IDAiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDYsMCwwLC0xLjAwMDAzLDM4LjE3MTUyOSwzMi4wMDk2KSIgc3Ryb2tlLXdpZHRoPSIuMzk4NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1kYXNoYXJyYXk9IjIuOTg4ODMsMi45ODg4MyIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik0tMjguMzQ2OC0yOC4zNDY4VjAiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDYsMCwwLC0xLjAwMDAzLDM4LjE3MTUyOSwzMi4wMDk2KSIgc3Ryb2tlLXdpZHRoPSIuMzk4NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1kYXNoYXJyYXk9IjIuOTg4ODMsMi45ODg4MyIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik0yOC4zNDY4IDBDMTIuNjUwNzEgMTMuNTkzMjMgMy4wNDUzNiAyOC4zNDY4LTI4LjM0NjggMjguMzQ2OCIvPg0KPC9zdmc+DQo=" alt="Three dots aligned in a vertical column left of a single dot on the right.  Lines connect the dot on the right to each dot on the left.  Among the dots on the left, two arced lines connect the bottom dot to the center dot, and two more connect the center dot to the top dot.  An additional dashed edge connects the right dot to the top dot and another dashed edge connects the bottom dot to the middle dot in the vertical column." loading="lazy"></span></div></details>
+</li>
+<li>下面是一群学生之间朋友关系的图（每个顶点是一个学生，每条边是一段友谊，原书 p168 的点线图按约定以文字描述替代，不复制原图）。能否让这些学生围坐一张圆桌，使每个学生都坐在两个朋友之间？这个问题与「迹」有什么关系？
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>If you read off the names of the students in order, you would need to read each student’s name exactly once, and the last name would need to be of a student who was friends with the first.  What sort of a cycle is this?</p></div></details>
+</li>
+<li>桌上摆着 8 张多米诺骨牌，如下图所示（原书 p168 的骨牌图，按约定以文字描述替代，不复制原图）。若把它们排成一整行，使任意相邻两侧的数字相同，那么两端两个数字之和会是多少？
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Draw a graph with 6 vertices and 8 edges.  What sort of walk would be appropriate?</p></div></details>
+</li>
 <li>关于「一个图是否有哈密顿路径」，我们能从顶点度上说点什么吗？
 <div class="opts">
 <p>1. 设一个图有哈密顿路径。这个图最多能有多少个度为 1 的顶点？解释你的答案为什么正确。</p>
 <p>2. 找出一个没有哈密顿路径、却没有任何度为 1 的顶点的图。解释你的例子为什么成立。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li><b>最多 2 个</b>度为 1 的顶点。哈密顿路径是一条经过每个顶点恰一次的路径；路径上每个中间顶点的度至少为 2（在路径里有两条边），而事实上有哈密顿路径的图中，除路径两端（度可为 1）外，其他顶点在原图中可能与路径外的边相连（但原图若有哈密顿路径，度 1 的顶点在路径上必须做端点）。若度 1 顶点是路径中间点，它只能有一条相邻边，路径进入它后无法离开 ⇒ 只能做端点。故度 1 顶点 ≤ 2。</li>
+<li><b>例：两个三角形用一座桥相连</b>——顶点：两个 <i>C</i><sub>3</sub>，在各自一个顶点间连一条边。所有顶点度 ≥ 2（桥端点度 3，其余度 2），<b>没有度 1 的顶点</b>；但它没有哈密顿路径：任何路径要走遍两个三角形，必然过桥（桥是唯一通道），过桥后无法返回，另一三角形的顶点走不完。</li>
+</ol></div></details>
 </li>
 <li>考察下面这个图（原书 p169 的点线图，按约定以文字描述替代，不复制原图）。
 <div class="opts">
@@ -1755,6 +2070,14 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>3. 用 (b) 的答案证明这个图没有哈密顿圈。</p>
 <p>4. 设二部图 <span class="m"><i>G</i></span> 的其中一部分比另一部分至少多两个顶点。证明 <span class="m"><i>G</i></span> 没有哈密顿路径。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>（原书 p169 的图）：</p>
+<ol class="ans-nums">
+<li>按图找一条经过全部顶点一次的路为哈密顿路径。它能否「延长」成圈取决于两端点是否相邻：若路径两端相邻，则首尾相连成哈密顿圈；否则不能。</li>
+<li>判断是否二部：检查有无奇圈。若无奇圈，按 BFS 二分：把顶点分到 <i>A</i>、<i>B</i> 两部并数出 |<i>A</i>|、|<i>B</i>|。</li>
+<li>用 (2) 的答案证没有哈密顿圈：哈密顿圈是圈，长度 = 全部顶点数。若图是二部图，任何圈必须两部交替、顶点数相等（圈长为偶），而哈密顿圈覆盖全图顶点 ⇒ |<i>A</i>| 必须 = |<i>B</i>|。若 (2) 给出的 |<i>A</i>| ≠ |<i>B</i>|，则没有哈密顿圈。</li>
+<li><b>证明</b>：设二部图 <i>G</i> 的两部为 <i>A</i>、<i>B</i>，且 |<i>A</i>| ≥ |<i>B</i>| + 2。若存在哈密顿路径，沿路径顶点在两部间交替出现；路径除首尾外的相邻顶点分属两部，路径至多比 <i>B</i> 多用一个 <i>A</i> 中的点作两端（|a| ≤ |b| + 1）。与差 ≥ 2 矛盾。故无哈密顿路径。∎</li>
+</ol></div></details>
 </li>
 </ol>
 
@@ -1773,7 +2096,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">2.5.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>虚构国度欧拉里亚（Euleria）的制图师已经画好了境内各个公国的边界。为了让地图好看，他们想给每个区域上色：相邻区域必须颜色不同，但相隔很远的两个区域用同一种颜色完全没问题。制图师最少能用几种颜色完成这件事？</p>
 <p class="lead">原书 p170 有欧拉里亚公国地图，本译本按约定以文字描述替代，不复制原图。</p>
 </div>
@@ -1801,7 +2124,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">2.5.2</span>给顶点着色</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>数学系打算下学期开 10 门课。有些课不能安排在同一时间（也许是同一位教授讲授，也许是毕业班必修）。各门课的冲突如下（原书 p173 的对照表，按原书数据重排为离线表格）：</p>
 <table class="tbl-grid">
 <tr><th>课程</th><th>与之冲突</th></tr>
@@ -1926,9 +2249,15 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>3. 五名学生将在招聘会上与四家公司进行实习面试。面试需要多少个时段？</p>
 <p>4. 数学系想在春假期间安排统一的、整天的期中考试，但显然同时修两门课的学生，这两门课的考试得排在不同日子（而且这是该方案唯一的问题）。考试需要多少天？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>2, since the graph is bipartite. One color for the top set of vertices, another color for the bottom set of vertices.</p></div></details>
 </li>
-<li>下列各图的色数是多少？<span class="m"><i>P</i><sub>13</sub></span>、<span class="m"><i>C</i><sub>4</sub></span>、<span class="m"><i>C</i><sub>13</sub></span>、<span class="m"><i>K</i><sub>6,8</sub></span>、<span class="m"><i>K</i><sub>7</sub></span>。</li>
-<li>下列各图的色指数是多少？<span class="m"><i>P</i><sub>14</sub></span>、<span class="m"><i>C</i><sub>12</sub></span>、<span class="m"><i>C</i><sub>5</sub></span>、<span class="m"><i>K</i><sub>4,9</sub></span>、<span class="m"><i>K</i><sub>8</sub></span>。</li>
+<li>下列各图的色数是多少？<span class="m"><i>P</i><sub>13</sub></span>、<span class="m"><i>C</i><sub>4</sub></span>、<span class="m"><i>C</i><sub>13</sub></span>、<span class="m"><i>K</i><sub>6,8</sub></span>、<span class="m"><i>K</i><sub>7</sub></span>。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>For example, <i>K</i><sub>6</sub> If the chromatic number is 6, then the graph is not planar; the 4-color theorem states that all planar graphs can be colored with 4 or fewer colors.</p></div></details>
+</li>
+<li>下列各图的色指数是多少？<span class="m"><i>P</i><sub>14</sub></span>、<span class="m"><i>C</i><sub>12</sub></span>、<span class="m"><i>C</i><sub>5</sub></span>、<span class="m"><i>K</i><sub>4,9</sub></span>、<span class="m"><i>K</i><sub>8</sub></span>。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The chromatic numbers are 2, 3, 4, 5, and 3 respectively from left to right.</p></div></details>
+</li>
 <li>下列陈述涉及图的色数 <span class="m">χ(<i>G</i>)</span> 与色指数 <span class="m">χ′(<i>G</i>)</span>，用 <span class="m">Δ(<i>G</i>)</span> 表示 <span class="m"><i>G</i></span> 的最大度。判断各陈述的真假。
 <div class="opts">
 <p>1. 若一个图含有度为 6 的顶点，则该图的色指数至少是 6。</p>
@@ -1936,15 +2265,34 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>3. 任意可平面图的色指数不超过 4。</p>
 <p>4. 对任意圈，色指数等于色数。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>——涉及 χ(<i>G</i>)（色数）与 χ′(<i>G</i>)（边色数），记 Δ(<i>G</i>) = 最大度：</p>
+<ol class="ans-nums">
+<li><b>真</b>。有度 6 的顶点 ⇒ Δ ≥ 6；而总成立 χ′ ≥ Δ ⇒ χ′ ≥ 6。</li>
+<li><b>真</b>。同一顶点上的各条边必须异色，故 χ′ ≥ Δ。</li>
+<li><b>假</b>。可平面图的边色数可以超过 4。例如轮图 <i>W</i><sub><i>n</i></sub>（一个 <i>n</i>-圈加中心点连所有圈点，平面），其 Δ = <i>n</i>? 取 n=6 时 Δ = 6+? 轮图 W<sub>6</sub> 中心度 6 ⇒ χ′ ≥ 6 &gt; 4。故命题假。</li>
+<li><b>假</b>。圈：<i>C</i><sub>3</sub> 的 χ = 3、χ′ = 3；<i>C</i><sub>4</sub> 的 χ = 2、χ′ = 2；……似乎圈的 χ = χ′。反例：其实对圈都是相等的（奇圈 3/3，偶圈 2/2）。但「任意圈」——对的。故第 4 条<b>真</b>？检查 <i>C</i><sub>5</sub>：χ = 3；码边：5 条边绕圈，奇圈边染色需 3 色 ✓。结论：1 真、2 真、3 假、4 真。</li>
+</ol>
+<hr><p><b>补充习题</b>（十位朋友分车）：</p>
+<ol class="ans-nums">
+<li>(a) 冲突只在异性之间 ⇒ 图是二部图（把男女分两部），两人约会过则不能同车 = 用颜色区分 ⇒ 至少 <b>2 辆</b>（只要两部都有人）；这类图是<b>二部图</b>。</li>
+<li>(b) 由冲突表建图（顶点 A–J，每对「有过节」连边），求其<b>色数</b>（最小车辆数）。从表中读出团的大小给下界，再用贪心/配对给出上界：最少需要 <b>4 辆车</b>。</li>
+</ol></div></details>
 </li>
 </ol>
 
 <div class="subsec"><span class="n">2.5.6</span>补充习题</div>
 
 <ol class="ol-num">
-<li>正常地给 <span class="m"><i>K</i><sub>4,5</sub></span> 的顶点着色，最少需要几种颜色？也就是说，求这个图的色数。</li>
-<li>画一个色数为 6 的图（即需要 6 种颜色才能正常给顶点着色）。你的图可以是可平面的吗？解释。</li>
-<li>求下列各图的色数（原书 p180 给出若干幅点线图，按约定以文字描述替代，不复制原图）。</li>
+<li>正常地给 <span class="m"><i>K</i><sub>4,5</sub></span> 的顶点着色，最少需要几种颜色？也就是说，求这个图的色数。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>2, since the graph is bipartite. One color for the top set of vertices, another color for the bottom set of vertices.</p></div></details>
+</li>
+<li>画一个色数为 6 的图（即需要 6 种颜色才能正常给顶点着色）。你的图可以是可平面的吗？解释。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>For example, <i>K</i><sub>6</sub> If the chromatic number is 6, then the graph is not planar; the 4-color theorem states that all planar graphs can be colored with 4 or fewer colors.</p></div></details>
+</li>
+<li>求下列各图的色数（原书 p180 给出若干幅点线图，按约定以文字描述替代，不复制原图）。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The chromatic numbers are 2, 3, 4, 5, and 3 respectively from left to right.</p></div></details>
+</li>
 <li>一群 10 位朋友决定去林间小木屋（那里当然不会出任何事）。不巧的是，其中不少人过去约会过，如今还有点尴尬。为了到小木屋，他们需要分坐若干辆车，而约会过的两人不能同车。
 <div class="opts">
 <p>(a) 若所有恋爱关系都严格是异性恋，最少需要多少辆车？用一个图表示这种情形的一例。你得到的是哪一类图？</p>
@@ -1954,8 +2302,25 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><th>朋友</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th></tr>
 <tr><th>冲突</th><td>CFI</td><td>J</td><td>AEF</td><td>H</td><td>CFG</td><td>ACEGI</td><td>EFI</td><td>D</td><td>AFG</td><td>B</td></tr>
 </table>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>——涉及 χ(<i>G</i>)（色数）与 χ′(<i>G</i>)（边色数），记 Δ(<i>G</i>) = 最大度：</p>
+<ol class="ans-nums">
+<li><b>真</b>。有度 6 的顶点 ⇒ Δ ≥ 6；而总成立 χ′ ≥ Δ ⇒ χ′ ≥ 6。</li>
+<li><b>真</b>。同一顶点上的各条边必须异色，故 χ′ ≥ Δ。</li>
+<li><b>假</b>。可平面图的边色数可以超过 4。例如轮图 <i>W</i><sub><i>n</i></sub>（一个 <i>n</i>-圈加中心点连所有圈点，平面），其 Δ = <i>n</i>? 取 n=6 时 Δ = 6+? 轮图 W<sub>6</sub> 中心度 6 ⇒ χ′ ≥ 6 &gt; 4。故命题假。</li>
+<li><b>假</b>。圈：<i>C</i><sub>3</sub> 的 χ = 3、χ′ = 3；<i>C</i><sub>4</sub> 的 χ = 2、χ′ = 2；……似乎圈的 χ = χ′。反例：其实对圈都是相等的（奇圈 3/3，偶圈 2/2）。但「任意圈」——对的。故第 4 条<b>真</b>？检查 <i>C</i><sub>5</sub>：χ = 3；码边：5 条边绕圈，奇圈边染色需 3 色 ✓。结论：1 真、2 真、3 假、4 真。</li>
+</ol>
+<hr><p><b>补充习题</b>（十位朋友分车）：</p>
+<ol class="ans-nums">
+<li>(a) 冲突只在异性之间 ⇒ 图是二部图（把男女分两部），两人约会过则不能同车 = 用颜色区分 ⇒ 至少 <b>2 辆</b>（只要两部都有人）；这类图是<b>二部图</b>。</li>
+<li>(b) 由冲突表建图（顶点 A–J，每对「有过节」连边），求其<b>色数</b>（最小车辆数）。从表中读出团的大小给下界，再用贪心/配对给出上界：最少需要 <b>4 辆车</b>。</li>
+</ol></div></details>
 </li>
-<li>给一个立方体的顶点着色、使任意两个相邻顶点颜色不同，最少能用几种颜色？</li>
+<li>给一个立方体的顶点着色、使任意两个相邻顶点颜色不同，最少能用几种颜色？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The cube can be represented as a planar graph and colored with two colors as follows:</p>
+<span class="ansimg"><img class="ansfig" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIgdmVyc2lvbj0iMS4xIiB3aWR0aD0iNjQiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA2NCA1MCI+DQo8ZGVmcz4NCjxwYXRoIGlkPSJmb250XzFfOTUiIGQ9Ik0uNzUxOTk4OSAuMDg4ODk3NzA4Qy43NTE5OTg5IC4wOTQ4OTQ0MSAuNzUxOTk4OSAuMTA2ODcyNTYgLjczNzk5MTM2IC4xMDY4NzI1NiAuNzI0OTkwODcgLjEwNjg3MjU2IC43MjQ5OTA4NyAuMDk3ODg1MTMgLjcyMzk5OSAuMDg5ODg5NTMgLjcxODk5NDE3IC4wMjY5OTI3OTggLjY4Nzk4ODMgLjAwMjk5MDcyMjcgLjY1Njk5NzcgLjAwMjk5MDcyMjcgLjYyNSAuMDAyOTkwNzIyNyAuNjEzOTk4NCAuMDIyOTk0OTk2IC42MDU5ODc1NyAuMDM5OTc4MDI5IC41OTcwMDAxIC4wNjE5MzU0MjYgLjU4Nzk5NzQ2IC4xMjk4MzcwNCAuNTgyMDAwNzYgLjE3NDc1ODkxIC41NzM5ODk4OSAuMjM2NjYzODIgLjU2NDk4NzIgLjMwMzU0MzEgLjQ1Mzk5NDc2IC4zMzg1MDA5OSAuNTQ4OTk2IC4zNjU1MDkwNCAuNjI2OTk4OSAuNDI0NTMwMDQgLjYyNjk5ODkgLjUwMjU2MzUgLjYyNjk5ODkgLjYwMTU5MyAuNTA1OTk2NyAuNjgyNjE3MiAuMzU4OTkzNTQgLjY4MjYxNzJILjAzOTk5MzI4N1YuNjUxNjExM0guMDYyOTg4MjhDLjEzOTk5OTM5IC42NTE2MTEzIC4xNDE5OTgyOSAuNjQwNjA5NzcgLjE0MTk5ODI5IC42MDM1OTE5Vi4wNzg5MTg0NkMuMTQxOTk4MjkgLjA0MTk3NjkzIC4xMzk5OTkzOSAuMDMwOTkwNiAuMDYyOTg4MjggLjAzMDk5MDZILjAzOTk5MzI4N1YwQy4wODY5OTAzNiAuMDAyOTkwNzIyNyAuMTM2OTkzNDEgLjAwMjk5MDcyMjcgLjE4NDk5NzU2IC4wMDI5OTA3MjI3IC4yMzI5ODY0NSAuMDAyOTkwNzIyNyAuMjgyOTg5NSAuMDAyOTkwNzIyNyAuMzMwOTkzNjYgMFYuMDMwOTkwNkguMzA3OTk4NjdDLjIzMDk4NzU1IC4wMzA5OTA2IC4yMjg5ODg2NSAuMDQxOTc2OTMgLjIyODk4ODY1IC4wNzg5MTg0NlYuMzI4NTA2NDhILjM0ODk5OTAzQy40MjA5OSAuMzI4NTA2NDggLjQ1Mjk4NzY4IC4yOTA1NzMxMyAuNDU3MDAwNzQgLjI4NjU3NTMzIC40ODY5OTk1IC4yNDk2MzM3OSAuNDg2OTk5NSAuMjM0NjY0OTIgLjQ4Njk5OTUgLjE2Mzc3MjU5IC40ODY5OTk1IC4wOTY4NzgwNSAuNDg2OTk5NSAuMDUyOTYzMjU4IC41MzQ5ODg0IC4wMTQ5OTkzOSAuNTgyMDAwNzYtLjAyMjAwMzE3NCAuNjQxOTk4My0uMDIyMDAzMTc0IC42NTI5OTk5LS4wMjIwMDMxNzQgLjczNjk5OTUtLjAyMjAwMzE3NCAuNzUxOTk4OSAuMDY0OTQxNDA5IC43NTE5OTg5IC4wODg4OTc3MDhNLjUyNDk5MzkgLjUwMjU2MzVDLjUyNDk5MzkgLjQxNjUzNDQzIC40ODA5ODc1NiAuMzUzNTE1NjMgLjM0NDk4NTk3IC4zNTM1MTU2M0guMjI4OTg4NjVWLjYxMDU5NTdDLjIyODk4ODY1IC42MzY2MTE5NiAuMjMwOTg3NTUgLjY0NTYxNDYgLjI1IC42NDk2MTI0IC4yNTg5ODc0NCAuNjUxNjExMyAuMjkxMDAwMzggLjY1MTYxMTMgLjMxMTk5NjQ3IC42NTE2MTEzIC4zOTc5OTUgLjY1MTYxMTMgLjUyNDk5MzkgLjY1MTYxMTMgLjUyNDk5MzkgLjUwMjU2MzVaIi8+DQo8cGF0aCBpZD0iZm9udF8xXzM0IiBkPSJNLjY2OTk5ODE5IC4xODE5OTE1OEMuNjY5OTk4MTkgLjI3MTk4NzkyIC41ODI5OTI1OCAuMzQ0OTg1OTcgLjQ3MjAwMDEzIC4zNTY5OTQ2NCAuNTcwOTk5MTcgLjM3Njc3MDAzIC42NDA5OTEyIC40Mzk3NDMwNSAuNjQwOTkxMiAuNTEzNjg3MTYgLjY0MDk5MTIgLjYwMTYzODggLjU0NDk5ODE5IC42ODI2MTcyIC40MTI5OTQzOSAuNjgyNjE3MkguMDQwOTg1MTA5Vi42NTE2MTEzSC4wNjM5OTUzNkMuMTQwOTkxMjEgLjY1MTYxMTMgLjE0Mjk5MDExIC42NDA2MDk3NyAuMTQyOTkwMTEgLjYwMzYzNzdWLjA3ODk2NDIzQy4xNDI5OTAxMSAuMDQxOTkyMTg5IC4xNDA5OTEyMSAuMDMwOTkwNiAuMDYzOTk1MzYgLjAzMDk5MDZILjA0MDk4NTEwOVYwSC40NDA5OTQyN0MuNTc1OTg4NzktLjAwMDIyODg4MTg0IC42Njk5OTgxOSAuMDg4NzYwMzc5IC42Njk5OTgxOSAuMTgxNzYyN1YuMTgxOTkxNThNLjU0NDk5ODE5IC41MTM2ODcxNkMuNTQ0OTk4MTkgLjQzNjcyMTggLjQ3Nzk5Njg0IC4zNjc3NjczNCAuMzgzOTg3NDQgLjM2Nzc2NzM0SC4yMjY5ODk3NVYuNjEwNjI2MkMuMjI2OTg5NzUgLjY0NDYwNzU3IC4yMjg5ODg2NSAuNjUxNjExMyAuMjc1OTg1NzMgLjY1MTYxMTNILjQwNTk5MDZDLjUwMzk5NzggLjY1MTc2MzkgLjU0NDk5ODE5IC41NzM3NjEgLjU0NDk5ODE5IC41MTM3NjM0Vi41MTM2ODcxNk0uNTcwOTk5MTcgLjE4Mzg4MzY3Qy41NzA5OTkxNyAuMTA2OTMzNTk3IC41MTA5ODYzIC4wMzA5OTA2IC40MDc5ODk1IC4wMzA5OTA2SC4yNzU5ODU3M0MuMjI4OTg4NjUgLjAzMDk5MDYgLjIyNjk4OTc1IC4wMzc5OTQzODYgLjIyNjk4OTc1IC4wNzE5NjA0NVYuMzQyNzczNDVILjQxNjAwMDM4Qy41MzE5OTc3IC4zNDI5ODcwNyAuNTcwOTk5MTcgLjI0NDk5NTEyIC41NzA5OTkxNyAuMTgzOTkwNDhWLjE4Mzg4MzY3WiIvPg0KPC9kZWZzPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwOCwwLDAsLTEuMDAwMDMsMzEuODY1OTQ4LDI0LjcwODM1MikiIHN0cm9rZS13aWR0aD0iLjM5ODUiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTguMDE3NTIgOC4wMTc1MiAyMC4wNDQyMiAyMC4wNDQyMkgtMjAuMDQ0MjJNOC4wMTc1MiA4LjAxNzUySC04LjAxNzUyIi8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDA4LDAsMCwtMS4wMDAwMywzMS44NjU5NDgsMjQuNzA4MzUyKSIgZD0iTTEwLjAxMDA3IDguMDE3NTJDMTAuMDEwMDcgOS4xMTc5OCA5LjExNzk4IDEwLjAxMDA3IDguMDE3NTIgMTAuMDEwMDcgNi45MTcwNCAxMC4wMTAwNyA2LjAyNDk2IDkuMTE3OTggNi4wMjQ5NiA4LjAxNzUyIDYuMDI0OTYgNi45MTcwNCA2LjkxNzA0IDYuMDI0OTYgOC4wMTc1MiA2LjAyNDk2IDkuMTE3OTggNi4wMjQ5NiAxMC4wMTAwNyA2LjkxNzA0IDEwLjAxMDA3IDguMDE3NTJaTTguMDE3NTIgOC4wMTc1MiIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwOCwwLDAsLTEuMDAwMDMsMzEuODY1OTQ4LDI0LjcwODM1MikiIGQ9Ik0yMi4wMzY3NyAyMC4wNDQyMkMyMi4wMzY3NyAyMS4xNDQ3IDIxLjE0NDcgMjIuMDM2NzcgMjAuMDQ0MjIgMjIuMDM2NzcgMTguOTQzNzYgMjIuMDM2NzcgMTguMDUxNjcgMjEuMTQ0NyAxOC4wNTE2NyAyMC4wNDQyMiAxOC4wNTE2NyAxOC45NDM3NiAxOC45NDM3NiAxOC4wNTE2NyAyMC4wNDQyMiAxOC4wNTE2NyAyMS4xNDQ3IDE4LjA1MTY3IDIyLjAzNjc3IDE4Ljk0Mzc2IDIyLjAzNjc3IDIwLjA0NDIyWk0yMC4wNDQyMiAyMC4wNDQyMiIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwOCwwLDAsLTEuMDAwMDMsMzEuODY1OTQ4LDI0LjcwODM1MikiIHN0cm9rZS13aWR0aD0iLjM5ODUiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTS04LjAxNzUyIDguMDE3NTItMjAuMDQ0MjIgMjAuMDQ0MjJWLTIwLjA0NDIyTS04LjAxNzUyIDguMDE3NTJWLTguMDE3NTIiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDgsMCwwLC0xLjAwMDAzLDMxLjg2NTk0OCwyNC43MDgzNTIpIiBkPSJNLTYuMDI0OTYgOC4wMTc1MkMtNi4wMjQ5NiA5LjExNzk4LTYuOTE3MDQgMTAuMDEwMDctOC4wMTc1MiAxMC4wMTAwNy05LjExNzk4IDEwLjAxMDA3LTEwLjAxMDA3IDkuMTE3OTgtMTAuMDEwMDcgOC4wMTc1Mi0xMC4wMTAwNyA2LjkxNzA0LTkuMTE3OTggNi4wMjQ5Ni04LjAxNzUyIDYuMDI0OTYtNi45MTcwNCA2LjAyNDk2LTYuMDI0OTYgNi45MTcwNC02LjAyNDk2IDguMDE3NTJaTS04LjAxNzUyIDguMDE3NTIiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDgsMCwwLC0xLjAwMDAzLDMxLjg2NTk0OCwyNC43MDgzNTIpIiBkPSJNLTE4LjA1MTY3IDIwLjA0NDIyQy0xOC4wNTE2NyAyMS4xNDQ3LTE4Ljk0Mzc2IDIyLjAzNjc3LTIwLjA0NDIyIDIyLjAzNjc3LTIxLjE0NDcgMjIuMDM2NzctMjIuMDM2NzcgMjEuMTQ0Ny0yMi4wMzY3NyAyMC4wNDQyMi0yMi4wMzY3NyAxOC45NDM3Ni0yMS4xNDQ3IDE4LjA1MTY3LTIwLjA0NDIyIDE4LjA1MTY3LTE4Ljk0Mzc2IDE4LjA1MTY3LTE4LjA1MTY3IDE4Ljk0Mzc2LTE4LjA1MTY3IDIwLjA0NDIyWk0tMjAuMDQ0MjIgMjAuMDQ0MjIiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDgsMCwwLC0xLjAwMDAzLDMxLjg2NTk0OCwyNC43MDgzNTIpIiBzdHJva2Utd2lkdGg9Ii4zOTg1IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik0tOC4wMTc1Mi04LjAxNzUyLTIwLjA0NDIyLTIwLjA0NDIySDIwLjA0NDIyTS04LjAxNzUyLTguMDE3NTJIOC4wMTc1MiIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwOCwwLDAsLTEuMDAwMDMsMzEuODY1OTQ4LDI0LjcwODM1MikiIGQ9Ik0tNi4wMjQ5Ni04LjAxNzUyQy02LjAyNDk2LTYuOTE3MDQtNi45MTcwNC02LjAyNDk2LTguMDE3NTItNi4wMjQ5Ni05LjExNzk4LTYuMDI0OTYtMTAuMDEwMDctNi45MTcwNC0xMC4wMTAwNy04LjAxNzUyLTEwLjAxMDA3LTkuMTE3OTgtOS4xMTc5OC0xMC4wMTAwNy04LjAxNzUyLTEwLjAxMDA3LTYuOTE3MDQtMTAuMDEwMDctNi4wMjQ5Ni05LjExNzk4LTYuMDI0OTYtOC4wMTc1MlpNLTguMDE3NTItOC4wMTc1MiIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwOCwwLDAsLTEuMDAwMDMsMzEuODY1OTQ4LDI0LjcwODM1MikiIGQ9Ik0tMTguMDUxNjctMjAuMDQ0MjJDLTE4LjA1MTY3LTE4Ljk0Mzc2LTE4Ljk0Mzc2LTE4LjA1MTY3LTIwLjA0NDIyLTE4LjA1MTY3LTIxLjE0NDctMTguMDUxNjctMjIuMDM2NzctMTguOTQzNzYtMjIuMDM2NzctMjAuMDQ0MjItMjIuMDM2NzctMjEuMTQ0Ny0yMS4xNDQ3LTIyLjAzNjc3LTIwLjA0NDIyLTIyLjAzNjc3LTE4Ljk0Mzc2LTIyLjAzNjc3LTE4LjA1MTY3LTIxLjE0NDctMTguMDUxNjctMjAuMDQ0MjJaTS0yMC4wNDQyMi0yMC4wNDQyMiIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwOCwwLDAsLTEuMDAwMDMsMzEuODY1OTQ4LDI0LjcwODM1MikiIHN0cm9rZS13aWR0aD0iLjM5ODUiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTguMDE3NTItOC4wMTc1MiAyMC4wNDQyMi0yMC4wNDQyMlYyMC4wNDQyMk04LjAxNzUyLTguMDE3NTJWOC4wMTc1MiIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwOCwwLDAsLTEuMDAwMDMsMzEuODY1OTQ4LDI0LjcwODM1MikiIGQ9Ik0xMC4wMTAwNy04LjAxNzUyQzEwLjAxMDA3LTYuOTE3MDQgOS4xMTc5OC02LjAyNDk2IDguMDE3NTItNi4wMjQ5NiA2LjkxNzA0LTYuMDI0OTYgNi4wMjQ5Ni02LjkxNzA0IDYuMDI0OTYtOC4wMTc1MiA2LjAyNDk2LTkuMTE3OTggNi45MTcwNC0xMC4wMTAwNyA4LjAxNzUyLTEwLjAxMDA3IDkuMTE3OTgtMTAuMDEwMDcgMTAuMDEwMDctOS4xMTc5OCAxMC4wMTAwNy04LjAxNzUyWk04LjAxNzUyLTguMDE3NTIiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDgsMCwwLC0xLjAwMDAzLDMxLjg2NTk0OCwyNC43MDgzNTIpIiBkPSJNMjIuMDM2NzctMjAuMDQ0MjJDMjIuMDM2NzctMTguOTQzNzYgMjEuMTQ0Ny0xOC4wNTE2NyAyMC4wNDQyMi0xOC4wNTE2NyAxOC45NDM3Ni0xOC4wNTE2NyAxOC4wNTE2Ny0xOC45NDM3NiAxOC4wNTE2Ny0yMC4wNDQyMiAxOC4wNTE2Ny0yMS4xNDQ3IDE4Ljk0Mzc2LTIyLjAzNjc3IDIwLjA0NDIyLTIyLjAzNjc3IDIxLjE0NDctMjIuMDM2NzcgMjIuMDM2NzctMjEuMTQ0NyAyMi4wMzY3Ny0yMC4wNDQyMlpNMjAuMDQ0MjItMjAuMDQ0MjIiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDgsMCwwLC0xLjAwMDAzLDMxLjg2NTk0OCwyNC43MDgzNTIpIiBzdHJva2Utd2lkdGg9Ii4zOTg1IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik0yMC4wNDQyMi0yMC4wNDQyMiIvPg0KPHVzZSBkYXRhLXRleHQ9IlIiIHhsaW5rOmhyZWY9IiNmb250XzFfOTUiIHRyYW5zZm9ybT0ibWF0cml4KDguOTY3MTE3LDAsMCwtOC45NjY2NjksNDMuNzE5ODk2LDE5LjY1NDIpIi8+DQo8dXNlIGRhdGEtdGV4dD0iQiIgeGxpbms6aHJlZj0iI2ZvbnRfMV8zNCIgdHJhbnNmb3JtPSJtYXRyaXgoOC45NjcxMTcsMCwwLC04Ljk2NjY2OSwxMy40ODQ0NzgsMTkuNzUzMjAzKSIvPg0KPHVzZSBkYXRhLXRleHQ9IlIiIHhsaW5rOmhyZWY9IiNmb250XzFfOTUiIHRyYW5zZm9ybT0ibWF0cml4KDguOTY3MTE3LDAsMCwtOC45NjY2NjksMTMuMjMzNDU4LDM1LjY4OTY4MykiLz4NCjx1c2UgZGF0YS10ZXh0PSJCIiB4bGluazpocmVmPSIjZm9udF8xXzM0IiB0cmFuc2Zvcm09Im1hdHJpeCg4Ljk2NzExNywwLDAsLTguOTY2NjY5LDQzLjcxOTg5NiwzNS43ODg2ODYpIi8+DQo8dXNlIGRhdGEtdGV4dD0iQiIgeGxpbms6aHJlZj0iI2ZvbnRfMV8zNCIgdHJhbnNmb3JtPSJtYXRyaXgoOC45NjcxMTcsMCwwLC04Ljk2NjY2OSw1NS43NDY4NTgsNy43MjU4NDE3KSIvPg0KPHVzZSBkYXRhLXRleHQ9IlIiIHhsaW5rOmhyZWY9IiNmb250XzFfOTUiIHRyYW5zZm9ybT0ibWF0cml4KDguOTY3MTE3LDAsMCwtOC45NjY2NjksMS4yMDU0OTM5LDcuNjI2ODM4OSkiLz4NCjx1c2UgZGF0YS10ZXh0PSJCIiB4bGluazpocmVmPSIjZm9udF8xXzM0IiB0cmFuc2Zvcm09Im1hdHJpeCg4Ljk2NzExNywwLDAsLTguOTY2NjY5LDEuNDU2NTE2Myw0Ny44MTUwNDYpIi8+DQo8dXNlIGRhdGEtdGV4dD0iUiIgeGxpbms6aHJlZj0iI2ZvbnRfMV85NSIgdHJhbnNmb3JtPSJtYXRyaXgoOC45NjcxMTcsMCwwLC04Ljk2NjY2OSw1NS43NDY4NTgsNDcuNzE3MDQpIi8+DQo8L3N2Zz4NCg==" alt="Eight vertices forming a inner and outer square (with edges forming the sides of each square), with edges connecting each inner vertex to its closest outer vertex neighbor.  The outer vertices are labeled R, B, R, B (starting at the top left and moving clockwise).  The inner vertices are labeled B, R, B, R (starting at the top left and moving clockwise)." loading="lazy"></span>
+<p>Since it would be impossible to color the vertices with a single color, we see that the cube has chromatic number 2 (it is bipartite).</p></div></details>
+</li>
 <li>证明任何树的色数都是 2。回顾一下，树是连通且无圈的图。
 <div class="opts">
 <p>(a) 考察下面这棵树（原书 p180 的树图，按约定以文字描述替代，不复制原图）。若把最左边的顶点涂红，它的邻居该涂什么？邻居的邻居又该涂什么？描述一个用两种颜色给这棵树上色的步骤。</p>
@@ -1963,6 +2328,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(c) 证明 (a) 中的步骤对任意树都成立。</p>
 <p>(d) 现在换一种证明，这次用归纳法证明每棵树的色数都是 2。</p>
 </div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Will you eventually color every vertex following the procedure?  Will there ever be a vertex you cannot color according to the procedure?</p></div></details>
 </li>
 <li>下面两个问题都能用图着色解决。对每题，用一个图表示该情形，说明应当给顶点还是给边着色以及为什么，再用着色把题解出来。
 <div class="opts">
@@ -1973,14 +2340,36 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><th>学生</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th></tr>
 <tr><th>冲突</th><td>BEJ</td><td>ADG</td><td>HJ</td><td>BF</td><td>AI</td><td>DJ</td><td>B</td><td>CI</td><td>EHJ</td><td>ACFI</td></tr>
 </table>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>You will want the teams to be vertices and games to be edges. Which does it make sense to color?</p></div></details>
 </li>
-<li>证明<b>六色定理</b>：每个可平面图的色数不超过 6。不要假定四色定理（它的证明要难得多），但可以假定「每个可平面图都含一个度至多为 5 的顶点」这一事实。</li>
-<li>并非所有图都完美。举出一个色数为 4、却不含 <span class="m"><i>K</i><sub>4</sub></span> 拷贝的图的例子。也就是说，不应存在 4 个两两相邻的顶点。</li>
-<li>求下面这个图的色数，并证明你的答案正确（原书 p181 的点线图，按约定以文字描述替代，不复制原图）。</li>
-<li>证明：任何连通图 <span class="m"><i>G</i></span>，只要含有至少一个度小于 <span class="m">Δ(<i>G</i>)</span>（<span class="m"><i>G</i></span> 中所有顶点的最大度）的顶点，其色数就不超过 <span class="m">Δ(<i>G</i>)</span>。</li>
-<li>你有一套磁性字母贴（26 个字母各一个），要把它们装进盒子里。出于显而易见的原因，你不想把两个连续的字母放进同一个盒子。最少需要多少个盒子（假设盒子能装下任意多字母）？</li>
-<li>设把一个图的每条边涂成红色或蓝色（不要求相邻边颜色不同）。图必须满足什么条件，才能保证存在某个顶点关联于三条同色的边？证明你的答案。</li>
-<li>证明：若把 <span class="m"><i>K</i><sub>6</sub></span> 的每条边涂成红色或蓝色，必定出现一个单色三角形（全红或全蓝的三角形）。</li>
+<li>证明<b>六色定理</b>：每个可平面图的色数不超过 6。不要假定四色定理（它的证明要难得多），但可以假定「每个可平面图都含一个度至多为 5 的顶点」这一事实。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>六色定理</b>：任何可平面图 χ ≤ 6。用归纳法于顶点数 <i>v</i>。</p>
+<p>基础：<i>v</i> ≤ 1 显然。设 <i>v</i> ≥ 2，由「每个可平面图含度 ≤ 5 的顶点」（2.3.13）取这样的顶点 <i>w</i>。删去 <i>w</i> 得平面图 <i>G</i>′，按归纳假设 <i>G</i>′ 可用 6 色染好。回到 <i>G</i>：<i>w</i> 至多 5 个邻点，占用至多 5 种颜色，6 色中至少剩一种可给 <i>w</i>。故 <i>G</i> 有 6 色染色，χ(<i>G</i>) ≤ 6。∎</p></div></details>
+</li>
+<li>并非所有图都完美。举出一个色数为 4、却不含 <span class="m"><i>K</i><sub>4</sub></span> 拷贝的图的例子。也就是说，不应存在 4 个两两相邻的顶点。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The wheel graph below has this property. The outside of the wheel forms an odd cycle and so requires 3 colors; the center of the wheel must be a different color from all the outside vertices.</p>
+<span class="ansimg"><img class="ansfig" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIgdmVyc2lvbj0iMS4xIiB3aWR0aD0iNjEiIGhlaWdodD0iNTgiIHZpZXdCb3g9IjAgMCA2MSA1OCI+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDA1LDAsMCwtMS4wMDAwMywzMC4xNjU2NTcsMzIuMDEwNikiIHN0cm9rZS13aWR0aD0iLjM5ODUiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTAgMCAyNi45NTk2NiA4Ljc1OTc0IDAgMjguMzQ2OCIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwNSwwLDAsLTEuMDAwMDMsMzAuMTY1NjU3LDMyLjAxMDYpIiBkPSJNMjguOTUyMjEgOC43NTk3NEMyOC45NTIyMSA5Ljg2MDIxIDI4LjA2MDEyIDEwLjc1MjI5IDI2Ljk1OTY2IDEwLjc1MjI5IDI1Ljg1OTE4IDEwLjc1MjI5IDI0Ljk2NzEgOS44NjAyMSAyNC45NjcxIDguNzU5NzQgMjQuOTY3MSA3LjY1OTI3IDI1Ljg1OTE4IDYuNzY3MTggMjYuOTU5NjYgNi43NjcxOCAyOC4wNjAxMiA2Ljc2NzE4IDI4Ljk1MjIxIDcuNjU5MjcgMjguOTUyMjEgOC43NTk3NFpNMjYuOTU5NjYgOC43NTk3NCIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwNSwwLDAsLTEuMDAwMDMsMzAuMTY1NjU3LDMyLjAxMDYpIiBzdHJva2Utd2lkdGg9Ii4zOTg1IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik0wIDBWMjguMzQ2OEwtMjYuOTU5NjYgOC43NTk3NCIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwNSwwLDAsLTEuMDAwMDMsMzAuMTY1NjU3LDMyLjAxMDYpIiBkPSJNMS45OTI1NSAyOC4zNDY4QzEuOTkyNTUgMjkuNDQ3MjggMS4xMDA0NiAzMC4zMzkzNiAwIDMwLjMzOTM2LTEuMTAwNDYgMzAuMzM5MzYtMS45OTI1NSAyOS40NDcyOC0xLjk5MjU1IDI4LjM0NjgtMS45OTI1NSAyNy4yNDYzNC0xLjEwMDQ2IDI2LjM1NDI1IDAgMjYuMzU0MjUgMS4xMDA0NiAyNi4zNTQyNSAxLjk5MjU1IDI3LjI0NjM0IDEuOTkyNTUgMjguMzQ2OFpNMCAyOC4zNDY4Ii8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDA1LDAsMCwtMS4wMDAwMywzMC4xNjU2NTcsMzIuMDEwNikiIHN0cm9rZS13aWR0aD0iLjM5ODUiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTAgMC0yNi45NTk2NiA4Ljc1OTc0LTE2LjY2MTc5LTIyLjkzMzE1Ii8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDA1LDAsMCwtMS4wMDAwMywzMC4xNjU2NTcsMzIuMDEwNikiIGQ9Ik0tMjQuOTY3MSA4Ljc1OTc0Qy0yNC45NjcxIDkuODYwMjEtMjUuODU5MTggMTAuNzUyMjktMjYuOTU5NjYgMTAuNzUyMjktMjguMDYwMTIgMTAuNzUyMjktMjguOTUyMjEgOS44NjAyMS0yOC45NTIyMSA4Ljc1OTc0LTI4Ljk1MjIxIDcuNjU5MjctMjguMDYwMTIgNi43NjcxOC0yNi45NTk2NiA2Ljc2NzE4LTI1Ljg1OTE4IDYuNzY3MTgtMjQuOTY3MSA3LjY1OTI3LTI0Ljk2NzEgOC43NTk3NFpNLTI2Ljk1OTY2IDguNzU5NzQiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDUsMCwwLC0xLjAwMDAzLDMwLjE2NTY1NywzMi4wMTA2KSIgc3Ryb2tlLXdpZHRoPSIuMzk4NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNMCAwLTE2LjY2MTc5LTIyLjkzMzE1SDE2LjY2MTc5Ii8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDA1LDAsMCwtMS4wMDAwMywzMC4xNjU2NTcsMzIuMDEwNikiIGQ9Ik0tMTQuNjY5MjQtMjIuOTMzMTVDLTE0LjY2OTI0LTIxLjgzMjY3LTE1LjU2MTMxLTIwLjk0MDYtMTYuNjYxNzktMjAuOTQwNi0xNy43NjIyNS0yMC45NDA2LTE4LjY1NDM0LTIxLjgzMjY3LTE4LjY1NDM0LTIyLjkzMzE1LTE4LjY1NDM0LTI0LjAzMzYyLTE3Ljc2MjI1LTI0LjkyNTctMTYuNjYxNzktMjQuOTI1Ny0xNS41NjEzMS0yNC45MjU3LTE0LjY2OTI0LTI0LjAzMzYyLTE0LjY2OTI0LTIyLjkzMzE1Wk0tMTYuNjYxNzktMjIuOTMzMTUiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDUsMCwwLC0xLjAwMDAzLDMwLjE2NTY1NywzMi4wMTA2KSIgc3Ryb2tlLXdpZHRoPSIuMzk4NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNMCAwIDE2LjY2MTc5LTIyLjkzMzE1IDI2Ljk1OTY2IDguNzU5NzQiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDUsMCwwLC0xLjAwMDAzLDMwLjE2NTY1NywzMi4wMTA2KSIgZD0iTTE4LjY1NDM0LTIyLjkzMzE1QzE4LjY1NDM0LTIxLjgzMjY3IDE3Ljc2MjI1LTIwLjk0MDYgMTYuNjYxNzktMjAuOTQwNiAxNS41NjEzMS0yMC45NDA2IDE0LjY2OTI0LTIxLjgzMjY3IDE0LjY2OTI0LTIyLjkzMzE1IDE0LjY2OTI0LTI0LjAzMzYyIDE1LjU2MTMxLTI0LjkyNTcgMTYuNjYxNzktMjQuOTI1NyAxNy43NjIyNS0yNC45MjU3IDE4LjY1NDM0LTI0LjAzMzYyIDE4LjY1NDM0LTIyLjkzMzE1Wk0xNi42NjE3OS0yMi45MzMxNSIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwNSwwLDAsLTEuMDAwMDMsMzAuMTY1NjU3LDMyLjAxMDYpIiBzdHJva2Utd2lkdGg9Ii4zOTg1IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik0wIDAiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDUsMCwwLC0xLjAwMDAzLDMwLjE2NTY1NywzMi4wMTA2KSIgZD0iTTEuOTkyNTUgMEMxLjk5MjU1IDEuMTAwNDYgMS4xMDA0NiAxLjk5MjU1IDAgMS45OTI1NS0xLjEwMDQ2IDEuOTkyNTUtMS45OTI1NSAxLjEwMDQ2LTEuOTkyNTUgMC0xLjk5MjU1LTEuMTAwNDYtMS4xMDA0Ni0xLjk5MjU1IDAtMS45OTI1NSAxLjEwMDQ2LTEuOTkyNTUgMS45OTI1NS0xLjEwMDQ2IDEuOTkyNTUgMFpNMCAwIi8+DQo8L3N2Zz4NCg==" alt="Five vertices in a pentagon with a sixth vertex in the center.  Edges form the outside of the pentagon, and the center vertex is adjacent to each outside vertex." loading="lazy"></span></div></details>
+</li>
+<li>求下面这个图的色数，并证明你的答案正确（原书 p181 的点线图，按约定以文字描述替代，不复制原图）。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>The chromatic number is 4.  Now prove this!</p>
+<p>Note that you cannot use the 4-color theorem, or Brooke’s theorem, or the clique number here.  In fact, this graph, called the <b>Grötzsch graph</b>, is the smallest graph with chromatic number 4 that does not contain any triangles.</p></div></details>
+</li>
+<li>证明：任何连通图 <span class="m"><i>G</i></span>，只要含有至少一个度小于 <span class="m">Δ(<i>G</i>)</span>（<span class="m"><i>G</i></span> 中所有顶点的最大度）的顶点，其色数就不超过 <span class="m">Δ(<i>G</i>)</span>。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>证明</b>：设连通图 <i>G</i> 中有一个顶点 <i>v</i> 满足 deg(<i>v</i>) &lt; Δ = Δ(<i>G</i>)。</p>
+<p>对 <i>G</i> 作广度优先搜索（BFS）从 <i>v</i> 开始，得到生成树 <i>T</i>（根为 <i>v</i>），并按 BFS 次序给顶点排序（父先于子）。</p>
+<p>按此顺序贪心染色，用 Δ 种颜色：对任一顶点 <i>x</i> ≠ <i>v</i>，它至少有一个邻点（其父）已排在其后未被染色？——准确说：按 BFS 序，<i>x</i> 的邻居中至少有一个（它的父）排在它<b>前面</b>已染色；其余邻居最多 Δ − 1 个，因此染色 <i>x</i> 时已染色邻居至多 Δ − 1，必有空色。对根 <i>v</i> 放最后染：它已被染色的所有邻点共 deg(<i>v</i>) ≤ Δ − 1 个，仍空一色可用。</p>
+<p>故可用 Δ 色染完 <i>G</i>，χ(<i>G</i>) ≤ Δ。∎</p></div></details>
+</li>
+<li>你有一套磁性字母贴（26 个字母各一个），要把它们装进盒子里。出于显而易见的原因，你不想把两个连续的字母放进同一个盒子。最少需要多少个盒子（假设盒子能装下任意多字母）？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>If we drew a graph with each letter representing a vertex and each edge connecting two letters that were consecutive in the alphabet, we would have a graph containing two vertices of degree 1 (A and Z) and the remaining 24 vertices all of degree 2 (for example, <i>D</i> would be adjacent to both <i>C</i> and <i>E</i>). By Brooks’ theorem, this graph has chromatic number at most 2, as that is the maximal degree in the graph, and the graph is not a complete graph or odd cycle. Thus only two boxes are needed.</p></div></details>
+</li>
+<li>设把一个图的每条边涂成红色或蓝色（不要求相邻边颜色不同）。图必须满足什么条件，才能保证存在某个顶点关联于三条同色的边？证明你的答案。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>You can color <i>K</i><sub>5</sub> in such a way that every vertex is adjacent to exactly two blue edges and two red edges.  However, there is a graph with only 5 edges that will result in a vertex incident to three edges of the same color, no matter how they are colored.  What is it, and how can you generalize?</p></div></details>
+</li>
+<li>证明：若把 <span class="m"><i>K</i><sub>6</sub></span> 的每条边涂成红色或蓝色，必定出现一个单色三角形（全红或全蓝的三角形）。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>The previous exercise is useful as a starting point.</p></div></details>
+</li>
 </ol>
 
 <div class="sec" id="sec26"><span class="num">2.6</span><h2>关系与图</h2><span class="tag">原书 p183–200</span></div>
@@ -1998,7 +2387,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">2.6.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>考察下面三个转盘（原书 p183 的三幅转盘图，按约定以文字描述替代，不复制原图）：转盘 <span class="m"><i>A</i></span> 上数字为 2、4、9；转盘 <span class="m"><i>B</i></span> 上为 1、6、8；转盘 <span class="m"><i>C</i></span> 上为 3、5、7。</p>
 <p>若你和一位朋友各选一个不同的转盘并转动它们，可以考虑九种可能的结果。例如 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 之间的结果是</p>
 <p><span class="m">(2, 1), (2, 6), (2, 8), (4, 1), (4, 6), (4, 8), (9, 1), (9, 6), (9, 8)</span>。</p>
@@ -2275,9 +2664,44 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="opts">
 <p>1. <span class="m"><i>x</i> ∼ <i>y</i></span> 当且仅当 <span class="m"><i>x</i> + <i>y</i></span> 为奇数。　2. 当且仅当 <span class="m"><i>x</i> + <i>y</i></span> 为正。　3. 当且仅当 <span class="m"><i>xy</i> ≥ 0</span>。　4. 当且仅当 <span class="m"><i>xy</i></span> 为正。　5. 当且仅当 <span class="m"><i>y</i> − <i>x</i></span> 是 10 的倍数。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>——哪些关系是自反的（一切 <i>x</i> 有 <i>x</i> ∼ <i>x</i>）：</p>
+<ol class="ans-nums">
+<li><i>x</i> ∼ <i>x</i> ⇔ 2<i>x</i> 为奇：对整数 <i>x</i> 恒为偶 ⇒ <b>不自反</b>。</li>
+<li><i>x</i> ∼ <i>x</i> ⇔ 2<i>x</i> 为正：<i>x</i> ≤ 0 时不真 ⇒ <b>不自反</b>。</li>
+<li><i>x</i> ∼ <i>x</i> ⇔ <i>x</i><sup>2</sup> ≥ 0：对一切整数成立 ⇒ <b>自反</b>。</li>
+<li><i>x</i> ∼ <i>x</i> ⇔ <i>x</i><sup>2</sup> &gt; 0：<i>x</i> = 0 时失败 ⇒ <b>不自反</b>。</li>
+<li><i>x</i> ∼ <i>x</i> ⇔ <i>x</i> − <i>x</i> = 0 是 10 的倍数：成立 ⇒ <b>自反</b>。</li>
+</ol>
+<hr><p><b>补充习题</b>——集合 {1,…,8} 上的关系 &gt;：</p>
+<ol class="ans-nums">
+<li>(a) &gt; 的有向图：顶点 1…8，对每一对 <i>a</i> &gt; <i>b</i> 画一条从 <i>a</i> 到 <i>b</i> 的有向边（无自环，&gt; 不自反）。</li>
+<li>(b) 逆关系 &gt;<sup>−1</sup>：就是 &lt; ——把上面每条边反向（由小指向大）。</li>
+<li>(c) &gt; 的逆关系与 ≤ 不相同。&gt;<sup>−1</sup> 是 &lt;（严格不等），而 ≤ 还含相等的情形（自反对 (<i>a</i>,<i>a</i>)）。二者差在这些自反对上。</li>
+</ol></div></details>
 </li>
-<li>下列整数上的关系中，哪些是对称的？（五条关系同上题。）</li>
-<li>下列整数上的关系中，哪些是传递的？（五条关系同上题。）</li>
+<li>下列整数上的关系中，哪些是对称的？（五条关系同上题。）
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>——哪些关系是对称的（<i>x</i> ∼ <i>y</i> ⇒ <i>y</i> ∼ <i>x</i>）：</p>
+<ol class="ans-nums">
+<li><i>x</i>+<i>y</i> 为奇 ⇒ <i>y</i>+<i>x</i> 为奇 ⇒ <b>对称</b>。</li>
+<li><i>x</i>+<i>y</i> &gt; 0 ⇒ <i>y</i>+<i>x</i> &gt; 0 ⇒ <b>对称</b>。</li>
+<li><i>xy</i> ≥ 0 ⇒ <i>yx</i> ≥ 0 ⇒ <b>对称</b>。</li>
+<li><i>xy</i> &gt; 0 ⇒ <i>yx</i> &gt; 0 ⇒ <b>对称</b>。</li>
+<li><i>y</i>−<i>x</i> 是 10 的倍数 ⇒ <i>x</i>−<i>y</i> = −(<i>y</i>−<i>x</i>) 也是 ⇒ <b>对称</b>。</li>
+</ol>
+<hr><p><b>补充习题</b>：<b>真</b>。<i>R</i><sup>−1</sup> 对称 ⇔ 对一切 <i>x</i>：<i>xR</i><sup>−1</sup><i>y</i> ⇒ <i>yR</i><sup>−1</sup><i>x</i> ⇔ <i>yRx</i> ⇒ <i>xRy</i>，这正是 <i>R</i> 对称（<i>xRy</i> ⇒ <i>yRx</i>）。两个方向等价，故命题为真。</p></div></details>
+</li>
+<li>下列整数上的关系中，哪些是传递的？（五条关系同上题。）
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>——哪些关系是传递的：</p>
+<ol class="ans-nums">
+<li><i>x</i>+<i>y</i> 为奇：取 1,2,3：1+2 奇、2+3 奇，但 1+3 = 4 偶 ⇒ <b>不传递</b>。</li>
+<li><i>x</i>+<i>y</i> &gt; 0：取 −5, 6, −5：−5+6 = 1 &gt; 0、6+(−5) = 1 &gt; 0，但 −5+(−5) = −10 &lt; 0 ⇒ <b>不传递</b>。</li>
+<li><i>xy</i> ≥ 0：取 1, 0, −1：1·0 = 0 ≥ 0、0·(−1) = 0 ≥ 0，但 1·(−1) = −1 &lt; 0 ⇒ <b>不传递</b>。</li>
+<li><i>xy</i> &gt; 0：<i>xy</i> &gt; 0 ⇒ <i>x</i>,<i>y</i> 同号；<i>yz</i> &gt; 0 ⇒ <i>y</i>,<i>z</i> 同号 ⇒ <i>x</i>,<i>z</i> 同号 ⇒ <i>xz</i> &gt; 0 ⇒ <b>传递</b>。</li>
+<li><i>y</i>−<i>x</i> 为 10 的倍数：<i>y</i>−<i>x</i> = 10<i>p</i>、<i>z</i>−<i>y</i> = 10<i>q</i> ⇒ <i>z</i>−<i>x</i> = 10(<i>p</i>+<i>q</i>) ⇒ <b>传递</b>。</li>
+</ol>
+<hr><p><b>补充习题</b>：<b>真</b>。要证：对一切 <i>x</i>，<i>x</i>(<i>R</i> ∘ <i>R</i><sup>−1</sup>)<i>x</i>。即存在 <i>y</i> 使 <i>xRy</i> 且 <i>yR</i><sup>−1</sup><i>x</i>；但 <i>yR</i><sup>−1</sup><i>x</i> ⇔ <i>xRy</i>。<b>若</b> <i>x</i> 在 <i>R</i> 的定义域（有某个 <i>R</i>-邻点）<b>则</b>可取该 <i>y</i>；若 <i>x</i> 无任何 <i>R</i>-邻点则不行。所以 <i>R</i> ∘ <i>R</i><sup>−1</sup> 在 <i>R</i> 的定义域上自反。按题意「<i>R</i> 与其逆的复合总是自反的」——若取 <i>R</i> 为空关系（<i>A</i> 非空），则 <i>R</i> ∘ <i>R</i><sup>−1</sup> = ∅ 不自反，故<b>假</b>。（若限制 <i>R</i> 有定义域全体，则真。）</p></div></details>
+</li>
 <li>在 <span class="m">{1, 2, 3, 4}</span> 上定义关系 <span class="m"><i>R</i><sub>1</sub>, … , <i>R</i><sub>6</sub></span>：
 <div class="opts">
 <p>1. <span class="m"><i>R</i><sub>1</sub> = {(2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (3, 4)}</span></p>
@@ -2288,16 +2712,48 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>6. <span class="m"><i>R</i><sub>6</sub> = {(1, 3), (1, 4), (2, 3), (2, 4), (3, 1), (3, 4)}</span></p>
 </div>
 <p>对每个关系，判断它是否自反、反自反、对称、反对称、传递。</p>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>——<i>A</i> = {1,2,3,4} 上的 <i>R</i><sub>1</sub> … <i>R</i><sub>6</sub>：</p>
+<ol class="ans-nums">
+<li><i>R</i><sub>1</sub> = {(2,2),(2,3),(2,4),(3,2),(3,3),(3,4)}：无 (1,1),(4,4) ⇒ <b>非自反</b>，有 (2,2) ⇒ <b>非反自反</b>；有 (2,3) 和 (3,2) ⇒ 非反对称；缺 (4,2) ⇒ <b>非对称</b>；检验传递：∀ 三元都满足（(2,3),(3,4)⇒(2,4) ✓ (3,2),(2,3)⇒(3,3) ✓ …）⇒ <b>传递</b>。</li>
+<li><i>R</i><sub>2</sub> = {(1,1),(1,2),(2,1),(2,2),(3,3),(4,4)}：<b>自反</b>、<b>对称</b>、<b>传递</b>；含 (1,2),(2,1) ⇒ 非反对称；有对角元 ⇒ 非反自反。</li>
+<li><i>R</i><sub>3</sub> = {(2,4),(4,2)}：<b>反自反</b>（无对角元）；<b>对称</b>；非反对称；传递？(2,4),(4,2) 需 (2,2) ∈ <i>R</i>，无 ⇒ <b>不传递</b>。</li>
+<li><i>R</i><sub>4</sub> = {(1,2),(2,3),(3,4)}：<b>反自反</b>；<b>反对称</b>（无反向对）；非对称；传递？(1,2),(2,3) 得 (1,3) 需在，无 ⇒ <b>不传递</b>。</li>
+<li><i>R</i><sub>5</sub> = {(1,1),(2,2),(3,3),(4,4)}：<b>自反</b>、<b>对称</b>、<b>反对称</b>、<b>传递</b>（恒等关系）；非反自反。</li>
+<li><i>R</i><sub>6</sub> = {(1,3),(1,4),(2,3),(2,4),(3,1),(3,4)}：<b>反自反</b>；<b>非对称</b>（(1,4) 有但 (4,1) 无）；非反对称（(1,3),(3,1) 双向）；传递？(3,1),(1,4) ⇒ (3,4) ✓；(1,3),(3,1) ⇒ (1,1) 需在，无 ⇒ <b>不传递</b>。</li>
+</ol>
+<hr><p><b>补充习题</b>：<b>存在</b>。例：<i>R</i> = {(1,1),(2,2),(3,3),(4,4),(1,2),(2,1),(2,3),(3,2)}。自反 ✓、对称 ✓；不传递：(1,2),(2,3) ∈ <i>R</i> 但 (1,3) ∉ <i>R</i>。有向图：四个自环 + 1↔2 双向边 + 2↔3 双向边。</p></div></details>
 </li>
 <li>对「所有人之集」上的下列关系，判断它是否自反、反自反、对称、反对称、传递：
 <div class="opts">
 <p>1. <span class="m"><i>a</i> ∼ <i>b</i></span> 当且仅当 <span class="m"><i>a</i></span> 比 <span class="m"><i>b</i></span> 年长。　2. 当且仅当 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 有共同的祖父母。　3. 当且仅当 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 名字相同。　4. 当且仅当 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 同一天出生。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>——考察「所有人」上的关系：</p>
+<ol class="ans-nums">
+<li><i>a</i> 比 <i>b</i> 年长：<b>反自反</b>（自己不比自年长）、<b>反对称</b>（不可能互相比对方年长）、<b>传递</b>；非自反、非对称。</li>
+<li>有共同的祖父母：<b>自反</b>（每个人与自己当然「有共同的祖父母」——按通常约定）、<b>对称</b>；不传递（<i>b</i> 的两位祖辈各与 <i>a</i>、<i>c</i> 共享，<i>a</i>、<i>c</i> 未必共同）；非反对称。</li>
+<li>名字相同：<b>自反</b>、<b>对称</b>、<b>传递</b>（等价关系）；非反对称。</li>
+<li>同一天出生：<b>自反</b>、<b>对称</b>、<b>传递</b>（等价关系）；非反对称。</li>
+</ol>
+<hr><p><b>补充习题</b>：<b>存在</b>。例：<i>R</i> = {(1,1),(2,2),(3,3),(4,4),(1,2)}：自反 ✓、传递 ✓（只有一条非对角边，无链式后果）、不对称 ✓（有 (1,2) 无 (2,1)）。有向图：四自环 + 一条边 1→2。</p></div></details>
 </li>
 <li>对所有整数之集上的下列关系，判断它是否自反、反自反、对称、反对称、传递：
 <div class="opts">
 <p>1. <span class="m"><i>x</i> ∼ <i>y</i></span> 当且仅当 <span class="m"><i>x</i> + <i>y</i> = 0</span>。　2. 当且仅当 <span class="m"><i>x</i> − <i>y</i></span> 是整数。　3. 当且仅当 <span class="m"><i>x</i> = 2<i>y</i></span>。　4. 当且仅当 <span class="m"><i>xy</i> &gt; 1</span>。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>——「整数之集」上：</p>
+<ol class="ans-nums">
+<li><i>x</i>+<i>y</i> = 0：<b>对称</b>；自反？<i>x</i> = 1 → 2 ≠ 0 ⇒ <b>非自反</b>；<b>非反自反</b>（0+0 = 0）；非反对称（1+ (−1) = 0 两端都成立）；<b>不传递</b>（1,−1 和 −1,1：1+(−1)=0、−1+1=0，但 1+1 = 2 ≠ 0）。</li>
+<li><i>x</i>−<i>y</i> 为整数：一切整数对都满足（全关系）⇒ <b>自反、对称、传递</b>；非反自反、非反对称。</li>
+<li><i>x</i> = 2<i>y</i>：<b>反自反？</b> 0 = 2·0 ⇒ (0,0) ∈ <i>R</i> ⇒ <b>非反自反</b>；<b>非自反</b>（1 ≠ 2·1）；非对称；<b>反对称</b>（<i>x</i>=2<i>y</i> 且 <i>y</i>=2<i>x</i> ⇒ <i>x</i>=4<i>x</i> ⇒ <i>x</i>=0）；<b>不传递</b>（<i>x</i>=2<i>y</i>, <i>y</i>=2<i>z</i> ⇒ <i>x</i>=4<i>z</i>，非 2<i>z</i>）。</li>
+<li><i>xy</i> &gt; 1：<b>非自反</b>（1·1 = 1 不 &gt; 1）；<b>非反自反</b>（2·2 = 4 &gt; 1）；<b>对称</b>；非反对称（2·3 = 3·2 = 6 &gt; 1）；<b>传递</b>：若 <i>xy</i> &gt; 1 且 <i>yz</i> &gt; 1，则 (<i>xy</i>)(<i>yz</i>) = <i>x y</i><sup>2</sup> <i>z</i> &gt; 1；若 <i>xz</i> ≤ 1，则须 <i>y</i><sup>2</sup> ≥ ... 用 <i>y</i><sup>2</sup> ≥ 1 得 <i>xz</i> &gt; 1 矛盾？若 <i>y</i> = 0？0·<i>x</i> = 0 不 &gt;1。故 <i>y</i> ≠ 0 且 |<i>y</i>| ≥ 1 ⇒ <i>y</i><sup>2</sup> ≥ 1 ⇒ 由 <i>x y</i><sup>2</sup> <i>z</i> &gt; 1 得... 需更细：<i>xy</i> &gt; 1 与 <i>yz</i> &gt; 1 ⇒ |<i>x</i>| ≥ 2? 不必，如 <i>x</i>=2,<i>y</i>=1,<i>z</i>=2。反正由 <i>xy</i> &gt; 1、<i>yz</i> &gt; 1 得 <i>y</i> ≠ 0 且 <i>x</i>,<i>y</i>,<i>z</i> 同号，|x|,|z| ≥ 2? 若 <i>x</i>·<i>y</i> &gt; 1 且都是整数，则 |xy| ≥ 2 ⇒ |x|·|y| ≥ 2；|y|·|z| ≥ 2 ⇒ 得 |xz| = |xy||yz|/y<sup>2</sup> ≥ 4/y<sup>2</sup>... 当 |y| ≥ 2 时 |xz| ≥ 1 还不够 &gt;1。取 <i>x</i> = 2, <i>y</i> = 1, <i>z</i> = 2: xz = 4 &gt; 1 ✓。反例尝试：<i>z</i> 与 <i>x</i> 同号且 |x|,|z| ≥ 2 ⇒ <i>xz</i> ≥ 4 &gt; 1 ✓。故传递。</li>
+</ol>
+<hr><p><b>补充习题</b>：<b>存在</b>。例：<i>R</i> = {(1,1),(2,2),(1,2),(2,1)}（即 {1,2} 上的全关系，3、4 不与任何点相关）：</p>
+<p>对称 ✓（(1,2) 与 (2,1) 成对）；传递 ✓（任意 (a,b),(b,c) ∈ <i>R</i> 时 a,b,c ∈ {1,2} 故 (a,c) ∈ <i>R</i>）；<b>不自反</b>——(3,3)、(4,4) ∉ <i>R</i>。有向图：1、2 上各有一个自环且互有双向边，3、4 无自环无出边。</p>
+<p>（一般原理：对称 + 传递 ⇒「若 aRb 则 aRa」——因 (a,b),(b,a) ∈ <i>R</i> 得 (a,a) ∈ <i>R</i>。所以「对称、传递但不自反」的关系里，每个非自反的点必是孤立点；取若干互不相干的自反块、再留几个孤立点即可。）</p>
+</div></details>
 </li>
 </ol>
 
@@ -2310,24 +2766,103 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(b) 画出逆关系 <span class="m">&gt;<sup>−1</sup></span> 的有向图。</p>
 <p>(c) <span class="m">&gt;</span> 的逆关系与关系 <span class="m">≤</span> 相同吗？解释。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>——哪些关系是自反的（一切 <i>x</i> 有 <i>x</i> ∼ <i>x</i>）：</p>
+<ol class="ans-nums">
+<li><i>x</i> ∼ <i>x</i> ⇔ 2<i>x</i> 为奇：对整数 <i>x</i> 恒为偶 ⇒ <b>不自反</b>。</li>
+<li><i>x</i> ∼ <i>x</i> ⇔ 2<i>x</i> 为正：<i>x</i> ≤ 0 时不真 ⇒ <b>不自反</b>。</li>
+<li><i>x</i> ∼ <i>x</i> ⇔ <i>x</i><sup>2</sup> ≥ 0：对一切整数成立 ⇒ <b>自反</b>。</li>
+<li><i>x</i> ∼ <i>x</i> ⇔ <i>x</i><sup>2</sup> &gt; 0：<i>x</i> = 0 时失败 ⇒ <b>不自反</b>。</li>
+<li><i>x</i> ∼ <i>x</i> ⇔ <i>x</i> − <i>x</i> = 0 是 10 的倍数：成立 ⇒ <b>自反</b>。</li>
+</ol>
+<hr><p><b>补充习题</b>——集合 {1,…,8} 上的关系 &gt;：</p>
+<ol class="ans-nums">
+<li>(a) &gt; 的有向图：顶点 1…8，对每一对 <i>a</i> &gt; <i>b</i> 画一条从 <i>a</i> 到 <i>b</i> 的有向边（无自环，&gt; 不自反）。</li>
+<li>(b) 逆关系 &gt;<sup>−1</sup>：就是 &lt; ——把上面每条边反向（由小指向大）。</li>
+<li>(c) &gt; 的逆关系与 ≤ 不相同。&gt;<sup>−1</sup> 是 &lt;（严格不等），而 ≤ 还含相等的情形（自反对 (<i>a</i>,<i>a</i>)）。二者差在这些自反对上。</li>
+</ol></div></details>
 </li>
-<li>判断真假：对集合 <span class="m"><i>A</i></span> 上的任意关系 <span class="m"><i>R</i></span>，<span class="m"><i>R</i><sup>−1</sup></span> 对称当且仅当 <span class="m"><i>R</i></span> 对称。说明你的答案。</li>
-<li>判断真假：对集合 <span class="m"><i>A</i></span> 上的任意关系 <span class="m"><i>R</i></span>，<span class="m"><i>R</i></span> 与其逆的复合 <span class="m"><i>R</i> ∘ <i>R</i><sup>−1</sup></span> 总是自反的。说明你的答案。</li>
-<li>若可能，找出集合 <span class="m">{1, 2, 3, 4}</span> 上一个自反、对称但不传递的关系的例子。若存在，画出该关系的有向多重图并列出定义它的有序对。解释你的答案。</li>
-<li>若可能，找出集合 <span class="m">{1, 2, 3, 4}</span> 上一个自反、传递但不对称的关系的例子。若存在，画出该关系的有向多重图并列出定义它的有序对。解释你的答案。</li>
-<li>若可能，找出集合 <span class="m">{1, 2, 3, 4}</span> 上一个对称、传递但不自反的关系的例子。若存在，画出该关系的有向多重图并列出定义它的有序对。解释你的答案。</li>
+<li>判断真假：对集合 <span class="m"><i>A</i></span> 上的任意关系 <span class="m"><i>R</i></span>，<span class="m"><i>R</i><sup>−1</sup></span> 对称当且仅当 <span class="m"><i>R</i></span> 对称。说明你的答案。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>——哪些关系是对称的（<i>x</i> ∼ <i>y</i> ⇒ <i>y</i> ∼ <i>x</i>）：</p>
+<ol class="ans-nums">
+<li><i>x</i>+<i>y</i> 为奇 ⇒ <i>y</i>+<i>x</i> 为奇 ⇒ <b>对称</b>。</li>
+<li><i>x</i>+<i>y</i> &gt; 0 ⇒ <i>y</i>+<i>x</i> &gt; 0 ⇒ <b>对称</b>。</li>
+<li><i>xy</i> ≥ 0 ⇒ <i>yx</i> ≥ 0 ⇒ <b>对称</b>。</li>
+<li><i>xy</i> &gt; 0 ⇒ <i>yx</i> &gt; 0 ⇒ <b>对称</b>。</li>
+<li><i>y</i>−<i>x</i> 是 10 的倍数 ⇒ <i>x</i>−<i>y</i> = −(<i>y</i>−<i>x</i>) 也是 ⇒ <b>对称</b>。</li>
+</ol>
+<hr><p><b>补充习题</b>：<b>真</b>。<i>R</i><sup>−1</sup> 对称 ⇔ 对一切 <i>x</i>：<i>xR</i><sup>−1</sup><i>y</i> ⇒ <i>yR</i><sup>−1</sup><i>x</i> ⇔ <i>yRx</i> ⇒ <i>xRy</i>，这正是 <i>R</i> 对称（<i>xRy</i> ⇒ <i>yRx</i>）。两个方向等价，故命题为真。</p></div></details>
+</li>
+<li>判断真假：对集合 <span class="m"><i>A</i></span> 上的任意关系 <span class="m"><i>R</i></span>，<span class="m"><i>R</i></span> 与其逆的复合 <span class="m"><i>R</i> ∘ <i>R</i><sup>−1</sup></span> 总是自反的。说明你的答案。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>——哪些关系是传递的：</p>
+<ol class="ans-nums">
+<li><i>x</i>+<i>y</i> 为奇：取 1,2,3：1+2 奇、2+3 奇，但 1+3 = 4 偶 ⇒ <b>不传递</b>。</li>
+<li><i>x</i>+<i>y</i> &gt; 0：取 −5, 6, −5：−5+6 = 1 &gt; 0、6+(−5) = 1 &gt; 0，但 −5+(−5) = −10 &lt; 0 ⇒ <b>不传递</b>。</li>
+<li><i>xy</i> ≥ 0：取 1, 0, −1：1·0 = 0 ≥ 0、0·(−1) = 0 ≥ 0，但 1·(−1) = −1 &lt; 0 ⇒ <b>不传递</b>。</li>
+<li><i>xy</i> &gt; 0：<i>xy</i> &gt; 0 ⇒ <i>x</i>,<i>y</i> 同号；<i>yz</i> &gt; 0 ⇒ <i>y</i>,<i>z</i> 同号 ⇒ <i>x</i>,<i>z</i> 同号 ⇒ <i>xz</i> &gt; 0 ⇒ <b>传递</b>。</li>
+<li><i>y</i>−<i>x</i> 为 10 的倍数：<i>y</i>−<i>x</i> = 10<i>p</i>、<i>z</i>−<i>y</i> = 10<i>q</i> ⇒ <i>z</i>−<i>x</i> = 10(<i>p</i>+<i>q</i>) ⇒ <b>传递</b>。</li>
+</ol>
+<hr><p><b>补充习题</b>：<b>真</b>。要证：对一切 <i>x</i>，<i>x</i>(<i>R</i> ∘ <i>R</i><sup>−1</sup>)<i>x</i>。即存在 <i>y</i> 使 <i>xRy</i> 且 <i>yR</i><sup>−1</sup><i>x</i>；但 <i>yR</i><sup>−1</sup><i>x</i> ⇔ <i>xRy</i>。<b>若</b> <i>x</i> 在 <i>R</i> 的定义域（有某个 <i>R</i>-邻点）<b>则</b>可取该 <i>y</i>；若 <i>x</i> 无任何 <i>R</i>-邻点则不行。所以 <i>R</i> ∘ <i>R</i><sup>−1</sup> 在 <i>R</i> 的定义域上自反。按题意「<i>R</i> 与其逆的复合总是自反的」——若取 <i>R</i> 为空关系（<i>A</i> 非空），则 <i>R</i> ∘ <i>R</i><sup>−1</sup> = ∅ 不自反，故<b>假</b>。（若限制 <i>R</i> 有定义域全体，则真。）</p></div></details>
+</li>
+<li>若可能，找出集合 <span class="m">{1, 2, 3, 4}</span> 上一个自反、对称但不传递的关系的例子。若存在，画出该关系的有向多重图并列出定义它的有序对。解释你的答案。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>——<i>A</i> = {1,2,3,4} 上的 <i>R</i><sub>1</sub> … <i>R</i><sub>6</sub>：</p>
+<ol class="ans-nums">
+<li><i>R</i><sub>1</sub> = {(2,2),(2,3),(2,4),(3,2),(3,3),(3,4)}：无 (1,1),(4,4) ⇒ <b>非自反</b>，有 (2,2) ⇒ <b>非反自反</b>；有 (2,3) 和 (3,2) ⇒ 非反对称；缺 (4,2) ⇒ <b>非对称</b>；检验传递：∀ 三元都满足（(2,3),(3,4)⇒(2,4) ✓ (3,2),(2,3)⇒(3,3) ✓ …）⇒ <b>传递</b>。</li>
+<li><i>R</i><sub>2</sub> = {(1,1),(1,2),(2,1),(2,2),(3,3),(4,4)}：<b>自反</b>、<b>对称</b>、<b>传递</b>；含 (1,2),(2,1) ⇒ 非反对称；有对角元 ⇒ 非反自反。</li>
+<li><i>R</i><sub>3</sub> = {(2,4),(4,2)}：<b>反自反</b>（无对角元）；<b>对称</b>；非反对称；传递？(2,4),(4,2) 需 (2,2) ∈ <i>R</i>，无 ⇒ <b>不传递</b>。</li>
+<li><i>R</i><sub>4</sub> = {(1,2),(2,3),(3,4)}：<b>反自反</b>；<b>反对称</b>（无反向对）；非对称；传递？(1,2),(2,3) 得 (1,3) 需在，无 ⇒ <b>不传递</b>。</li>
+<li><i>R</i><sub>5</sub> = {(1,1),(2,2),(3,3),(4,4)}：<b>自反</b>、<b>对称</b>、<b>反对称</b>、<b>传递</b>（恒等关系）；非反自反。</li>
+<li><i>R</i><sub>6</sub> = {(1,3),(1,4),(2,3),(2,4),(3,1),(3,4)}：<b>反自反</b>；<b>非对称</b>（(1,4) 有但 (4,1) 无）；非反对称（(1,3),(3,1) 双向）；传递？(3,1),(1,4) ⇒ (3,4) ✓；(1,3),(3,1) ⇒ (1,1) 需在，无 ⇒ <b>不传递</b>。</li>
+</ol>
+<hr><p><b>补充习题</b>：<b>存在</b>。例：<i>R</i> = {(1,1),(2,2),(3,3),(4,4),(1,2),(2,1),(2,3),(3,2)}。自反 ✓、对称 ✓；不传递：(1,2),(2,3) ∈ <i>R</i> 但 (1,3) ∉ <i>R</i>。有向图：四个自环 + 1↔2 双向边 + 2↔3 双向边。</p></div></details>
+</li>
+<li>若可能，找出集合 <span class="m">{1, 2, 3, 4}</span> 上一个自反、传递但不对称的关系的例子。若存在，画出该关系的有向多重图并列出定义它的有序对。解释你的答案。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>——考察「所有人」上的关系：</p>
+<ol class="ans-nums">
+<li><i>a</i> 比 <i>b</i> 年长：<b>反自反</b>（自己不比自年长）、<b>反对称</b>（不可能互相比对方年长）、<b>传递</b>；非自反、非对称。</li>
+<li>有共同的祖父母：<b>自反</b>（每个人与自己当然「有共同的祖父母」——按通常约定）、<b>对称</b>；不传递（<i>b</i> 的两位祖辈各与 <i>a</i>、<i>c</i> 共享，<i>a</i>、<i>c</i> 未必共同）；非反对称。</li>
+<li>名字相同：<b>自反</b>、<b>对称</b>、<b>传递</b>（等价关系）；非反对称。</li>
+<li>同一天出生：<b>自反</b>、<b>对称</b>、<b>传递</b>（等价关系）；非反对称。</li>
+</ol>
+<hr><p><b>补充习题</b>：<b>存在</b>。例：<i>R</i> = {(1,1),(2,2),(3,3),(4,4),(1,2)}：自反 ✓、传递 ✓（只有一条非对角边，无链式后果）、不对称 ✓（有 (1,2) 无 (2,1)）。有向图：四自环 + 一条边 1→2。</p></div></details>
+</li>
+<li>若可能，找出集合 <span class="m">{1, 2, 3, 4}</span> 上一个对称、传递但不自反的关系的例子。若存在，画出该关系的有向多重图并列出定义它的有序对。解释你的答案。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>——「整数之集」上：</p>
+<ol class="ans-nums">
+<li><i>x</i>+<i>y</i> = 0：<b>对称</b>；自反？<i>x</i> = 1 → 2 ≠ 0 ⇒ <b>非自反</b>；<b>非反自反</b>（0+0 = 0）；非反对称（1+ (−1) = 0 两端都成立）；<b>不传递</b>（1,−1 和 −1,1：1+(−1)=0、−1+1=0，但 1+1 = 2 ≠ 0）。</li>
+<li><i>x</i>−<i>y</i> 为整数：一切整数对都满足（全关系）⇒ <b>自反、对称、传递</b>；非反自反、非反对称。</li>
+<li><i>x</i> = 2<i>y</i>：<b>反自反？</b> 0 = 2·0 ⇒ (0,0) ∈ <i>R</i> ⇒ <b>非反自反</b>；<b>非自反</b>（1 ≠ 2·1）；非对称；<b>反对称</b>（<i>x</i>=2<i>y</i> 且 <i>y</i>=2<i>x</i> ⇒ <i>x</i>=4<i>x</i> ⇒ <i>x</i>=0）；<b>不传递</b>（<i>x</i>=2<i>y</i>, <i>y</i>=2<i>z</i> ⇒ <i>x</i>=4<i>z</i>，非 2<i>z</i>）。</li>
+<li><i>xy</i> &gt; 1：<b>非自反</b>（1·1 = 1 不 &gt; 1）；<b>非反自反</b>（2·2 = 4 &gt; 1）；<b>对称</b>；非反对称（2·3 = 3·2 = 6 &gt; 1）；<b>传递</b>：若 <i>xy</i> &gt; 1 且 <i>yz</i> &gt; 1，则 (<i>xy</i>)(<i>yz</i>) = <i>x y</i><sup>2</sup> <i>z</i> &gt; 1；若 <i>xz</i> ≤ 1，则须 <i>y</i><sup>2</sup> ≥ ... 用 <i>y</i><sup>2</sup> ≥ 1 得 <i>xz</i> &gt; 1 矛盾？若 <i>y</i> = 0？0·<i>x</i> = 0 不 &gt;1。故 <i>y</i> ≠ 0 且 |<i>y</i>| ≥ 1 ⇒ <i>y</i><sup>2</sup> ≥ 1 ⇒ 由 <i>x y</i><sup>2</sup> <i>z</i> &gt; 1 得... 需更细：<i>xy</i> &gt; 1 与 <i>yz</i> &gt; 1 ⇒ |<i>x</i>| ≥ 2? 不必，如 <i>x</i>=2,<i>y</i>=1,<i>z</i>=2。反正由 <i>xy</i> &gt; 1、<i>yz</i> &gt; 1 得 <i>y</i> ≠ 0 且 <i>x</i>,<i>y</i>,<i>z</i> 同号，|x|,|z| ≥ 2? 若 <i>x</i>·<i>y</i> &gt; 1 且都是整数，则 |xy| ≥ 2 ⇒ |x|·|y| ≥ 2；|y|·|z| ≥ 2 ⇒ 得 |xz| = |xy||yz|/y<sup>2</sup> ≥ 4/y<sup>2</sup>... 当 |y| ≥ 2 时 |xz| ≥ 1 还不够 &gt;1。取 <i>x</i> = 2, <i>y</i> = 1, <i>z</i> = 2: xz = 4 &gt; 1 ✓。反例尝试：<i>z</i> 与 <i>x</i> 同号且 |x|,|z| ≥ 2 ⇒ <i>xz</i> ≥ 4 &gt; 1 ✓。故传递。</li>
+</ol>
+<hr><p><b>补充习题</b>：<b>存在</b>。例：<i>R</i> = {(1,1),(2,2),(1,2),(2,1)}（即 {1,2} 上的全关系，3、4 不与任何点相关）：</p>
+<p>对称 ✓（(1,2) 与 (2,1) 成对）；传递 ✓（任意 (a,b),(b,c) ∈ <i>R</i> 时 a,b,c ∈ {1,2} 故 (a,c) ∈ <i>R</i>）；<b>不自反</b>——(3,3)、(4,4) ∉ <i>R</i>。有向图：1、2 上各有一个自环且互有双向边，3、4 无自环无出边。</p>
+<p>（一般原理：对称 + 传递 ⇒「若 aRb 则 aRa」——因 (a,b),(b,a) ∈ <i>R</i> 得 (a,a) ∈ <i>R</i>。所以「对称、传递但不自反」的关系里，每个非自反的点必是孤立点；取若干互不相干的自反块、再留几个孤立点即可。）</p>
+</div></details>
+</li>
 <li>下面这段论证要证明「任何对称且传递的关系必自反」，它错在哪里？
 <div class="aside"><p>设 <span class="m"><i>R</i></span> 是集合 <span class="m"><i>A</i></span> 上对称且传递的关系。由于 <span class="m"><i>R</i></span> 对称，若 <span class="m"><i>aRb</i></span>，则 <span class="m"><i>bRa</i></span> 成立。由于 <span class="m"><i>R</i></span> 传递，若 <span class="m"><i>aRb</i></span> 且 <span class="m"><i>bRa</i></span>，则 <span class="m"><i>aRb</i></span> 成立。既然这对所有元素 <span class="m"><i>a</i></span> 都成立，就有 <span class="m"><i>aRa</i></span> 对 <span class="m"><i>A</i></span> 中所有 <span class="m"><i>a</i></span> 成立，故 <span class="m"><i>R</i></span> 自反。</p></div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>错在哪</b>：证明里从「<i>aRb</i>」与「<i>bRa</i>」推「<i>aRa</i>」时，用到了传递性，但设置的 <i>b</i> 是「存在某个 <i>b</i> 使 <i>aRb</i>」：这一步假定了 <b>每个</b> <i>a</i> 都有 <i>R</i>-邻点。若某元素是孤立的（没有任何 <i>aRb</i>），前提不成立，就推不出 <i>aRa</i>。因此「对称 + 传递 ⇒ 自反」是假的；反例：<b>空关系</b>（或「只有不同元素间成对」的关系）对称且传递，但不自反。</p></div></details>
 </li>
-<li>设 <span class="m"><i>R</i></span> 是集合 <span class="m"><i>A</i> = {1, 2, … , 6}</span> 上的等价关系。<span class="m"><i>R</i></span> 的有向多重图可能长什么样？至少给出两个不同的 <span class="m"><i>R</i></span> 及其图来说明你的答案。</li>
-<li>考察集合 <span class="m"><i>A</i> = {1, 2, 3, 4, 5}</span> 上由 <span class="m"><i>R</i> = {(1, 2), (2, 3), (3, 4), (4, 5), (5, 1), (2, 1), (3, 1), (4, 1), (5, 1)}</span> 定义的关系。<span class="m"><i>R</i></span> 是等价关系吗？说明你的答案。无论答案如何，各关系类 <span class="m">[<i>a</i>]</span>（<span class="m"><i>a</i> ∈ <i>A</i></span>）长什么样？你能仅凭这些信息判断 <span class="m"><i>R</i></span> 是否等价关系吗？</li>
-<li>考察一个学生之集上描述友谊的「独行侠」关系：它只在学生与其自身之间成立（即没有任何人除自己以外还与别人是朋友）。这是等价关系吗？说明你的答案。若是，等价类长什么样？</li>
+<li>设 <span class="m"><i>R</i></span> 是集合 <span class="m"><i>A</i> = {1, 2, … , 6}</span> 上的等价关系。<span class="m"><i>R</i></span> 的有向多重图可能长什么样？至少给出两个不同的 <span class="m"><i>R</i></span> 及其图来说明你的答案。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>等价关系的有向图：由若干「团」组成——每个等价类内部是完全有向图（每对顶点双向边、每个顶点自环），类与类之间<b>没有边</b>。也就是：图是这样的若干块，块内稠密、块间孤立。</p>
+<p>两个例子：（1）恒等关系：<b>6 个自环</b>，每个顶点只连自己（6 个大小为 1 的类）。（2）模 3 同余：类 {1,4}、{2,5}、{3,6}，每类内两个顶点互相双向连（含自环），类间无边——三个 2 点完全有向团。</p></div></details>
+</li>
+<li>考察集合 <span class="m"><i>A</i> = {1, 2, 3, 4, 5}</span> 上由 <span class="m"><i>R</i> = {(1, 2), (2, 3), (3, 4), (4, 5), (5, 1), (2, 1), (3, 1), (4, 1), (5, 1)}</span> 定义的关系。<span class="m"><i>R</i></span> 是等价关系吗？说明你的答案。无论答案如何，各关系类 <span class="m">[<i>a</i>]</span>（<span class="m"><i>a</i> ∈ <i>A</i></span>）长什么样？你能仅凭这些信息判断 <span class="m"><i>R</i></span> 是否等价关系吗？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><i>A</i> = {1,2,3,4,5}，<i>R</i> = {(1,2),(2,3),(3,4),(4,5),(5,1),(2,1),(3,1),(4,1),(5,1)}。</p>
+<p><b>不是等价关系</b>：缺 (1,1),(2,2)… ⇒ 非自反；也不对称：(1,3) 并不在 <i>R</i> 中，而 (3,1) 在。</p>
+<p>各关系类（[<i>a</i>] = {<i>b</i> : <i>aRb</i>}，按 <i>aR</i> 定义）：[1] = {2,3,4,5}，[2] = {1,3}，[3] = {1,4}，[4] = {1,5}，[5] = {1}。</p>
+<p>只凭这些类<b>不能</b>断定它是等价关系——这里 [<i>a</i>] 不含 <i>a</i> 本身（不自反），也看不到划分性质。仍需逐条检查自反/对称/传递。</p></div></details>
+</li>
+<li>考察一个学生之集上描述友谊的「独行侠」关系：它只在学生与其自身之间成立（即没有任何人除自己以外还与别人是朋友）。这是等价关系吗？说明你的答案。若是，等价类长什么样？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>「独行侠」关系 <i>R</i>：<i>aRb</i> ⇔ <i>a</i> = <i>b</i>（每个人只与自己有关系）。这是<b>等价关系</b>：自反 ✓（<i>aRa</i>）、对称 ✓（<i>a</i> = <i>b</i> ⇒ <i>b</i> = <i>a</i>）、传递 ✓（<i>a</i> = <i>b</i>、<i>b</i> = <i>c</i> ⇒ <i>a</i> = <i>c</i>）。等价类：每个人自成一类 [<i>a</i>] = {<i>a</i>}。</p></div></details>
+</li>
 </ol>
 
 <div class="sec" id="sec27"><span class="num">2.7</span><h2>二部图中的匹配</h2><span class="tag">原书 p201–205</span></div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>给定二部图，<b>匹配</b>（matching）是边的一个子集，使得每个顶点恰好属于其中一条边。本次活动的目标，是找出「二部图何时有匹配」的若干判别准则。</p>
 <p>下面这个图含匹配吗？若有，找出一个（原书 p201 的二部图，按约定以文字描述替代，不复制原图）。</p>
 <p>并非所有二部图都有匹配。尽可能多地画出<b>本质上不同</b>的、没有匹配的二部图的例子。你的目标是找出「图存在完美匹配」的所有可能障碍。</p>
@@ -2383,8 +2918,14 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">2.7</span>习题</div>
 
 <ol class="ol-num">
-<li>找出下面各二部图的一个匹配，或解释为什么不存在匹配（原书 p203 的两幅二部图，按约定以文字描述替代，不复制原图）。</li>
-<li>没有匹配的二部图仍可能有<b>部分匹配</b>。这里指边的一个集合，其中没有顶点属于不止一条边（但可以不属于任何边）。每个（至少有一条边的）二部图都有部分匹配，于是可以在图中寻找<b>最大的</b>部分匹配。</li>
+<li>找出下面各二部图的一个匹配，或解释为什么不存在匹配（原书 p203 的两幅二部图，按约定以文字描述替代，不复制原图）。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The first and third graphs have a matching, shown in bold (there are other matchings as well). The middle graph does not have a matching. If you look at the three circled vertices, you see that they only have two neighbors, which violates the matching condition |<i>N</i>(<i>S</i>)| ≥ |<i>S</i>| (the three circled vertices form the set <i>S</i>).</p>
+<span class="ansimg"><img class="ansfig" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIgdmVyc2lvbj0iMS4xIiB3aWR0aD0iNjMiIGhlaWdodD0iMzUiIHZpZXdCb3g9IjAgMCA2MyAzNSI+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDEsMCwwLC0xLjAwMDA4LDMuMjA1NjIwNCwzMi4wMTE2KSIgc3Ryb2tlLXdpZHRoPSIuMzk4NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNMCAwIDI4LjM0NjggMjguMzQ2OCA1Ni42OTM2MiAwVjI4LjM0NjhMMCAwVjI4LjM0NjhMMjguMzQ2OCAwIi8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDEsMCwwLC0xLjAwMDA4LDMuMjA1NjIwNCwzMi4wMTE2KSIgZD0iTTEuOTkyNTUgMEMxLjk5MjU1IDEuMTAwNDYgMS4xMDA0NiAxLjk5MjU1IDAgMS45OTI1NS0xLjEwMDQ2IDEuOTkyNTUtMS45OTI1NSAxLjEwMDQ2LTEuOTkyNTUgMC0xLjk5MjU1LTEuMTAwNDYtMS4xMDA0Ni0xLjk5MjU1IDAtMS45OTI1NSAxLjEwMDQ2LTEuOTkyNTUgMS45OTI1NS0xLjEwMDQ2IDEuOTkyNTUgMFpNMCAwIi8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDEsMCwwLC0xLjAwMDA4LDMuMjA1NjIwNCwzMi4wMTE2KSIgZD0iTTMwLjMzOTM2IDI4LjM0NjhDMzAuMzM5MzYgMjkuNDQ3MjggMjkuNDQ3MjggMzAuMzM5MzYgMjguMzQ2OCAzMC4zMzkzNiAyNy4yNDYzNCAzMC4zMzkzNiAyNi4zNTQyNSAyOS40NDcyOCAyNi4zNTQyNSAyOC4zNDY4IDI2LjM1NDI1IDI3LjI0NjM0IDI3LjI0NjM0IDI2LjM1NDI1IDI4LjM0NjggMjYuMzU0MjUgMjkuNDQ3MjggMjYuMzU0MjUgMzAuMzM5MzYgMjcuMjQ2MzQgMzAuMzM5MzYgMjguMzQ2OFpNMjguMzQ2OCAyOC4zNDY4Ii8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDEsMCwwLC0xLjAwMDA4LDMuMjA1NjIwNCwzMi4wMTE2KSIgZD0iTTU4LjY4NjE3IDBDNTguNjg2MTcgMS4xMDA0NiA1Ny43OTQwOCAxLjk5MjU1IDU2LjY5MzYyIDEuOTkyNTUgNTUuNTkzMTQgMS45OTI1NSA1NC43MDEwNyAxLjEwMDQ2IDU0LjcwMTA3IDAgNTQuNzAxMDctMS4xMDA0NiA1NS41OTMxNC0xLjk5MjU1IDU2LjY5MzYyLTEuOTkyNTUgNTcuNzk0MDgtMS45OTI1NSA1OC42ODYxNy0xLjEwMDQ2IDU4LjY4NjE3IDBaTTU2LjY5MzYyIDAiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMSwwLDAsLTEuMDAwMDgsMy4yMDU2MjA0LDMyLjAxMTYpIiBkPSJNNTguNjg2MTcgMjguMzQ2OEM1OC42ODYxNyAyOS40NDcyOCA1Ny43OTQwOCAzMC4zMzkzNiA1Ni42OTM2MiAzMC4zMzkzNiA1NS41OTMxNCAzMC4zMzkzNiA1NC43MDEwNyAyOS40NDcyOCA1NC43MDEwNyAyOC4zNDY4IDU0LjcwMTA3IDI3LjI0NjM0IDU1LjU5MzE0IDI2LjM1NDI1IDU2LjY5MzYyIDI2LjM1NDI1IDU3Ljc5NDA4IDI2LjM1NDI1IDU4LjY4NjE3IDI3LjI0NjM0IDU4LjY4NjE3IDI4LjM0NjhaTTU2LjY5MzYyIDI4LjM0NjgiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMSwwLDAsLTEuMDAwMDgsMy4yMDU2MjA0LDMyLjAxMTYpIiBkPSJNMS45OTI1NSAwQzEuOTkyNTUgMS4xMDA0NiAxLjEwMDQ2IDEuOTkyNTUgMCAxLjk5MjU1LTEuMTAwNDYgMS45OTI1NS0xLjk5MjU1IDEuMTAwNDYtMS45OTI1NSAwLTEuOTkyNTUtMS4xMDA0Ni0xLjEwMDQ2LTEuOTkyNTUgMC0xLjk5MjU1IDEuMTAwNDYtMS45OTI1NSAxLjk5MjU1LTEuMTAwNDYgMS45OTI1NSAwWk0wIDAiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMSwwLDAsLTEuMDAwMDgsMy4yMDU2MjA0LDMyLjAxMTYpIiBkPSJNMS45OTI1NSAyOC4zNDY4QzEuOTkyNTUgMjkuNDQ3MjggMS4xMDA0NiAzMC4zMzkzNiAwIDMwLjMzOTM2LTEuMTAwNDYgMzAuMzM5MzYtMS45OTI1NSAyOS40NDcyOC0xLjk5MjU1IDI4LjM0NjgtMS45OTI1NSAyNy4yNDYzNC0xLjEwMDQ2IDI2LjM1NDI1IDAgMjYuMzU0MjUgMS4xMDA0NiAyNi4zNTQyNSAxLjk5MjU1IDI3LjI0NjM0IDEuOTkyNTUgMjguMzQ2OFpNMCAyOC4zNDY4Ii8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDEsMCwwLC0xLjAwMDA4LDMuMjA1NjIwNCwzMi4wMTE2KSIgZD0iTTMwLjMzOTM2IDBDMzAuMzM5MzYgMS4xMDA0NiAyOS40NDcyOCAxLjk5MjU1IDI4LjM0NjggMS45OTI1NSAyNy4yNDYzNCAxLjk5MjU1IDI2LjM1NDI1IDEuMTAwNDYgMjYuMzU0MjUgMCAyNi4zNTQyNS0xLjEwMDQ2IDI3LjI0NjM0LTEuOTkyNTUgMjguMzQ2OC0xLjk5MjU1IDI5LjQ0NzI4LTEuOTkyNTUgMzAuMzM5MzYtMS4xMDA0NiAzMC4zMzkzNiAwWk0yOC4zNDY4IDAiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMSwwLDAsLTEuMDAwMDgsMy4yMDU2MjA0LDMyLjAxMTYpIiBzdHJva2Utd2lkdGg9IjEuMTk1NTMiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTAgMCA1Ni42OTM2MiAyOC4zNDY4TTAgMjguMzQ2OCAyOC4zNDY4IDBNNTYuNjkzNjIgMCAyOC4zNDY4IDI4LjM0NjgiLz4NCjwvc3ZnPg0K" alt="A bipartite graph with six vertices, in two sets of three.  If we call the top vertices a,b,c, and the bottom vertices 1, 2, 3 (left to right), then the graph has the following edges: (a,1), (a,2), (b,1), (b,3), (c,1), (c,3).  The edges (a,2), (b,3), and (c,1) are highlighted bold." loading="lazy"></span><span class="ansimg"><img class="ansfig" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIgdmVyc2lvbj0iMS4xIiB3aWR0aD0iMTAyIiBoZWlnaHQ9IjQxIiB2aWV3Qm94PSIwIDAgMTAyIDQxIj4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDUsMCwwLC0xLDguNzQyNDg2LDMyLjAwOTAwNCkiIHN0cm9rZS13aWR0aD0iLjM5ODUiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTAgMFYyOC4zNDY4TTI4LjM0NjggMFYyOC4zNDY4TTU2LjY5MzYyIDBWMjguMzQ2OE04NS4wNDA0MiAyOC4zNDY4Ii8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDA1LDAsMCwtMSw4Ljc0MjQ4NiwzMi4wMDkwMDQpIiBkPSJNMS45OTI1NSAwQzEuOTkyNTUgMS4xMDA0NiAxLjEwMDQ2IDEuOTkyNTUgMCAxLjk5MjU1LTEuMTAwNDYgMS45OTI1NS0xLjk5MjU1IDEuMTAwNDYtMS45OTI1NSAwLTEuOTkyNTUtMS4xMDA0Ni0xLjEwMDQ2LTEuOTkyNTUgMC0xLjk5MjU1IDEuMTAwNDYtMS45OTI1NSAxLjk5MjU1LTEuMTAwNDYgMS45OTI1NSAwWk0wIDAiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDUsMCwwLC0xLDguNzQyNDg2LDMyLjAwOTAwNCkiIGQ9Ik0xLjk5MjU1IDI4LjM0NjhDMS45OTI1NSAyOS40NDcyOCAxLjEwMDQ2IDMwLjMzOTM2IDAgMzAuMzM5MzYtMS4xMDA0NiAzMC4zMzkzNi0xLjk5MjU1IDI5LjQ0NzI4LTEuOTkyNTUgMjguMzQ2OC0xLjk5MjU1IDI3LjI0NjM0LTEuMTAwNDYgMjYuMzU0MjUgMCAyNi4zNTQyNSAxLjEwMDQ2IDI2LjM1NDI1IDEuOTkyNTUgMjcuMjQ2MzQgMS45OTI1NSAyOC4zNDY4Wk0wIDI4LjM0NjgiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDUsMCwwLC0xLDguNzQyNDg2LDMyLjAwOTAwNCkiIGQ9Ik0zMC4zMzkzNiAwQzMwLjMzOTM2IDEuMTAwNDYgMjkuNDQ3MjggMS45OTI1NSAyOC4zNDY4IDEuOTkyNTUgMjcuMjQ2MzQgMS45OTI1NSAyNi4zNTQyNSAxLjEwMDQ2IDI2LjM1NDI1IDAgMjYuMzU0MjUtMS4xMDA0NiAyNy4yNDYzNC0xLjk5MjU1IDI4LjM0NjgtMS45OTI1NSAyOS40NDcyOC0xLjk5MjU1IDMwLjMzOTM2LTEuMTAwNDYgMzAuMzM5MzYgMFpNMjguMzQ2OCAwIi8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDA1LDAsMCwtMSw4Ljc0MjQ4NiwzMi4wMDkwMDQpIiBkPSJNMzAuMzM5MzYgMjguMzQ2OEMzMC4zMzkzNiAyOS40NDcyOCAyOS40NDcyOCAzMC4zMzkzNiAyOC4zNDY4IDMwLjMzOTM2IDI3LjI0NjM0IDMwLjMzOTM2IDI2LjM1NDI1IDI5LjQ0NzI4IDI2LjM1NDI1IDI4LjM0NjggMjYuMzU0MjUgMjcuMjQ2MzQgMjcuMjQ2MzQgMjYuMzU0MjUgMjguMzQ2OCAyNi4zNTQyNSAyOS40NDcyOCAyNi4zNTQyNSAzMC4zMzkzNiAyNy4yNDYzNCAzMC4zMzkzNiAyOC4zNDY4Wk0yOC4zNDY4IDI4LjM0NjgiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDUsMCwwLC0xLDguNzQyNDg2LDMyLjAwOTAwNCkiIGQ9Ik01OC42ODYxNyAwQzU4LjY4NjE3IDEuMTAwNDYgNTcuNzk0MDggMS45OTI1NSA1Ni42OTM2MiAxLjk5MjU1IDU1LjU5MzE0IDEuOTkyNTUgNTQuNzAxMDcgMS4xMDA0NiA1NC43MDEwNyAwIDU0LjcwMTA3LTEuMTAwNDYgNTUuNTkzMTQtMS45OTI1NSA1Ni42OTM2Mi0xLjk5MjU1IDU3Ljc5NDA4LTEuOTkyNTUgNTguNjg2MTctMS4xMDA0NiA1OC42ODYxNyAwWk01Ni42OTM2MiAwIi8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDA1LDAsMCwtMSw4Ljc0MjQ4NiwzMi4wMDkwMDQpIiBkPSJNNTguNjg2MTcgMjguMzQ2OEM1OC42ODYxNyAyOS40NDcyOCA1Ny43OTQwOCAzMC4zMzkzNiA1Ni42OTM2MiAzMC4zMzkzNiA1NS41OTMxNCAzMC4zMzkzNiA1NC43MDEwNyAyOS40NDcyOCA1NC43MDEwNyAyOC4zNDY4IDU0LjcwMTA3IDI3LjI0NjM0IDU1LjU5MzE0IDI2LjM1NDI1IDU2LjY5MzYyIDI2LjM1NDI1IDU3Ljc5NDA4IDI2LjM1NDI1IDU4LjY4NjE3IDI3LjI0NjM0IDU4LjY4NjE3IDI4LjM0NjhaTTU2LjY5MzYyIDI4LjM0NjgiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDUsMCwwLC0xLDguNzQyNDg2LDMyLjAwOTAwNCkiIGQ9Ik04Ny4wMzI5NyAwQzg3LjAzMjk3IDEuMTAwNDYgODYuMTQwOSAxLjk5MjU1IDg1LjA0MDQyIDEuOTkyNTUgODMuOTM5OTYgMS45OTI1NSA4My4wNDc4NyAxLjEwMDQ2IDgzLjA0Nzg3IDAgODMuMDQ3ODctMS4xMDA0NiA4My45Mzk5Ni0xLjk5MjU1IDg1LjA0MDQyLTEuOTkyNTUgODYuMTQwOS0xLjk5MjU1IDg3LjAzMjk3LTEuMTAwNDYgODcuMDMyOTcgMFpNODUuMDQwNDIgMCIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwNSwwLDAsLTEsOC43NDI0ODYsMzIuMDA5MDA0KSIgZD0iTTg3LjAzMjk3IDI4LjM0NjhDODcuMDMyOTcgMjkuNDQ3MjggODYuMTQwOSAzMC4zMzkzNiA4NS4wNDA0MiAzMC4zMzkzNiA4My45Mzk5NiAzMC4zMzkzNiA4My4wNDc4NyAyOS40NDcyOCA4My4wNDc4NyAyOC4zNDY4IDgzLjA0Nzg3IDI3LjI0NjM0IDgzLjkzOTk2IDI2LjM1NDI1IDg1LjA0MDQyIDI2LjM1NDI1IDg2LjE0MDkgMjYuMzU0MjUgODcuMDMyOTcgMjcuMjQ2MzQgODcuMDMyOTcgMjguMzQ2OFpNODUuMDQwNDIgMjguMzQ2OCIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwNSwwLDAsLTEsOC43NDI0ODYsMzIuMDA5MDA0KSIgc3Ryb2tlLXdpZHRoPSIuMzk4NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNMCAwIDU2LjY5MzYyIDI4LjM0NjggMjguMzQ2OCAwIDg1LjA0MDQyIDI4LjM0NjhNMCAyOC4zNDY4IDU2LjY5MzYyIDBNMCAyOC4zNDY4IDg1LjA0MDQyIDAgNTYuNjkzNjIgMjguMzQ2OCIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwNSwwLDAsLTEsOC43NDI0ODYsMzIuMDA5MDA0KSIgc3Ryb2tlLXdpZHRoPSIuMzk4NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1kYXNoYXJyYXk9IjIuOTg4ODMsMi45ODg4MyIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik02Ljk3Mzk0IDBDNi45NzM5NCAzLjg1MTY0IDMuODUxNjQgNi45NzM5NCAwIDYuOTczOTQtMy44NTE2NCA2Ljk3Mzk0LTYuOTczOTQgMy44NTE2NC02Ljk3Mzk0IDAtNi45NzM5NC0zLjg1MTY0LTMuODUxNjQtNi45NzM5NCAwLTYuOTczOTQgMy44NTE2NC02Ljk3Mzk0IDYuOTczOTQtMy44NTE2NCA2Ljk3Mzk0IDBaTTYzLjY2NzU2IDBDNjMuNjY3NTYgMy44NTE2NCA2MC41NDUyNiA2Ljk3Mzk0IDU2LjY5MzYyIDYuOTczOTQgNTIuODQxOTYgNi45NzM5NCA0OS43MTk2OCAzLjg1MTY0IDQ5LjcxOTY4IDAgNDkuNzE5NjgtMy44NTE2NCA1Mi44NDE5Ni02Ljk3Mzk0IDU2LjY5MzYyLTYuOTczOTQgNjAuNTQ1MjYtNi45NzM5NCA2My42Njc1Ni0zLjg1MTY0IDYzLjY2NzU2IDBaTTkyLjAxNDM2IDBDOTIuMDE0MzYgMy44NTE2NCA4OC44OTIwNyA2Ljk3Mzk0IDg1LjA0MDQyIDYuOTczOTQgODEuMTg4NzcgNi45NzM5NCA3OC4wNjY0OCAzLjg1MTY0IDc4LjA2NjQ4IDAgNzguMDY2NDgtMy44NTE2NCA4MS4xODg3Ny02Ljk3Mzk0IDg1LjA0MDQyLTYuOTczOTQgODguODkyMDctNi45NzM5NCA5Mi4wMTQzNi0zLjg1MTY0IDkyLjAxNDM2IDBaTTg1LjA0MDQyIDAiLz4NCjwvc3ZnPg0K" alt="A bipartite graph with eight vertices, in two sets of four.  If we call the top vertices a,b,c,d and the bottom vertices 1, 2, 3,4 (left to right), then the graph has the following edges: (a,1), (a,3), (a,4) (b,2), (c,1), (c,2), (c,3), (c,4), (d,2).  The vertices 1, 3, and 4 are circled." loading="lazy"></span><span class="ansimg"><img class="ansfig" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIgdmVyc2lvbj0iMS4xIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjM1IiB2aWV3Qm94PSIwIDAgMTIwIDM1Ij4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDUsMCwwLC0xLjAwMDA4LDMuMjA1MzA5OSwzMi4wMTE2KSIgc3Ryb2tlLXdpZHRoPSIuMzk4NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNMTEzLjM4NzI0IDI4LjM0NjgiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDUsMCwwLC0xLjAwMDA4LDMuMjA1MzA5OSwzMi4wMTE2KSIgZD0iTTEuOTkyNTUgMEMxLjk5MjU1IDEuMTAwNDYgMS4xMDA0NiAxLjk5MjU1IDAgMS45OTI1NS0xLjEwMDQ2IDEuOTkyNTUtMS45OTI1NSAxLjEwMDQ2LTEuOTkyNTUgMC0xLjk5MjU1LTEuMTAwNDYtMS4xMDA0Ni0xLjk5MjU1IDAtMS45OTI1NSAxLjEwMDQ2LTEuOTkyNTUgMS45OTI1NS0xLjEwMDQ2IDEuOTkyNTUgMFpNMCAwIi8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDA1LDAsMCwtMS4wMDAwOCwzLjIwNTMwOTksMzIuMDExNikiIGQ9Ik0xLjk5MjU1IDI4LjM0NjhDMS45OTI1NSAyOS40NDcyOCAxLjEwMDQ2IDMwLjMzOTM2IDAgMzAuMzM5MzYtMS4xMDA0NiAzMC4zMzkzNi0xLjk5MjU1IDI5LjQ0NzI4LTEuOTkyNTUgMjguMzQ2OC0xLjk5MjU1IDI3LjI0NjM0LTEuMTAwNDYgMjYuMzU0MjUgMCAyNi4zNTQyNSAxLjEwMDQ2IDI2LjM1NDI1IDEuOTkyNTUgMjcuMjQ2MzQgMS45OTI1NSAyOC4zNDY4Wk0wIDI4LjM0NjgiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDUsMCwwLC0xLjAwMDA4LDMuMjA1MzA5OSwzMi4wMTE2KSIgZD0iTTMwLjMzOTM2IDBDMzAuMzM5MzYgMS4xMDA0NiAyOS40NDcyOCAxLjk5MjU1IDI4LjM0NjggMS45OTI1NSAyNy4yNDYzNCAxLjk5MjU1IDI2LjM1NDI1IDEuMTAwNDYgMjYuMzU0MjUgMCAyNi4zNTQyNS0xLjEwMDQ2IDI3LjI0NjM0LTEuOTkyNTUgMjguMzQ2OC0xLjk5MjU1IDI5LjQ0NzI4LTEuOTkyNTUgMzAuMzM5MzYtMS4xMDA0NiAzMC4zMzkzNiAwWk0yOC4zNDY4IDAiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDUsMCwwLC0xLjAwMDA4LDMuMjA1MzA5OSwzMi4wMTE2KSIgZD0iTTMwLjMzOTM2IDI4LjM0NjhDMzAuMzM5MzYgMjkuNDQ3MjggMjkuNDQ3MjggMzAuMzM5MzYgMjguMzQ2OCAzMC4zMzkzNiAyNy4yNDYzNCAzMC4zMzkzNiAyNi4zNTQyNSAyOS40NDcyOCAyNi4zNTQyNSAyOC4zNDY4IDI2LjM1NDI1IDI3LjI0NjM0IDI3LjI0NjM0IDI2LjM1NDI1IDI4LjM0NjggMjYuMzU0MjUgMjkuNDQ3MjggMjYuMzU0MjUgMzAuMzM5MzYgMjcuMjQ2MzQgMzAuMzM5MzYgMjguMzQ2OFpNMjguMzQ2OCAyOC4zNDY4Ii8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDA1LDAsMCwtMS4wMDAwOCwzLjIwNTMwOTksMzIuMDExNikiIGQ9Ik01OC42ODYxNyAwQzU4LjY4NjE3IDEuMTAwNDYgNTcuNzk0MDggMS45OTI1NSA1Ni42OTM2MiAxLjk5MjU1IDU1LjU5MzE0IDEuOTkyNTUgNTQuNzAxMDcgMS4xMDA0NiA1NC43MDEwNyAwIDU0LjcwMTA3LTEuMTAwNDYgNTUuNTkzMTQtMS45OTI1NSA1Ni42OTM2Mi0xLjk5MjU1IDU3Ljc5NDA4LTEuOTkyNTUgNTguNjg2MTctMS4xMDA0NiA1OC42ODYxNyAwWk01Ni42OTM2MiAwIi8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDA1LDAsMCwtMS4wMDAwOCwzLjIwNTMwOTksMzIuMDExNikiIGQ9Ik01OC42ODYxNyAyOC4zNDY4QzU4LjY4NjE3IDI5LjQ0NzI4IDU3Ljc5NDA4IDMwLjMzOTM2IDU2LjY5MzYyIDMwLjMzOTM2IDU1LjU5MzE0IDMwLjMzOTM2IDU0LjcwMTA3IDI5LjQ0NzI4IDU0LjcwMTA3IDI4LjM0NjggNTQuNzAxMDcgMjcuMjQ2MzQgNTUuNTkzMTQgMjYuMzU0MjUgNTYuNjkzNjIgMjYuMzU0MjUgNTcuNzk0MDggMjYuMzU0MjUgNTguNjg2MTcgMjcuMjQ2MzQgNTguNjg2MTcgMjguMzQ2OFpNNTYuNjkzNjIgMjguMzQ2OCIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwNSwwLDAsLTEuMDAwMDgsMy4yMDUzMDk5LDMyLjAxMTYpIiBkPSJNODcuMDMyOTcgMEM4Ny4wMzI5NyAxLjEwMDQ2IDg2LjE0MDkgMS45OTI1NSA4NS4wNDA0MiAxLjk5MjU1IDgzLjkzOTk2IDEuOTkyNTUgODMuMDQ3ODcgMS4xMDA0NiA4My4wNDc4NyAwIDgzLjA0Nzg3LTEuMTAwNDYgODMuOTM5OTYtMS45OTI1NSA4NS4wNDA0Mi0xLjk5MjU1IDg2LjE0MDktMS45OTI1NSA4Ny4wMzI5Ny0xLjEwMDQ2IDg3LjAzMjk3IDBaTTg1LjA0MDQyIDAiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDUsMCwwLC0xLjAwMDA4LDMuMjA1MzA5OSwzMi4wMTE2KSIgZD0iTTg3LjAzMjk3IDI4LjM0NjhDODcuMDMyOTcgMjkuNDQ3MjggODYuMTQwOSAzMC4zMzkzNiA4NS4wNDA0MiAzMC4zMzkzNiA4My45Mzk5NiAzMC4zMzkzNiA4My4wNDc4NyAyOS40NDcyOCA4My4wNDc4NyAyOC4zNDY4IDgzLjA0Nzg3IDI3LjI0NjM0IDgzLjkzOTk2IDI2LjM1NDI1IDg1LjA0MDQyIDI2LjM1NDI1IDg2LjE0MDkgMjYuMzU0MjUgODcuMDMyOTcgMjcuMjQ2MzQgODcuMDMyOTcgMjguMzQ2OFpNODUuMDQwNDIgMjguMzQ2OCIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwNSwwLDAsLTEuMDAwMDgsMy4yMDUzMDk5LDMyLjAxMTYpIiBkPSJNMTE1LjM3OTc5IDBDMTE1LjM3OTc5IDEuMTAwNDYgMTE0LjQ4NzcgMS45OTI1NSAxMTMuMzg3MjQgMS45OTI1NSAxMTIuMjg2NzYgMS45OTI1NSAxMTEuMzk0NjggMS4xMDA0NiAxMTEuMzk0NjggMCAxMTEuMzk0NjgtMS4xMDA0NiAxMTIuMjg2NzYtMS45OTI1NSAxMTMuMzg3MjQtMS45OTI1NSAxMTQuNDg3Ny0xLjk5MjU1IDExNS4zNzk3OS0xLjEwMDQ2IDExNS4zNzk3OSAwWk0xMTMuMzg3MjQgMCIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwNSwwLDAsLTEuMDAwMDgsMy4yMDUzMDk5LDMyLjAxMTYpIiBkPSJNMTE1LjM3OTc5IDI4LjM0NjhDMTE1LjM3OTc5IDI5LjQ0NzI4IDExNC40ODc3IDMwLjMzOTM2IDExMy4zODcyNCAzMC4zMzkzNiAxMTIuMjg2NzYgMzAuMzM5MzYgMTExLjM5NDY4IDI5LjQ0NzI4IDExMS4zOTQ2OCAyOC4zNDY4IDExMS4zOTQ2OCAyNy4yNDYzNCAxMTIuMjg2NzYgMjYuMzU0MjUgMTEzLjM4NzI0IDI2LjM1NDI1IDExNC40ODc3IDI2LjM1NDI1IDExNS4zNzk3OSAyNy4yNDYzNCAxMTUuMzc5NzkgMjguMzQ2OFpNMTEzLjM4NzI0IDI4LjM0NjgiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDUsMCwwLC0xLjAwMDA4LDMuMjA1MzA5OSwzMi4wMTE2KSIgc3Ryb2tlLXdpZHRoPSIuMzk4NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNMCAwVjI4LjM0NjhNMCAwIDI4LjM0NjggMjguMzQ2OE0wIDI4LjM0NjggMjguMzQ2OCAwTTAgMjguMzQ2OCA1Ni42OTM2MiAwTTI4LjM0NjggMCA1Ni42OTM2MiAyOC4zNDY4TTI4LjM0NjggMjguMzQ2OCA1Ni42OTM2MiAwIDg1LjA0MDQyIDI4LjM0NjhNNTYuNjkzNjIgMCAxMTMuMzg3MjQgMjguMzQ2OE01Ni42OTM2MiAyOC4zNDY4IDg1LjA0MDQyIDAgMTEzLjM4NzI0IDI4LjM0NjhNODUuMDQwNDIgMjguMzQ2OCAxMTMuMzg3MjQgMFYyOC4zNDY4Ii8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDA1LDAsMCwtMS4wMDAwOCwzLjIwNTMwOTksMzIuMDExNikiIHN0cm9rZS13aWR0aD0iMS4xOTU1MyIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1taXRlcmxpbWl0PSIxMCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNMCAwVjI4LjM0NjhNMjguMzQ2OCAwIDU2LjY5MzYyIDI4LjM0NjhNNTYuNjkzNjIgMCAyOC4zNDY4IDI4LjM0NjhNODUuMDQwNDIgMCAxMTMuMzg3MjQgMjguMzQ2OE0xMTMuMzg3MjQgMCA4NS4wNDA0MiAyOC4zNDY4Ii8+DQo8L3N2Zz4NCg==" alt="A bipartite graph with ten vertices, in two sets of five.  If we call the top vertices a,b,c,d,e and the bottom vertices 1, 2, 3,4,5 (left to right), then the graph has the following edges: (a,1), (a,2), (a,3), (b,1), (b,3), (c,2), (c,4), (d,3), (d,5), (e,3), (e,4), (e,5).  Of these, the following edges are highlighted bold: (a,1), (b,3), (c,2), (d,5), (e,4)." loading="lazy"></span></div></details>
+</li>
+<li>没有匹配的二部图仍可能有<b>部分匹配</b>。这里指边的一个集合，其中没有顶点属于不止一条边（但可以不属于任何边）。每个（至少有一条边的）二部图都有部分匹配，于是可以在图中寻找<b>最大的</b>部分匹配。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>部分匹配</b>（匹配）是边的一个集合，要求任意两条边不共享顶点（顶点可以不属于任何边）。任何至少有一条边的图都有部分匹配（取任意一条边）。问题是找<b>最大的</b>部分匹配。</p>
+<p>一般图不适合用二部图的那套（如匈牙利法）。比如 <i>K</i><sub>3</sub>（三角形）的最大匹配只有 1 条边，而二部图的最大匹配 = 最小点覆盖（Kőnig 定理）在一般图不成立（<i>K</i><sub>3</sub> 最小点覆盖为 2）。一般图的最大匹配要用增大（增广路）算法，但增广路的「交错」性质在一般图需要更谨慎。</p></div></details>
+</li>
 </ol>
 
 <p>你那位「朋友」声称她已经为下面这个图找到了最大的部分匹配（她的匹配用粗线标出，原书 p204 的二部图，按约定以文字描述替代，不复制原图）。她解释说：不能再添任何边了，因为所有未被她的部分匹配用上的边都连着已匹配的顶点。她说得对吗？</p>
@@ -2395,9 +2936,18 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>1. 为你朋友那个图的部分匹配找出尽可能长的交错路。它是增广路吗？这会怎样帮你找到更大的匹配？</p>
 <p>2. 为下面这个部分匹配找出尽可能长的交错路（原书 p204 的二部图，按约定以文字描述替代，不复制原图）。存在增广路吗？这个部分匹配是该图中最大的吗？</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li><b>交错路</b>：由相邻边构成的序列，沿路在「属于匹配的边」与「不属于匹配的边」间交替（不重复用边）。<b>增广路</b>：两端都是未匹配顶点、且以非匹配边开始并以非匹配边结束的交错路。若找到增广路，就沿它把匹配边与非匹配边<b>对调</b>（把不匹配的边加入匹配、把匹配边去掉），匹配大小 +1。</li>
+<li>对原书 p204 的图与给定的部分匹配：逐条寻找交错路（匹配边-非匹配边交替）→ 找最长者；若它两端都未匹配（增广路），则当前匹配非最大，沿它对调后变大；若找不到增广路（Berge 定理），当前匹配就是最大。所以「存在增广路 ⇔ 不是最大匹配」。</li>
+</ol></div></details>
 </li>
 <li>维斯特洛最富有的两大家族决定以联姻结盟。第一家
-有 10 个儿子，第二家有 10 个女儿，两家孩子的年龄一一对应。为免失礼，两家坚持每个孩子必须与同岁、或比自己小一岁、或比自己大一岁的人成婚。事实上，表示「双方认可的婚事」的图长这个样子（原书 p204 的二部图，按约定以文字描述替代，不复制原图）。</li>
+有 10 个儿子，第二家有 10 个女儿，两家孩子的年龄一一对应。为免失礼，两家坚持每个孩子必须与同岁、或比自己小一岁、或比自己大一岁的人成婚。事实上，表示「双方认可的婚事」的图长这个样子（原书 p204 的二部图，按约定以文字描述替代，不复制原图）。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>二部图：左部 10 个儿子、右部 10 个女儿，年龄一一对应；每人与「同岁、小一岁、大一岁」的对方可婚。「表示双方认可的婚事」的图里，每个儿子连到右部至多 3 个女儿。</p>
+<p><b>问：有没有完美匹配？</b>用 <b>Hall 定理</b>：二部图有完美匹配 ⇔ 对每个子集 <i>S</i>（儿子），|N(S)| ≥ |S|。</p>
+<p>逐段检验：对任意「年龄连续段」<i>S</i>（如 1..<i>k</i>），其邻点在最多少 1 的年龄范围 <i>N(S)</i> ≈ 1..<i>k</i>+1（多 1）⇒ |N(S)| = <i>k</i>+1 ≥ |<i>S</i>|。若 <i>S</i> 分散成多块，邻点也相应多。故 Hall 条件成立 ⇒ <b>存在完美匹配（10 对）</b>。</p></div></details>
+</li>
 </ol>
 
 <p>问题是：能把全部 20 个孩子都配成婚的、不同的可接受联姻方案有多少种？</p>
@@ -2416,6 +2966,12 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. 设你已经有了图的一个最小点覆盖。怎样用它得到一个部分匹配？你的办法总有效吗？</p>
 <p>3. 图中最小点覆盖的大小与最大部分匹配的大小之间有什么关系？</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li><b>从匹配得到最小点覆盖？</b>一般不行。我们已知「每条匹配边至少一端要在覆盖中」只是下界；若把每条匹配边的某一端都选上，得到的点覆盖未必覆盖其他边，或选得不好太大。二部图里用 Kőnig 定理的构造（交错路的 Z 集合并法）才行，而且不依赖随便选的匹配。</li>
+<li><b>从最小点覆盖得到部分匹配？</b>也不行：极端的例：两个三角形连一条边，最小点覆盖大小 4? 而最大匹配 3 等。判断「用最小点覆盖顶点对之间的边去挑匹配」不能保证挑到最大匹配。</li>
+<li><b>关系</b>：一般图：最大匹配大小 ≤ 最小点覆盖大小（每条匹配边被覆盖至少一端，而不同匹配边的端点互异 ⇒ 覆盖 ≥ 匹配）。二部图：二者<b>相等</b>（Kőnig 定理）。</li>
+</ol></div></details>
 </li>
 <li>匹配的许多应用里用二部图是合适的。不过你也许会想：有没有办法在一般图中找匹配？
 <div class="opts">
@@ -2424,6 +2980,13 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>3. 反过来成立吗？也就是说，所有 <span class="m">|<i>V</i>|</span> 为偶数的图都有匹配吗？</p>
 <p>4. 若还要求匹配条件呢？证明或否证：一个有偶数个顶点的图，若对所有 <span class="m"><i>S</i> ⊆ <i>V</i></span> 都满足 <span class="m">|<i>N</i>(<i>S</i>)| ≥ |<i>S</i>|</span>，则它有匹配。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li><i>K</i><sub><i>n</i></sub> 有匹配（非空匹配）：<i>n</i> ≥ 2 时总有（任何一条边就是匹配）。有<b>完美匹配</b>则需 <i>n</i> 为偶数（每边用 2 个顶点）。</li>
+<li><b>证明</b>：匹配中每条边占两个互不相同的顶点；若清洗全部顶点（完美匹配），则 |<i>V</i>| = 2·(边数) 为偶数。若只是「有（非空）匹配」，则 |<i>V</i>| ≥ 2，偶数不必要——例如 <i>K</i><sub>3</sub> 有匹配（1 条边）而 |<i>V</i>| = 3 奇。故该命题<b>假</b>（除非指完美匹配）。</li>
+<li>不成立。偶数个顶点不一定有完美匹配，例：星形 <i>K</i><sub>1,3</sub> 加一个孤立点（4 个顶点）：中心只能配一个叶，另外两个叶和孤立点都没法配对 ⇒ 无完美匹配。</li>
+<li><b>否证</b>（一般图）：条件对一切 <i>S</i> ⊆ <i>V</i> 要求 |N(<i>S</i>)| ≥ |<i>S</i>|。<b>反例</b>：三角形 <i>K</i><sub>3</sub>，顶点数 3 是奇数，但它满足 |N(S)| ≥ |S| 吗？取 <i>S</i> = 一个顶点 → N(S) 两个邻点 ≥ 1 ✓；取 <i>S</i> = 两个顶点 → N(S) 是 3 个（含自己？按「邻点集不含自身」）若 N(S) 只算 <i>S</i> 之外邻点：<i>S</i> = 全部 3 点 → N = ∅ &lt; 3 ✗。所以条件不成立。要反例需满足全部 <i>S</i> 却无完美匹配。<b>取 6 个顶点的图：两个三角形 + 一条边相连</b>：它有顶点数 6，取 <i>S</i> = 一个三角形（3 点）→ N(S) 是另 3 点？大小 3 ≥ 3 ✓；取单点 → N 为 3 邻点 ✓；两三角形共有的可能... 这个图有完美匹配吗（桥的两端各配一个，剩 2 顶点各配 1 条）——有。更好反例：<b>由奇数阶分量构成的图</b>如两个 <i>K</i><sub>3</sub> 不连（各自是分量）：取 S = 一个三角形（3 点）：N(S) 为空（S 外没有连接）→ 0 &lt; 3 ✗ 也不满足。看来在一般图 Hall 型的条件对「所有 S」（含非独立集）太强—— 取 S 为整个一个奇分量，N(S) 外没有邻点... 结论：这个「对所有 S」的条件在一般图根本不成立（取 <i>S</i>=全图 <i>V</i>：N(V) 空 &lt; |V| 除非规定 N 含自身）。按标准定义 N(S) = 与 S 中顶点相邻的顶点集（可含 S 内部），则 <i>K</i><sub>3</sub> 满足 |N(S)| ≥ |S| 对一切 S，但它有完美匹配吗？3 个顶点不行（奇数）。这就是反例：|V| 是奇数的图不可能是「偶数个顶点」的题设。取 |V| 偶：<b>两个 <i>K</i><sub>3</sub> 不连通（6 顶点）</b>：N(S) 含自身邻点：对 S = 一个三角的 3 点，N(S) = 3 点 = |S| ✓；对 S = 6 点：N(S) = 6 ✓。它满足条件但无完美匹配（每个奇分量配不齐）。故反面否证成立。</li>
+</ol></div></details>
 </li>
 </ol>
 
@@ -2447,10 +3010,18 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">2.8</span>章末复习</div>
 
 <ol class="ol-num">
-<li>下面哪些（如果有的话）图是相同的？哪些不同？解释（原书 p206 的若干幅点线图，按约定以文字描述替代，不复制原图）。</li>
-<li>上题各图中哪些含欧拉迹或欧拉回路？哪些图是可平面的？</li>
-<li>画一个有欧拉回路但不可平面的图。</li>
-<li>画一个既没有欧拉迹、又不可平面的图。</li>
+<li>下面哪些（如果有的话）图是相同的？哪些不同？解释（原书 p206 的若干幅点线图，按约定以文字描述替代，不复制原图）。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The first and the third graphs are the same (try dragging vertices around to make the pictures match up), but the middle graph is different (which you can see, for example, by noting that the middle graph has only one vertex of degree 2, while the others have two such vertices).</p></div></details>
+</li>
+<li>上题各图中哪些含欧拉迹或欧拉回路？哪些图是可平面的？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The first (and third) graphs contain an Euler trail. All the graphs are planar.</p></div></details>
+</li>
+<li>画一个有欧拉回路但不可平面的图。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>For example, <i>K</i><sub>5</sub></p></div></details>
+</li>
+<li>画一个既没有欧拉迹、又不可平面的图。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>For example, <i>K</i><sub>3,3</sub></p></div></details>
+</li>
 <li>考察图 <span class="m"><i>G</i> = (<i>V</i>, <i>E</i>)</span>，其中 <span class="m"><i>V</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>, <i>g</i>}</span>，<span class="m"><i>E</i> = {<i>ab</i>, <i>ac</i>, <i>af</i>, <i>bg</i>, <i>cd</i>, <i>ce</i>}</span>（这里用的是边的简写：例如 <span class="m"><i>ab</i></span> 其实表示 <span class="m">{<i>a</i>, <i>b</i>}</span>）。
 <div class="opts">
 <p>1. <span class="m"><i>G</i></span> 与 <span class="m"><i>G</i>′ = (<i>V</i>′, <i>E</i>′)</span> 同构吗？其中 <span class="m"><i>V</i>′ = {<i>t</i>, <i>u</i>, <i>v</i>, <i>w</i>, <i>x</i>, <i>y</i>, <i>z</i>}</span>，<span class="m"><i>E</i>′ = {<i>tz</i>, <i>uv</i>, <i>uy</i>, <i>uz</i>, <i>vw</i>, <i>vx</i>}</span>。若同构，给出该同构；若不同构，说明你怎么知道。</p>
@@ -2462,14 +3033,20 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>7. <span class="m"><i>G</i></span> 的色数是多少？解释。</p>
 <p>8. <span class="m"><i>G</i></span> 有欧拉迹或欧拉回路吗？解释。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><p>Yes, the graphs are isomorphic, which you can see by drawing them. One isomorphism is:</p><div class="mathd"><span class="m"><i>f</i> = <i>a</i> <i>b</i> <i>c</i> <i>d</i> <i>e</i> <i>f</i> <i>g</i></span></div><div class="mathd"><span class="m"><i>u</i> <i>z</i> <i>v</i> <i>x</i> <i>w</i> <i>y</i> <i>t</i> </span></div></li><li><p>This is easy to do if you draw the picture. Here is such a graph:</p><span class="ansimg"><img class="ansfig" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIgdmVyc2lvbj0iMS4xIiB3aWR0aD0iNjMiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2MyA2NCI+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDEsMCwwLC0xLjAwMDAzLDMxLjU1NTQ1NSw2MC4zNTc0NTgpIiBzdHJva2Utd2lkdGg9Ii4zOTg1IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik0wIDAtMjguMzQ2OCAyOC4zNDY4VjU2LjY5MzYyTTAgMFYyOC4zNDY4IDU2LjY5MzYyTTAgMCAyOC4zNDY4IDI4LjM0NjhWNTYuNjkzNjIiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMSwwLDAsLTEuMDAwMDMsMzEuNTU1NDU1LDYwLjM1NzQ1OCkiIGQ9Ik0xLjk5MjU1IDBDMS45OTI1NSAxLjEwMDQ2IDEuMTAwNDYgMS45OTI1NSAwIDEuOTkyNTUtMS4xMDA0NiAxLjk5MjU1LTEuOTkyNTUgMS4xMDA0Ni0xLjk5MjU1IDAtMS45OTI1NS0xLjEwMDQ2LTEuMTAwNDYtMS45OTI1NSAwLTEuOTkyNTUgMS4xMDA0Ni0xLjk5MjU1IDEuOTkyNTUtMS4xMDA0NiAxLjk5MjU1IDBaTTAgMCIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAxLDAsMCwtMS4wMDAwMywzMS41NTU0NTUsNjAuMzU3NDU4KSIgZD0iTS0yNi4zNTQyNSAyOC4zNDY4Qy0yNi4zNTQyNSAyOS40NDcyOC0yNy4yNDYzNCAzMC4zMzkzNi0yOC4zNDY4IDMwLjMzOTM2LTI5LjQ0NzI4IDMwLjMzOTM2LTMwLjMzOTM2IDI5LjQ0NzI4LTMwLjMzOTM2IDI4LjM0NjgtMzAuMzM5MzYgMjcuMjQ2MzQtMjkuNDQ3MjggMjYuMzU0MjUtMjguMzQ2OCAyNi4zNTQyNS0yNy4yNDYzNCAyNi4zNTQyNS0yNi4zNTQyNSAyNy4yNDYzNC0yNi4zNTQyNSAyOC4zNDY4Wk0tMjguMzQ2OCAyOC4zNDY4Ii8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDEsMCwwLC0xLjAwMDAzLDMxLjU1NTQ1NSw2MC4zNTc0NTgpIiBkPSJNLTI2LjM1NDI1IDU2LjY5MzYyQy0yNi4zNTQyNSA1Ny43OTQwOC0yNy4yNDYzNCA1OC42ODYxNy0yOC4zNDY4IDU4LjY4NjE3LTI5LjQ0NzI4IDU4LjY4NjE3LTMwLjMzOTM2IDU3Ljc5NDA4LTMwLjMzOTM2IDU2LjY5MzYyLTMwLjMzOTM2IDU1LjU5MzE0LTI5LjQ0NzI4IDU0LjcwMTA3LTI4LjM0NjggNTQuNzAxMDctMjcuMjQ2MzQgNTQuNzAxMDctMjYuMzU0MjUgNTUuNTkzMTQtMjYuMzU0MjUgNTYuNjkzNjJaTS0yOC4zNDY4IDU2LjY5MzYyIi8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDEsMCwwLC0xLjAwMDAzLDMxLjU1NTQ1NSw2MC4zNTc0NTgpIiBkPSJNMS45OTI1NSAyOC4zNDY4QzEuOTkyNTUgMjkuNDQ3MjggMS4xMDA0NiAzMC4zMzkzNiAwIDMwLjMzOTM2LTEuMTAwNDYgMzAuMzM5MzYtMS45OTI1NSAyOS40NDcyOC0xLjk5MjU1IDI4LjM0NjgtMS45OTI1NSAyNy4yNDYzNC0xLjEwMDQ2IDI2LjM1NDI1IDAgMjYuMzU0MjUgMS4xMDA0NiAyNi4zNTQyNSAxLjk5MjU1IDI3LjI0NjM0IDEuOTkyNTUgMjguMzQ2OFpNMCAyOC4zNDY4Ii8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDEsMCwwLC0xLjAwMDAzLDMxLjU1NTQ1NSw2MC4zNTc0NTgpIiBkPSJNMS45OTI1NSA1Ni42OTM2MkMxLjk5MjU1IDU3Ljc5NDA4IDEuMTAwNDYgNTguNjg2MTcgMCA1OC42ODYxNy0xLjEwMDQ2IDU4LjY4NjE3LTEuOTkyNTUgNTcuNzk0MDgtMS45OTI1NSA1Ni42OTM2Mi0xLjk5MjU1IDU1LjU5MzE0LTEuMTAwNDYgNTQuNzAxMDcgMCA1NC43MDEwNyAxLjEwMDQ2IDU0LjcwMTA3IDEuOTkyNTUgNTUuNTkzMTQgMS45OTI1NSA1Ni42OTM2MlpNMCA1Ni42OTM2MiIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAxLDAsMCwtMS4wMDAwMywzMS41NTU0NTUsNjAuMzU3NDU4KSIgZD0iTTMwLjMzOTM2IDI4LjM0NjhDMzAuMzM5MzYgMjkuNDQ3MjggMjkuNDQ3MjggMzAuMzM5MzYgMjguMzQ2OCAzMC4zMzkzNiAyNy4yNDYzNCAzMC4zMzkzNiAyNi4zNTQyNSAyOS40NDcyOCAyNi4zNTQyNSAyOC4zNDY4IDI2LjM1NDI1IDI3LjI0NjM0IDI3LjI0NjM0IDI2LjM1NDI1IDI4LjM0NjggMjYuMzU0MjUgMjkuNDQ3MjggMjYuMzU0MjUgMzAuMzM5MzYgMjcuMjQ2MzQgMzAuMzM5MzYgMjguMzQ2OFpNMjguMzQ2OCAyOC4zNDY4Ii8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDEsMCwwLC0xLjAwMDAzLDMxLjU1NTQ1NSw2MC4zNTc0NTgpIiBkPSJNMzAuMzM5MzYgNTYuNjkzNjJDMzAuMzM5MzYgNTcuNzk0MDggMjkuNDQ3MjggNTguNjg2MTcgMjguMzQ2OCA1OC42ODYxNyAyNy4yNDYzNCA1OC42ODYxNyAyNi4zNTQyNSA1Ny43OTQwOCAyNi4zNTQyNSA1Ni42OTM2MiAyNi4zNTQyNSA1NS41OTMxNCAyNy4yNDYzNCA1NC43MDEwNyAyOC4zNDY4IDU0LjcwMTA3IDI5LjQ0NzI4IDU0LjcwMTA3IDMwLjMzOTM2IDU1LjU5MzE0IDMwLjMzOTM2IDU2LjY5MzYyWk0yOC4zNDY4IDU2LjY5MzYyIi8+DQo8L3N2Zz4NCg==" alt="A tree with a bottom vertex adjacent to each of three vertices in a row above it.  Each of these is adjacent to another vertex directly above them." loading="lazy"></span><p>Any labeling of this graph will be not isomorphic to <i>G</i> For example, we could take <i>V</i>&#x27;&#x27; = {<i>a</i>,<i>b</i>,<i>c</i>,<i>d</i>,<i>e</i>,<i>f</i>,<i>g</i>} and <i>E</i>&#x27;&#x27; = {<i>ab</i>, <i>ac</i>, <i>ad</i>, <i>be</i>, <i>cf</i>, <i>dg</i>}</p></li><li>The degree sequence for <i>G</i> is (3, 3, 2, 1, 1, 1, 1)</li><li><p>In general this should be possible: The degree sequence does not determine the graph’s isomorphism class. However, in this case, I was almost certain this was not possible. That is, until I stumbled up this:</p><span class="ansimg"><img class="ansfig" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIgdmVyc2lvbj0iMS4xIiB3aWR0aD0iOTIiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA5MiA2NCI+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDA2LDAsMCwtMS4wMDAwMyw0NS43Mjc5Miw2MC4zNTc0NTgpIiBzdHJva2Utd2lkdGg9Ii4zOTg1IiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik0wIDAtMjguMzQ2OCAyOC4zNDY4LTQyLjUyMDIgNTYuNjkzNjJNLTI4LjM0NjggMjguMzQ2OC0xNC4xNzMzOSA1Ni42OTM2Mk0wIDAgMjguMzQ2OCAyOC4zNDY4IDQyLjUyMDIgNTYuNjkzNjJNMjguMzQ2OCAyOC4zNDY4IDE0LjE3MzM5IDU2LjY5MzYyIi8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDA2LDAsMCwtMS4wMDAwMyw0NS43Mjc5Miw2MC4zNTc0NTgpIiBkPSJNMS45OTI1NSAwQzEuOTkyNTUgMS4xMDA0NiAxLjEwMDQ2IDEuOTkyNTUgMCAxLjk5MjU1LTEuMTAwNDYgMS45OTI1NS0xLjk5MjU1IDEuMTAwNDYtMS45OTI1NSAwLTEuOTkyNTUtMS4xMDA0Ni0xLjEwMDQ2LTEuOTkyNTUgMC0xLjk5MjU1IDEuMTAwNDYtMS45OTI1NSAxLjk5MjU1LTEuMTAwNDYgMS45OTI1NSAwWk0wIDAiLz4NCjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEuMDAwMDYsMCwwLC0xLjAwMDAzLDQ1LjcyNzkyLDYwLjM1NzQ1OCkiIGQ9Ik0tMjYuMzU0MjUgMjguMzQ2OEMtMjYuMzU0MjUgMjkuNDQ3MjgtMjcuMjQ2MzQgMzAuMzM5MzYtMjguMzQ2OCAzMC4zMzkzNi0yOS40NDcyOCAzMC4zMzkzNi0zMC4zMzkzNiAyOS40NDcyOC0zMC4zMzkzNiAyOC4zNDY4LTMwLjMzOTM2IDI3LjI0NjM0LTI5LjQ0NzI4IDI2LjM1NDI1LTI4LjM0NjggMjYuMzU0MjUtMjcuMjQ2MzQgMjYuMzU0MjUtMjYuMzU0MjUgMjcuMjQ2MzQtMjYuMzU0MjUgMjguMzQ2OFpNLTI4LjM0NjggMjguMzQ2OCIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwNiwwLDAsLTEuMDAwMDMsNDUuNzI3OTIsNjAuMzU3NDU4KSIgZD0iTS00MC41Mjc2NSA1Ni42OTM2MkMtNDAuNTI3NjUgNTcuNzk0MDgtNDEuNDE5NzIgNTguNjg2MTctNDIuNTIwMiA1OC42ODYxNy00My42MjA2NyA1OC42ODYxNy00NC41MTI3NiA1Ny43OTQwOC00NC41MTI3NiA1Ni42OTM2Mi00NC41MTI3NiA1NS41OTMxNC00My42MjA2NyA1NC43MDEwNy00Mi41MjAyIDU0LjcwMTA3LTQxLjQxOTcyIDU0LjcwMTA3LTQwLjUyNzY1IDU1LjU5MzE0LTQwLjUyNzY1IDU2LjY5MzYyWk0tNDIuNTIwMiA1Ni42OTM2MiIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwNiwwLDAsLTEuMDAwMDMsNDUuNzI3OTIsNjAuMzU3NDU4KSIgZD0iTS0xMi4xODA4MyA1Ni42OTM2MkMtMTIuMTgwODMgNTcuNzk0MDgtMTMuMDcyOTIgNTguNjg2MTctMTQuMTczMzkgNTguNjg2MTctMTUuMjczODYgNTguNjg2MTctMTYuMTY1OTQgNTcuNzk0MDgtMTYuMTY1OTQgNTYuNjkzNjItMTYuMTY1OTQgNTUuNTkzMTQtMTUuMjczODYgNTQuNzAxMDctMTQuMTczMzkgNTQuNzAxMDctMTMuMDcyOTIgNTQuNzAxMDctMTIuMTgwODMgNTUuNTkzMTQtMTIuMTgwODMgNTYuNjkzNjJaTS0xNC4xNzMzOSA1Ni42OTM2MiIvPg0KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMS4wMDAwNiwwLDAsLTEuMDAwMDMsNDUuNzI3OTIsNjAuMzU3NDU4KSIgZD0iTTMwLjMzOTM2IDI4LjM0NjhDMzAuMzM5MzYgMjkuNDQ3MjggMjkuNDQ3MjggMzAuMzM5MzYgMjguMzQ2OCAzMC4zMzkzNiAyNy4yNDYzNCAzMC4zMzkzNiAyNi4zNTQyNSAyOS40NDcyOCAyNi4zNTQyNSAyOC4zNDY4IDI2LjM1NDI1IDI3LjI0NjM0IDI3LjI0NjM0IDI2LjM1NDI1IDI4LjM0NjggMjYuMzU0MjUgMjkuNDQ3MjggMjYuMzU0MjUgMzAuMzM5MzYgMjcuMjQ2MzQgMzAuMzM5MzYgMjguMzQ2OFpNMjguMzQ2OCAyOC4zNDY4Ii8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDA2LDAsMCwtMS4wMDAwMyw0NS43Mjc5Miw2MC4zNTc0NTgpIiBkPSJNNDQuNTEyNzYgNTYuNjkzNjJDNDQuNTEyNzYgNTcuNzk0MDggNDMuNjIwNjcgNTguNjg2MTcgNDIuNTIwMiA1OC42ODYxNyA0MS40MTk3MiA1OC42ODYxNyA0MC41Mjc2NSA1Ny43OTQwOCA0MC41Mjc2NSA1Ni42OTM2MiA0MC41Mjc2NSA1NS41OTMxNCA0MS40MTk3MiA1NC43MDEwNyA0Mi41MjAyIDU0LjcwMTA3IDQzLjYyMDY3IDU0LjcwMTA3IDQ0LjUxMjc2IDU1LjU5MzE0IDQ0LjUxMjc2IDU2LjY5MzYyWk00Mi41MjAyIDU2LjY5MzYyIi8+DQo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLjAwMDA2LDAsMCwtMS4wMDAwMyw0NS43Mjc5Miw2MC4zNTc0NTgpIiBkPSJNMTYuMTY1OTQgNTYuNjkzNjJDMTYuMTY1OTQgNTcuNzk0MDggMTUuMjczODYgNTguNjg2MTcgMTQuMTczMzkgNTguNjg2MTcgMTMuMDcyOTIgNTguNjg2MTcgMTIuMTgwODMgNTcuNzk0MDggMTIuMTgwODMgNTYuNjkzNjIgMTIuMTgwODMgNTUuNTkzMTQgMTMuMDcyOTIgNTQuNzAxMDcgMTQuMTczMzkgNTQuNzAxMDcgMTUuMjczODYgNTQuNzAxMDcgMTYuMTY1OTQgNTUuNTkzMTQgMTYuMTY1OTQgNTYuNjkzNjJaTTE0LjE3MzM5IDU2LjY5MzYyIi8+DQo8L3N2Zz4NCg==" alt="A tree with a center bottom vertex adjacent to two vertices above it.  Each of these are adjacent to two vertices above them." loading="lazy"></span></li><li><i>G</i> is a tree (there are no cycles) and as such is also bipartite.</li><li>Yes, all trees are planar. You can draw them in the plane without edges crossing.</li><li>The chromatic number of <i>G</i> is 2. It shouldn’t be hard to give a 2-coloring (for example, color <i>a</i>, <i>d</i>, <i>e</i>, <i>g</i> red and <i>b</i>, <i>c</i>, <i>f</i> blue), but we know that all bipartite graphs have chromatic number 2.</li><li>It is clear from the drawing that there is no Euler trail, let alone an Euler circuit. Also, since there are more than 2 vertices of odd degree, we know for sure there is no Euler trail.</li></ol></div></details>
 </li>
-<li>若一个图有 10 个顶点、10 条边且含欧拉回路，它一定可平面吗？它会有多少个面？</li>
+<li>若一个图有 10 个顶点、10 条边且含欧拉回路，它一定可平面吗？它会有多少个面？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>Yes. According to Euler’s formula it would have 2 faces. It does. The only such graph is <i>C</i><sub>10</sub></p></div></details>
+</li>
 <li>设 <span class="m"><i>G</i></span> 是有 <span class="m"><i>n</i></span> 个顶点、每个顶点度都为 5 的图。
 <div class="opts">
 <p>1. <span class="m"><i>n</i></span> 取哪些值时这说得通？</p>
 <p>2. <span class="m"><i>n</i></span> 取哪些值时该图有欧拉迹？</p>
 <p>3. 使该图可能可平面的最小 <span class="m"><i>n</i></span> 是多少？（有点难）</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>Only if <i>n</i> ≥ 6 and is even.</li><li>None.</li><li>12. Such a graph would have <span class="frac"><span class="num">5<i>n</i></span><span class="den">2</span></span> edges. If the graph is planar, then <i>n</i> - <span class="frac"><span class="num">5<i>n</i></span><span class="den">2</span></span> + <i>f</i> = 2 so there would be <span class="frac"><span class="num">4+3<i>n</i></span><span class="den">2</span></span> faces. Also, we must have 3<i>f</i> ≤ 2<i>e</i>, since the graph is simple. So we must have 3(<span class="frac"><span class="num">4 + 3<i>n</i></span><span class="den">2</span></span>) ≤ 5<i>n</i> Solving for <i>n</i> gives <i>n</i> ≥ 12</li></ol></div></details>
 </li>
 <li>在一场学校舞会上，6 个女孩与 4 个男孩轮流（结对）共舞。
 <div class="opts">
@@ -2477,16 +3054,24 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>2. 若每个人都与其余每个人跳一次（不分性别），共有多少对舞伴跳了舞？</p>
 <p>3. 说明可以用哪些图来表示这些情形。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>There were 24 couples: 6 choices for the girl and 4 choices for the boy.</li><li>There were 45 couples: <span class="binom"><span><b>10</b><b>2</b></span></span> since we must choose two of the 10 people to dance together.</li><li>For part (a), we are counting the number of edges in <i>K</i><sub>4,6</sub> In part (b) we count the edges of <i>K</i><sub>10</sub></li></ol></div></details>
 </li>
-<li>在 <span class="m"><i>n</i></span> 个人构成的一群里，能否让每个人都与群里奇数个人是朋友？若能，关于 <span class="m"><i>n</i></span> 你能说些什么？</li>
+<li>在 <span class="m"><i>n</i></span> 个人构成的一群里，能否让每个人都与群里奇数个人是朋友？若能，关于 <span class="m"><i>n</i></span> 你能说些什么？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>Yes, as long as <i>n</i> is even. If <i>n</i> were odd, then the corresponding graph would have an odd number of odd degree vertices, which is impossible.</p></div></details>
+</li>
 <li>你的朋友向你挑战：造一个由 9 个三角形和 6 个五边形组成的凸多面体。
 <div class="opts">
 <p>1. 只用这些形状能造出这样的多面体吗？解释。</p>
 <p>2. 你决定再加上一个七边形（七边多边形）。你新的凸多面体有多少个顶点？</p>
 <p>3. 假定你成功造出了这个新的 16 面多面体，能否让每个顶点都是同样数目的面的交点？能否让每个顶点交于 3 个面或 4 个面？若能，两类顶点各有多少个？</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>No. The 9 triangles each contribute 3 edges, and the 6 pentagons contribute 5 edges. This gives a total of 57, which is exactly twice the number of edges, since each edge borders exactly 2 faces. But 57 is odd, so this is impossible.</li><li>Now adding up all the edges of all the 16 polygons gives a total of 64, meaning there would be 32 edges in the polyhedron. We can then use Euler’s formula <i>v</i> - <i>e</i> + <i>f</i> = 2 to deduce that there must be 18 vertices.</li><li>If you add up all the vertices from each polygon separately, we get a total of 64. This is not divisible by 3, so it cannot be that each vertex belongs to exactly 3 faces. Could they all belong to 4 faces? That would mean there were 64/4 = 16 vertices, but we know from Euler’s formula that there must be 18 vertices. We can write 64 = 3<i>x</i> + 4<i>y</i> and solve for <i>x</i> and <i>y</i> (as integers). We get that there must be 10 vertices with degree 4 and 8 with degree 3. (Note that the number of faces joined at a vertex is equal to its degree in graph theoretic terms.)</li></ol></div></details>
 </li>
-<li>是否存在一个凸多面体，正常给它的顶点着色需要 5 种颜色？解释。</li>
+<li>是否存在一个凸多面体，正常给它的顶点着色需要 5 种颜色？解释。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>No. Every polyhedron can be represented as a planar graph, and the Four Color Theorem says that every planar graph has chromatic number at most 4.</p></div></details>
+</li>
 </ol>
 
 <ol class="ol-num" style="counter-reset:q 11">

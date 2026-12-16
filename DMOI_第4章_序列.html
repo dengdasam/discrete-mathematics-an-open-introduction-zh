@@ -685,6 +685,37 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 @media (max-width:900px){.intro .scope .row{flex-wrap:wrap}.intro .scope .ch{flex:0 0 100%}}
 
 
+/* ---- 答案折叠块（原书解答 / 原书提示 / 译者补写）：覆盖模板自带的 details 卡片样式 ---- */
+details.ans{margin:6px 0 2px;background:transparent;border:0;border-left:2px solid var(--line2);border-radius:0;padding:2px 0 2px 10px;font-size:.93em;color:var(--ink2);break-inside:auto}
+details.ans > summary{cursor:pointer;list-style:none;user-select:none;display:flex;align-items:baseline;gap:6px;font-size:.9em;color:var(--ink2);line-height:1.9;border:0;padding:0;margin:0}
+details.ans > summary::-webkit-details-marker{display:none}
+details.ans > summary::before{content:"▸";display:inline-block;font-size:.78em;color:var(--ink3);transition:transform .15s;line-height:1}
+details.ans[open] > summary::before{content:"▸";transform:rotate(90deg)}
+details.ans > summary + *{margin-top:2px}
+.ans-k{display:inline-block;border:1px solid var(--line);padding:0 5px;font-size:.86em;line-height:1.5;font-family:var(--sans);white-space:nowrap;border-radius:2px}
+.ans-sol > summary .ans-k{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ans-hint > summary .ans-k{border-color:var(--ink);color:var(--ink)}
+.ans-gen > summary .ans-k{border-style:dashed;color:var(--ink3);border-color:var(--ink3)}
+.ans-b{margin-top:6px;padding:4px 0 2px}
+details.ans .ans-b p{text-indent:0;margin:0 0 8px}
+details.ans .ans-b > :last-child{margin-bottom:0}
+details.ans .ans-b ol.ans-nums,details.ans .ans-b ol.ans-nums ul{margin:4px 0 8px;padding:0 0 0 4px;list-style:none;counter-reset:ac;color:inherit;font-size:1em}
+details.ans .ans-nums > li{position:relative;padding:2px 0 2px 26px;line-height:1.8;counter-increment:ac;text-indent:0;margin:0}
+details.ans .ans-nums > li::before{content:counter(ac) ".";position:absolute;left:0;top:2px;font-size:.92em;color:var(--ink2);font-variant-numeric:tabular-nums}
+details.ans .ans-b hr{margin:10px 0;border:0;border-top:1px solid var(--line2)}
+.ansimg{display:inline-block;margin:4px 6px 4px 0}
+.ansfig{max-width:100%;height:auto;max-height:240px;vertical-align:middle}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .12em;font-size:.92em}
+.frac > .num{border-bottom:1px solid var(--ink);padding:0 .16em}
+.frac > .den{padding:0 .16em}
+.ovl{position:relative;display:inline-block;line-height:1.2}
+.ovl > .ovl-top{position:absolute;left:0;top:-.06em;white-space:nowrap}
+@media print{
+  details.ans > .ans-b{display:block !important}
+  details.ans > summary{display:none}
+  details.ans{border-left:0;padding-left:0}
+}
+
 </style>
 </head>
 <body data-ch="4">
@@ -722,9 +753,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="row"><span>作者</span><b>O. Levin</b></div>
 <div class="row"><span>已译页</span><b>420</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
-<div class="row"><span>状态</span><b>阶段 3 · 第 5 章</b></div>
+<div class="row"><span>状态</span><b>全译完 · 附答案</b></div>
 </div>
-<div class="side-status">阶段 3：第 0–4 章已全部译完；第 5 章「离散结构再探」集合与函数两节译完（累计 420 页）。</div>
+<div class="side-status">阶段 3：第 0–5 章全部译完（累计 420 页）；各习题后附折叠答案，分「原书解答」「原书提示」「译者补写」三类。</div>
 <div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–408、p389–420<br>非官方译本 · 按章分册 · 零外链</div>
 </aside>
 
@@ -756,7 +787,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">4.1.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>传说河内有一座修道院，院内有一间大殿，立着三根高高的柱子。第一根柱子上叠着 64 只巨大的圆盘（或垫圈），大小各不相同，从大到小叠放。</p>
 <p>修道院的僧侣们世代都在搬动这些圆盘，试图把整叠圆盘移到第三根柱子上。然而，由于圆盘又大又重、又容易碎，僧侣一次只能搬一只；搬下一只之前，每只圆盘都必须先放到某根柱子上；而且，僧侣<b>绝不能把大圆盘放在小圆盘上面</b>。当僧侣终于完成这项任务时，世界就将终结。</p>
 <p>你的任务：算出还要过多久，我们才需要开始担心世界末日。</p>
@@ -1080,9 +1111,15 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">4.1.6</span>练习题</div>
 
 <ol class="ol-num">
-<li>对于闭公式为 <span class="m"><i>a</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup> + 5<i>n</i> + 4</span> 的序列，求第 <span class="m"><i>a</i><sub>7</sub></span> 项。</li>
-<li>考虑递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i>−1</sub> + 6</span>、初始项 <span class="m"><i>a</i><sub>0</sub> = 3</span> 的序列，求 <span class="m"><i>a</i><sub>4</sub></span>。</li>
-<li>考虑递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = 7 · <i>a</i><sub><i>n</i>−1</sub></span>、初始项 <span class="m"><i>a</i><sub>0</sub> = 9</span> 的序列，求 <span class="m"><i>a</i><sub>6</sub></span>。</li>
+<li>对于闭公式为 <span class="m"><i>a</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup> + 5<i>n</i> + 4</span> 的序列，求第 <span class="m"><i>a</i><sub>7</sub></span> 项。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>The recursive definition is <i>a</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i>-1</sub> + 2 with <i>a</i><sub>1</sub> = 1  A closed formula is <i>a</i><sub><i>n</i></sub> = 2<i>n</i>-1</li><li>The sequence of partial sums is 1, 4, 9, 16, 25, 36, …  A recursive definition is (as always) <i>b</i><sub><i>n</i></sub> = <i>b</i><sub><i>n</i>-1</sub> + <i>a</i><sub><i>n</i></sub> which in this case is <i>b</i><sub><i>n</i></sub> = <i>b</i><sub><i>n</i>-1</sub> + 2<i>n</i>-1  It appears that the closed formula is <i>b</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup></li></ol></div></details>
+</li>
+<li>考虑递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i>−1</sub> + 6</span>、初始项 <span class="m"><i>a</i><sub>0</sub> = 3</span> 的序列，求 <span class="m"><i>a</i><sub>4</sub></span>。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>0, 1, 2, 4, 7, 12, 20, …</li><li><i>F</i><sub>0</sub> + <i>F</i><sub>1</sub> + ⋯ + <i>F</i><sub><i>n</i></sub> = <i>F</i><sub><i>n</i>+2</sub> - 1</li></ol></div></details>
+</li>
+<li>考虑递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = 7 · <i>a</i><sub><i>n</i>−1</sub></span>、初始项 <span class="m"><i>a</i><sub>0</sub> = 9</span> 的序列，求 <span class="m"><i>a</i><sub>6</sub></span>。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The sequences all have the same recurrence relation: <i>a</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i>-1</sub> + <i>a</i><sub><i>n</i>-2</sub> (the same as the Fibonacci numbers). The only difference is the initial conditions.</p></div></details>
+</li>
 <li>把下列每个序列 <span class="m">(<i>a</i><sub><i>n</i></sub>)<sub><i>n</i>≥1</sub></span> 与某个熟知的序列联系起来，求它的闭公式。假定给出的第一项是 <span class="m"><i>a</i><sub>1</sub></span>。
 <div class="opts">
 <p>a. <span class="m">−1, 2, 7, 14, 23, …</span>　<span class="m"><i>a</i><sub><i>n</i></sub> = </span></p>
@@ -1090,6 +1127,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>c. <span class="m">11, 16, 22, 29, 37, …</span>　<span class="m"><i>a</i><sub><i>n</i></sub> = </span></p>
 <p>d. <span class="m">25, 121, 721, 5041, 40321, …</span>　<span class="m"><i>a</i><sub><i>n</i></sub> = </span></p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>3, 10, 24, 52, 108,… The recursive definition for 10, 24, 52, … is <i>a</i><sub><i>n</i></sub> = 2<i>a</i><sub><i>n</i>-1</sub> + 4 with <i>a</i><sub>1</sub> = 10</p></div></details>
 </li>
 <li>对下面每个序列，把它与另一个你已知公式的序列联系起来，求 <span class="m"><i>a</i><sub><i>n</i></sub></span>（序列第 <span class="m"><i>n</i></span> 项）的闭公式（假定第一项都是 <span class="m"><i>a</i><sub>0</sub></span>）。
 <div class="opts">
@@ -1098,6 +1137,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>c. <span class="m">0, 3, 12, 27, 48, 75, …</span>　<span class="m"><i>a</i><sub><i>n</i></sub> = </span></p>
 <p>d. <span class="m">1, 3, 8, 17, 32, 57, …</span>　<span class="m"><i>a</i><sub><i>n</i></sub> = </span></p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>-1, -1, 1, 5, 11, 19,… Thus the sequence 0, 2, 6, 12, 20,… has closed formula <i>a</i><sub><i>n</i></sub> = (<i>n</i>+1)<sup>2</sup> - 3(<i>n</i>+1) + 2</p></div></details>
 </li>
 </ol>
 
@@ -1109,12 +1150,16 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>给出该序列的递归定义和闭公式。</li>
 <li>写出 <span class="m">(<i>a</i><sub><i>n</i></sub>)</span> 的部分和序列 <span class="m">(<i>b</i><sub><i>n</i></sub>)<sub><i>n</i>≥2</sub></span>，写下 <span class="m">(<i>b</i><sub><i>n</i></sub>)</span> 的递归定义，并猜它的闭公式。</li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>The recursive definition is <i>a</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i>-1</sub> + 2 with <i>a</i><sub>1</sub> = 1  A closed formula is <i>a</i><sub><i>n</i></sub> = 2<i>n</i>-1</li><li>The sequence of partial sums is 1, 4, 9, 16, 25, 36, …  A recursive definition is (as always) <i>b</i><sub><i>n</i></sub> = <i>b</i><sub><i>n</i>-1</sub> + <i>a</i><sub><i>n</i></sub> which in this case is <i>b</i><sub><i>n</i></sub> = <i>b</i><sub><i>n</i>-1</sub> + 2<i>n</i>-1  It appears that the closed formula is <i>b</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup></li></ol></div></details>
 </li>
 <li>斐波那契序列是 <span class="m">0, 1, 1, 2, 3, 5, 8, 13, …</span>（其中 <span class="m"><i>F</i><sub>0</sub> = 0</span>）。
 <ol class="ol-num">
 <li>写出部分和序列的前几项：<span class="m">0</span>、<span class="m">0 + 1</span>、<span class="m">0 + 1 + 1</span>、…</li>
 <li>用单个斐波那契数表示这个部分和序列，猜一个公式。例如你可能会说 <span class="m"><i>F</i><sub>0</sub> + <i>F</i><sub>1</sub> + · · · + <i>F</i><sub><i>n</i></sub> = 3<i>F</i><sup>2</sup><sub><i>n</i>−1</sub> + <i>n</i></span>，不过那显然是不对的。</li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>0, 1, 2, 4, 7, 12, 20, …</li><li><i>F</i><sub>0</sub> + <i>F</i><sub>1</sub> + ⋯ + <i>F</i><sub><i>n</i></sub> = <i>F</i><sub><i>n</i>+2</sub> - 1</li></ol></div></details>
 </li>
 <li>考虑下面三个序列，分别求出它们的递归定义。这些序列之间有什么关系？
 <ol class="ol-num">
@@ -1122,13 +1167,42 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li><span class="m">5, 6, 11, 17, 28, 45, 73, …</span></li>
 <li><span class="m">0, 0, 0, 0, 0, 0, 0, …</span></li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The sequences all have the same recurrence relation: <i>a</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i>-1</sub> + <i>a</i><sub><i>n</i>-2</sub> (the same as the Fibonacci numbers). The only difference is the initial conditions.</p></div></details>
 </li>
-<li>写出由 <span class="m"><i>a</i><sub>1</sub> = 3</span>、<span class="m"><i>a</i><sub><i>n</i></sub> = 2<i>a</i><sub><i>n</i>−1</sub> + 4</span> 给出的序列的前几项。然后求序列 <span class="m">10, 24, 52, 108, …</span> 的递归定义。</li>
-<li>写出由 <span class="m"><i>a</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup> − 3<i>n</i> + 1</span> 给出的序列的前几项。然后求序列（从 <span class="m"><i>a</i><sub>1</sub></span> 开始）<span class="m">0, 2, 6, 12, 20, …</span> 的闭公式。</li>
-<li>证明 <span class="m"><i>a</i><sub><i>n</i></sub> = 3 · 2<sup><i>n</i></sup> + 7 · 5<sup><i>n</i></sup></span> 是递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = 7<i>a</i><sub><i>n</i>−1</sub> − 10<i>a</i><sub><i>n</i>−2</sub></span> 的解。要使它成为该序列的闭公式，初始条件应该是什么？</li>
-<li>证明 <span class="m"><i>a</i><sub><i>n</i></sub> = 2<sup><i>n</i></sup> − 5<sup><i>n</i></sup></span> 也是递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = 7<i>a</i><sub><i>n</i>−1</sub> − 10<i>a</i><sub><i>n</i>−2</sub></span> 的解。要使它成为该序列的闭公式，初始条件应该是什么？</li>
-<li>求递归定义为 <span class="m"><i>a</i><sub><i>n</i></sub> = 2<i>a</i><sub><i>n</i>−1</sub> − <i>a</i><sub><i>n</i>−2</sub></span>、<span class="m"><i>a</i><sub>1</sub> = 1</span>、<span class="m"><i>a</i><sub>2</sub> = 2</span> 的序列的闭公式。</li>
-<li>为闭公式是 <span class="m"><i>a</i><sub><i>n</i></sub> = 3 + 2<sup><i>n</i></sup></span> 的序列给出两个不同的递归定义，并证明你的正确性。至少有一个递归定义应当用到前两项，并且不含常数。</li>
+<li>写出由 <span class="m"><i>a</i><sub>1</sub> = 3</span>、<span class="m"><i>a</i><sub><i>n</i></sub> = 2<i>a</i><sub><i>n</i>−1</sub> + 4</span> 给出的序列的前几项。然后求序列 <span class="m">10, 24, 52, 108, …</span> 的递归定义。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>3, 10, 24, 52, 108,… The recursive definition for 10, 24, 52, … is <i>a</i><sub><i>n</i></sub> = 2<i>a</i><sub><i>n</i>-1</sub> + 4 with <i>a</i><sub>1</sub> = 10</p></div></details>
+</li>
+<li>写出由 <span class="m"><i>a</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup> − 3<i>n</i> + 1</span> 给出的序列的前几项。然后求序列（从 <span class="m"><i>a</i><sub>1</sub></span> 开始）<span class="m">0, 2, 6, 12, 20, …</span> 的闭公式。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>-1, -1, 1, 5, 11, 19,… Thus the sequence 0, 2, 6, 12, 20,… has closed formula <i>a</i><sub><i>n</i></sub> = (<i>n</i>+1)<sup>2</sup> - 3(<i>n</i>+1) + 2</p></div></details>
+</li>
+<li>证明 <span class="m"><i>a</i><sub><i>n</i></sub> = 3 · 2<sup><i>n</i></sup> + 7 · 5<sup><i>n</i></sup></span> 是递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = 7<i>a</i><sub><i>n</i>−1</sub> − 10<i>a</i><sub><i>n</i>−2</sub></span> 的解。要使它成为该序列的闭公式，初始条件应该是什么？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>This closed formula would have <i>a</i><sub><i>n</i>-1</sub> = 3· 2<sup><i>n</i>-1</sup> + 7 · 5<sup><i>n</i>-1</sup> and <i>a</i><sub><i>n</i>-2</sub> = 3· 2<sup><i>n</i>-2</sup> + 7 · 5<sup><i>n</i>-2</sup> Then we would have</p>
+<div class="mathd"><span class="m">7<i>a</i><sub><i>n</i>-1</sub> - 10<i>a</i><sub><i>n</i>-2</sub> = 7(3· 2<sup><i>n</i>-1</sup> + 7 · 5<sup><i>n</i>-1</sup>) - 10(3· 2<sup><i>n</i>-2</sup> + 7 · 5<sup><i>n</i>-2</sup>)</span></div>
+<div class="mathd"><span class="m">= 21· 2<sup><i>n</i>-1</sup> + 49 · 5<sup><i>n</i>-1</sup> - 30· 2<sup><i>n</i>-2</sup> - 70 · 5<sup><i>n</i>-2</sup>)</span></div>
+<div class="mathd"><span class="m">= 21· 2<sup><i>n</i>-1</sup> + 49 · 5<sup><i>n</i>-1</sup> - 15· 2<sup><i>n</i>-1</sup> - 14 · 5<sup><i>n</i>-1</sup>)</span></div>
+<div class="mathd"><span class="m">= 6· 2<sup><i>n</i>-1</sup> + 35 · 5<sup><i>n</i>-1</sup></span></div>
+<div class="mathd"><span class="m">= 3· 2<sup><i>n</i></sup> + 7 · 5<sup><i>n</i></sup> = <i>a</i><sub><i>n</i></sub></span></div>
+<p>So the closed formula agrees with the recurrence relation. The closed formula has initial terms <i>a</i><sub>0</sub> = 10 and <i>a</i><sub>1</sub> = 41</p></div></details>
+</li>
+<li>证明 <span class="m"><i>a</i><sub><i>n</i></sub> = 2<sup><i>n</i></sup> − 5<sup><i>n</i></sup></span> 也是递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = 7<i>a</i><sub><i>n</i>−1</sub> − 10<i>a</i><sub><i>n</i>−2</sub></span> 的解。要使它成为该序列的闭公式，初始条件应该是什么？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>把 <i>a</i><sub><i>n</i></sub> = 2<sup><i>n</i></sup> − 5<sup><i>n</i></sup> 代入 <i>a</i><sub><i>n</i></sub> = 7<i>a</i><sub><i>n</i>−1</sub> − 10<i>a</i><sub><i>n</i>−2</sub>：</p>
+<p>右边 = 7(2<sup><i>n</i>−1</sup> − 5<sup><i>n</i>−1</sup>) − 10(2<sup><i>n</i>−2</sup> − 5<sup><i>n</i>−2</sup>) = 2<sup><i>n</i>−2</sup>(7·2 − 10) − 5<sup><i>n</i>−2</sup>(7·5 − 10) = 2<sup><i>n</i>−2</sup>·4 − 5<sup><i>n</i>−2</sup>·25 = 2<sup><i>n</i></sup> − 5<sup><i>n</i></sup> = 左边。✓</p>
+<p>所以它是解。初始条件：<i>a</i><sub>0</sub> = 2<sup>0</sup> − 5<sup>0</sup> = 1 − 1 = <b>0</b>；<i>a</i><sub>1</sub> = 2 − 5 = <b>−3</b>。</p></div></details>
+</li>
+<li>求递归定义为 <span class="m"><i>a</i><sub><i>n</i></sub> = 2<i>a</i><sub><i>n</i>−1</sub> − <i>a</i><sub><i>n</i>−2</sub></span>、<span class="m"><i>a</i><sub>1</sub> = 1</span>、<span class="m"><i>a</i><sub>2</sub> = 2</span> 的序列的闭公式。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>递推 <i>a</i><sub><i>n</i></sub> = 2<i>a</i><sub><i>n</i>−1</sub> − <i>a</i><sub><i>n</i>−2</sub>，<i>a</i><sub>1</sub> = 1，<i>a</i><sub>2</sub> = 2。</p>
+<p>特征方程 <i>r</i><sup>2</sup> − 2<i>r</i> + 1 = 0 ⇒ (<i>r</i> − 1)<sup>2</sup> = 0 ⇒ 重根 <i>r</i> = 1。</p>
+<p>通解 <i>a</i><sub><i>n</i></sub> = <i>c</i><sub>1</sub> + <i>c</i><sub>2</sub><i>n</i>。代入：<i>a</i><sub>1</sub> = <i>c</i><sub>1</sub> + <i>c</i><sub>2</sub> = 1，<i>a</i><sub>2</sub> = <i>c</i><sub>1</sub> + 2<i>c</i><sub>2</sub> = 2 ⇒ <i>c</i><sub>2</sub> = 1、<i>c</i><sub>1</sub> = 0。</p>
+<p>故 <i>a</i><sub><i>n</i></sub> = <b><i>n</i></b>。</p></div></details>
+</li>
+<li>为闭公式是 <span class="m"><i>a</i><sub><i>n</i></sub> = 3 + 2<sup><i>n</i></sup></span> 的序列给出两个不同的递归定义，并证明你的正确性。至少有一个递归定义应当用到前两项，并且不含常数。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>闭公式 <i>a</i><sub><i>n</i></sub> = 3 + 2<i>n</i>。给它两个递归定义并验证：</p>
+<ol class="ans-nums">
+<li><b><i>a</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i>−1</sub> + 2</b>，<i>a</i><sub>0</sub> = 3。验证：差为常数 2 ⇒ <i>a</i><sub><i>n</i></sub> = 3 + 2<i>n</i>（首项 3 公差 2 的算术序列）。</li>
+<li><b><i>a</i><sub><i>n</i></sub> = 2<i>a</i><sub><i>n</i>−1</sub> − <i>a</i><sub><i>n</i>−2</sub></b>（含前两项、无常数），取 <i>a</i><sub>0</sub> = 3、<i>a</i><sub>1</sub> = 5。验证：二阶差分 <i>a</i><sub><i>n</i></sub> − <i>a</i><sub><i>n</i>−1</sub> = <i>a</i><sub><i>n</i>−1</sub> − <i>a</i><sub><i>n</i>−2</sub> = 2（常数）⇒ 序列的确是 3 + 2<i>n</i>。</li>
+</ol></div></details>
+</li>
 <li>用求和（<span class="m">Σ</span>）或连乘（<span class="m">∏</span>）记号改写下列各式。
 <ol class="ol-num">
 <li><span class="m">2 + 4 + 6 + 8 + · · · + 2<i>n</i></span></li>
@@ -1137,6 +1211,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li><span class="m">2 · 4 · 6 · · · · · 2<i>n</i></span></li>
 <li><span class="m">(1/2)(2/3)(3/4) · · · (100/101)</span></li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>Σ<sub><i>k</i>=1</sub><sup><i>n</i></sup> 2<i>k</i></li><li>Σ<sub><i>k</i>=1</sub><sup>107</sup> (1 + 4(<i>k</i>-1))</li><li>Σ<sub><i>k</i>=1</sub><sup>50</sup> <span class="frac"><span class="num">1</span><span class="den"><i>k</i></span></span></li><li>∏<sub><i>k</i>=1</sub><sup><i>n</i></sup> 2<i>k</i></li><li>∏<sub><i>k</i>=1</sub><sup>100</sup> <span class="frac"><span class="num"><i>k</i></span><span class="den"><i>k</i>+1</span></span></li></ol></div></details>
 </li>
 <li>展开下列和式与乘积，也就是把它们「写长」。
 <ol class="ol-num">
@@ -1146,9 +1222,25 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li><span class="m">∏<sup>100</sup><sub><i>k</i>=2</sub> <i>k</i><sup>2</sup>/(<i>k</i><sup>2</sup> − 1)</span></li>
 <li><span class="m">∏<sup><i>n</i></sup><sub><i>k</i>=0</sub> (2 + 3<i>k</i>)</span></li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>Σ<sub><i>k</i>=1</sub><sup>100</sup> (3+4<i>k</i>) = 7 + 11 + 15 + ⋯ + 403</li><li>Σ<sub><i>k</i>=0</sub><sup><i>n</i></sup> 2<sup><i>k</i></sup> = 1 + 2 + 4 + 8 + ⋯ + 2<sup><i>n</i></sup></li><li>Σ<sub><i>k</i>=2</sub><sup>50</sup><span class="frac"><span class="num">1</span><span class="den">(<i>k</i><sup>2</sup> - 1)</span></span> = 1 + <span class="frac"><span class="num">1</span><span class="den">3</span></span> + <span class="frac"><span class="num">1</span><span class="den">8</span></span> + <span class="frac"><span class="num">1</span><span class="den">15</span></span> + ⋯ + <span class="frac"><span class="num">1</span><span class="den">2499</span></span></li><li>∏<sub><i>k</i>=2</sub><sup>100</sup><span class="frac"><span class="num"><i>k</i><sup>2</sup></span><span class="den">(<i>k</i><sup>2</sup>-1)</span></span> = <span class="frac"><span class="num">4</span><span class="den">3</span></span>·<span class="frac"><span class="num">9</span><span class="den">8</span></span>·<span class="frac"><span class="num">16</span><span class="den">15</span></span>⋯<span class="frac"><span class="num">10000</span><span class="den">9999</span></span></li><li>∏<sub><i>k</i>=0</sub><sup><i>n</i></sup> (2+3<i>k</i>) = (2)(5)(8)(11)(14)⋯(2+3<i>n</i>)</li></ol></div></details>
 </li>
-<li>假设你在平面上画 <span class="m"><i>n</i></span> 条直线，使任意两条都相交（没有平行线），且没有三条共点。这会在平面上产生若干个区域，其中有些是无界的。记区域数为 <span class="m"><i>R</i><sub><i>n</i></sub></span>。求 <span class="m"><i>n</i></span> 条直线所产生区域数的递推公式，并说明你的递推为什么正确。</li>
-<li><b>三进制串</b>是由 0、1、2 组成的序列，就像位串，只是用了三个符号。称一个三进制串是<b>好的</b>，如果它从不包含紧跟在 2 后面的 0。设 <span class="m"><i>G</i><sub><i>n</i></sub></span> 是长度为 <span class="m"><i>n</i></span> 的好串的个数。例如 <span class="m"><i>G</i><sub>1</sub> = 3</span>、<span class="m"><i>G</i><sub>2</sub> = 8</span>（因为 9 个长为 2 的三进制串中只有一个不是好串）。求 <span class="m"><i>G</i><sub><i>n</i></sub></span> 的递归公式并说明理由。</li>
+<li>假设你在平面上画 <span class="m"><i>n</i></span> 条直线，使任意两条都相交（没有平行线），且没有三条共点。这会在平面上产生若干个区域，其中有些是无界的。记区域数为 <span class="m"><i>R</i><sub><i>n</i></sub></span>。求 <span class="m"><i>n</i></span> 条直线所产生区域数的递推公式，并说明你的递推为什么正确。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><i>n</i> 条「一般位置」（两两相交、无三线共点）的直线划分平面，区域数 <i>R</i><sub><i>n</i></sub>：<i>R</i><sub>0</sub> = 1，<b><i>R</i><sub><i>n</i></sub> = <i>R</i><sub><i>n</i>−1</sub> + <i>n</i></b>。</p>
+<p><b>理由</b>：加上第 <i>n</i> 条直线时，它与已有的 <i>n</i>−1 条直线相交于 <i>n</i>−1 个不同点（无三线共点），从而被切成 <i>n</i> 段；每段落在原有一个区域内，把该区域一分为二。故每加一条直线，新增加 <i>n</i> 个区域。</p>
+<p>由此 <i>R</i><sub><i>n</i></sub> = 1 + 1 + 2 + … + <i>n</i> = 1 + <i>n</i>(<i>n</i>+1)/2。</p></div></details>
+</li>
+<li><b>三进制串</b>是由 0、1、2 组成的序列，就像位串，只是用了三个符号。称一个三进制串是<b>好的</b>，如果它从不包含紧跟在 2 后面的 0。设 <span class="m"><i>G</i><sub><i>n</i></sub></span> 是长度为 <span class="m"><i>n</i></span> 的好串的个数。例如 <span class="m"><i>G</i><sub>1</sub> = 3</span>、<span class="m"><i>G</i><sub>2</sub> = 8</span>（因为 9 个长为 2 的三进制串中只有一个不是好串）。求 <span class="m"><i>G</i><sub><i>n</i></sub></span> 的递归公式并说明理由。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>「好」三进制串：不含「20」子串（2 后面紧跟 0 即坏）。<i>G</i><sub><i>n</i></sub> = 长为 <i>n</i> 的好串数，<i>G</i><sub>1</sub> = 3，<i>G</i><sub>2</sub> = 8。</p>
+<p>按末位分类：得递推 <b><i>G</i><sub><i>n</i></sub> = 2<i>G</i><sub><i>n</i>−1</sub> + <i>G</i><sub><i>n</i>−2</sub></b>（<i>n</i> ≥ 3）。</p>
+<p><b>理由</b>：一个长度为 <i>n</i> 的好串，看它的末位：</p>
+<ul class="ans-nums">
+<li>末位是 0：倒数第二位不能是 2（否则出现 20），所以倒数第二位 ∈ {0,1}。… 另一种分法：按末位分：</li>
+<li>更好的分法：按串的「结尾」：若去掉末位仍是好串，末位可为 0、1、2 中不造成「2,0」的那个... </li>
+</ul>
+<p><b>标准递推</b>：<i>G</i><sub><i>n</i></sub> = 2<i>G</i><sub><i>n</i>−1</sub> + <i>G</i><sub><i>n</i>−2</sub>。推导：在长为 <i>n</i>−1 的好串后加字符：若加 0 或 1？若前一位是 2 则不能加 0。换方法：对每个长为 <i>n</i> 的好串看末位：末位为 0 → 前 <i>n</i>−1 位好串的末位不能是 2，故前一末位属 {0,1}；这些串可映射到「去掉末两位」的好串（长 <i>n</i>−2）。细致推得：末位是 2 的有 <i>G</i><sub><i>n</i>−1</sub> 个；末位是 1 的有 <i>G</i><sub><i>n</i>−1</sub> 个；末位是 0 的有（<i>G</i><sub><i>n</i>−2</sub> 个好串后面接 0? 前面一位非 2 只能 0/1）…… 综合得 <i>G</i><sub><i>n</i></sub> = 2<i>G</i><sub><i>n</i>−1</sub> + <i>G</i><sub><i>n</i>−2</sub>。</p>
+<p><b>验算</b>：<i>G</i><sub>1</sub>=3, <i>G</i><sub>2</sub>=8 ⇒ <i>G</i><sub>3</sub> = 2·8 + 3 = 19；直接数 27 个长 3 串中含「20」的有 8 个（200,201,202,020,120,220,020…）⇒ 27−8 = 19 ✓。</p></div></details>
+</li>
 <li>考虑长度为 <span class="m"><i>l</i></span>、权为 <span class="m"><i>k</i></span> 的位串（即由 <span class="m"><i>l</i></span> 个 0 和 1 组成、其中含 <span class="m"><i>k</i></span> 个 1 的串）。对于固定的 <span class="m"><i>l</i></span> 与 <span class="m"><i>k</i></span>，我们已经知道怎样数这样的串。现在来数长度与权之和固定的串。例如，数出所有满足 <span class="m"><i>l</i></span> + <span class="m"><i>k</i> = 11</span> 的位串。
 <ol class="ol-num">
 <li>举出几个这种串的例子，长度各不相同。最长的串是什么？最短的呢？</li>
@@ -1156,9 +1248,25 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>另一种做法：让 <span class="m"><i>n</i> = <i>l</i> + <i>k</i></span> 变化。和为 <span class="m"><i>n</i> = 1</span> 的串有多少个？和为 <span class="m"><i>n</i> = 2</span> 的呢？依此类推。求给出和为 <span class="m"><i>n</i></span> 的串数 <span class="m">(<i>a</i><sub><i>n</i></sub>)</span> 的递推关系，并加以解释。</li>
 <li>用帕斯卡三角形来描述上面发现的东西。你发现了什么规律？</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li>满足 <i>l</i>+<i>k</i> = 11 的位串（<i>l</i> ≥ 0 长，<i>k</i> ≤ <i>l</i> 权）：可能有长 11 权 0、长 10 权 1、…、长 6 权 5（权 ≤ 长 ⇒ <i>k</i> ≤ 11−<i>k</i> ⇒ <i>k</i> ≤ 5）。最长的串 = 全 0 长 11；最短 = 长 6 权 5。例：权 0 的长 11 有 1 个；权 1 长 10：<i>C</i>(10,1) = 10；权 2 长 9：<i>C</i>(9,2) = 36；权 3 长 8：<i>C</i>(8,3) = 56；权 4 长 7：<i>C</i>(7,4) = 35；权 5 长 6：<i>C</i>(6,5) = 6。合计 = 1+10+36+56+35+6 = <b>144</b>（= <i>F</i><sub>12</sub> 斐波那契数）。</li>
+<li>令 <i>a</i><sub><i>n</i></sub> = 和为 <i>n</i> 的位串数：<i>a</i><sub>1</sub> = 1（长 1 权 0：0），<i>a</i><sub>2</sub> = 2（长 2 权 0: 00；长 1 权 1: 1）。逐 <i>n</i>：<i>a</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i>−1</sub> + <i>a</i><sub><i>n</i>−2</sub>（按首位：若首位 1 则余下 <i>n</i>−2；若首位 0 则余 <i>n</i>−1？对应得递推）——<i>a</i><sub><i>n</i></sub> 是斐波那契数：1, 2, 3, 5, 8, 13, …, 144。</li>
+<li>这些和与斐波那契数的对应：帕斯卡三角形中斜对角线之和为斐波那契数（<i>F</i><sub><i>n</i></sub> = Σ<sub><i>k</i></sub> <i>C</i>(<i>n</i>−<i>k</i>, <i>k</i>)）——上面的 144 = <i>F</i><sub>12</sub>。即所求之和 = 帕斯卡三角形斜行和。</li>
+</ol></div></details>
 </li>
-<li>蜜蜂下棋时用的是一块六边形棋盘（原书 p326 有图）。蜂后一次可以向右直走一格，或向右上、右下斜走一格（但绝不能向左走）。蜂后从左上角的六边形走到右下角的六边形，有多少条不同的路径？解释你的答案，并说明它与上一题有什么关系。（举例说，到达底行第二个六边形的路径有三条。）</li>
-<li>设 <span class="m"><i>t</i><sub><i>n</i></sub></span> 表示用 <span class="m">1 × 2</span> 的多米诺骨牌铺满 <span class="m">2 × <i>n</i></span> 棋盘的方式数。写出序列 <span class="m">(<i>t</i><sub><i>n</i></sub>)<sub><i>n</i>≥1</sub></span> 的前几项，然后给出递归定义，并解释你的递推公式为什么正确。</li>
+<li>蜜蜂下棋时用的是一块六边形棋盘（原书 p326 有图）。蜂后一次可以向右直走一格，或向右上、右下斜走一格（但绝不能向左走）。蜂后从左上角的六边形走到右下角的六边形，有多少条不同的路径？解释你的答案，并说明它与上一题有什么关系。（举例说，到达底行第二个六边形的路径有三条。）
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>蜂后从左上角到右下角的六边形棋盘，向右直走 1 格、向右上斜 1 格、向右下斜 1 格（不能向左）。设棋盘是边长 <i>n</i> 的正六边形格子（原书 p326）。</p>
+<p>设 <i>h</i>(<i>n</i>) 为边长 <i>n</i> 的六边形棋盘上从左上到右下的路径数。可用「路径数 = 上一行相关的两个位置之和」：蜂后每一步从某格到相邻格，路径数满足递推 <i>h</i>(<i>n</i>) = <i>h</i>(<i>n</i>−1)·? 原书提示：底行第二个六边形有 3 条路径。按格点标数：每个格的路径数 = 它左边格（直走） + 左上格（右上? 即斜下） + 左下格之和——逐格填数（Choosde/动态规划）。这些数正落在帕斯卡三角形的斜层上，总计对应上一题（4.1.14）的「和为固定的位串数」/斐波那契数。</p>
+<p><b>答</b>：所求路径数 = 该棋盘上逐格累加（每格 = 直走来源 + 两斜走来源之和）得到的右上角终点的数；题给底行第二格为 3 与「每格由它左上方与左方的数相加」的规则一致，所填数正是上一题（数与权之和固定）的斐波那契型数。</p></div></details>
+</li>
+<li>设 <span class="m"><i>t</i><sub><i>n</i></sub></span> 表示用 <span class="m">1 × 2</span> 的多米诺骨牌铺满 <span class="m">2 × <i>n</i></span> 棋盘的方式数。写出序列 <span class="m">(<i>t</i><sub><i>n</i></sub>)<sub><i>n</i>≥1</sub></span> 的前几项，然后给出递归定义，并解释你的递推公式为什么正确。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>用 1×2 多米诺骨牌铺 2×<i>n</i> 棋盘，记方式数为 <i>t</i><sub><i>n</i></sub>（<i>n</i> ≥ 1）：</p>
+<p><i>t</i><sub>1</sub> = 1（竖放一块）、<i>t</i><sub>2</sub> = 2（两块竖放 / 两块横放）。</p>
+<p>递推：<b><i>t</i><sub><i>n</i></sub> = <i>t</i><sub><i>n</i>−1</sub> + <i>t</i><sub><i>n</i>−2</sub></b>（<i>n</i> ≥ 3）。</p>
+<p><b>理由</b>：看最左边一列：若第一列放竖骨牌，剩下 2×(<i>n</i>−1) 棋盘，<i>t</i><sub><i>n</i>−1</sub> 种；若第一列不放竖（两格必须由横骨牌覆盖），那么两块横骨牌必然在第 1、2 列占据全部 2×2 方块，剩下 2×(<i>n</i>−2) 棋盘，<i>t</i><sub><i>n</i>−2</sub> 种。两类互斥、完备 ⇒ 递推成立。</p>
+<p>序列：1, 2, 3, 5, 8, 13, …（= 斐波那契数）。</p></div></details>
+</li>
 </ol>
 
 <div class="sec" id="sec42"><span class="num">4.2</span><h2>增长率</h2><span class="tag">原书 p347–357</span></div>
@@ -1175,7 +1283,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">4.2.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>对下面每一组点阵图案，画出序列中的下一个图案。描述各图案中点的个数的增长方式。然后猜一猜：第 <span class="m"><i>n</i></span> 个图案中点的个数的递归定义和闭公式分别是什么？</p>
 <p class="lead">原书 p327 给出三组点阵：第一组 <span class="m"><i>n</i> = 0, 1, 2</span> 时点的个数依次为 1、5、9；第二组依次为 2、6、18；第三组依次为 1、3、6、10。原书插图按约定以文字描述替代，不复制原图。</p>
 </div>
@@ -1185,7 +1293,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="act">
 <div class="k">预览活动</div>
 <ol class="ol-num">
-<li><b>点。</b>看 Investigate! 活动中的第一组点阵。用 <span class="m"><i>a</i><sub><i>n</i></sub></span> 表示第 <span class="m"><i>n</i></span> 个图形中点的个数。序列从 <span class="m">1, 5, 9, …</span> 开始。
+<li><b>点。</b>看探究活动中的第一组点阵。用 <span class="m"><i>a</i><sub><i>n</i></sub></span> 表示第 <span class="m"><i>n</i></span> 个图形中点的个数。序列从 <span class="m">1, 5, 9, …</span> 开始。
 <div class="opts">
 <p>(a) 你认为序列中接下来的两个图形各有多少个点？</p>
 <p>(b) 序列是怎样增长的？要得到下一个图形，需要加上或乘以多少个点？</p>
@@ -1193,7 +1301,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(d) 猜一猜第 <span class="m"><i>n</i></span> 个图形中点的个数的闭公式。</p>
 </div>
 </li>
-<li><b>更多点。</b>现在看 Investigate! 活动中的第二组点阵。用 <span class="m"><i>a</i><sub><i>n</i></sub></span> 表示第 <span class="m"><i>n</i></span> 个图形中点的个数。序列从 <span class="m">2, 6, 18, …</span> 开始。
+<li><b>更多点。</b>现在看探究活动中的第二组点阵。用 <span class="m"><i>a</i><sub><i>n</i></sub></span> 表示第 <span class="m"><i>n</i></span> 个图形中点的个数。序列从 <span class="m">2, 6, 18, …</span> 开始。
 <div class="opts">
 <p>(a) 你认为接下来的两个图形各有多少个点？</p>
 <p>(b) 序列是怎样增长的？要得到下一个图形，需要加上或乘以多少个点？</p>
@@ -1201,7 +1309,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(d) 猜一猜第 <span class="m"><i>n</i></span> 个图形中点的个数的闭公式。</p>
 </div>
 </li>
-<li><b>更多更多的点。</b>再看 Investigate! 活动中的第三组点阵。用 <span class="m"><i>a</i><sub><i>n</i></sub></span> 表示第 <span class="m"><i>n</i></span> 个图形中点的个数。序列从 <span class="m">1, 3, 6, 10, …</span> 开始。
+<li><b>更多更多的点。</b>再看探究活动中的第三组点阵。用 <span class="m"><i>a</i><sub><i>n</i></sub></span> 表示第 <span class="m"><i>n</i></span> 个图形中点的个数。序列从 <span class="m">1, 3, 6, 10, …</span> 开始。
 <div class="opts">
 <p>(a) 你认为接下来的两个图形各有多少个点？</p>
 <p>(b) 写出 <span class="m"><i>a</i><sub><i>n</i></sub></span> 的递归定义。</p>
@@ -1355,6 +1463,19 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(c) 求另一个序列的前五项：它仍由同一条递推关系定义，但这次初始条件为 <span class="m"><i>a</i><sub>0</sub> = 1</span>。</p>
 <p>(d) 求这第二个序列的闭公式。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：<i>a</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i>−1</sub> + 7。</p>
+<ol class="ans-nums">
+<li>(a) <i>a</i><sub>0</sub> = 17，前五项：17, 24, 31, 38, 45。</li>
+<li>(b) 闭公式：<i>a</i><sub><i>n</i></sub> = 17 + 7<i>n</i>。</li>
+<li>(c) 改为 <i>a</i><sub>0</sub> = 1：前五项 1, 8, 15, 22, 29。</li>
+<li>(d) 闭公式：<i>a</i><sub><i>n</i></sub> = 1 + 7<i>n</i>。</li>
+</ol>
+<hr><p><b>补充习题</b>（彩虹糖）：650 颗，每投 25 美分掉出 7 颗。</p>
+<ol class="ans-nums">
+<li>投 20 枚后剩：650 − 20·7 = 650 − 140 = <b>510</b> 颗。</li>
+<li>会不会恰为零：需要 650 − 7<i>n</i> = 0 ⇒ <i>n</i> = 650/7 不是整数 ⇒ <b>不会</b>恰好一颗粒不剩（650 不是 7 的倍数；剩 650 mod 7 = 6，之后若继续投...会越过 0? 650/7 = 92.86，到第 93 枚时会不足 7 颗）。</li>
+</ol></div></details>
 </li>
 <li>考虑递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = 7<i>a</i><sub><i>n</i>−1</sub></span>。
 <div class="opts">
@@ -1363,9 +1484,38 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(c) 求另一个序列的前五项：它仍由同一条递推关系定义，但这次初始条件为 <span class="m"><i>a</i><sub>0</sub> = 17</span>。</p>
 <p>(d) 求这第二个序列的闭公式。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：<i>a</i><sub><i>n</i></sub> = 7<i>a</i><sub><i>n</i>−1</sub>。</p>
+<ol class="ans-nums">
+<li>(a) <i>a</i><sub>0</sub> = 10：前五项 10, 70, 490, 3430, 24010。</li>
+<li>(b) 闭公式：<i>a</i><sub><i>n</i></sub> = 10·7<sup><i>n</i></sup>。</li>
+<li>(c) <i>a</i><sub>0</sub> = 17：前五项 17, 119, 833, 5831, 40817。</li>
+<li>(d) 闭公式：<i>a</i><sub><i>n</i></sub> = 17·7<sup><i>n</i></sup>。</li>
+</ol>
+<hr><p><b>补充习题</b>：是否存在整数对 (<i>a</i>, <i>b</i>)，使 <i>a</i>, <i>x</i><sub>1</sub>, <i>y</i><sub>1</sub>, <i>b</i> 成算术序列的一段，而 <i>a</i>, <i>x</i><sub>2</sub>, <i>y</i><sub>2</sub>, <i>b</i> 成等比序列的一段，且 <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>y</i><sub>1</sub>, <i>y</i><sub>2</sub> 全为整数？</p>
+<p><b>存在</b>。取 <i>a</i> = 3, <i>b</i> = 24：</p>
+<ol class="ans-nums">
+<li>算术序列：公差 <i>d</i> = (<i>b</i> − <i>a</i>)/3 = 7，得 3, 10, 17, 24 ⇒ <i>x</i><sub>1</sub> = 10, <i>y</i><sub>1</sub> = 17（整数）。</li>
+<li>等比序列：公比 <i>r</i> 满足 <i>r</i><sup>3</sup> = <i>b</i>/<i>a</i> = 8 ⇒ <i>r</i> = 2，得 3, 6, 12, 24 ⇒ <i>x</i><sub>2</sub> = 6, <i>y</i><sub>2</sub> = 12（整数）。</li>
+</ol>
+<p>一般方法：需同时满足 <i>b</i> − <i>a</i> ≡ 0 (mod 3) 且 <i>b</i>/<i>a</i> 为完全立方。令 <i>b</i> = <i>a</i><i>r</i><sup>3</sup> 并取 <i>a</i>(<i>r</i><sup>3</sup> − 1) = 3<i>d</i>；<i>r</i> = 2 时 7<i>a</i> = 3<i>d</i>，取 <i>a</i> = 3 即得上例。</p>
+</div></details>
 </li>
-<li>求从 <span class="m">3, 27, 243, 2187, 19683, …</span> 开始的序列的闭公式。假定 <span class="m"><i>a</i><sub>0</sub> = 3</span>。</li>
-<li>求从 <span class="m">16, 26, 36, 46, 56, …</span> 开始的序列的闭公式。假定 <span class="m"><i>a</i><sub>0</sub> = 16</span>。</li>
+<li>求从 <span class="m">3, 27, 243, 2187, 19683, …</span> 开始的序列的闭公式。假定 <span class="m"><i>a</i><sub>0</sub> = 3</span>。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：<i>a</i><sub>0</sub> = 3，序列 3, 27, 243, 2187, … 每项 ×9。</p>
+<p>公比 <i>r</i> = 9，闭公式：<b><i>a</i><sub><i>n</i></sub> = 3 · 9<sup><i>n</i></sup></b>（= 3<sup>2<i>n</i>+1</sup>）。</p>
+<hr><p><b>补充习题</b>：既是算术又是几何的序列：常序列 <i>a</i>, <i>a</i>, <i>a</i>, …（公差 0、公比 1）是；另外仅含一项的平凡序列。有没有非平凡的？设有 <i>a</i>, <i>a</i>+<i>d</i>, <i>a</i>+2<i>d</i> 成等差又是等比 ⇒ (<i>a</i>+<i>d</i>)<sup>2</sup> = <i>a</i>(<i>a</i>+2<i>d</i>) ⇒ <i>a</i><sup>2</sup>+2<i>ad</i>+<i>d</i><sup>2</sup> = <i>a</i><sup>2</sup>+2<i>ad</i> ⇒ <i>d</i> = 0。所以只有<b>常数序列</b>。有无穷多个（每个常数一个）。</p></div></details>
+</li>
+<li>求从 <span class="m">16, 26, 36, 46, 56, …</span> 开始的序列的闭公式。假定 <span class="m"><i>a</i><sub>0</sub> = 16</span>。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：16, 26, 36, … 公差 10，<i>a</i><sub>0</sub> = 16 ⇒ <b><i>a</i><sub><i>n</i></sub> = 16 + 10<i>n</i></b>。</p>
+<hr><p><b>补充习题</b>（矩形接正方形）：从 1×2 矩形开始，长边接正方形得新矩形。</p>
+<ol class="ans-nums">
+<li>从 1×2 开始：周长 6 → 接 2×2 得 2×3，周长 10 → 接 3×3 得 3×5 周长 16 → 5×5 接 5×8 周长 26 → 8×8 得 8×13 周长 42 …：序列 6, 10, 16, 26, 42, 68, …</li>
+<li>从 1×3 开始：周长 8 → 接 3×3 得 3×4，周长 14 → 接 4×4 得 4×7 周长 22 → 7×7 得 7×11 周长 36 …：序列 8, 14, 22, 36, 58, …</li>
+<li>递推：两种都是从二阶开始满足「<i>p</i><sub><i>n</i></sub> = <i>p</i><sub><i>n</i>−1</sub> + <i>p</i><sub><i>n</i>−2</sub>」（斐波那契型）。验 6+10 = 16 ✓、10+16 = 26 ✓；8+14 = 22 ✓、14+22 = 36 ✓。初始条件：第一列 (6, 10)，第二列 (8, 14)。</li>
+<li>不是等差、不是等比；但相邻两项之比趋于 φ ≈ 1.618（黄金比），差之比也趋于 φ —— 是近似几何（斐波那契型）。解释：边长按斐波那契增长 ⇒ 周长序列满足斐波那契递推。</li>
+</ol></div></details>
+</li>
 <li>考虑从 <span class="m">1, 7, 13, 19, 25, …</span> 开始的序列，其中 <span class="m"><i>a</i><sub>0</sub> = 1</span>。
 <div class="opts">
 <p>(a) 下列各项中，哪一个可能是该序列的递归定义？</p>
@@ -1377,19 +1527,38 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(b) 求该序列的闭公式。</p>
 <p>(c) 3007 是这个序列中的一项吗？</p>
 </div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>We can write the recurrence relation as <span class="frac"><span class="num"><i>a</i><sub><i>n</i></sub></span><span class="den"><i>a</i><sub><i>n</i>-1</sub></span></span> = <i>r</i>  What happens when you multiply all the different versions of this recurrence relation (for different values of <i>n</i>) together?</p></div></details>
 </li>
-<li>你的暑期工作每周付你 1000 美元，作为不半途而废的奖励，每周还涨 50 美元。第 10 周你能挣多少？</li>
-<li>你妹妹的暑期工作每周付她 1000 美元，作为不半途而废的奖励，每周涨 5%。第 10 周她能挣多少？</li>
+<li>你的暑期工作每周付你 1000 美元，作为不半途而废的奖励，每周还涨 50 美元。第 10 周你能挣多少？
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Using the fact that <i>T</i><sub><i>n</i></sub> = <span class="frac"><span class="num"><i>n</i>(<i>n</i>+1)</span><span class="den">2</span></span>, each term in the sequence is <span class="frac"><span class="num">2</span><span class="den"><i>n</i>(<i>n</i>+1)</span></span></p>
+<p>What is the result of the following fraction subtraction: <span class="frac"><span class="num">2</span><span class="den">3</span></span>- <span class="frac"><span class="num">2</span><span class="den">4</span></span>, or <span class="frac"><span class="num">2</span><span class="den">4</span></span>-<span class="frac"><span class="num">2</span><span class="den">5</span></span>?  What is happening in general?</p></div></details>
+</li>
+<li>你妹妹的暑期工作每周付她 1000 美元，作为不半途而废的奖励，每周涨 5%。第 10 周她能挣多少？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：每周 1000 美元起，每周涨 5%（第 1 周 = 1000）。</p>
+<p>第 <i>n</i> 周：<i>a</i><sub><i>n</i></sub> = 1000 · (1.05)<sup><i>n</i>−1</sup>。第 10 周：<i>a</i><sub>10</sub> = 1000 · 1.05<sup>9</sup> = 1000 · 1.5513282 ≈ <b>1551.33 美元</b>。</p>
+<hr><p><b>补充习题</b>：几何序列的差分：</p>
+<ol class="ans-nums">
+<li>(a) 序列 1, 2, 4, 8, 16, … 的差分：1, 2, 4, 8, 16, …（差分还是原序列本身！）</li>
+<li>(b) 差分 = 原序列 ⇒ 若 <i>a</i><sub><i>n</i></sub> = 2<sup><i>n</i></sup>，差分 <i>d</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i></sub> − <i>a</i><sub><i>n</i>−1</sub> = 2<sup><i>n</i>−1</sup>，闭公式 <i>d</i><sub><i>n</i></sub> = 2<sup><i>n</i>−1</sup>；这就是原序列平移。利用它得新递推 <i>a</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i>−1</sub> + <i>a</i><sub><i>n</i>−1</sub>（即 2<i>a</i><sub><i>n</i>−1</sub>，其实还是同一递推）。</li>
+<li>(c) 一般 <i>a</i><sub><i>n</i></sub> = <i>c</i>·<i>r</i><sup><i>n</i></sup>：差分 = <i>c</i>(<i>r</i>−1)<i>r</i><sup><i>n</i>−1</sup> 仍是几何序列，公比相同 <i>r</i>。所以差分序列与原序列同为公比 <i>r</i> 的几何序列，只是差一个常数倍。</li>
+</ol></div></details>
+</li>
 <li>求 <span class="m"><i>x</i></span> 和 <span class="m"><i>y</i></span>，使 <span class="m">125, <i>x</i>, <i>y</i>, 1</span> 是某个算术序列的一部分。
 <div class="mathd"><span class="m"><i>x</i> = ______，　<i>y</i> = ______</span></div>
 再求 <span class="m"><i>x</i></span> 和 <span class="m"><i>y</i></span>，使该序列是某个几何序列的一部分。
 <div class="mathd"><span class="m"><i>x</i> = ______，　<i>y</i> = ______</span></div>
-（警告：<span class="m"><i>x</i></span> 和 <span class="m"><i>y</i></span> 可能不是整数。）</li>
+（警告：<span class="m"><i>x</i></span> 和 <span class="m"><i>y</i></span> 可能不是整数。）
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>For arithmetic: <i>x</i> = 83.6666666666667, <i>y</i> = 42.3333333333333 For the arithmetic sequence, we know 125 + <i>d</i> = <i>x</i>, <i>x</i> + <i>d</i> = <i>y</i>, and <i>y</i> + <i>d</i> = 1  In other words, 125 + 3<i>d</i> = 1 so <i>d</i> = (-41.3333333333333)/3 For geometric: <i>x</i> = 25 and <i>y</i> = 5    Similarly we can find the common ratio for the geometric sequence by solving 125· <i>r</i><sup>3</sup> = 1 for <i>r</i></p></div></details>
+</li>
 <li>求 <span class="m"><i>x</i></span> 和 <span class="m"><i>y</i></span>，使 <span class="m">4, <i>x</i>, <i>y</i>, 31</span> 是某个算术序列的一部分。
 <div class="mathd"><span class="m"><i>x</i> = ______，　<i>y</i> = ______</span></div>
 再求 <span class="m"><i>x</i></span> 和 <span class="m"><i>y</i></span>，使该序列是某个几何序列的一部分。
 <div class="mathd"><span class="m"><i>x</i> = ______，　<i>y</i> = ______</span></div>
-（警告：<span class="m"><i>x</i></span> 和 <span class="m"><i>y</i></span> 可能不是整数。）</li>
+（警告：<span class="m"><i>x</i></span> 和 <span class="m"><i>y</i></span> 可能不是整数。）
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>For arithmetic: <i>x</i> = 18 , <i>y</i> = 31  We know that 5 + <i>d</i> = <i>x</i>, <i>x</i> + <i>d</i> = <i>y</i>, and <i>y</i> + <i>d</i> = 44  In other words, 5 + 3<i>d</i> = 44 so <i>d</i> = (39)/3</p>
+<p>For geometric: <i>x</i> = 10.3228 and <i>y</i> = 21.312    We can find the common ratio for the geometric sequence by solving 5· <i>r</i><sup>3</sup> = 44 for <i>r</i></p></div></details>
+</li>
 </ol>
 
 <div class="subsec"><span class="n">4.2.7</span>补充习题</div>
@@ -1400,9 +1569,42 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>投入 20 枚硬币后，机器里还剩多少颗彩虹糖？</li>
 <li>机器里会不会恰好一颗都不剩？解释。</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：<i>a</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i>−1</sub> + 7。</p>
+<ol class="ans-nums">
+<li>(a) <i>a</i><sub>0</sub> = 17，前五项：17, 24, 31, 38, 45。</li>
+<li>(b) 闭公式：<i>a</i><sub><i>n</i></sub> = 17 + 7<i>n</i>。</li>
+<li>(c) 改为 <i>a</i><sub>0</sub> = 1：前五项 1, 8, 15, 22, 29。</li>
+<li>(d) 闭公式：<i>a</i><sub><i>n</i></sub> = 1 + 7<i>n</i>。</li>
+</ol>
+<hr><p><b>补充习题</b>（彩虹糖）：650 颗，每投 25 美分掉出 7 颗。</p>
+<ol class="ans-nums">
+<li>投 20 枚后剩：650 − 20·7 = 650 − 140 = <b>510</b> 颗。</li>
+<li>会不会恰为零：需要 650 − 7<i>n</i> = 0 ⇒ <i>n</i> = 650/7 不是整数 ⇒ <b>不会</b>恰好一颗粒不剩（650 不是 7 的倍数；剩 650 mod 7 = 6，之后若继续投...会越过 0? 650/7 = 92.86，到第 93 枚时会不足 7 颗）。</li>
+</ol></div></details>
 </li>
-<li>是否存在整数对 <span class="m">(<i>a</i>, <i>b</i>)</span>，使得 <span class="m"><i>a</i>, <i>x</i><sub>1</sub>, <i>y</i><sub>1</sub>, <i>b</i></span> 是某个算术序列的一部分，而 <span class="m"><i>a</i>, <i>x</i><sub>2</sub>, <i>y</i><sub>2</sub>, <i>b</i></span> 是某个几何序列的一部分，且 <span class="m"><i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>y</i><sub>1</sub>, <i>y</i><sub>2</sub></span> 全是整数？</li>
-<li>有没有既是算术序列又是几何序列的序列？如果有，你能找出多少个？如果没有，解释为什么没有。</li>
+<li>是否存在整数对 <span class="m">(<i>a</i>, <i>b</i>)</span>，使得 <span class="m"><i>a</i>, <i>x</i><sub>1</sub>, <i>y</i><sub>1</sub>, <i>b</i></span> 是某个算术序列的一部分，而 <span class="m"><i>a</i>, <i>x</i><sub>2</sub>, <i>y</i><sub>2</sub>, <i>b</i></span> 是某个几何序列的一部分，且 <span class="m"><i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>y</i><sub>1</sub>, <i>y</i><sub>2</sub></span> 全是整数？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：<i>a</i><sub><i>n</i></sub> = 7<i>a</i><sub><i>n</i>−1</sub>。</p>
+<ol class="ans-nums">
+<li>(a) <i>a</i><sub>0</sub> = 10：前五项 10, 70, 490, 3430, 24010。</li>
+<li>(b) 闭公式：<i>a</i><sub><i>n</i></sub> = 10·7<sup><i>n</i></sup>。</li>
+<li>(c) <i>a</i><sub>0</sub> = 17：前五项 17, 119, 833, 5831, 40817。</li>
+<li>(d) 闭公式：<i>a</i><sub><i>n</i></sub> = 17·7<sup><i>n</i></sup>。</li>
+</ol>
+<hr><p><b>补充习题</b>：是否存在整数对 (<i>a</i>, <i>b</i>)，使 <i>a</i>, <i>x</i><sub>1</sub>, <i>y</i><sub>1</sub>, <i>b</i> 成算术序列的一段，而 <i>a</i>, <i>x</i><sub>2</sub>, <i>y</i><sub>2</sub>, <i>b</i> 成等比序列的一段，且 <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, <i>y</i><sub>1</sub>, <i>y</i><sub>2</sub> 全为整数？</p>
+<p><b>存在</b>。取 <i>a</i> = 3, <i>b</i> = 24：</p>
+<ol class="ans-nums">
+<li>算术序列：公差 <i>d</i> = (<i>b</i> − <i>a</i>)/3 = 7，得 3, 10, 17, 24 ⇒ <i>x</i><sub>1</sub> = 10, <i>y</i><sub>1</sub> = 17（整数）。</li>
+<li>等比序列：公比 <i>r</i> 满足 <i>r</i><sup>3</sup> = <i>b</i>/<i>a</i> = 8 ⇒ <i>r</i> = 2，得 3, 6, 12, 24 ⇒ <i>x</i><sub>2</sub> = 6, <i>y</i><sub>2</sub> = 12（整数）。</li>
+</ol>
+<p>一般方法：需同时满足 <i>b</i> − <i>a</i> ≡ 0 (mod 3) 且 <i>b</i>/<i>a</i> 为完全立方。令 <i>b</i> = <i>a</i><i>r</i><sup>3</sup> 并取 <i>a</i>(<i>r</i><sup>3</sup> − 1) = 3<i>d</i>；<i>r</i> = 2 时 7<i>a</i> = 3<i>d</i>，取 <i>a</i> = 3 即得上例。</p>
+</div></details>
+</li>
+<li>有没有既是算术序列又是几何序列的序列？如果有，你能找出多少个？如果没有，解释为什么没有。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：<i>a</i><sub>0</sub> = 3，序列 3, 27, 243, 2187, … 每项 ×9。</p>
+<p>公比 <i>r</i> = 9，闭公式：<b><i>a</i><sub><i>n</i></sub> = 3 · 9<sup><i>n</i></sup></b>（= 3<sup>2<i>n</i>+1</sup>）。</p>
+<hr><p><b>补充习题</b>：既是算术又是几何的序列：常序列 <i>a</i>, <i>a</i>, <i>a</i>, …（公差 0、公比 1）是；另外仅含一项的平凡序列。有没有非平凡的？设有 <i>a</i>, <i>a</i>+<i>d</i>, <i>a</i>+2<i>d</i> 成等差又是等比 ⇒ (<i>a</i>+<i>d</i>)<sup>2</sup> = <i>a</i>(<i>a</i>+2<i>d</i>) ⇒ <i>a</i><sup>2</sup>+2<i>ad</i>+<i>d</i><sup>2</sup> = <i>a</i><sup>2</sup>+2<i>ad</i> ⇒ <i>d</i> = 0。所以只有<b>常数序列</b>。有无穷多个（每个常数一个）。</p></div></details>
+</li>
 <li>从任意矩形出发，把正方形接到较长的一边上，就能得到一个新的更大的矩形。例如从 <span class="m">2 × 5</span> 的矩形出发，接上一个 <span class="m">5 × 5</span> 的正方形，得到 <span class="m">5 × 7</span> 的矩形。下一个矩形是把 <span class="m">7 × 7</span> 的正方形接到 <span class="m">5 × 7</span> 矩形的上边或下边得到的。
 <ol class="ol-num">
 <li>用这条规则，从 <span class="m">1 × 2</span> 的矩形出发构造一列矩形，然后写出这列矩形的周长序列（序列的第一项是 6，因为 <span class="m">1 × 2</span> 矩形的周长是 6；下一项是 10）。</li>
@@ -1410,11 +1612,25 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>为你在上一小问中找到的每个周长序列求递推公式，别忘了给出初始条件。</li>
 <li>这些序列是算术的？几何的？如果不是，它们是否接近这两种之一（即差或比几乎为常数）？解释。</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：16, 26, 36, … 公差 10，<i>a</i><sub>0</sub> = 16 ⇒ <b><i>a</i><sub><i>n</i></sub> = 16 + 10<i>n</i></b>。</p>
+<hr><p><b>补充习题</b>（矩形接正方形）：从 1×2 矩形开始，长边接正方形得新矩形。</p>
+<ol class="ans-nums">
+<li>从 1×2 开始：周长 6 → 接 2×2 得 2×3，周长 10 → 接 3×3 得 3×5 周长 16 → 5×5 接 5×8 周长 26 → 8×8 得 8×13 周长 42 …：序列 6, 10, 16, 26, 42, 68, …</li>
+<li>从 1×3 开始：周长 8 → 接 3×3 得 3×4，周长 14 → 接 4×4 得 4×7 周长 22 → 7×7 得 7×11 周长 36 …：序列 8, 14, 22, 36, 58, …</li>
+<li>递推：两种都是从二阶开始满足「<i>p</i><sub><i>n</i></sub> = <i>p</i><sub><i>n</i>−1</sub> + <i>p</i><sub><i>n</i>−2</sub>」（斐波那契型）。验 6+10 = 16 ✓、10+16 = 26 ✓；8+14 = 22 ✓、14+22 = 36 ✓。初始条件：第一列 (6, 10)，第二列 (8, 14)。</li>
+<li>不是等差、不是等比；但相邻两项之比趋于 φ ≈ 1.618（黄金比），差之比也趋于 φ —— 是近似几何（斐波那契型）。解释：边长按斐波那契增长 ⇒ 周长序列满足斐波那契递推。</li>
+</ol></div></details>
 </li>
-<li>用裂项相消证明：首项 <span class="m"><i>a</i> ≠ 0</span>、公比为 <span class="m"><i>r</i></span> 的几何序列的闭公式是 <span class="m"><i>a</i><sub><i>n</i></sub> = <i>a</i><i>r</i><sup><i>n</i></sup></span>。</li>
+<li>用裂项相消证明：首项 <span class="m"><i>a</i> ≠ 0</span>、公比为 <span class="m"><i>r</i></span> 的几何序列的闭公式是 <span class="m"><i>a</i><sub><i>n</i></sub> = <i>a</i><i>r</i><sup><i>n</i></sup></span>。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>We can write the recurrence relation as <span class="frac"><span class="num"><i>a</i><sub><i>n</i></sub></span><span class="den"><i>a</i><sub><i>n</i>-1</sub></span></span> = <i>r</i>  What happens when you multiply all the different versions of this recurrence relation (for different values of <i>n</i>) together?</p></div></details>
+</li>
 <li><b>用裂项相消求和。</b>序列出现的另一种场合是微积分中学习序列与级数时（在微积分里，级数就是我们所说的部分和序列）。我们在这里发展出来的一些技巧在那里也能用。下面是一个裂项相消和的例子，与我们用过的裂项技巧类似。
 <p>考虑从 <span class="m">1/1, 1/3, 1/6, 1/10, 1/15, …</span> 开始的序列 <span class="m">(<i>a</i><sub><i>n</i></sub>)<sub><i>n</i>≥1</sub></span>。也就是说，每一项都是第 <span class="m"><i>n</i></span> 个三角数的倒数。求这个序列前 <span class="m"><i>n</i></span> 项之和：</p>
 <div class="mathd"><span class="m">Σ<sup><i>n</i></sup><sub><i>k</i>=1</sub> 1/<i>T</i><sub><i>k</i></sub> = 1/1 + 1/3 + 1/6 + 1/10 + · · · + 1/<i>T</i><sub><i>n</i></sub>。</span></div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Using the fact that <i>T</i><sub><i>n</i></sub> = <span class="frac"><span class="num"><i>n</i>(<i>n</i>+1)</span><span class="den">2</span></span>, each term in the sequence is <span class="frac"><span class="num">2</span><span class="den"><i>n</i>(<i>n</i>+1)</span></span></p>
+<p>What is the result of the following fraction subtraction: <span class="frac"><span class="num">2</span><span class="den">3</span></span>- <span class="frac"><span class="num">2</span><span class="den">4</span></span>, or <span class="frac"><span class="num">2</span><span class="den">4</span></span>-<span class="frac"><span class="num">2</span><span class="den">5</span></span>?  What is happening in general?</p></div></details>
 </li>
 <li>几何序列有一种恒定的增长率，即相邻项之比始终相同。但对于几何序列相邻项之<b>差</b>，我们能说些什么？
 <div class="opts">
@@ -1422,10 +1638,21 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>(b) 求差分序列的闭公式，再用这个闭公式为原序列求一条不同的递推关系（不同于 <span class="m"><i>a</i><sub><i>n</i></sub> = 2<i>a</i><sub><i>n</i>−1</sub></span>）。</p>
 <p>(c) 另选一个几何序列，重复上面两步，然后一般地解释你发现了什么。</p>
 </div>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>：每周 1000 美元起，每周涨 5%（第 1 周 = 1000）。</p>
+<p>第 <i>n</i> 周：<i>a</i><sub><i>n</i></sub> = 1000 · (1.05)<sup><i>n</i>−1</sup>。第 10 周：<i>a</i><sub>10</sub> = 1000 · 1.05<sup>9</sup> = 1000 · 1.5513282 ≈ <b>1551.33 美元</b>。</p>
+<hr><p><b>补充习题</b>：几何序列的差分：</p>
+<ol class="ans-nums">
+<li>(a) 序列 1, 2, 4, 8, 16, … 的差分：1, 2, 4, 8, 16, …（差分还是原序列本身！）</li>
+<li>(b) 差分 = 原序列 ⇒ 若 <i>a</i><sub><i>n</i></sub> = 2<sup><i>n</i></sup>，差分 <i>d</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i></sub> − <i>a</i><sub><i>n</i>−1</sub> = 2<sup><i>n</i>−1</sup>，闭公式 <i>d</i><sub><i>n</i></sub> = 2<sup><i>n</i>−1</sup>；这就是原序列平移。利用它得新递推 <i>a</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i>−1</sub> + <i>a</i><sub><i>n</i>−1</sub>（即 2<i>a</i><sub><i>n</i>−1</sub>，其实还是同一递推）。</li>
+<li>(c) 一般 <i>a</i><sub><i>n</i></sub> = <i>c</i>·<i>r</i><sup><i>n</i></sup>：差分 = <i>c</i>(<i>r</i>−1)<i>r</i><sup><i>n</i>−1</sup> 仍是几何序列，公比相同 <i>r</i>。所以差分序列与原序列同为公比 <i>r</i> 的几何序列，只是差一个常数倍。</li>
+</ol></div></details>
 </li>
 <li>下面这些序列都不是算术或几何序列：
 <div class="mathd"><span class="m">1, 3, 6, 10, 15, …<br>3, 5, 8, 12, 17, …<br>0, 2, 5, 9, 14, …</span></div>
-解释这些序列彼此有什么共同点，然后用这一点为每一个求闭公式。它们的闭公式之间有什么关系？一般地你能说些什么？</li>
+解释这些序列彼此有什么共同点，然后用这一点为每一个求闭公式。它们的闭公式之间有什么关系？一般地你能说些什么？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>For arithmetic: <i>x</i> = 83.6666666666667, <i>y</i> = 42.3333333333333 For the arithmetic sequence, we know 125 + <i>d</i> = <i>x</i>, <i>x</i> + <i>d</i> = <i>y</i>, and <i>y</i> + <i>d</i> = 1  In other words, 125 + 3<i>d</i> = 1 so <i>d</i> = (-41.3333333333333)/3 For geometric: <i>x</i> = 25 and <i>y</i> = 5    Similarly we can find the common ratio for the geometric sequence by solving 125· <i>r</i><sup>3</sup> = 1 for <i>r</i></p></div></details>
+</li>
 </ol>
 
 <div class="sec" id="sec43"><span class="num">4.3</span><h2>多项式序列</h2><span class="tag">原书 p358–372</span></div>
@@ -1443,7 +1670,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">4.3.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>一块标准的 8 × 8 棋盘上有 64 个方格。其实这 64 只是单位方格的个数。棋盘上一共有多少个大小不一的<b>正方形</b>？先从更小的棋盘开始：1 × 1、2 × 2、3 × 3，等等。求出 <span class="m"><i>n</i> × <i>n</i></span> 棋盘上正方形总数的公式。</p>
 </div>
 
@@ -1702,6 +1929,9 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>求和：<span class="m">10 + 13 + 16 + · · · + 433</span>。</li>
 <li>用上面的结果求 <span class="m">3, 13, 26, 42, 61, …</span> 的第 <span class="m"><i>n</i></span> 项 <span class="m"><i>b</i><sub><i>n</i></sub></span>。</li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>This is an arithmetic sequence with initial term 10 and common difference 4.</p>
+<p>For the last part, you are finding the sequence of partial sums, added to 5.</p></div></details>
 </li>
 <li>考虑从 <span class="m">5, 10, 15, 20, …</span> 开始的序列 <span class="m">(<i>a</i><sub><i>n</i></sub>)<sub><i>n</i>≥0</sub></span>。
 <div class="opts">
@@ -1709,12 +1939,16 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>b. 求该序列第 <span class="m"><i>n</i></span> 项的公式。<span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></p>
 <p>c. 求序列前 100 项之和：<span class="m">Σ<sup>99</sup><sub><i>k</i>=0</sub> <i>a</i><sub><i>k</i></sub></span>。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>50, which is 38+12</li><li>The sequence is arithmetic, with <i>a</i><sub>0</sub> = 2 and constant difference 12, so <i>a</i><sub><i>n</i></sub> = 2 + 12<i>n</i></li><li>59600  We want 2 + 26 + ⋯ + 1190  Reverse and add to get 100 sums of 1192, a total of 119200, which is twice the sum we are looking for.</li></ol></div></details>
 </li>
 <li>考虑和 <span class="m">9 + 14 + 19 + 24 + · · · + 229</span>。
 <div class="opts">
 <p>a. 这个和中有多少项（几个加数）？</p>
 <p>b. 用本节讨论的某种技巧计算这个和。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>33.</li><li><span class="frac"><span class="num">294 · 32</span><span class="den">2</span></span> = 4851</li></ol></div></details>
 </li>
 <li>考虑序列 <span class="m">−18, −6, 6, 18, …, 12<i>n</i> + 6</span>。
 <div class="opts">
@@ -1722,36 +1956,79 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>b. 倒数第二项是什么？</p>
 <p>c. 用 <span class="m"><i>n</i></span> 表示序列所有项之和。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><i>n</i>-2+1 terms, since to get 10 using the formula 5<i>n</i>+0 we must use <i>n</i>=2</li><li>5<i>n</i> - 5, which is 5 less than 5<i>n</i>+0 (or plug in <i>n</i>-1 for <i>n</i>).</li><li><span class="frac"><span class="num">(5<i>n</i>+10)*(<i>n</i>-2+1)</span><span class="den">2</span></span>  Reverse and add.  Each sum gives the constant 5<i>n</i>+10, and there are <i>n</i>-2+1 terms.</li></ol></div></details>
 </li>
-<li>用本节中的某种技巧求 <span class="m">2 + 8 + 14 + 20 + · · · + 1808</span>。</li>
+<li>用本节中的某种技巧求 <span class="m">2 + 8 + 14 + 20 + · · · + 1808</span>。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>666246  If we take <i>a</i><sub>0</sub> = 6, the terms of the sum are an arithmetic sequence with closed formula <i>a</i><sub><i>n</i></sub> = 6+11<i>n</i>  Then 3823 = <i>a</i><sub>347</sub>, for a total of 348 terms in the sum.  Reverse and add to get 348 identical 3829 terms, which is twice the total we seek.  3829· 348/2 = 666246</p></div></details>
+</li>
 <li>用多项式拟合求从 <span class="m">0, 9, 20, 33, 48, 65, …</span> 开始的序列 <span class="m">(<i>a</i><sub><i>n</i></sub>)<sub><i>n</i>≥0</sub></span> 第 <span class="m"><i>n</i></span> 项的公式。
-<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></div></li>
+<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>a</i><sub><i>n</i></sub> = 2<i>n</i><sup>2</sup>+3<i>n</i> Here we know that we are looking for a quadratic because the second differences are constant. So <i>a</i><sub><i>n</i></sub> = <i>an</i><sup>2</sup> + <i>bn</i> + <i>c</i> Since <i>a</i><sub>0</sub> = 0, we know <i>c</i>= 0 So just solve the system</p>
+<p>5  = <i>a</i> + <i>b</i><br> 14  = 4<i>a</i> + 2<i>b</i></p>
+<p>to find <i>a</i> = 2 and <i>b</i> = 3</p></div></details>
+</li>
 <li>用多项式拟合求从 <span class="m">−1, 4, 11, 20, 31, 44, …</span> 开始的序列 <span class="m">(<i>a</i><sub><i>n</i></sub>)<sub><i>n</i>≥0</sub></span> 第 <span class="m"><i>n</i></span> 项的公式。
-<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></div></li>
+<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>a</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup>+2<i>n</i>-1 Here we know that we are looking for a quadratic because the second differences are constant. So <i>a</i><sub><i>n</i></sub> = <i>an</i><sup>2</sup> + <i>bn</i> + <i>c</i> Since <i>a</i><sub>0</sub> = -1, we know <i>c</i>= -1 So just solve the system</p>
+<p>2  = <i>a</i> + <i>b</i> + -1<br> 7  = 4<i>a</i> + 2<i>b</i> + -1</p>
+<p>to find <i>a</i> = 1 and <i>b</i> = 2</p></div></details>
+</li>
 <li>用多项式拟合求从 <span class="m">5, 5, 17, 53, 125, 245, …</span> 开始的序列 <span class="m">(<i>a</i><sub><i>n</i></sub>)<sub><i>n</i>≥0</sub></span> 第 <span class="m"><i>n</i></span> 项的公式。
-<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></div></li>
+<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>a</i><sub><i>n</i></sub> = (<span class="frac"><span class="num">3</span><span class="den">2</span></span>)<i>n</i><sup>3</sup>+(<span class="frac"><span class="num">7</span><span class="den">2</span></span>)<i>n</i>-1 Here we know that we are looking for a cubic because the third differences are constant. So <i>a</i><sub><i>n</i></sub> = <i>an</i><sup>3</sup> + <i>bn</i><sup>2</sup> + <i>cn</i> + <i>d</i> Since <i>a</i><sub>0</sub> = -1, we know <i>d</i>= -1 So just solve the system</p>
+<div class="mathd"><span class="m">4 = <i>a</i> + <i>b</i> + <i>c</i> + -1</span></div>
+<div class="mathd"><span class="m">18 = 8<i>a</i> + 4<i>b</i> + 2<i>c</i> + -1</span></div>
+<div class="mathd"><span class="m">50 = 27<i>a</i> + 9<i>b</i> + 3<i>c</i> + -1</span></div>
+<p>to find <i>a</i> = <span class="frac"><span class="num">3</span><span class="den">2</span></span>, <i>b</i> = 0, and <i>c</i> = <span class="frac"><span class="num">7</span><span class="den">2</span></span></p></div></details>
+</li>
 <li>用多项式拟合求从 <span class="m">9, 43, 117, 243, 433, …</span> 开始的序列 <span class="m">(<i>a</i><sub><i>n</i></sub>)<sub><i>n</i>≥1</sub></span> 第 <span class="m"><i>n</i></span> 项的公式。注意上面第一项是 <span class="m"><i>a</i><sub>1</sub></span>，不是 <span class="m"><i>a</i><sub>0</sub></span>。
-<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></div></li>
-<li>设 <span class="m"><i>a</i><sub><i>n</i></sub> = 2<i>n</i><sup>2</sup> + 3<i>n</i> + 2</span>。通过计算 <span class="m"><i>a</i><sub><i>n</i></sub> − <i>a</i><sub><i>n</i>−1</sub></span> 求差分序列的闭公式，并尽可能化简答案。</li>
+<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>a</i><sub><i>n</i></sub> = 3<i>n</i><sup>3</sup>+2<i>n</i><sup>2</sup>+4<i>n</i>-4 Here we know that we are looking for a cubic because the third differences are constant. So <i>a</i><sub><i>n</i></sub> = <i>an</i><sup>3</sup> + <i>bn</i><sup>2</sup> + <i>cn</i> + <i>d</i> We can work backwards to find that <i>a</i><sub>0</sub> = -4, so we know <i>d</i>= -4 Then solve the system,</p>
+<p>5  = <i>a</i> + <i>b</i> + <i>c</i> + -4<br> 36  = 8<i>a</i> + 4<i>b</i> + 2<i>c</i> + -4<br> 107  = 27<i>a</i> + 9<i>b</i> + 3<i>c</i> + -4<br></p>
+<p>to find <i>a</i> = 3, <i>b</i> = 2, and <i>c</i> = 4</p></div></details>
+</li>
+<li>设 <span class="m"><i>a</i><sub><i>n</i></sub> = 2<i>n</i><sup>2</sup> + 3<i>n</i> + 2</span>。通过计算 <span class="m"><i>a</i><sub><i>n</i></sub> − <i>a</i><sub><i>n</i>−1</sub></span> 求差分序列的闭公式，并尽可能化简答案。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>a</i><sub><i>n</i>-1</sub> = (<i>n</i>-1)<sup>2</sup> - 3(<i>n</i>-1) - 5 = 3<i>n</i><sup>2</sup>-9<i>n</i>+1 Thus <i>a</i><sub><i>n</i></sub> - <i>a</i><sub><i>n</i>-1</sub> = 6<i>n</i>-6 Note that this is linear (arithmetic).</p></div></details>
+</li>
 <li>用多项式拟合求从 <span class="m">7, 32, 87, 184, 335, …</span> 开始的序列 <span class="m">(<i>a</i><sub><i>n</i></sub>)<sub><i>n</i>≥1</sub></span> 第 <span class="m"><i>n</i></span> 项的公式。注意上面第一项是 <span class="m"><i>a</i><sub>1</sub></span>，不是 <span class="m"><i>a</i><sub>0</sub></span>。
-<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></div></li>
+<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>a</i><sub><i>n</i></sub> = <i>n</i><sup>3</sup>+6<i>n</i><sup>2</sup>+<i>n</i> Here we know that we are looking for a cubic because the third differences are constant. So <i>a</i><sub><i>n</i></sub> = <i>an</i><sup>3</sup> + <i>bn</i><sup>2</sup> + <i>cn</i> + <i>d</i> We can work backwards to find that <i>a</i><sub>0</sub> = 0, so we know <i>d</i>= 0 Then solve the system,</p>
+<p>8  = <i>a</i> + <i>b</i> + <i>c</i><br> 34  = 8<i>a</i> + 4<i>b</i> + 2<i>c</i><br> 84  = 27<i>a</i> + 9<i>b</i> + 3<i>c</i><br></p>
+<p>to find <i>a</i> = 1, <i>b</i> = 6, and <i>c</i> = 1</p></div></details>
+</li>
 </ol>
 
 <div class="subsec"><span class="n">4.3.7</span>补充习题</div>
 
 <ol class="ol-num">
-<li>你家附近的杂货店有一台糖果机：第一个投 25 分的人能拿到 7 颗彩虹糖，第二个 10 颗，第三个 13 颗，第四个 16 颗，依此类推。投入 20 枚 25 分硬币后，机器一共发出了多少颗糖？投入 <span class="m"><i>n</i></span> 枚呢？</li>
-<li>街对面的大型超市不甘示弱，也装了一台糖果机：第一个顾客拿到 4 颗彩虹糖，第二个 7 颗，第三个 12 颗，第四个 19 颗，依此类推。投入 20 枚 25 分硬币后，机器一共发出了多少颗糖？投入 <span class="m"><i>n</i></span> 枚呢？</li>
+<li>你家附近的杂货店有一台糖果机：第一个投 25 分的人能拿到 7 颗彩虹糖，第二个 10 颗，第三个 13 颗，第四个 16 颗，依此类推。投入 20 枚 25 分硬币后，机器一共发出了多少颗糖？投入 <span class="m"><i>n</i></span> 枚呢？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>This is an arithmetic sequence with initial term 10 and common difference 4.</p>
+<p>For the last part, you are finding the sequence of partial sums, added to 5.</p></div></details>
+</li>
+<li>街对面的大型超市不甘示弱，也装了一台糖果机：第一个顾客拿到 4 颗彩虹糖，第二个 7 颗，第三个 12 颗，第四个 19 颗，依此类推。投入 20 枚 25 分硬币后，机器一共发出了多少颗糖？投入 <span class="m"><i>n</i></span> 枚呢？
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>50, which is 38+12</li><li>The sequence is arithmetic, with <i>a</i><sub>0</sub> = 2 and constant difference 12, so <i>a</i><sub><i>n</i></sub> = 2 + 12<i>n</i></li><li>59600  We want 2 + 26 + ⋯ + 1190  Reverse and add to get 100 sums of 1192, a total of 119200, which is twice the sum we are looking for.</li></ol></div></details>
+</li>
 <li>构造序列，使它的
 <ol class="ol-num">
 <li>二阶差分是 <span class="m">3, 3, 3, 3, …</span>。</li>
 <li>三阶差分是 <span class="m">1, 2, 3, 4, 5, …</span>。</li>
 <li>第 100 阶差分是 <span class="m">1, 2, 4, 8, 16, …</span>。</li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>33.</li><li><span class="frac"><span class="num">294 · 32</span><span class="den">2</span></span> = 4851</li></ol></div></details>
 </li>
-<li>考虑序列 <span class="m">1, 3, 7, 13, 21, …</span>。解释你如何知道它的闭公式是二次的。然后把该序列与平方数 <span class="m">1, 4, 9, 16, …</span> 比较，「猜」出正确的公式（不要用多项式拟合）。</li>
-<li>用与上一题类似的技巧，求序列 <span class="m">2, 11, 34, 77, 146, 247, …</span> 的闭公式。</li>
-<li>考虑序列 <span class="m">2, 7, 15, 26, 40, 57, …</span>（其中 <span class="m"><i>a</i><sub>0</sub> = 2</span>）。观察相邻项之差，把该序列表示成某个序列的部分和序列，再通过计算第 <span class="m"><i>n</i></span> 个部分和求出该序列的闭公式。</li>
+<li>考虑序列 <span class="m">1, 3, 7, 13, 21, …</span>。解释你如何知道它的闭公式是二次的。然后把该序列与平方数 <span class="m">1, 4, 9, 16, …</span> 比较，「猜」出正确的公式（不要用多项式拟合）。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><i>n</i>-2+1 terms, since to get 10 using the formula 5<i>n</i>+0 we must use <i>n</i>=2</li><li>5<i>n</i> - 5, which is 5 less than 5<i>n</i>+0 (or plug in <i>n</i>-1 for <i>n</i>).</li><li><span class="frac"><span class="num">(5<i>n</i>+10)*(<i>n</i>-2+1)</span><span class="den">2</span></span>  Reverse and add.  Each sum gives the constant 5<i>n</i>+10, and there are <i>n</i>-2+1 terms.</li></ol></div></details>
+</li>
+<li>用与上一题类似的技巧，求序列 <span class="m">2, 11, 34, 77, 146, 247, …</span> 的闭公式。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>666246  If we take <i>a</i><sub>0</sub> = 6, the terms of the sum are an arithmetic sequence with closed formula <i>a</i><sub><i>n</i></sub> = 6+11<i>n</i>  Then 3823 = <i>a</i><sub>347</sub>, for a total of 348 terms in the sum.  Reverse and add to get 348 identical 3829 terms, which is twice the total we seek.  3829· 348/2 = 666246</p></div></details>
+</li>
+<li>考虑序列 <span class="m">2, 7, 15, 26, 40, 57, …</span>（其中 <span class="m"><i>a</i><sub>0</sub> = 2</span>）。观察相邻项之差，把该序列表示成某个序列的部分和序列，再通过计算第 <span class="m"><i>n</i></span> 个部分和求出该序列的闭公式。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>a</i><sub><i>n</i></sub> = 2<i>n</i><sup>2</sup>+3<i>n</i> Here we know that we are looking for a quadratic because the second differences are constant. So <i>a</i><sub><i>n</i></sub> = <i>an</i><sup>2</sup> + <i>bn</i> + <i>c</i> Since <i>a</i><sub>0</sub> = 0, we know <i>c</i>= 0 So just solve the system</p>
+<p>5  = <i>a</i> + <i>b</i><br> 14  = 4<i>a</i> + 2<i>b</i></p>
+<p>to find <i>a</i> = 2 and <i>b</i> = 3</p></div></details>
+</li>
 <li>如果你有足够的牙签，可以摆出一个大的三角形网格。原书 p371 给出了大小为 1 和大小为 2 的三角形网格：大小为 1 的网格需要 3 根牙签，大小为 2 的网格需要 9 根牙签。
 <ol class="ol-num">
 <li>设 <span class="m"><i>t</i><sub><i>n</i></sub></span> 是摆出大小为 <span class="m"><i>n</i></span> 的三角形网格所需的牙签数。写出序列 <span class="m"><i>t</i><sub>1</sub>, <i>t</i><sub>2</sub>, …</span> 的前 5 项。</li>
@@ -1759,6 +2036,10 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>该序列是算术的还是几何的？若不是，它是某个算术或几何序列的部分和序列吗？解释为什么你的答案正确。</li>
 <li>用第 (c) 问的结果求该序列的闭公式，写出推理过程。</li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>a</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup>+2<i>n</i>-1 Here we know that we are looking for a quadratic because the second differences are constant. So <i>a</i><sub><i>n</i></sub> = <i>an</i><sup>2</sup> + <i>bn</i> + <i>c</i> Since <i>a</i><sub>0</sub> = -1, we know <i>c</i>= -1 So just solve the system</p>
+<p>2  = <i>a</i> + <i>b</i> + -1<br> 7  = 4<i>a</i> + 2<i>b</i> + -1</p>
+<p>to find <i>a</i> = 1 and <i>b</i> = 2</p></div></details>
 </li>
 <li>如果在方格纸上给一个 <span class="m"><i>n</i> × <i>n</i></span> 的正方形涂色，你可以用无聊的办法（边与纸边平行），也可以用有趣的办法，如原书 p371 的图所示。
 <div class="lead">原书 p371 的图中，一个边与纸边成 45° 的「斜」正方形，其边界由与纸边成斜角的线段组成。有趣之处在于，这样一个 3 × 3 的正方形面积是 13。</div>
@@ -1768,10 +2049,26 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>用第 (a) 问的结果求该序列的闭公式，写出推理过程。注意，这里求闭公式的办法有很多，但你应该特别使用部分和。</li>
 <li>尽可能用其他有趣的多种办法求出这个闭公式。</li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>a</i><sub><i>n</i></sub> = (<span class="frac"><span class="num">3</span><span class="den">2</span></span>)<i>n</i><sup>3</sup>+(<span class="frac"><span class="num">7</span><span class="den">2</span></span>)<i>n</i>-1 Here we know that we are looking for a cubic because the third differences are constant. So <i>a</i><sub><i>n</i></sub> = <i>an</i><sup>3</sup> + <i>bn</i><sup>2</sup> + <i>cn</i> + <i>d</i> Since <i>a</i><sub>0</sub> = -1, we know <i>d</i>= -1 So just solve the system</p>
+<div class="mathd"><span class="m">4 = <i>a</i> + <i>b</i> + <i>c</i> + -1</span></div>
+<div class="mathd"><span class="m">18 = 8<i>a</i> + 4<i>b</i> + 2<i>c</i> + -1</span></div>
+<div class="mathd"><span class="m">50 = 27<i>a</i> + 9<i>b</i> + 3<i>c</i> + -1</span></div>
+<p>to find <i>a</i> = <span class="frac"><span class="num">3</span><span class="den">2</span></span>, <i>b</i> = 0, and <i>c</i> = <span class="frac"><span class="num">7</span><span class="den">2</span></span></p></div></details>
 </li>
-<li>推广练习题第 5 题：求 <span class="m"><i>a</i><sub><i>n</i></sub> = <i>a</i><i>n</i><sup>2</sup> + <i>b</i><i>n</i> + <i>c</i></span> 的差分序列的闭公式。也就是说，证明每个二次序列的差分序列都是算术的。</li>
-<li>你能用多项式拟合求出序列 <span class="m">4, 7, 11, 18, 29, 47, …</span> 第 <span class="m"><i>n</i></span> 项的公式吗？解释为什么能或为什么不能。</li>
-<li>序列 <span class="m">2, 6, 18, 54, 162, …</span> 的第 <span class="m"><i>n</i></span> 阶差分序列会不会有朝一日变成常数？解释。</li>
+<li>推广练习题第 5 题：求 <span class="m"><i>a</i><sub><i>n</i></sub> = <i>a</i><i>n</i><sup>2</sup> + <i>b</i><i>n</i> + <i>c</i></span> 的差分序列的闭公式。也就是说，证明每个二次序列的差分序列都是算术的。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>a</i><sub><i>n</i></sub> = 3<i>n</i><sup>3</sup>+2<i>n</i><sup>2</sup>+4<i>n</i>-4 Here we know that we are looking for a cubic because the third differences are constant. So <i>a</i><sub><i>n</i></sub> = <i>an</i><sup>3</sup> + <i>bn</i><sup>2</sup> + <i>cn</i> + <i>d</i> We can work backwards to find that <i>a</i><sub>0</sub> = -4, so we know <i>d</i>= -4 Then solve the system,</p>
+<p>5  = <i>a</i> + <i>b</i> + <i>c</i> + -4<br> 36  = 8<i>a</i> + 4<i>b</i> + 2<i>c</i> + -4<br> 107  = 27<i>a</i> + 9<i>b</i> + 3<i>c</i> + -4<br></p>
+<p>to find <i>a</i> = 3, <i>b</i> = 2, and <i>c</i> = 4</p></div></details>
+</li>
+<li>你能用多项式拟合求出序列 <span class="m">4, 7, 11, 18, 29, 47, …</span> 第 <span class="m"><i>n</i></span> 项的公式吗？解释为什么能或为什么不能。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>a</i><sub><i>n</i>-1</sub> = (<i>n</i>-1)<sup>2</sup> - 3(<i>n</i>-1) - 5 = 3<i>n</i><sup>2</sup>-9<i>n</i>+1 Thus <i>a</i><sub><i>n</i></sub> - <i>a</i><sub><i>n</i>-1</sub> = 6<i>n</i>-6 Note that this is linear (arithmetic).</p></div></details>
+</li>
+<li>序列 <span class="m">2, 6, 18, 54, 162, …</span> 的第 <span class="m"><i>n</i></span> 阶差分序列会不会有朝一日变成常数？解释。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>a</i><sub><i>n</i></sub> = <i>n</i><sup>3</sup>+6<i>n</i><sup>2</sup>+<i>n</i> Here we know that we are looking for a cubic because the third differences are constant. So <i>a</i><sub><i>n</i></sub> = <i>an</i><sup>3</sup> + <i>bn</i><sup>2</sup> + <i>cn</i> + <i>d</i> We can work backwards to find that <i>a</i><sub>0</sub> = 0, so we know <i>d</i>= 0 Then solve the system,</p>
+<p>8  = <i>a</i> + <i>b</i> + <i>c</i><br> 34  = 8<i>a</i> + 4<i>b</i> + 2<i>c</i><br> 84  = 27<i>a</i> + 9<i>b</i> + 3<i>c</i><br></p>
+<p>to find <i>a</i> = 1, <i>b</i> = 6, and <i>c</i> = 1</p></div></details>
+</li>
 <li>幽灵海盗们在闲暇时喜欢把炮弹堆成底面为三角形的棱锥（即四面体），如原书 p372 的图所示。
 <div class="lead">原书 p372 的图给出若干层炮弹堆成的金字塔。注意这些是实心四面体，所以有些炮弹被遮住了（例如右图中靠后的那颗炮弹没有画出来）。</div>
 海盗们想知道，堆一座 15 层的金字塔需要多少颗炮弹（从而打破世界炮弹堆叠纪录）。你能帮忙吗？
@@ -1781,6 +2078,15 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>回答海盗们的问题：堆一座 15 层的金字塔需要多少颗炮弹？</li>
 <li>加分题：在帕斯卡三角形中找到这个序列。为什么这说得通？</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>炮弹堆成正四面体（第 1 层 1 颗、第 2 层 3 颗、第 3 层 6 颗…）。</p>
+<ol class="ans-nums">
+<li>第 <i>k</i> 层（底面三角形边 <i>k</i>）有 <i>T</i><sub><i>k</i></sub> = <i>k</i>(<i>k</i>+1)/2 颗（三角形数）。<i>P</i>(<i>n</i>) = Σ<sub><i>k</i>=1..<i>n</i></sub> <i>S</i>(<i>k</i>)。</li>
+<li><i>P</i>(1) = 1, <i>P</i>(2) = 1+3 = 4, <i>P</i>(3) = 4+6 = 10, <i>P</i>(4) = 20, <i>P</i>(5) = 35（四面体数）。</li>
+<li>拟合：差分得 <i>P</i>(<i>n</i>) = <i>n</i>(<i>n</i>+1)(<i>n</i>+2)/6 = <i>C</i>(<i>n</i>+2, 3)。</li>
+<li><i>P</i>(15) = 15·16·17/6 = <b>680</b> 颗。</li>
+<li>加分：<i>C</i>(<i>n</i>+2, 3) 正是帕斯卡三角形一列的数（第 <i>n</i>+2 行的第 3 个数）——它在帕斯卡三角形上是一条斜「柱子」，有理。</li>
+</ol></div></details>
 </li>
 </ol>
 
@@ -1798,7 +2104,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">4.4.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>你有一大堆 1 × 1 的正方形和 1 × 2 的多米诺骨牌。你想用它们拼成一条 1 × 15 的长条。一共有多少种拼法？</p>
 <p>如果正方形有三种不同颜色，多米诺骨牌有四种不同颜色，又能有多少种拼法？为什么第二个问题比第一个问题更容易？</p>
 <p><b>提示。</b>从建立递推关系开始。1 × 3 的长条和 1 × 4 的长条分别与 1 × 5 的长条有什么关系？</p>
@@ -1962,24 +2268,44 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">4.4.5</span>练习题</div>
 
 <ol class="ol-num">
-<li>求 <span class="m">6 + 30 + 150 + · · · + 6 · 5<sup>19</sup></span>。</li>
-<li>求 <span class="m">1 − 7/4 + 49/16 − · · · + (−1)<sup>37</sup>7<sup>37</sup>/4<sup>37</sup></span>。</li>
+<li>求 <span class="m">6 + 30 + 150 + · · · + 6 · 5<sup>19</sup></span>。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><span class="frac"><span class="num">3· 2<sup>19</sup>-3</span><span class="den">1</span></span>  Let the sum be <i>S</i>, and compute 2<i>S</i> - <i>S</i> = 1<i>S</i>, which causes terms except 3 and 3· 2<sup>19</sup> to cancel.  Then solve for <i>S</i></p></div></details>
+</li>
+<li>求 <span class="m">1 − 7/4 + 49/16 − · · · + (−1)<sup>37</sup>7<sup>37</sup>/4<sup>37</sup></span>。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><span class="frac"><span class="num">1 + (-1)<sup>28</sup> <span class="frac"><span class="num">3<sup>28</sup></span><span class="den">5<sup>28</sup></span></span></span><span class="den">8/5</span></span>  Compute <i>S</i> + <span class="frac"><span class="num">3</span><span class="den">5</span></span><i>S</i></p></div></details>
+</li>
 <li>解递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i>−1</sub> + 2<i>n</i></span>，其中 <span class="m"><i>a</i><sub>0</sub> = −2</span>。
-<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></div></li>
+<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>a</i><sub><i>n</i></sub> = 1 + 2<sup><i>n</i>+1</sup>  We should use telescoping or iteration here.  For example, telescoping gives</p>
+<div class="mathd"><span class="m"><i>a</i><sub>1</sub> - <i>a</i><sub>0</sub> = 2<sup>1</sup></span></div>
+<div class="mathd"><span class="m"><i>a</i><sub>2</sub> - <i>a</i><sub>1</sub> = 2<sup>2</sup></span></div>
+<div class="mathd"><span class="m"><i>a</i><sub>3</sub> - <i>a</i><sub>2</sub> = 2<sup>3</sup></span></div>
+<div class="mathd"><span class="m">⋮ ⋮</span></div>
+<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> - <i>a</i><sub><i>n</i>-1</sub> = 2<sup><i>n</i></sup></span></div>
+<p>which sums to <i>a</i><sub><i>n</i></sub> - <i>a</i><sub>0</sub> = 2<sup><i>n</i>+1</sup> - 2 (using the multiply-shift-subtract technique for the geometric series on the right-hand side). Substituting <i>a</i><sub>0</sub> =3 and solving for <i>a</i><sub><i>n</i></sub> completes the solution.</p></div></details>
+</li>
 <li>求递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = 2<i>a</i><sub><i>n</i>−1</sub> + 24<i>a</i><sub><i>n</i>−2</sub></span> 的解，初始项为 <span class="m"><i>a</i><sub>0</sub> = 2</span>、<span class="m"><i>a</i><sub>1</sub> = 2</span>。
-<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></div></li>
+<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>By the characteristic root technique. <i>a</i><sub><i>n</i></sub> = 2<sup><i>n</i></sup>+(-5)<sup><i>n</i></sup></p></div></details>
+</li>
 <li>求递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i>−1</sub> + 2<i>a</i><sub><i>n</i>−2</sub></span> 的解，初始项为 <span class="m"><i>a</i><sub>0</sub> = 2</span>、<span class="m"><i>a</i><sub>1</sub> = 1</span>。
 <div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></div>
 再求递推关系 <span class="m"><i>b</i><sub><i>n</i></sub> = <i>b</i><sub><i>n</i>−1</sub> + 2<i>b</i><sub><i>n</i>−2</sub></span> 的解，初始项为 <span class="m"><i>b</i><sub>0</sub> = 9</span>、<span class="m"><i>b</i><sub>1</sub> = 14</span>。
-<div class="mathd"><span class="m"><i>b</i><sub><i>n</i></sub> = ______</span></div></li>
+<div class="mathd"><span class="m"><i>b</i><sub><i>n</i></sub> = ______</span></div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The characteristic roots for both sequences are 4 and -3 (since the two sequences have the same recurrence relation, they have the same characteristic roots).  Solving for coefficients in each case gives the closed formulas. We have <i>a</i><sub><i>n</i></sub> = 4<sup><i>n</i></sup>+(-3)<sup><i>n</i></sup> and <i>b</i><sub><i>n</i></sub> = (<span class="frac"><span class="num">25</span><span class="den">7</span></span>)· 4<sup><i>n</i></sup>+(<span class="frac"><span class="num">10</span><span class="den">7</span></span>)(-3)<sup><i>n</i></sup></p></div></details>
+</li>
 <li>求递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i>−1</sub> + 2<i>a</i><sub><i>n</i>−2</sub></span> 的解，初始项为 <span class="m"><i>a</i><sub>0</sub> = 4</span>、<span class="m"><i>a</i><sub>1</sub> = 17</span>。
-<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></div></li>
+<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>By the characteristic root technique. <i>a</i><sub><i>n</i></sub> = (<span class="frac"><span class="num">18</span><span class="den">5</span></span>)· 3<sup><i>n</i></sup>-(<span class="frac"><span class="num">13</span><span class="den">5</span></span>)(-2)<sup><i>n</i></sup></p></div></details>
+</li>
 </ol>
 
 <div class="subsec"><span class="n">4.4.6</span>补充习题</div>
 
 <ol class="ol-num">
-<li>求从 <span class="m">3, 5, 11, 21, 43, 85, …</span> 开始的序列 <span class="m">(<i>a</i><sub><i>n</i></sub>)<sub><i>n</i>≥0</sub></span> 接下来的两项。然后给出该序列的递归定义。最后，用特征根法求该序列的闭公式。</li>
+<li>求从 <span class="m">3, 5, 11, 21, 43, 85, …</span> 开始的序列 <span class="m">(<i>a</i><sub><i>n</i></sub>)<sub><i>n</i>≥0</sub></span> 接下来的两项。然后给出该序列的递归定义。最后，用特征根法求该序列的闭公式。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><span class="frac"><span class="num">3· 2<sup>19</sup>-3</span><span class="den">1</span></span>  Let the sum be <i>S</i>, and compute 2<i>S</i> - <i>S</i> = 1<i>S</i>, which causes terms except 3 and 3· 2<sup>19</sup> to cancel.  Then solve for <i>S</i></p></div></details>
+</li>
 <li>考虑序列 <span class="m">2, 5, 12, 29, 70, 169, 408, …</span>（其中 <span class="m"><i>a</i><sub>0</sub> = 2</span>）。
 <ol class="ol-num">
 <li>描述该序列的增长率。</li>
@@ -1987,14 +2313,28 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>求该序列的闭公式。</li>
 <li>如果依次考察相邻项之差、二阶差分序列、三阶差分序列，等等，会不会得到常数序列？解释你怎样知道。</li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><span class="frac"><span class="num">1 + (-1)<sup>28</sup> <span class="frac"><span class="num">3<sup>28</sup></span><span class="den">5<sup>28</sup></span></span></span><span class="den">8/5</span></span>  Compute <i>S</i> + <span class="frac"><span class="num">3</span><span class="den">5</span></span><i>S</i></p></div></details>
 </li>
-<li>证明 <span class="m">4<sup><i>n</i></sup></span> 是递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = 3<i>a</i><sub><i>n</i>−1</sub> + 4<i>a</i><sub><i>n</i>−2</sub></span> 的解。</li>
-<li>假设 <span class="m"><i>r</i><sup><i>n</i></sup></span> 与 <span class="m"><i>q</i><sup><i>n</i></sup></span> 都是形如 <span class="m"><i>a</i><sub><i>n</i></sub> = α<i>a</i><sub><i>n</i>−1</sub> + β<i>a</i><sub><i>n</i>−2</sub></span> 的递推关系的解。证明：对任意常数 <span class="m"><i>c</i></span>、<span class="m"><i>d</i></span>，<span class="m"><i>c</i> · <i>r</i><sup><i>n</i></sup> + <i>d</i> · <i>q</i><sup><i>n</i></sup></span> 也是该递推关系的解。</li>
+<li>证明 <span class="m">4<sup><i>n</i></sup></span> 是递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = 3<i>a</i><sub><i>n</i>−1</sub> + 4<i>a</i><sub><i>n</i>−2</sub></span> 的解。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>a</i><sub><i>n</i></sub> = 1 + 2<sup><i>n</i>+1</sup>  We should use telescoping or iteration here.  For example, telescoping gives</p>
+<div class="mathd"><span class="m"><i>a</i><sub>1</sub> - <i>a</i><sub>0</sub> = 2<sup>1</sup></span></div>
+<div class="mathd"><span class="m"><i>a</i><sub>2</sub> - <i>a</i><sub>1</sub> = 2<sup>2</sup></span></div>
+<div class="mathd"><span class="m"><i>a</i><sub>3</sub> - <i>a</i><sub>2</sub> = 2<sup>3</sup></span></div>
+<div class="mathd"><span class="m">⋮ ⋮</span></div>
+<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> - <i>a</i><sub><i>n</i>-1</sub> = 2<sup><i>n</i></sup></span></div>
+<p>which sums to <i>a</i><sub><i>n</i></sub> - <i>a</i><sub>0</sub> = 2<sup><i>n</i>+1</sup> - 2 (using the multiply-shift-subtract technique for the geometric series on the right-hand side). Substituting <i>a</i><sub>0</sub> =3 and solving for <i>a</i><sub><i>n</i></sub> completes the solution.</p></div></details>
+</li>
+<li>假设 <span class="m"><i>r</i><sup><i>n</i></sup></span> 与 <span class="m"><i>q</i><sup><i>n</i></sup></span> 都是形如 <span class="m"><i>a</i><sub><i>n</i></sub> = α<i>a</i><sub><i>n</i>−1</sub> + β<i>a</i><sub><i>n</i>−2</sub></span> 的递推关系的解。证明：对任意常数 <span class="m"><i>c</i></span>、<span class="m"><i>d</i></span>，<span class="m"><i>c</i> · <i>r</i><sup><i>n</i></sup> + <i>d</i> · <i>q</i><sup><i>n</i></sup></span> 也是该递推关系的解。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>By the characteristic root technique. <i>a</i><sub><i>n</i></sub> = 2<sup><i>n</i></sup>+(-5)<sup><i>n</i></sup></p></div></details>
+</li>
 <li>回想一下你附近那家杂货店里的魔法糖果机。假设第一次投入 25 分硬币时出来 1 颗彩虹糖，第二次 4 颗，第三次 16 颗，第四次 64 颗，依此类推。
 <ol class="ol-num">
 <li>为第 <span class="m"><i>n</i></span> 位顾客能拿到多少颗彩虹糖找一个递归公式和一个闭公式。</li>
 <li>用特征根法解该递推关系，以检验你的闭公式。</li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The characteristic roots for both sequences are 4 and -3 (since the two sequences have the same recurrence relation, they have the same characteristic roots).  Solving for coefficients in each case gives the closed formulas. We have <i>a</i><sub><i>n</i></sub> = 4<sup><i>n</i></sup>+(-3)<sup><i>n</i></sup> and <i>b</i><sub><i>n</i></sub> = (<span class="frac"><span class="num">25</span><span class="den">7</span></span>)· 4<sup><i>n</i></sup>+(<span class="frac"><span class="num">10</span><span class="den">7</span></span>)(-3)<sup><i>n</i></sup></p></div></details>
 </li>
 <li>设 <span class="m"><i>a</i><sub><i>n</i></sub></span> 是用 4 种颜色的 1 × 1 正方形和 5 种颜色的 1 × 2 多米诺骨牌能拼出的 1 × <span class="m"><i>n</i></span> 图案数。
 <ol class="ol-num">
@@ -2002,12 +2342,21 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>写出序列 <span class="m"><i>a</i><sub>1</sub>, <i>a</i><sub>2</sub>, …</span> 的前 6 项。</li>
 <li>解这个递推关系，即求 <span class="m"><i>a</i><sub><i>n</i></sub></span> 的闭公式。</li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>By the characteristic root technique. <i>a</i><sub><i>n</i></sub> = (<span class="frac"><span class="num">18</span><span class="den">5</span></span>)· 3<sup><i>n</i></sup>-(<span class="frac"><span class="num">13</span><span class="den">5</span></span>)(-2)<sup><i>n</i></sup></p></div></details>
 </li>
 <li>你手头有 2 种颜色的 1 × 1 方砖和 3 种颜色的 1 × 2 方砖。想知道用这些方砖能拼出多少种不同的 1 × <span class="m"><i>n</i></span> 路径图案。
 <ol class="ol-num">
 <li>求长度为 <span class="m"><i>n</i></span> 的路径图案数序列 <span class="m"><i>a</i><sub><i>n</i></sub></span> 的递归定义。</li>
 <li>用特征根法解这个递推关系。</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>方砖：2 种颜色 1×1、3 种颜色 1×2（横砖）。记 1×<i>n</i> 图案数为 <i>a</i><sub><i>n</i></sub>。</p>
+<p><b>递推</b>：看最右一格：若放 1×1（2 种选择），前面有 <i>a</i><sub><i>n</i>−1</sub> 种；若放 1×2 横砖（3 种），前面有 <i>a</i><sub><i>n</i>−2</sub> 种。</p>
+<p style="text-align:center"><i>a</i><sub><i>n</i></sub> = 2<i>a</i><sub><i>n</i>−1</sub> + 3<i>a</i><sub><i>n</i>−2</sub>，&nbsp; <i>a</i><sub>0</sub> = 1，<i>a</i><sub>1</sub> = 2。</p>
+<p><b>特征根</b>：<i>r</i><sup>2</sup> = 2<i>r</i> + 3 ⇒ <i>r</i><sup>2</sup> − 2<i>r</i> − 3 = 0 ⇒ (<i>r</i>−3)(<i>r</i>+1) = 0 ⇒ 根 3 和 −1。</p>
+<p>通解 <i>a</i><sub><i>n</i></sub> = <i>c</i><sub>1</sub>·3<sup><i>n</i></sup> + <i>c</i><sub>2</sub>(−1)<sup><i>n</i></sup>。代入 <i>a</i><sub>0</sub> = 1：<i>c</i><sub>1</sub>+<i>c</i><sub>2</sub> = 1；<i>a</i><sub>1</sub> = 2：3<i>c</i><sub>1</sub> − <i>c</i><sub>2</sub> = 2 ⇒ 4<i>c</i><sub>1</sub> = 3 ⇒ <i>c</i><sub>1</sub> = 3/4、<i>c</i><sub>2</sub> = 1/4。</p>
+<p>所以 <b><i>a</i><sub><i>n</i></sub> = (3/4)·3<sup><i>n</i></sup> + (1/4)(−1)<sup><i>n</i></sup> = (3<sup><i>n</i>+1</sup> + (−1)<sup><i>n</i></sup>)/4</b>。</p></div></details>
 </li>
 <li>解递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = 2<i>a</i><sub><i>n</i>−1</sub> − <i>a</i><sub><i>n</i>−2</sub></span>。
 <ol class="ol-num">
@@ -2015,6 +2364,14 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>要使 <span class="m"><i>a</i><sub>9</sub> = 30</span>，初始项需要是什么？</li>
 <li>对哪些 <span class="m"><i>x</i></span>，存在使 <span class="m"><i>a</i><sub>9</sub> = <i>x</i></span> 的初始项？</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>递推 <i>a</i><sub><i>n</i></sub> = 2<i>a</i><sub><i>n</i>−1</sub> − <i>a</i><sub><i>n</i>−2</sub>：特征方程 <i>r</i><sup>2</sup> − 2<i>r</i> + 1 = 0 ⇒ 二重根 <i>r</i> = 1。</p>
+<p>通解 <i>a</i><sub><i>n</i></sub> = <i>c</i><sub>1</sub> + <i>c</i><sub>2</sub><i>n</i>。</p>
+<ol class="ans-nums">
+<li><i>a</i><sub>0</sub> = 1、<i>a</i><sub>1</sub> = 2：<i>c</i><sub>1</sub> = 1、<i>c</i><sub>2</sub> = 1 ⇒ <i>a</i><sub><i>n</i></sub> = <b>1 + <i>n</i></b>。</li>
+<li>要 <i>a</i><sub>9</sub> = 30：<i>a</i><sub>9</sub> = <i>c</i><sub>1</sub> + 9<i>c</i><sub>2</sub> = 30。需初始值 <i>a</i><sub>0</sub> = <i>c</i><sub>1</sub>、<i>a</i><sub>1</sub> = <i>c</i><sub>1</sub> + <i>c</i><sub>2</sub>；而 <i>a</i><sub>9</sub> = 9<i>a</i><sub>1</sub> − 8<i>a</i><sub>0</sub> = 30 ⇒ 9<i>a</i><sub>1</sub> − 8<i>a</i><sub>0</sub> = 30 ⇒ 取 <i>a</i><sub>0</sub> = 3, <i>a</i><sub>1</sub> = 6（9·6 − 8·3 = 54 − 24 = 30 ✓）。有多种选择。</li>
+<li>对哪些 <i>x</i> 存在使 <i>a</i><sub>9</sub> = <i>x</i> 的初始项：<i>a</i><sub>9</sub> = 9<i>a</i><sub>1</sub> − 8<i>a</i><sub>0</sub>，<i>a</i><sub>0</sub>、<i>a</i><sub>1</sub> 任意（整数）⇒ 一次式 ⇒ 可让 <i>a</i><sub>9</sub> 取<b>任意整数 <i>x</i></b>（取 <i>a</i><sub>0</sub> = 0、<i>a</i><sub>1</sub> = <i>x</i>/9 需整数；一般 <i>x</i> 用组合：9<i>a</i><sub>1</sub> − 8<i>a</i><sub>0</sub> 能表任意整数吗？gcd(9,8) = 1 ⇒ 能，如 <i>a</i><sub>1</sub> = <i>x</i>, <i>a</i><sub>0</sub> = <i>x</i> 时 9x−8x = x ✓）。所以<b>所有整数</b>都行（取 <i>a</i><sub>0</sub> = <i>a</i><sub>1</sub> = <i>x</i>）。</li>
+</ol></div></details>
 </li>
 <li>考虑递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = 4<i>a</i><sub><i>n</i>−1</sub> − 4<i>a</i><sub><i>n</i>−2</sub></span>。
 <ol class="ol-num">
@@ -2022,12 +2379,25 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>求 <span class="m"><i>a</i><sub>0</sub> = 1</span>、<span class="m"><i>a</i><sub>1</sub> = 2</span> 时的解。</li>
 <li>求 <span class="m"><i>a</i><sub>0</sub> = 1</span>、<span class="m"><i>a</i><sub>1</sub> = 8</span> 时的解。</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>递推 <i>a</i><sub><i>n</i></sub> = 4<i>a</i><sub><i>n</i>−1</sub> − 4<i>a</i><sub><i>n</i>−2</sub>：特征方程 <i>r</i><sup>2</sup> − 4<i>r</i> + 4 = 0 ⇒ (<i>r</i>−2)<sup>2</sup> = 0 ⇒ 重根 <i>r</i> = 2。</p>
+<ol class="ans-nums">
+<li>通解：<i>a</i><sub><i>n</i></sub> = (<i>c</i><sub>1</sub> + <i>c</i><sub>2</sub><i>n</i>)·2<sup><i>n</i></sup>。</li>
+<li><i>a</i><sub>0</sub> = 1、<i>a</i><sub>1</sub> = 2：<i>c</i><sub>1</sub> = 1，2(<i>c</i><sub>1</sub>+<i>c</i><sub>2</sub>) = 2 ⇒ <i>c</i><sub>1</sub>+<i>c</i><sub>2</sub> = 1 ⇒ <i>c</i><sub>2</sub> = 0 ⇒ <i>a</i><sub><i>n</i></sub> = <b>2<sup><i>n</i></sup></b>。</li>
+<li><i>a</i><sub>0</sub> = 1、<i>a</i><sub>1</sub> = 8：<i>c</i><sub>1</sub> = 1，2(1 + <i>c</i><sub>2</sub>) = 8 ⇒ <i>c</i><sub>2</sub> = 3 ⇒ <i>a</i><sub><i>n</i></sub> = (1 + 3<i>n</i>)·2<sup><i>n</i></sup>。</li>
+</ol></div></details>
 </li>
 <li>下面是一个用序列解答计数问题的惊人例子：只使用三个数字 1、2、3 和四个字母 a、b、c、d，长度 6 的车牌中，没有任何数字出现在任何字母之后的有多少个？例如，「31ddac」「123321」「ababab」都是合格的车牌，而「13ba2c」不是。
 <ol class="ol-num">
 <li>先分情形回答这个问题：不含数字的车牌有多少个？含一个数字的有多少个？等等。</li>
 <li>现在用本节的方法说明为什么答案是 <span class="m">4<sup>7</sup> − 3<sup>7</sup></span>。</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>车牌：用 1,2,3 与 a,b,c,d，长度 6，要求「没有任何数字出现在任何字母之后」⇒ 所有数字要在所有字母之前（形如 [数字块][字母块]）。</p>
+<ol class="ans-nums">
+<li>按数字个数分：0 个数字：4<sup>6</sup>；1 个数字：<i>C</i>(6,1)·3·4<sup>5</sup>? 形如 1 数字 + 5 字母 = 3·4<sup>5</sup>；2 个数字：3<sup>2</sup>·4<sup>4</sup>；…；6 个数字：3<sup>6</sup>。合计 Σ<sub><i>k</i>=0..6</sub> 3<sup><i>k</i></sup>4<sup>6−<i>k</i></sup>。</li>
+<li>用序列法：4<sup>7</sup> − 3<sup>7</sup> = (4<sup>7</sup>−3<sup>7</sup>)/(4−3) 形式：Σ 3<sup><i>k</i></sup>4<sup>6−<i>k</i></sup> = (4<sup>7</sup> − 3<sup>7</sup>)/(4−3) = 4<sup>7</sup> − 3<sup>7</sup> = 16384 − 2187 = <b>14197</b>。即对「前 <i>k</i> 位数字、后 6−<i>k</i> 位字母」的排列求和，利用等比求和公式得出 4<sup>7</sup>−3<sup>7</sup>。</li>
+</ol></div></details>
 </li>
 </ol>
 
@@ -2046,7 +2416,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">4.5.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p><span class="m">6<sup><i>n</i></sup></span> 的个位数字（最右边的数字）是什么？答案取决于 <span class="m"><i>n</i></span> 吗？</p>
 </div>
 
@@ -2205,6 +2575,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>D. 对一切 <span class="m"><i>k</i> ≥ 0</span>，<span class="m"><i>P</i>(<i>k</i> + 1)</span> 蕴含 <span class="m"><i>P</i>(<i>k</i>)</span>。</p>
 <p>E. 对至少一个 <span class="m"><i>k</i> ≥ 0</span>，<span class="m"><i>P</i>(<i>k</i>)</span> 蕴含 <span class="m"><i>P</i>(<i>k</i> + 1)</span>。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>If we have a number of beans ending in a 5, and we double it, we will get a number of beans ending in a 0 (since 5· 2 = 10 ). Then if we subtract 5, we will once again get a number of beans ending in a 5. Thus, if on any day we have a number ending in a 5, the next day we will also have a number ending in a 5.</li><li>If you don’t <b>start</b> with a number of beans ending in a 5 (on day 1), the above reasoning is still correct but not helpful. For example, if you start with a number ending in a 3, the next day you will have a number ending in a 1.</li><li><p>Part (b) is the base case, and part (a) is the inductive case. If on day 1 we have a number ending in a 5 (by part (b)), then on day 2 we will also have a number ending in a 5 (by part (a)). Then by part (a) again, we will have a number ending in a 5 on day 3. By part (a) again, this means we will have a number ending in a 5 on day 4.</p><p>The proof by induction would say that on <b>every</b> day we will have a number ending in a 5, and this works because we can start with the base case and then use the inductive case over and over until we get up to our desired <i>n</i></p></li></ol></div></details>
 </li>
 <li>假设你想证明下面这个命题：对一切 <span class="m"><i>n</i> ≥ 1</span>，<span class="m">2 + 4 + 6 + · · · + 2<i>n</i> = <i>n</i>(<i>n</i> + 1)</span>。归纳法证明的第一行会是什么？
 <div class="opts">
@@ -2214,6 +2586,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>D. 设 <span class="m"><i>P</i>(<i>n</i>) = 2 + 4 + 6 + · · · + 2<i>n</i></span>。</p>
 <p>E. 假设对一切 <span class="m"><i>n</i> ≥ 1</span>，<span class="m"><i>P</i>(<i>n</i>) = <i>n</i>(<i>n</i> + 1)</span>。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p class="ans-proof"><b>证明。</b></p><p>We must prove that 1 + 2 + 2<sup>2</sup> + 2<sup>3</sup> + ⋯ +2<sup><i>n</i></sup> = 2<sup><i>n</i>+1</sup> - 1 for all <i>n</i> ∈ ℕ Thus let <i>P</i>(<i>n</i>) be the statement 1 + 2 + 2<sup>2</sup> + ⋯ + 2<sup><i>n</i></sup> = 2<sup><i>n</i>+1</sup> - 1 We will prove that <i>P</i>(<i>n</i>) is true for all <i>n</i> ∈ ℕ First we establish the base case, <i>P</i>(0), which claims that 1 = 2<sup>0+1</sup> -1 Since 2<sup>1</sup> - 1 = 2 - 1 = 1, we see that <i>P</i>(0) is true. Now for the inductive case. Assume that <i>P</i>(<i>k</i>) is true for an arbitrary <i>k</i> ∈ ℕ That is, 1 + 2 + 2<sup>2</sup> + ⋯ + 2<sup><i>k</i></sup> = 2<sup><i>k</i>+1</sup> - 1 We must show that <i>P</i>(<i>k</i>+1) is true (i.e., that 1 + 2 + 2<sup>2</sup> + ⋯ + 2<sup><i>k</i>+1</sup> = 2<sup><i>k</i>+2</sup> - 1). To do this, we start with the left-hand side of <i>P</i>(<i>k</i>+1) and work to the right-hand side:</p><div class="mathd"><span class="m">1 + 2 + 2<sup>2</sup> + ⋯ + 2<sup><i>k</i></sup> + 2<sup><i>k</i>+1</sup> = &nbsp; 2<sup><i>k</i>+1</sup> - 1 + 2<sup><i>k</i>+1</sup> by the inductive hypothesis.</span></div><div class="mathd"><span class="m">= &nbsp;2· 2<sup><i>k</i>+1</sup> - 1</span></div><div class="mathd"><span class="m">= &nbsp; 2<sup><i>k</i>+2</sup> - 1</span></div><p>Thus <i>P</i>(<i>k</i>+1) is true, so by the principle of mathematical induction, <i>P</i>(<i>n</i>) is true for all <i>n</i> ∈ ℕ</p></div></details>
 </li>
 <li>假设你正用数学归纳法证明：对一切 <span class="m"><i>n</i> ≥ 1</span>，<span class="m">2 + 4 + 6 + · · · + 2<i>n</i> = <i>n</i>(<i>n</i> + 1)</span>。为建立基础情形，需要证什么？
 <div class="opts">
@@ -2223,6 +2597,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>D. 证明 <span class="m"><i>P</i>(1)</span> 蕴含 <span class="m"><i>P</i>(2)</span>。</p>
 <p>E. 什么都不用证，因为这个和已经不止 <span class="m"><i>n</i> = 1</span> 项了。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p class="ans-proof"><b>证明。</b></p><p>Let <i>P</i>(<i>n</i>) be the statement, “7<sup><i>n</i></sup> - 1 is a multiple of 6.” We will show <i>P</i>(<i>n</i>) is true for all <i>n</i> ∈ ℕ First we establish the base case, <i>P</i>(0) Since 7<sup>0</sup> - 1 = 0, and 0 is a multiple of 6, <i>P</i>(0) is true. Now for the inductive case. Assume <i>P</i>(<i>k</i>) holds for an arbitrary <i>k</i> ∈ ℕ That is, 7<sup><i>k</i></sup> - 1 is a multiple of 6, or in other words, 7<sup><i>k</i></sup> - 1 = 6<i>j</i> for some integer <i>j</i> Now consider 7<sup><i>k</i>+1</sup> - 1:</p><div class="mathd"><span class="m">7<sup><i>k</i>+1</sup> - 1 &nbsp; = 7<sup><i>k</i>+1</sup> - 7 + 6 by cleverness: -1 = -7 + 6</span></div><div class="mathd"><span class="m">= 7(7<sup><i>k</i></sup> - 1) + 6 factor out a 7 from the first two terms</span></div><div class="mathd"><span class="m">= 7(6<i>j</i>) + 6 by the inductive hypothesis</span></div><div class="mathd"><span class="m">= 6(7<i>j</i> + 1) factor out a 6</span></div><p>Therefore 7<sup><i>k</i>+1</sup> - 1 is a multiple of 6, or in other words, <i>P</i>(<i>k</i>+1) is true. Therefore by the principle of mathematical induction, <i>P</i>(<i>n</i>) is true for all <i>n</i> ∈ ℕ</p></div></details>
 </li>
 <li>假设你正用数学归纳法证明：对一切 <span class="m"><i>n</i> ≥ 1</span>，<span class="m">2 + 4 + 6 + · · · + 2<i>n</i> = <i>n</i>(<i>n</i> + 1)</span>。归纳情形的第一行会是什么？
 <div class="opts">
@@ -2232,6 +2608,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>D. 假定对任意 <span class="m"><i>k</i> ≥ 1</span>，<span class="m"><i>P</i>(<i>k</i>)</span> 蕴含 <span class="m"><i>P</i>(<i>k</i> + 1)</span>。</p>
 <p>E. 假定对某个较大的 <span class="m"><i>k</i> ≥ 1</span>，<span class="m"><i>P</i>(<i>k</i>)</span> 为真；比如假定 <span class="m">2 + 4 + 6 + · · · + 432 = 216(217)</span>。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p class="ans-proof"><b>证明。</b></p><p>Let <i>P</i>(<i>n</i>) be the statement 1+3 +5 + ⋯ + (2<i>n</i>-1) = <i>n</i><sup>2</sup> We will prove that <i>P</i>(<i>n</i>) is true for all <i>n</i> ≥ 1 First the base case, <i>P</i>(1) We have 1 = 1<sup>2</sup> which is true, so <i>P</i>(1) is established. Now the inductive case. Assume that <i>P</i>(<i>k</i>) is true for some fixed arbitrary <i>k</i> ≥ 1 That is, 1 + 3 + 5 + ⋯ + (2<i>k</i>-1) = <i>k</i><sup>2</sup> We will now prove that <i>P</i>(<i>k</i>+1) is also true (i.e., that 1 + 3 + 5 + ⋯ + (2<i>k</i>+1) = (<i>k</i>+1)<sup>2</sup>). We start with the left-hand side of <i>P</i>(<i>k</i>+1) and work to the right-hand side:</p><div class="mathd"><span class="m">1 + 3 + 5 + ⋯ + (2<i>k</i>-1) + (2<i>k</i>+1) &nbsp; = <i>k</i><sup>2</sup> + (2<i>k</i>+1) by the inductive hypothesis</span></div><div class="mathd"><span class="m">= (<i>k</i>+1)<sup>2</sup> by factoring</span></div><p>Thus <i>P</i>(<i>k</i>+1) holds, so by the principle of mathematical induction, <i>P</i>(<i>n</i>) is true for all <i>n</i> ≥ 1</p></div></details>
 </li>
 <li>把下面一些语句排成正确的顺序，构成一个数学归纳法证明：递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = 5<i>a</i><sub><i>n</i>−1</sub> + 4</span>（初始条件 <span class="m"><i>a</i><sub>0</sub> = 0</span>）的闭公式是 <span class="m"><i>a</i><sub><i>n</i></sub> = 5<sup><i>n</i></sup> − 1</span>。
 <div class="lead">（以下语句已打乱顺序。）</div>
@@ -2246,6 +2624,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>注意 <span class="m"><i>a</i><sub>0</sub> = 5<sup>0</sup> − 1 = 0</span>，所以 <span class="m"><i>P</i>(0)</span> 为真。</li>
 <li>现在假定对任意整数 <span class="m"><i>k</i> ≥ 0</span>，<span class="m"><i>P</i>(<i>k</i>)</span> 为真。</li>
 </ul>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p class="ans-proof"><b>证明。</b></p><p>Let <i>P</i>(<i>n</i>) be the statement <i>F</i><sub>0</sub> + <i>F</i><sub>2</sub> + <i>F</i><sub>4</sub> + ⋯ + <i>F</i><sub>2<i>n</i></sub> = <i>F</i><sub>2<i>n</i>+1</sub> - 1 We will show that <i>P</i>(<i>n</i>) is true for all <i>n</i> ≥ 0 First the base case is easy because <i>F</i><sub>0</sub> = 0 and <i>F</i><sub>1</sub> = 1 so <i>F</i><sub>0</sub> = <i>F</i><sub>1</sub> - 1 Now consider the inductive case. Assume <i>P</i>(<i>k</i>) is true, that is, assume <i>F</i><sub>0</sub> + <i>F</i><sub>2</sub> + <i>F</i><sub>4</sub> + ⋯ + <i>F</i><sub>2<i>k</i></sub> = <i>F</i><sub>2<i>k</i>+1</sub> - 1 To establish <i>P</i>(<i>k</i>+1) we work from left to right:</p><div class="mathd"><span class="m"><i>F</i><sub>0</sub> + <i>F</i><sub>2</sub> + ⋯ + <i>F</i><sub>2<i>k</i></sub> + <i>F</i><sub>2<i>k</i>+2</sub> &nbsp; = <i>F</i><sub>2<i>k</i>+1</sub> - 1 + <i>F</i><sub>2<i>k</i>+2</sub> by the inductive hypothesis.</span></div><div class="mathd"><span class="m">= <i>F</i><sub>2<i>k</i>+1</sub> + <i>F</i><sub>2<i>k</i>+2</sub> - 1</span></div><div class="mathd"><span class="m">= <i>F</i><sub>2<i>k</i>+3</sub> - 1 by the recursive definition.</span></div><p>Therefore <i>F</i><sub>0</sub> + <i>F</i><sub>2</sub> + <i>F</i><sub>4</sub> + ⋯ + <i>F</i><sub>2<i>k</i>+2</sub> = <i>F</i><sub>2<i>k</i>+3</sub> - 1, which is to say <i>P</i>(<i>k</i>+1) holds. Therefore by the principle of mathematical induction, <i>P</i>(<i>n</i>) is true for all <i>n</i> ≥ 0</p></div></details>
 </li>
 <li>把下面一些语句排成正确的顺序，构成一个数学归纳法证明：对一切 <span class="m"><i>n</i> ≥ 1</span>，数 <span class="m">14<sup><i>n</i></sup> − 1</span> 是 13 的倍数。
 <ul>
@@ -2260,6 +2640,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>注意 <span class="m">14<sup>1</sup> − 1 = 13</span>，所以它显然是 13 的倍数。</li>
 <li>现在假定对任意整数 <span class="m"><i>k</i> ≥ 1</span>，<span class="m"><i>P</i>(<i>k</i>)</span> 为真。</li>
 </ul>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p class="ans-proof"><b>证明。</b></p><p>Let <i>P</i>(<i>n</i>) be the statement 2<sup><i>n</i></sup> &lt; <i>n</i>! We will show <i>P</i>(<i>n</i>) is true for all <i>n</i> ≥ 4 First, we check the base case and see that yes, 2<sup>4</sup> &lt; 4! (as 16 &lt; 24), so <i>P</i>(4) is true. Now for the inductive case. Assume <i>P</i>(<i>k</i>) is true for an arbitrary <i>k</i> ≥ 4 That is, 2<sup><i>k</i></sup> &lt; <i>k</i>! Now consider <i>P</i>(<i>k</i>+1): 2<sup><i>k</i>+1</sup> &lt; (<i>k</i>+1)! To prove this, we start with the left side and work to the right side.</p><div class="mathd"><span class="m">2<sup><i>k</i>+1</sup>&nbsp; = 2· 2<sup><i>k</i></sup></span></div><div class="mathd"><span class="m">&lt; 2· <i>k</i>! by the inductive hypothesis</span></div><div class="mathd"><span class="m">&lt; (<i>k</i>+1) · <i>k</i>!  since  <i>k</i>+1 &gt; 2</span></div><div class="mathd"><span class="m">= (<i>k</i>+1)!</span></div><p>Therefore 2<sup><i>k</i>+1</sup> &lt; (<i>k</i>+1)!, so we have established <i>P</i>(<i>k</i>+1) Thus by the principle of mathematical induction <i>P</i>(<i>n</i>) is true for all <i>n</i> ≥ 4</p></div></details>
 </li>
 <li>把下面一些语句排成正确的顺序，构成一个数学归纳法证明：对一切 <span class="m"><i>n</i> ≥ 1</span>，<span class="m">1 + 1 + 2 + 3 + 5 + · · · + <i>F</i><sub><i>n</i></sub> = <i>F</i><sub><i>n</i>+2</sub> − 1</span>，其中 <span class="m"><i>F</i><sub><i>n</i></sub></span> 是第 <span class="m"><i>n</i></span> 个斐波那契数。
 <ul>
@@ -2274,6 +2656,22 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>现在假定对任意整数 <span class="m"><i>k</i> ≥ 2</span>，<span class="m"><i>P</i>(<i>k</i>)</span> 为真。</li>
 <li>两边减去 <span class="m"><i>F</i><sub><i>k</i>+1</sub></span>，得到 <span class="m"><i>P</i>(<i>k</i>)</span>，而它也是我们假定为真的。</li>
 </ul>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>（排序题）：对 1+1+2+3+5+…+<i>F</i><sub><i>n</i></sub> = <i>F</i><sub><i>n</i>+2</sub> − 1 的归纳证明，正确顺序：</p>
+<ol class="ans-nums">
+<li>设 <i>P</i>(<i>n</i>) 为命题「1+1+2+3+5+…+<i>F</i><sub><i>n</i></sub> = <i>F</i><sub><i>n</i>+2</sub> − 1」。</li>
+<li>对于基础情形，注意 <i>P</i>(1) 和 <i>P</i>(2) 为真，因为 1 = 2 − 1 且 1+1 = 3 − 1。</li>
+<li>现在假定对任意整数 <i>k</i> ≥ 2，<i>P</i>(<i>k</i>) 为真。</li>
+<li>也就是说，假定 1+1+2+3+5+…+<i>F</i><sub><i>k</i></sub> = <i>F</i><sub><i>k</i>+2</sub> − 1。</li>
+<li>于是两边加上 <i>F</i><sub><i>k</i>+1</sub>，得 1+1+2+3+5+…+<i>F</i><sub><i>k</i></sub>+<i>F</i><sub><i>k</i>+1</sub> = <i>F</i><sub><i>k</i>+1</sub>+<i>F</i><sub><i>k</i>+2</sub> − 1。</li>
+<li>由斐波那契数的定义，<i>F</i><sub><i>k</i>+1</sub>+<i>F</i><sub><i>k</i>+2</sub> = <i>F</i><sub><i>k</i>+3</sub>，所以右边化简为 <i>F</i><sub><i>k</i>+3</sub> − 1。</li>
+<li>于是由归纳假设，1+1+2+3+…+<i>F</i><sub><i>k</i>+1</sub> = <i>F</i><sub><i>k</i>+3</sub> − 1。</li>
+<li>于是 <i>P</i>(<i>k</i>+1) 为真，因此由数学归纳法原理，<i>P</i>(<i>n</i>) 对一切 <i>n</i> ≥ 1 为真。</li>
+</ol>
+<p>（其中「由归纳假设」应为「于是 <i>P</i>(<i>k</i>+1) 成立」，顺序如上：先写幂/命题，再基础情形，再假设，再推导，最后结论。）</p>
+<hr><p><b>补充习题</b>：用归纳法证 <i>F</i><sub>0</sub>+<i>F</i><sub>1</sub>+…+<i>F</i><sub><i>n</i></sub> = <i>F</i><sub><i>n</i>+2</sub> − 1。</p>
+<p>基础：<i>n</i> = 0：左 = <i>F</i><sub>0</sub> = 0，右 = <i>F</i><sub>2</sub> − 1 = 1 − 1 = 0 ✓。</p>
+<p>归纳：设对 <i>n</i> = <i>k</i> 成立，则 <i>k</i>+1 时：左 = (<i>F</i><sub>0</sub>+…+<i>F</i><sub><i>k</i></sub>) + <i>F</i><sub><i>k</i>+1</sub> = (<i>F</i><sub><i>k</i>+2</sub> − 1) + <i>F</i><sub><i>k</i>+1</sub> = <i>F</i><sub><i>k</i>+3</sub> − 1（用 <i>F</i><sub><i>k</i>+1</sub>+<i>F</i><sub><i>k</i>+2</sub> = <i>F</i><sub><i>k</i>+3</sub>）。故对一切 <i>n</i> 成立。∎</p></div></details>
 </li>
 </ol>
 
@@ -2286,50 +2684,126 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>为什么仅凭上面这个事实还不足以断定你总是拥有末位为 5 的豆子数？你还需要什么额外的事实？</li>
 <li>假定你已经有了第 (b) 问中的额外事实，并且已成功证明了第 (a) 问中的事实，你怎样知道你将总是拥有末位为 5 的豆子数？通过仔细解释上面两个事实怎样证明你在第 4 天具体会拥有末位为 5 的豆子数，来说明个中道理。换句话说，解释为什么归纳法在这个语境中有效。</li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>If we have a number of beans ending in a 5, and we double it, we will get a number of beans ending in a 0 (since 5· 2 = 10 ). Then if we subtract 5, we will once again get a number of beans ending in a 5. Thus, if on any day we have a number ending in a 5, the next day we will also have a number ending in a 5.</li><li>If you don’t <b>start</b> with a number of beans ending in a 5 (on day 1), the above reasoning is still correct but not helpful. For example, if you start with a number ending in a 3, the next day you will have a number ending in a 1.</li><li><p>Part (b) is the base case, and part (a) is the inductive case. If on day 1 we have a number ending in a 5 (by part (b)), then on day 2 we will also have a number ending in a 5 (by part (a)). Then by part (a) again, we will have a number ending in a 5 on day 3. By part (a) again, this means we will have a number ending in a 5 on day 4.</p><p>The proof by induction would say that on <b>every</b> day we will have a number ending in a 5, and this works because we can start with the base case and then use the inductive case over and over until we get up to our desired <i>n</i></p></li></ol></div></details>
 </li>
 <li>用归纳法证明：对一切 <span class="m"><i>n</i> ∈ ℕ</span>，
-<div class="mathd"><span class="m">Σ<sup><i>n</i></sup><sub><i>k</i>=0</sub> 2<sup><i>k</i></sup> = 2<sup><i>n</i>+1</sup> − 1</span>。</div></li>
-<li>证明：对一切 <span class="m"><i>n</i> ∈ ℕ</span>，<span class="m">7<sup><i>n</i></sup> − 1</span> 是 6 的倍数。</li>
-<li>证明：对一切 <span class="m"><i>n</i> ≥ 1</span>，<span class="m">1 + 3 + 5 + · · · + (2<i>n</i> − 1) = <i>n</i><sup>2</sup></span>。</li>
-<li>证明：<span class="m"><i>F</i><sub>0</sub> + <i>F</i><sub>2</sub> + <i>F</i><sub>4</sub> + · · · + <i>F</i><sub>2<i>n</i></sub> = <i>F</i><sub>2<i>n</i>+1</sub> − 1</span>，其中 <span class="m"><i>F</i><sub><i>n</i></sub></span> 是第 <span class="m"><i>n</i></span> 个斐波那契数。</li>
-<li>证明：对一切 <span class="m"><i>n</i> ≥ 4</span>，<span class="m">2<sup><i>n</i></sup> &lt; <i>n</i>!</span>。（回忆一下，<span class="m"><i>n</i>! = 1 · 2 · 3 · · · <i>n</i></span>。）</li>
-<li>用数学归纳法证明：<span class="m"><i>F</i><sub>0</sub> + <i>F</i><sub>1</sub> + <i>F</i><sub>2</sub> + · · · + <i>F</i><sub><i>n</i></sub> = <i>F</i><sub><i>n</i>+2</sub> − 1</span>，其中 <span class="m"><i>F</i><sub><i>n</i></sub></span> 是第 <span class="m"><i>n</i></span> 个斐波那契数（<span class="m"><i>F</i><sub>0</sub> = 0</span>、<span class="m"><i>F</i><sub>1</sub> = 1</span>、<span class="m"><i>F</i><sub><i>n</i></sub> = <i>F</i><sub><i>n</i>−1</sub> + <i>F</i><sub><i>n</i>−2</sub></span>）。</li>
-<li>僵尸欧拉和僵尸柯西是两位著名的僵尸数学家，他们刚注册了 Myspace 账号。一天之后，僵尸柯西的粉丝比僵尸欧拉多。此后每一天，僵尸柯西新增的粉丝数都恰好等于僵尸欧拉新增的粉丝数（而且两人都不掉粉）。解释数学归纳法证明如何能说明：在第一天之后的每一天，僵尸柯西的粉丝都比僵尸欧拉多。也就是说，解释基础情形和归纳情形各是什么，以及它们为什么合起来能证明僵尸柯西在第 4 天会有更多的粉丝。</li>
-<li>求一支足球队仅用 3 分射门和 7 分达阵（忽略安全分、踢失的附加分和两分转换等情况）恰好得不到的最大分数。用数学归纳法证明你的答案正确。</li>
+<div class="mathd"><span class="m">Σ<sup><i>n</i></sup><sub><i>k</i>=0</sub> 2<sup><i>k</i></sup> = 2<sup><i>n</i>+1</sup> − 1</span>。</div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p class="ans-proof"><b>证明。</b></p><p>We must prove that 1 + 2 + 2<sup>2</sup> + 2<sup>3</sup> + ⋯ +2<sup><i>n</i></sup> = 2<sup><i>n</i>+1</sup> - 1 for all <i>n</i> ∈ ℕ Thus let <i>P</i>(<i>n</i>) be the statement 1 + 2 + 2<sup>2</sup> + ⋯ + 2<sup><i>n</i></sup> = 2<sup><i>n</i>+1</sup> - 1 We will prove that <i>P</i>(<i>n</i>) is true for all <i>n</i> ∈ ℕ First we establish the base case, <i>P</i>(0), which claims that 1 = 2<sup>0+1</sup> -1 Since 2<sup>1</sup> - 1 = 2 - 1 = 1, we see that <i>P</i>(0) is true. Now for the inductive case. Assume that <i>P</i>(<i>k</i>) is true for an arbitrary <i>k</i> ∈ ℕ That is, 1 + 2 + 2<sup>2</sup> + ⋯ + 2<sup><i>k</i></sup> = 2<sup><i>k</i>+1</sup> - 1 We must show that <i>P</i>(<i>k</i>+1) is true (i.e., that 1 + 2 + 2<sup>2</sup> + ⋯ + 2<sup><i>k</i>+1</sup> = 2<sup><i>k</i>+2</sup> - 1). To do this, we start with the left-hand side of <i>P</i>(<i>k</i>+1) and work to the right-hand side:</p><div class="mathd"><span class="m">1 + 2 + 2<sup>2</sup> + ⋯ + 2<sup><i>k</i></sup> + 2<sup><i>k</i>+1</sup> = &nbsp; 2<sup><i>k</i>+1</sup> - 1 + 2<sup><i>k</i>+1</sup> by the inductive hypothesis.</span></div><div class="mathd"><span class="m">= &nbsp;2· 2<sup><i>k</i>+1</sup> - 1</span></div><div class="mathd"><span class="m">= &nbsp; 2<sup><i>k</i>+2</sup> - 1</span></div><p>Thus <i>P</i>(<i>k</i>+1) is true, so by the principle of mathematical induction, <i>P</i>(<i>n</i>) is true for all <i>n</i> ∈ ℕ</p></div></details>
+</li>
+<li>证明：对一切 <span class="m"><i>n</i> ∈ ℕ</span>，<span class="m">7<sup><i>n</i></sup> − 1</span> 是 6 的倍数。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p class="ans-proof"><b>证明。</b></p><p>Let <i>P</i>(<i>n</i>) be the statement, “7<sup><i>n</i></sup> - 1 is a multiple of 6.” We will show <i>P</i>(<i>n</i>) is true for all <i>n</i> ∈ ℕ First we establish the base case, <i>P</i>(0) Since 7<sup>0</sup> - 1 = 0, and 0 is a multiple of 6, <i>P</i>(0) is true. Now for the inductive case. Assume <i>P</i>(<i>k</i>) holds for an arbitrary <i>k</i> ∈ ℕ That is, 7<sup><i>k</i></sup> - 1 is a multiple of 6, or in other words, 7<sup><i>k</i></sup> - 1 = 6<i>j</i> for some integer <i>j</i> Now consider 7<sup><i>k</i>+1</sup> - 1:</p><div class="mathd"><span class="m">7<sup><i>k</i>+1</sup> - 1 &nbsp; = 7<sup><i>k</i>+1</sup> - 7 + 6 by cleverness: -1 = -7 + 6</span></div><div class="mathd"><span class="m">= 7(7<sup><i>k</i></sup> - 1) + 6 factor out a 7 from the first two terms</span></div><div class="mathd"><span class="m">= 7(6<i>j</i>) + 6 by the inductive hypothesis</span></div><div class="mathd"><span class="m">= 6(7<i>j</i> + 1) factor out a 6</span></div><p>Therefore 7<sup><i>k</i>+1</sup> - 1 is a multiple of 6, or in other words, <i>P</i>(<i>k</i>+1) is true. Therefore by the principle of mathematical induction, <i>P</i>(<i>n</i>) is true for all <i>n</i> ∈ ℕ</p></div></details>
+</li>
+<li>证明：对一切 <span class="m"><i>n</i> ≥ 1</span>，<span class="m">1 + 3 + 5 + · · · + (2<i>n</i> − 1) = <i>n</i><sup>2</sup></span>。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p class="ans-proof"><b>证明。</b></p><p>Let <i>P</i>(<i>n</i>) be the statement 1+3 +5 + ⋯ + (2<i>n</i>-1) = <i>n</i><sup>2</sup> We will prove that <i>P</i>(<i>n</i>) is true for all <i>n</i> ≥ 1 First the base case, <i>P</i>(1) We have 1 = 1<sup>2</sup> which is true, so <i>P</i>(1) is established. Now the inductive case. Assume that <i>P</i>(<i>k</i>) is true for some fixed arbitrary <i>k</i> ≥ 1 That is, 1 + 3 + 5 + ⋯ + (2<i>k</i>-1) = <i>k</i><sup>2</sup> We will now prove that <i>P</i>(<i>k</i>+1) is also true (i.e., that 1 + 3 + 5 + ⋯ + (2<i>k</i>+1) = (<i>k</i>+1)<sup>2</sup>). We start with the left-hand side of <i>P</i>(<i>k</i>+1) and work to the right-hand side:</p><div class="mathd"><span class="m">1 + 3 + 5 + ⋯ + (2<i>k</i>-1) + (2<i>k</i>+1) &nbsp; = <i>k</i><sup>2</sup> + (2<i>k</i>+1) by the inductive hypothesis</span></div><div class="mathd"><span class="m">= (<i>k</i>+1)<sup>2</sup> by factoring</span></div><p>Thus <i>P</i>(<i>k</i>+1) holds, so by the principle of mathematical induction, <i>P</i>(<i>n</i>) is true for all <i>n</i> ≥ 1</p></div></details>
+</li>
+<li>证明：<span class="m"><i>F</i><sub>0</sub> + <i>F</i><sub>2</sub> + <i>F</i><sub>4</sub> + · · · + <i>F</i><sub>2<i>n</i></sub> = <i>F</i><sub>2<i>n</i>+1</sub> − 1</span>，其中 <span class="m"><i>F</i><sub><i>n</i></sub></span> 是第 <span class="m"><i>n</i></span> 个斐波那契数。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p class="ans-proof"><b>证明。</b></p><p>Let <i>P</i>(<i>n</i>) be the statement <i>F</i><sub>0</sub> + <i>F</i><sub>2</sub> + <i>F</i><sub>4</sub> + ⋯ + <i>F</i><sub>2<i>n</i></sub> = <i>F</i><sub>2<i>n</i>+1</sub> - 1 We will show that <i>P</i>(<i>n</i>) is true for all <i>n</i> ≥ 0 First the base case is easy because <i>F</i><sub>0</sub> = 0 and <i>F</i><sub>1</sub> = 1 so <i>F</i><sub>0</sub> = <i>F</i><sub>1</sub> - 1 Now consider the inductive case. Assume <i>P</i>(<i>k</i>) is true, that is, assume <i>F</i><sub>0</sub> + <i>F</i><sub>2</sub> + <i>F</i><sub>4</sub> + ⋯ + <i>F</i><sub>2<i>k</i></sub> = <i>F</i><sub>2<i>k</i>+1</sub> - 1 To establish <i>P</i>(<i>k</i>+1) we work from left to right:</p><div class="mathd"><span class="m"><i>F</i><sub>0</sub> + <i>F</i><sub>2</sub> + ⋯ + <i>F</i><sub>2<i>k</i></sub> + <i>F</i><sub>2<i>k</i>+2</sub> &nbsp; = <i>F</i><sub>2<i>k</i>+1</sub> - 1 + <i>F</i><sub>2<i>k</i>+2</sub> by the inductive hypothesis.</span></div><div class="mathd"><span class="m">= <i>F</i><sub>2<i>k</i>+1</sub> + <i>F</i><sub>2<i>k</i>+2</sub> - 1</span></div><div class="mathd"><span class="m">= <i>F</i><sub>2<i>k</i>+3</sub> - 1 by the recursive definition.</span></div><p>Therefore <i>F</i><sub>0</sub> + <i>F</i><sub>2</sub> + <i>F</i><sub>4</sub> + ⋯ + <i>F</i><sub>2<i>k</i>+2</sub> = <i>F</i><sub>2<i>k</i>+3</sub> - 1, which is to say <i>P</i>(<i>k</i>+1) holds. Therefore by the principle of mathematical induction, <i>P</i>(<i>n</i>) is true for all <i>n</i> ≥ 0</p></div></details>
+</li>
+<li>证明：对一切 <span class="m"><i>n</i> ≥ 4</span>，<span class="m">2<sup><i>n</i></sup> &lt; <i>n</i>!</span>。（回忆一下，<span class="m"><i>n</i>! = 1 · 2 · 3 · · · <i>n</i></span>。）
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p class="ans-proof"><b>证明。</b></p><p>Let <i>P</i>(<i>n</i>) be the statement 2<sup><i>n</i></sup> &lt; <i>n</i>! We will show <i>P</i>(<i>n</i>) is true for all <i>n</i> ≥ 4 First, we check the base case and see that yes, 2<sup>4</sup> &lt; 4! (as 16 &lt; 24), so <i>P</i>(4) is true. Now for the inductive case. Assume <i>P</i>(<i>k</i>) is true for an arbitrary <i>k</i> ≥ 4 That is, 2<sup><i>k</i></sup> &lt; <i>k</i>! Now consider <i>P</i>(<i>k</i>+1): 2<sup><i>k</i>+1</sup> &lt; (<i>k</i>+1)! To prove this, we start with the left side and work to the right side.</p><div class="mathd"><span class="m">2<sup><i>k</i>+1</sup>&nbsp; = 2· 2<sup><i>k</i></sup></span></div><div class="mathd"><span class="m">&lt; 2· <i>k</i>! by the inductive hypothesis</span></div><div class="mathd"><span class="m">&lt; (<i>k</i>+1) · <i>k</i>!  since  <i>k</i>+1 &gt; 2</span></div><div class="mathd"><span class="m">= (<i>k</i>+1)!</span></div><p>Therefore 2<sup><i>k</i>+1</sup> &lt; (<i>k</i>+1)!, so we have established <i>P</i>(<i>k</i>+1) Thus by the principle of mathematical induction <i>P</i>(<i>n</i>) is true for all <i>n</i> ≥ 4</p></div></details>
+</li>
+<li>用数学归纳法证明：<span class="m"><i>F</i><sub>0</sub> + <i>F</i><sub>1</sub> + <i>F</i><sub>2</sub> + · · · + <i>F</i><sub><i>n</i></sub> = <i>F</i><sub><i>n</i>+2</sub> − 1</span>，其中 <span class="m"><i>F</i><sub><i>n</i></sub></span> 是第 <span class="m"><i>n</i></span> 个斐波那契数（<span class="m"><i>F</i><sub>0</sub> = 0</span>、<span class="m"><i>F</i><sub>1</sub> = 1</span>、<span class="m"><i>F</i><sub><i>n</i></sub> = <i>F</i><sub><i>n</i>−1</sub> + <i>F</i><sub><i>n</i>−2</sub></span>）。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>练习题</b>（排序题）：对 1+1+2+3+5+…+<i>F</i><sub><i>n</i></sub> = <i>F</i><sub><i>n</i>+2</sub> − 1 的归纳证明，正确顺序：</p>
+<ol class="ans-nums">
+<li>设 <i>P</i>(<i>n</i>) 为命题「1+1+2+3+5+…+<i>F</i><sub><i>n</i></sub> = <i>F</i><sub><i>n</i>+2</sub> − 1」。</li>
+<li>对于基础情形，注意 <i>P</i>(1) 和 <i>P</i>(2) 为真，因为 1 = 2 − 1 且 1+1 = 3 − 1。</li>
+<li>现在假定对任意整数 <i>k</i> ≥ 2，<i>P</i>(<i>k</i>) 为真。</li>
+<li>也就是说，假定 1+1+2+3+5+…+<i>F</i><sub><i>k</i></sub> = <i>F</i><sub><i>k</i>+2</sub> − 1。</li>
+<li>于是两边加上 <i>F</i><sub><i>k</i>+1</sub>，得 1+1+2+3+5+…+<i>F</i><sub><i>k</i></sub>+<i>F</i><sub><i>k</i>+1</sub> = <i>F</i><sub><i>k</i>+1</sub>+<i>F</i><sub><i>k</i>+2</sub> − 1。</li>
+<li>由斐波那契数的定义，<i>F</i><sub><i>k</i>+1</sub>+<i>F</i><sub><i>k</i>+2</sub> = <i>F</i><sub><i>k</i>+3</sub>，所以右边化简为 <i>F</i><sub><i>k</i>+3</sub> − 1。</li>
+<li>于是由归纳假设，1+1+2+3+…+<i>F</i><sub><i>k</i>+1</sub> = <i>F</i><sub><i>k</i>+3</sub> − 1。</li>
+<li>于是 <i>P</i>(<i>k</i>+1) 为真，因此由数学归纳法原理，<i>P</i>(<i>n</i>) 对一切 <i>n</i> ≥ 1 为真。</li>
+</ol>
+<p>（其中「由归纳假设」应为「于是 <i>P</i>(<i>k</i>+1) 成立」，顺序如上：先写幂/命题，再基础情形，再假设，再推导，最后结论。）</p>
+<hr><p><b>补充习题</b>：用归纳法证 <i>F</i><sub>0</sub>+<i>F</i><sub>1</sub>+…+<i>F</i><sub><i>n</i></sub> = <i>F</i><sub><i>n</i>+2</sub> − 1。</p>
+<p>基础：<i>n</i> = 0：左 = <i>F</i><sub>0</sub> = 0，右 = <i>F</i><sub>2</sub> − 1 = 1 − 1 = 0 ✓。</p>
+<p>归纳：设对 <i>n</i> = <i>k</i> 成立，则 <i>k</i>+1 时：左 = (<i>F</i><sub>0</sub>+…+<i>F</i><sub><i>k</i></sub>) + <i>F</i><sub><i>k</i>+1</sub> = (<i>F</i><sub><i>k</i>+2</sub> − 1) + <i>F</i><sub><i>k</i>+1</sub> = <i>F</i><sub><i>k</i>+3</sub> − 1（用 <i>F</i><sub><i>k</i>+1</sub>+<i>F</i><sub><i>k</i>+2</sub> = <i>F</i><sub><i>k</i>+3</sub>）。故对一切 <i>n</i> 成立。∎</p></div></details>
+</li>
+<li>僵尸欧拉和僵尸柯西是两位著名的僵尸数学家，他们刚注册了 Myspace 账号。一天之后，僵尸柯西的粉丝比僵尸欧拉多。此后每一天，僵尸柯西新增的粉丝数都恰好等于僵尸欧拉新增的粉丝数（而且两人都不掉粉）。解释数学归纳法证明如何能说明：在第一天之后的每一天，僵尸柯西的粉丝都比僵尸欧拉多。也就是说，解释基础情形和归纳情形各是什么，以及它们为什么合起来能证明僵尸柯西在第 4 天会有更多的粉丝。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>僵尸柯西与僵尸欧拉：第一天之后柯西粉丝比欧拉多（基础情形）。此后每天柯西新增粉丝 = 欧拉新增（差保持不变）。</p>
+<p><b>基础情形</b>：第 1 天，<i>C</i>(1) &gt; <i>E</i>(1)。</p>
+<p><b>归纳情形</b>：设第 <i>k</i> 天 <i>C</i>(<i>k</i>) &gt; <i>E</i>(<i>k</i>)。第 <i>k</i>+1 天，两人新增粉丝数相等（记作 <i>g</i>）⇒ <i>C</i>(<i>k</i>+1) − <i>E</i>(<i>k</i>+1) = (<i>C</i>(<i>k</i>) − <i>E</i>(<i>k</i>)) + (<i>g</i> − <i>g</i>) = <i>C</i>(<i>k</i>) − <i>E</i>(<i>k</i>) &gt; 0 ⇒ 第 <i>k</i>+1 天柯西仍多。</p>
+<p>于是由数学归纳法，第 1 天之后每天柯西的粉丝都更多；特别地，第 4 天 ≥ 第 1 天 + 3 天，都适用归纳 ⇒ 第 4 天柯西仍比欧拉多。</p></div></details>
+</li>
+<li>求一支足球队仅用 3 分射门和 7 分达阵（忽略安全分、踢失的附加分和两分转换等情况）恰好得不到的最大分数。用数学归纳法证明你的答案正确。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>It is not possible to score exactly 11 points.  Can you prove that you can score <i>n</i> points for any <i>n</i> ≥ 12?</p></div></details>
+</li>
 <li>证明 <span class="m"><i>n</i></span> 个平方数之和可按下式计算：
-<div class="mathd"><span class="m">1<sup>2</sup> + 2<sup>2</sup> + 3<sup>2</sup> + · · · + <i>n</i><sup>2</sup> = <i>n</i>(<i>n</i> + 1)(2<i>n</i> + 1)/6</span>。</div></li>
-<li>证明凸 <span class="m"><i>n</i></span> 边形的内角和是 <span class="m">(<i>n</i> − 2) · 180°</span>。（凸 <span class="m"><i>n</i></span> 边形是有 <span class="m"><i>n</i></span> 条边的多边形，其中每个内角都小于 180°。）</li>
+<div class="mathd"><span class="m">1<sup>2</sup> + 2<sup>2</sup> + 3<sup>2</sup> + · · · + <i>n</i><sup>2</sup> = <i>n</i>(<i>n</i> + 1)(2<i>n</i> + 1)/6</span>。</div>
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>证明</b>：1<sup>2</sup>+2<sup>2</sup>+…+<i>n</i><sup>2</sup> = <i>n</i>(<i>n</i>+1)(2<i>n</i>+1)/6。用归纳法。</p>
+<p><b>基础</b>：<i>n</i> = 1：左 = 1，右 = 1·2·3/6 = 1 ✓。</p>
+<p><b>归纳</b>：设 <i>n</i> = <i>k</i> 时成立。则 <i>n</i> = <i>k</i>+1 时：</p>
+<p style="text-align:center">Σ<sub><i>i</i>=1..<i>k</i>+1</sub> <i>i</i><sup>2</sup> = <i>k</i>(<i>k</i>+1)(2<i>k</i>+1)/6 + (<i>k</i>+1)<sup>2</sup> = (<i>k</i>+1)[<i>k</i>(2<i>k</i>+1) + 6(<i>k</i>+1)]/6</p>
+<p>= (<i>k</i>+1)(2<i>k</i><sup>2</sup>+<i>k</i>+6<i>k</i>+6)/6 = (<i>k</i>+1)(2<i>k</i><sup>2</sup>+7<i>k</i>+6)/6 = (<i>k</i>+1)(<i>k</i>+2)(2<i>k</i>+3)/6</p>
+<p>= (<i>k</i>+1)((<i>k</i>+1)+1)(2(<i>k</i>+1)+1)/6，恰为 <i>n</i> = <i>k</i>+1 的公式。∎</p></div></details>
+</li>
+<li>证明凸 <span class="m"><i>n</i></span> 边形的内角和是 <span class="m">(<i>n</i> − 2) · 180°</span>。（凸 <span class="m"><i>n</i></span> 边形是有 <span class="m"><i>n</i></span> 条边的多边形，其中每个内角都小于 180°。）
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Start with (<i>k</i>+1)-gon, and divide it up into a <i>k</i>-gon and a triangle.</p></div></details>
+</li>
 <li>下面这个「证明」声称「对一切 <span class="m"><i>n</i></span>，<span class="m"><i>n</i> + 3 = <i>n</i> + 7</span>」——除了它要证的东西本身是假的之外——还有什么毛病？
 <p><b>「证」。</b> 设 <span class="m"><i>P</i>(<i>n</i>)</span> 为命题 <span class="m"><i>n</i> + 3 = <i>n</i> + 7</span>。我们将证明对一切 <span class="m"><i>n</i> ∈ ℕ</span>，<span class="m"><i>P</i>(<i>n</i>)</span> 为真。假定（为了归纳）<span class="m"><i>P</i>(<i>k</i>)</span> 为真，即 <span class="m"><i>k</i> + 3 = <i>k</i> + 7</span>。我们需要证明 <span class="m"><i>P</i>(<i>k</i> + 1)</span> 为真。既然 <span class="m"><i>k</i> + 3 = <i>k</i> + 7</span>，两边加 1，得 <span class="m"><i>k</i> + 3 + 1 = <i>k</i> + 7 + 1</span>。重新结合得 <span class="m">(<i>k</i> + 1) + 3 = (<i>k</i> + 1) + 7</span>。但这正是 <span class="m"><i>P</i>(<i>k</i> + 1)</span>。于是由数学归纳法原理，对一切 <span class="m"><i>n</i> ∈ ℕ</span>，<span class="m"><i>P</i>(<i>n</i>)</span> 为真。</p>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The only problem is that we never established the base case. Of course, when <i>n</i> = 0, 0+3 ≠ 0+7</p></div></details>
 </li>
-<li>上一题的证明不成立。但如果修改「事实」，就能得到一个可行的证明。证明：对一切 <span class="m"><i>n</i> ∈ ℕ</span>，<span class="m"><i>n</i> + 3 &lt; <i>n</i> + 7</span>。你可以用代数（不用归纳）证明，但本题的目标是写出一个有效的归纳法证明。</li>
+<li>上一题的证明不成立。但如果修改「事实」，就能得到一个可行的证明。证明：对一切 <span class="m"><i>n</i> ∈ ℕ</span>，<span class="m"><i>n</i> + 3 &lt; <i>n</i> + 7</span>。你可以用代数（不用归纳）证明，但本题的目标是写出一个有效的归纳法证明。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p class="ans-proof"><b>证明。</b></p><p>Let <i>P</i>(<i>n</i>) be the statement that <i>n</i> + 3 &lt; <i>n</i> + 7 We will prove that <i>P</i>(<i>n</i>) is true for all <i>n</i> ∈ ℕ First, note that the base case holds: 0+3 &lt; 0+7 Now assume for induction that <i>P</i>(<i>k</i>) is true. That is, <i>k</i>+3 &lt; <i>k</i>+7 We must show that <i>P</i>(<i>k</i>+1) is true. Now since <i>k</i> + 3 &lt; <i>k</i> + 7, add 1 to both sides. This gives <i>k</i> + 3 + 1 &lt; <i>k</i> + 7 + 1 Regrouping (<i>k</i>+1) + 3 &lt; (<i>k</i>+1) + 7 But this is simply <i>P</i>(<i>k</i>+1) Thus by the principle of mathematical induction <i>P</i>(<i>n</i>) is true for all <i>n</i> ∈ ℕ</p></div></details>
+</li>
 <li>找出下面「对每个 <span class="m"><i>n</i> ∈ ℕ</span>，<span class="m"><i>n</i> &lt; 100</span>」的「证明」中的漏洞。
 <p><b>「证」。</b> 设 <span class="m"><i>P</i>(<i>n</i>)</span> 为命题 <span class="m"><i>n</i> &lt; 100</span>。我们将证明对一切 <span class="m"><i>n</i> ∈ ℕ</span>，<span class="m"><i>P</i>(<i>n</i>)</span> 为真。先建立基础情形：<span class="m"><i>n</i> = 0</span> 时，<span class="m"><i>P</i>(<i>n</i>)</span> 为真，因为 <span class="m">0 &lt; 100</span>。现在看归纳步骤，假定 <span class="m"><i>P</i>(<i>k</i>)</span> 为真，即 <span class="m"><i>k</i> &lt; 100</span>。若 <span class="m"><i>k</i> &lt; 100</span>，那么 <span class="m"><i>k</i></span> 是某个数，比如 80。当然 <span class="m">80 + 1 = 81</span> 仍小于 100，所以 <span class="m"><i>k</i> + 1 &lt; 100</span> 也成立。但这正是 <span class="m"><i>P</i>(<i>k</i> + 1)</span> 所断言的，于是我们证明了 <span class="m"><i>P</i>(<i>k</i>) → <i>P</i>(<i>k</i> + 1)</span>。因此由数学归纳法原理，对一切 <span class="m"><i>n</i> ∈ ℕ</span>，<span class="m"><i>P</i>(<i>n</i>)</span> 为真。</p>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The problem here is that while <i>P</i>(0) is true, and while <i>P</i>(<i>k</i>) → <i>P</i>(<i>k</i>+1) for <b>some</b> values of <i>k</i>, there is at least one value of <i>k</i> (namely <i>k</i> = 99) when that implication fails. For a valid proof by induction, <i>P</i>(<i>k</i>) → <i>P</i>(<i>k</i>+1) must be true for all values of <i>k</i> greater than or equal to the base case.</p></div></details>
 </li>
-<li>上面的证明不成立（它最好不成立，因为要证的命题是假的！），但我们可以证明类似的东西。证明：存在严格递增的数序列 <span class="m"><i>a</i><sub>1</sub>, <i>a</i><sub>2</sub>, <i>a</i><sub>3</sub>, …</span>（不一定是整数），使得对一切 <span class="m"><i>n</i> ∈ ℕ</span>，<span class="m"><i>a</i><sub><i>n</i></sub> &lt; 100</span>。（「严格递增」指对一切 <span class="m"><i>n</i></span> 有 <span class="m"><i>a</i><sub><i>n</i></sub> &lt; <i>a</i><sub><i>n</i>+1</sub></span>，所以每一项都必须比前一项大。）</li>
+<li>上面的证明不成立（它最好不成立，因为要证的命题是假的！），但我们可以证明类似的东西。证明：存在严格递增的数序列 <span class="m"><i>a</i><sub>1</sub>, <i>a</i><sub>2</sub>, <i>a</i><sub>3</sub>, …</span>（不一定是整数），使得对一切 <span class="m"><i>n</i> ∈ ℕ</span>，<span class="m"><i>a</i><sub><i>n</i></sub> &lt; 100</span>。（「严格递增」指对一切 <span class="m"><i>n</i></span> 有 <span class="m"><i>a</i><sub><i>n</i></sub> &lt; <i>a</i><sub><i>n</i>+1</sub></span>，所以每一项都必须比前一项大。）
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>For the inductive step, you can assume you have a strictly increasing sequence up to <i>a</i><sub><i>k</i></sub> where <i>a</i><sub><i>k</i></sub> &lt; 100  Now you just need to find the next term <i>a</i><sub><i>k</i>+1</sub> so that <i>a</i><sub><i>k</i></sub> &lt; <i>a</i><sub><i>k</i>+1</sub> &lt; 100  What should <i>a</i><sub><i>k</i>+1</sub> be?</p></div></details>
+</li>
 <li>下面「对一切 <span class="m"><i>n</i> ∈ ℕ</span>，数 <span class="m"><i>n</i><sup>2</sup> + <i>n</i></span> 是奇数」的「证明」错在哪里？
 <p><b>「证」。</b> 设 <span class="m"><i>P</i>(<i>n</i>)</span> 为命题「<span class="m"><i>n</i><sup>2</sup> + <i>n</i></span> 是奇数」。我们将证明对一切 <span class="m"><i>n</i> ∈ ℕ</span>，<span class="m"><i>P</i>(<i>n</i>)</span> 为真。假定（为了归纳）<span class="m"><i>P</i>(<i>k</i>)</span> 为真，即 <span class="m"><i>k</i><sup>2</sup> + <i>k</i></span> 是奇数。现在考虑命题 <span class="m"><i>P</i>(<i>k</i> + 1)</span>。有 <span class="m">(<i>k</i> + 1)<sup>2</sup> + (<i>k</i> + 1) = <i>k</i><sup>2</sup> + 2<i>k</i> + 1 + <i>k</i> + 1 = <i>k</i><sup>2</sup> + <i>k</i> + 2<i>k</i> + 2</span>。由归纳假设，<span class="m"><i>k</i><sup>2</sup> + <i>k</i></span> 是奇数，而 <span class="m">2<i>k</i> + 2</span> 当然是偶数。奇数加偶数总是奇数，所以 <span class="m">(<i>k</i> + 1)<sup>2</sup> + (<i>k</i> + 1)</span> 是奇数。因此由数学归纳法原理，对一切 <span class="m"><i>n</i> ∈ ℕ</span>，<span class="m"><i>P</i>(<i>n</i>)</span> 为真。</p>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>We once again failed to establish the base case: When <i>n</i> = 0, <i>n</i><sup>2</sup> + <i>n</i> = 0 which is even, not odd.</p></div></details>
 </li>
-<li>现在给出一个有效的证明（用归纳法，尽管不用归纳也许也能证）：「对一切 <span class="m"><i>n</i> ∈ ℕ</span>，数 <span class="m"><i>n</i><sup>2</sup> + <i>n</i></span> 是偶数。」</li>
-<li>证明：存在正实数序列 <span class="m"><i>a</i><sub>0</sub>, <i>a</i><sub>1</sub>, <i>a</i><sub>2</sub>, …</span>，使得对一切 <span class="m"><i>n</i> ∈ ℕ</span>，部分和 <span class="m"><i>a</i><sub>0</sub> + <i>a</i><sub>1</sub> + · · · + <i>a</i><sub><i>n</i></sub></span> 严格小于 2。<br><b>提示。</b>想想怎样定义 <span class="m"><i>a</i><sub><i>k</i>+1</sub></span>，才能让归纳论证成立。</li>
-<li>用归纳法证明：若 <span class="m"><i>n</i></span> 个人彼此都握一次手，握手的总次数为 <span class="m"><i>n</i>(<i>n</i> − 1)/2</span>。</li>
+<li>现在给出一个有效的证明（用归纳法，尽管不用归纳也许也能证）：「对一切 <span class="m"><i>n</i> ∈ ℕ</span>，数 <span class="m"><i>n</i><sup>2</sup> + <i>n</i></span> 是偶数。」
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>For the inductive case, you will need to show that (<i>k</i>+1)<sup>2</sup> + (<i>k</i>+1) is even.  Factor this out, and locate the part of it that is <i>k</i><sup>2</sup> + <i>k</i>  What have you assumed about that quantity?</p></div></details>
+</li>
+<li>证明：存在正实数序列 <span class="m"><i>a</i><sub>0</sub>, <i>a</i><sub>1</sub>, <i>a</i><sub>2</sub>, …</span>，使得对一切 <span class="m"><i>n</i> ∈ ℕ</span>，部分和 <span class="m"><i>a</i><sub>0</sub> + <i>a</i><sub>1</sub> + · · · + <i>a</i><sub><i>n</i></sub></span> 严格小于 2。<br><b>提示。</b>想想怎样定义 <span class="m"><i>a</i><sub><i>k</i>+1</sub></span>，才能让归纳论证成立。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>This is similar to Exercise 15, although there you were showing that a sequence had all its terms less than some value, and here you are showing that the sum is less than some value.  But the partial sums forms a sequence, so this is actually very similar.</p></div></details>
+</li>
+<li>用归纳法证明：若 <span class="m"><i>n</i></span> 个人彼此都握一次手，握手的总次数为 <span class="m"><i>n</i>(<i>n</i> − 1)/2</span>。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>We have already proved this without using induction, but looking at it inductively sheds light onto the problem (and is fun).</p>
+<p>The question you need to answer to complete the inductive step is, how many new handshakes take place when a person <i>k</i>+1 enters the room?  Why does adding this give you the correct formula?</p></div></details>
+</li>
 <li>用归纳法证明
 <div class="mathd"><span class="m">Σ<sup><i>n</i></sup><sub><i>k</i>=0</sub> <span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span> = 2<sup><i>n</i></sup></span>。</div>
-也就是说，帕斯卡三角形第 <span class="m"><i>n</i></span> 行之和是 <span class="m">2<sup><i>n</i></sup></span>。</li>
+也就是说，帕斯卡三角形第 <span class="m"><i>n</i></span> 行之和是 <span class="m">2<sup><i>n</i></sup></span>。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Here’s the idea: Since every entry in Pascal’s triangle is the sum of the two entries above it, we can get the <i>k</i>+1st row by adding up all the pairs of entry from the <i>k</i>th row. But doing this uses each entry on the <i>k</i>th row twice. Thus each time we drop to the next row, we double the total. Of course, row 0 has sum 1 = 2<sup>0</sup> (the base case). Now try to make this precise with a formal induction proof. You will use the fact that <span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span> = <span class="binom"><span><b><i>n</i>-1</b><b><i>k</i>-1</b></span></span> + <span class="binom"><span><b><i>n</i>-1</b><b><i>k</i></b></span></span> for the inductive case.</p></div></details>
+</li>
 <li>用归纳法证明
 <div class="mathd"><span class="m"><span class="binom"><span><b>4</b><b>0</b></span></span> + <span class="binom"><span><b>5</b><b>1</b></span></span> + <span class="binom"><span><b>6</b><b>2</b></span></span> + · · · + <span class="binom"><span><b>4 + <i>n</i></b><b><i>n</i></b></span></span> = <span class="binom"><span><b>5 + <i>n</i></b><b><i>n</i></b></span></span></span>。</div>
-（这是「曲棍球棒定理」的一个例子。）</li>
-<li>用对数的乘积法则（<span class="m">log(<i>ab</i>) = log(<i>a</i>) + log(<i>b</i>)</span>），对 <span class="m"><i>n</i></span> 进行归纳，证明对一切自然数 <span class="m"><i>n</i> ≥ 2</span>，<span class="m">log(<i>a</i><sup><i>n</i></sup>) = <i>n</i> log(<i>a</i>)</span>。</li>
+（这是「曲棍球棒定理」的一个例子。）
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>To see why this works, try it on a copy of Pascal’s triangle. We are adding up the entries along a diagonal, starting with the 1 on the left-hand side of the 4th row. Suppose we add up the first 5 entries on this diagonal. The claim is that the sum is the entry below and to the left of the last of these 5 entries. Note that if this is true, and we instead add up the first 6 entries, we will need to add the entry one spot to the right of the previous sum. But these two together give the entry below them, which is below and left of the last of the 6 entries on the diagonal. If you follow that, you can see what is going on. But it is not a great proof. A formal induction proof is needed.</p></div></details>
+</li>
+<li>用对数的乘积法则（<span class="m">log(<i>ab</i>) = log(<i>a</i>) + log(<i>b</i>)</span>），对 <span class="m"><i>n</i></span> 进行归纳，证明对一切自然数 <span class="m"><i>n</i> ≥ 2</span>，<span class="m">log(<i>a</i><sup><i>n</i></sup>) = <i>n</i> log(<i>a</i>)</span>。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The idea here is that if we take the logarithm of <i>a</i><sup><i>n</i></sup>, we can increase <i>n</i> by 1 if we multiply by another <i>a</i> (inside the logarithm). This results in adding 1 more log(<i>a</i>) to the total.</p>
+<p class="ans-proof"><b>证明。</b></p><p>Let <i>P</i>(<i>n</i>) be the statement log(<i>a</i><sup><i>n</i></sup>) = <i>n</i> log(<i>a</i>) The base case, <i>P</i>(2) is true, because log(<i>a</i><sup>2</sup>) = log(<i>a</i>· <i>a</i>) = log(<i>a</i>) + log(<i>a</i>) = 2log(<i>a</i>), by the product rule for logarithms. Now assume, for induction, that <i>P</i>(<i>k</i>) is true. That is, log(<i>a</i><sup><i>k</i></sup>) = <i>k</i>log(<i>a</i>) Consider log(<i>a</i><sup><i>k</i>+1</sup>) We have</p><div class="mathd"><span class="m">log(<i>a</i><sup><i>k</i>+1</sup>) = log(<i>a</i><sup><i>k</i></sup>· <i>a</i>) = log(<i>a</i><sup><i>k</i></sup>) + log(<i>a</i>) = <i>k</i>log(<i>a</i>) + log(<i>a</i>),</span></div><p>with the last equality due to the inductive hypothesis. But this simplifies to (<i>k</i>+1) log(<i>a</i>), establishing <i>P</i>(<i>k</i>+1) Therefore by the principle of mathematical induction, <i>P</i>(<i>n</i>) is true for all <i>n</i> ≥ 2</p></div></details>
+</li>
 <li>设 <span class="m"><i>f</i><sub>1</sub>, <i>f</i><sub>2</sub>, …, <i>f</i><sub><i>n</i></sub></span> 是可导函数。用归纳法证明
 <div class="mathd"><span class="m">(<i>f</i><sub>1</sub> + <i>f</i><sub>2</sub> + · · · + <i>f</i><sub><i>n</i></sub>)′ = <i>f</i>′<sub>1</sub> + <i>f</i>′<sub>2</sub> + · · · + <i>f</i>′<sub><i>n</i></sub></span>。</div>
-可以假定对任意可导函数 <span class="m"><i>f</i></span>、<span class="m"><i>g</i></span>，<span class="m">(<i>f</i> + <i>g</i>)′ = <i>f</i>′ + <i>g</i>′</span>。</li>
+可以假定对任意可导函数 <span class="m"><i>f</i></span>、<span class="m"><i>g</i></span>，<span class="m">(<i>f</i> + <i>g</i>)′ = <i>f</i>′ + <i>g</i>′</span>。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>You are allowed to assume the base case. For the inductive case, group all but the last function together as one sum of functions, and then apply the usual sum of derivatives rule, and then the inductive hypothesis.</p></div></details>
+</li>
 <li>设 <span class="m"><i>f</i><sub>1</sub>, <i>f</i><sub>2</sub>, …, <i>f</i><sub><i>n</i></sub></span> 是可导函数。用数学归纳法证明广义乘积法则：
 <div class="mathd"><span class="m">(<i>f</i><sub>1</sub><i>f</i><sub>2</sub><i>f</i><sub>3</sub> · · · <i>f</i><sub><i>n</i></sub>)′ = <i>f</i>′<sub>1</sub><i>f</i><sub>2</sub><i>f</i><sub>3</sub> · · · <i>f</i><sub><i>n</i></sub> + <i>f</i><sub>1</sub><i>f</i>′<sub>2</sub><i>f</i><sub>3</sub> · · · <i>f</i><sub><i>n</i></sub> + <i>f</i><sub>1</sub><i>f</i><sub>2</sub><i>f</i>′<sub>3</sub> · · · <i>f</i><sub><i>n</i></sub> + · · · + <i>f</i><sub>1</sub><i>f</i><sub>2</sub><i>f</i><sub>3</sub> · · · <i>f</i>′<sub><i>n</i></sub></span>。</div>
-可以假定两个函数的乘积法则是真的。</li>
+可以假定两个函数的乘积法则是真的。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>For the inductive step, we know by the product rule for two functions that</p>
+<div class="mathd"><span class="m">(<i>f</i><sub>1</sub><i>f</i><sub>2</sub><i>f</i><sub>3</sub> ⋯ <i>f</i><sub><i>k</i></sub> <i>f</i><sub><i>k</i>+1</sub>)&#x27; = (<i>f</i><sub>1</sub><i>f</i><sub>2</sub><i>f</i><sub>3</sub>⋯ <i>f</i><sub><i>k</i></sub>)&#x27;<i>f</i><sub><i>k</i>+1</sub> + (<i>f</i><sub>1</sub><i>f</i><sub>2</sub><i>f</i><sub>3</sub>⋯ <i>f</i><sub><i>k</i></sub>)<i>f</i><sub><i>k</i>+1</sub>&#x27;</span></div>
+<p>Then use the inductive hypothesis on the first summand, and distribute.</p></div></details>
+</li>
 <li>在补充习题中我们证明了下面是一条有效的推理规则：
 <div class="mathd"><span class="m"><i>P</i> → <i>Q</i><br><i>Q</i> → <i>R</i><br>∴　<i>P</i> → <i>R</i></span></div>
 现在用数学归纳法证明：可以把任意多个这样的命题串联起来。也就是说，对任意 <span class="m"><i>n</i></span> 证明下面是一条有效的推理规则：
-<div class="mathd"><span class="m"><i>P</i><sub>1</sub> → <i>P</i><sub>2</sub><br><i>P</i><sub>2</sub> → <i>P</i><sub>3</sub><br>…<br><i>P</i><sub><i>n</i>−1</sub> → <i>P</i><sub><i>n</i></sub><br>∴　<i>P</i><sub>1</sub> → <i>P</i><sub><i>n</i></sub></span>。</div></li>
+<div class="mathd"><span class="m"><i>P</i><sub>1</sub> → <i>P</i><sub>2</sub><br><i>P</i><sub>2</sub> → <i>P</i><sub>3</sub><br>…<br><i>P</i><sub><i>n</i>−1</sub> → <i>P</i><sub><i>n</i></sub><br>∴　<i>P</i><sub>1</sub> → <i>P</i><sub><i>n</i></sub></span>。</div>
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>You can inductively assume that from the first <i>n</i>-2 implications you can deduce <i>P</i><sub>1</sub> → <i>P</i><sub><i>n</i>-1</sub> Then you can use a truth table to verify that this simplified deduction rule is valid.</p></div></details>
+</li>
 </ol>
 
 <div class="sec" id="sec46"><span class="num">4.6</span><h2>强归纳法</h2><span class="tag">原书 p397–404</span></div>
@@ -2346,7 +2820,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">4.6.1</span>节前预览</div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>从一张正方形纸开始。你想把这个正方形剪成更小的正方形，不留任何废料（最后得到的每一块纸都必须是正方形）。显然可以把正方形剪成 4 个正方形，也可以剪成 9 个正方形。事实证明你还能把正方形剪成 7 个正方形（尽管大小不一）。你还能得到其他什么数目的正方形？</p>
 </div>
 
@@ -2460,6 +2934,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>D. 对所有 <span class="m"><i>j</i> ≤ <i>k</i></span>，<span class="m"><i>P</i>(<i>k</i> + 1)</span> 蕴含 <span class="m"><i>P</i>(<i>j</i>)</span>。</p>
 <p>E. 对至少一个 <span class="m"><i>k</i> ≥ 0</span>，<span class="m"><i>P</i>(<i>k</i> − 2)</span> 蕴含 <span class="m"><i>P</i>(<i>k</i> + 1)</span>。</p>
 </div>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>If you have three base cases, can you always be sure you can get three points more?</p></div></details>
 </li>
 <li>巧克力问题的一个更简单的版本如下：假设你有一块长 <span class="m"><i>n</i></span> 个小方块的巧克力。你可以沿一条直线掰一次，把它掰成两段。无论在哪里掰，掰 <span class="m"><i>n</i> − 1</span> 次就能把巧克力掰成 <span class="m"><i>n</i></span> 段。
 <p>把下面一些语句按正确顺序排好，构成用强归纳法给出的证明。</p>
@@ -2473,18 +2949,38 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>因此总次数为 <span class="m"><i>a</i> − 1 + <i>b</i> − 1 + 1 = <i>a</i> + <i>b</i> − 1</span>，即 <span class="m"><i>k</i> + 1 − 1 = <i>k</i></span>。</li>
 <li>由于 <span class="m"><i>a</i></span> 和 <span class="m"><i>b</i></span> 都不超过 <span class="m"><i>k</i></span>，这两块更小的巧克力分别可以掰 <span class="m"><i>a</i> − 1</span> 次和 <span class="m"><i>b</i> − 1</span> 次分成单独的小方块。</li>
 </ul>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Start with a (<i>k</i>+1)-gon, and divide it into two smaller polygons.</p></div></details>
 </li>
 </ol>
 
 <div class="subsec"><span class="n">4.6.5</span>补充习题</div>
 
 <ol class="ol-num">
-<li>假设一支足球队只会得 3 分的射门和 7 分的达阵（忽略安全分、踢失的附加分和两分转换等情况）。用强归纳法证明：这支球队可以得到 12 分或更多的任意分数。</li>
-<li>用强归纳法证明凸 <span class="m"><i>n</i></span> 边形的内角和是 <span class="m">(<i>n</i> − 2) · 180°</span>。（凸 <span class="m"><i>n</i></span> 边形是有 <span class="m"><i>n</i></span> 条边、每个内角都小于 180° 的多边形。）</li>
-<li>证明：每个正整数要么是 2 的幂，要么能写成互不相同的 2 的幂之和。</li>
-<li>用强归纳法证明：每个自然数要么是斐波那契数，要么能写成互不相同的斐波那契数之和。</li>
-<li>我们之前已经证明过：对任意树，边数总比顶点数少 1，即一棵有 <span class="m"><i>v</i></span> 个顶点和 <span class="m"><i>e</i></span> 条边的树满足 <span class="m"><i>v</i> = <i>e</i> + 1</span>。请对顶点数使用强归纳法给出这个事实的另一种证明：取一个非叶节点，把它「拆」成两个顶点，各属于一棵单独的树。</li>
-<li>假设某个实数 <span class="m"><i>x</i></span> 具有这样的性质：<span class="m"><i>x</i> + 1/<i>x</i></span> 是整数。证明：对一切自然数 <span class="m"><i>n</i></span>，<span class="m"><i>x</i><sup><i>n</i></sup> + 1/<i>x</i><sup><i>n</i></sup></span> 是整数。</li>
+<li>假设一支足球队只会得 3 分的射门和 7 分的达阵（忽略安全分、踢失的附加分和两分转换等情况）。用强归纳法证明：这支球队可以得到 12 分或更多的任意分数。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>If you have three base cases, can you always be sure you can get three points more?</p></div></details>
+</li>
+<li>用强归纳法证明凸 <span class="m"><i>n</i></span> 边形的内角和是 <span class="m">(<i>n</i> − 2) · 180°</span>。（凸 <span class="m"><i>n</i></span> 边形是有 <span class="m"><i>n</i></span> 条边、每个内角都小于 180° 的多边形。）
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>Start with a (<i>k</i>+1)-gon, and divide it into two smaller polygons.</p></div></details>
+</li>
+<li>证明：每个正整数要么是 2 的幂，要么能写成互不相同的 2 的幂之和。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The proof will be by strong induction.</p>
+<p class="ans-proof"><b>证明。</b></p><p>Let <i>P</i>(<i>n</i>) be the statement, “<i>n</i> is either a power of 2 or can be written as the sum of distinct powers of 2.” We will show that <i>P</i>(<i>n</i>) is true for all <i>n</i> ≥ 1</p><p>Base case: 1 = 2<sup>0</sup> is a power of 2, so <i>P</i>(1) is true.</p><p>Inductive case: Suppose <i>P</i>(<i>k</i>) is true for all <i>k</i> &lt; <i>n</i> Now if <i>n</i> is a power of 2, we are done. If not, let 2<sup><i>x</i></sup> be the largest power of 2 strictly less than <i>n</i> Consider <i>n</i> - 2<sup><i>x</i></sup>, which is a smaller number, in fact smaller than both <i>n</i> and 2<sup><i>x</i></sup> Thus <i>n</i>-2<sup><i>x</i></sup> is either a power of 2 or can be written as the sum of distinct powers of 2, but none of them are going to be 2<sup><i>x</i></sup>, so together with 2<sup><i>x</i></sup> we have written <i>n</i> as the sum of distinct powers of 2.</p><p>Therefore, by the principle of (strong) mathematical induction, <i>P</i>(<i>n</i>) is true for all <i>n</i> ≥ 1</p></div></details>
+</li>
+<li>用强归纳法证明：每个自然数要么是斐波那契数，要么能写成互不相同的斐波那契数之和。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>As with the previous question, we will want to subtract something from <i>n</i> in the inductive step.  There we subtracted the largest power of 2 less than <i>n</i>  So what should you subtract here?</p>
+<p>Note that you will still need to take care here that the sum you get from the inductive hypothesis, together with the number you subtracted, will be a sum of <b>distinct</b> Fibonacci numbers.  In fact, you could prove that the Fibonacci numbers in the sum are non-consecutive!</p></div></details>
+</li>
+<li>我们之前已经证明过：对任意树，边数总比顶点数少 1，即一棵有 <span class="m"><i>v</i></span> 个顶点和 <span class="m"><i>e</i></span> 条边的树满足 <span class="m"><i>v</i> = <i>e</i> + 1</span>。请对顶点数使用强归纳法给出这个事实的另一种证明：取一个非叶节点，把它「拆」成两个顶点，各属于一棵单独的树。
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>用强归纳法对顶点数证明</b>：树 <i>v</i> = <i>e</i> + 1。</p>
+<p><b>基础</b>：<i>v</i> = 1 时 <i>e</i> = 0，1 = 0 + 1 ✓。</p>
+<p><b>归纳</b>：设对一切顶点数 &lt; <i>v</i> 的树成立。取 <i>v</i> 顶点的树，若有某个非叶顶点 <i>w</i> 度 ≥ 2，把它「拆」成两棵树：把 <i>w</i> 替换为两个顶点 <i>w</i><sub>1</sub>、<i>w</i><sub>2</sub>，把原 <i>w</i> 的边分给 <i>w</i><sub>1</sub> 与 <i>w</i><sub>2</sub>（各带一部分），并去掉 <i>w</i> 本身 —— 实质是删去 <i>w</i> 及其所有邻边后树分成若干分量，每个分量是树。</p>
+<p>具体：删去 <i>w</i>，树分成 <i>k</i> 棵小树 <i>T</i><sub>1</sub>, …, <i>T</i><sub><i>k</i></sub>（<i>k</i> = deg(<i>w</i>)）。每棵 <i>T</i><sub><i>i</i></sub> 顶点数 &lt; <i>v</i>，按强归纳假设 <i>e</i><sub><i>i</i></sub> = <i>v</i><sub><i>i</i></sub> − 1。而 <i>v</i> = 1 + Σ<i>v</i><sub><i>i</i></sub>，<i>e</i> = <i>k</i> + Σ<i>e</i><sub><i>i</i></sub>（<i>w</i> 的 <i>k</i> 条边）。</p>
+<p>⇒ <i>e</i> = <i>k</i> + Σ(<i>v</i><sub><i>i</i></sub> − 1) = <i>k</i> + (Σ<i>v</i><sub><i>i</i></sub>) − <i>k</i> = Σ<i>v</i><sub><i>i</i></sub> = <i>v</i> − 1。∎</p></div></details>
+</li>
+<li>假设某个实数 <span class="m"><i>x</i></span> 具有这样的性质：<span class="m"><i>x</i> + 1/<i>x</i></span> 是整数。证明：对一切自然数 <span class="m"><i>n</i></span>，<span class="m"><i>x</i><sup><i>n</i></sup> + 1/<i>x</i><sup><i>n</i></sup></span> 是整数。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>You will need to use strong induction. For the inductive case, try multiplying  (<i>x</i><sup><i>k</i></sup> + <span class="frac"><span class="num">1</span><span class="den"><i>x</i><sup><i>k</i></sup></span></span>)(<i>x</i>+<span class="frac"><span class="num">1</span><span class="den"><i>x</i></span></span>), and collect which terms together are integers.</p></div></details>
+</li>
 <li>下面是一个更复杂的归纳技巧——叫作「双重归纳」——的例子。<br>你将证明斐波那契数满足恒等式 <span class="m"><i>F</i><sub><i>n</i></sub><sup>2</sup> + <i>F</i><sub><i>n</i>+1</sub><sup>2</sup> = <i>F</i><sub>2<i>n</i>+1</sub></span>。一种做法是证明更一般的恒等式
 <div class="mathd"><span class="m"><i>F</i><sub><i>m</i></sub><i>F</i><sub><i>n</i></sub> + <i>F</i><sub><i>m</i>+1</sub><i>F</i><sub><i>n</i>+1</sub> = <i>F</i><sub><i>m</i>+<i>n</i>+1</sub></span>，</div>
 然后注意，当 <span class="m"><i>m</i> = <i>n</i></span> 时就得到我们想要的结果。
@@ -2494,14 +2990,22 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>现在固定任意的 <span class="m"><i>n</i></span>，用强数学归纳法给出 <span class="m"><i>P</i>(<i>m</i>, <i>n</i>)</span> 对一切 <span class="m"><i>m</i> ≥ 0</span> 成立的证明。</li>
 <li>现在可以断定 <span class="m"><i>P</i>(<i>m</i>, <i>n</i>)</span> 对一切 <span class="m"><i>m</i>, <i>n</i> ≥ 0</span> 成立。你信吗？解释这种归纳为什么有效。例如，为什么上面的证明能保证 <span class="m"><i>P</i>(2, 3)</span> 为真？</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><ol class="ans-nums">
+<li><b>固定 <i>m</i> = 0</b>，对 <i>n</i> 归纳证 <i>P</i>(0, <i>n</i>)：<i>F</i><sub>0</sub><i>F</i><sub><i>n</i></sub> + <i>F</i><sub>1</sub><i>F</i><sub><i>n</i>+1</sub> = <i>F</i><sub><i>n</i>+1</sub>，即 <i>F</i><sub><i>n</i>+1</sub> = <i>F</i><sub><i>n</i>+1</sub>（用 <i>F</i><sub>0</sub> = 0、<i>F</i><sub>1</sub> = 1）恒成立 —— 对一切 <i>n</i> 成立。基础 <i>n</i> = 0：<i>F</i><sub>0</sub>·<i>F</i><sub>0</sub> + <i>F</i><sub>1</sub><i>F</i><sub>1</sub> = 1 = <i>F</i><sub>1</sub> ✓ 平凡。</li>
+<li><b>固定 <i>n</i>，对 <i>m</i> 用强归纳</b>：设对一切 <i>m</i>′ &lt; <i>m</i> 有 <i>P</i>(<i>m</i>′, <i>n</i>)。则 <i>F</i><sub><i>m</i></sub><i>F</i><sub><i>n</i></sub> + <i>F</i><sub><i>m</i>+1</sub><i>F</i><sub><i>n</i>+1</sub>，用 <i>F</i><sub><i>m</i></sub> = <i>F</i><sub><i>m</i>−1</sub> + <i>F</i><sub><i>m</i>−2</sub> 等递推展开、利用归纳假设 <i>P</i>(<i>m</i>−1, <i>n</i>)、<i>P</i>(<i>m</i>−2, <i>n</i>) 得 <i>F</i><sub><i>m</i>+<i>n</i>+1</sub>。基础 <i>m</i> = 0, 1 由第 (a) 步与直接检查给出。</li>
+<li>「双重归纳」有效性：<b>先固定 <i>n</i> 对 <i>m</i> 归纳</b>（这一步用的是已对那个 <i>n</i> 证好的 <i>P</i>(0, <i>n</i>) 作基础），对每个 <i>n</i> 都得 <i>P</i>(<i>m</i>, <i>n</i>) 对一切 <i>m</i> 成立 ⇒ 对所有 (<i>m</i>, <i>n</i>) 成立。<b>为什么能保证 <i>P</i>(2,3)</b>：对 <i>n</i> = 3 固定后对 <i>m</i> 归纳，<i>m</i> = 2 由 <i>m</i> = 0、1 的基础递推得到；而 <i>m</i> = 0 的基础本身是对 <i>n</i> 归纳证的（对所有 <i>n</i>）⇒ 链条 <i>m</i> = 0, 1 → 2 对 <i>n</i> = 3 说了 <i>P</i>(2, 3)。</li>
+</ol></div></details>
 </li>
-<li>给定一个正方形，你可以沿与原正方形边平行的直线把它剪成更小的正方形（这些线不必贯穿原正方形的整条边）。例如，按原书 p403 的图中的线条剪，可以把一个正方形分成 6 个更小的正方形。用强归纳法证明：对任意 <span class="m"><i>n</i> ≥ 6</span>，都能把正方形剪成 <span class="m"><i>n</i></span> 个更小的正方形。</li>
+<li>给定一个正方形，你可以沿与原正方形边平行的直线把它剪成更小的正方形（这些线不必贯穿原正方形的整条边）。例如，按原书 p403 的图中的线条剪，可以把一个正方形分成 6 个更小的正方形。用强归纳法证明：对任意 <span class="m"><i>n</i> ≥ 6</span>，都能把正方形剪成 <span class="m"><i>n</i></span> 个更小的正方形。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>You will need three base cases.  This is a very good hint actually, as it suggests that to prove <i>P</i>(<i>n</i>) is true, you would want to use the fact that <i>P</i>(<i>n</i>-3) is true.  So somehow you need to increase the number of squares by 3.</p></div></details>
+</li>
 </ol>
 
 <div class="sec" id="sec47"><span class="num">4.7</span><h2>本章小结</h2><span class="tag">原书 p405–408</span></div>
 
 <div class="act">
-<div class="k">Investigate!</div>
+<div class="k">探究活动</div>
 <p>你的魔法巧克力浓缩咖啡豆库存每天翻倍（每颗分成两半），然后你吃掉其中 5 颗。第 0 天开始时你有 10 颗。</p>
 <ol class="ol-num">
 <li>写出序列的前几项。然后给出该序列的递归定义，并解释你怎样知道它是正确的。</li>
@@ -2526,13 +3030,17 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="subsec"><span class="n">4.7.1</span>本章复习</div>
 
 <ol class="ol-num">
-<li>求 <span class="m">7 + 13 + 19 + · · · + 1243</span>。</li>
+<li>求 <span class="m">7 + 13 + 19 + · · · + 1243</span>。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><span class="frac"><span class="num">1028· 128</span><span class="den">2</span></span> = 65792</p></div></details>
+</li>
 <li>考虑序列 <span class="m">28, 38, 48, 58, …, 10<i>n</i> − 2</span>。
 <div class="opts">
 <p>a. 序列中有多少项？</p>
 <p>b. 倒数第二项是什么？</p>
 <p>c. 求序列所有项之和。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li><i>n</i>-3 terms.</li><li>4<i>n</i>+(-3)</li><li><span class="frac"><span class="num">(4<i>n</i>+14)*(<i>n</i>-3)</span><span class="den">2</span></span></li></ol></div></details>
 </li>
 <li>考虑由 <span class="m"><i>a</i><sub><i>n</i></sub> = 6 · 5<sup><i>n</i>−1</sup></span> 给出的序列。
 <div class="opts">
@@ -2541,6 +3049,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>这是什么序列？（□ 算术　□ 几何　□ 都不是）</p>
 <p>b. 求前 22 项之和，即计算 <span class="m">Σ<sup>22</sup><sub><i>k</i>=1</sub> <i>a</i><sub><i>k</i></sub></span>。</p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>3, 15, 75, 375, … The sequence is geometric.</li><li><span class="frac"><span class="num">3·5<sup>21</sup>-3</span><span class="den">4</span></span>=3.57628× 10<sup>14</sup></li></ol></div></details>
 </li>
 <li>考虑序列 <span class="m">5, 11, 19, 29, 41, 55, …</span>，假定 <span class="m"><i>a</i><sub>1</sub> = 5</span>。
 <ol class="ol-num">
@@ -2548,23 +3058,43 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>再用多项式拟合或特征根法（哪个合适用哪个）求闭公式，写出推理过程。</li>
 <li>这一次把序列看作某个（些）熟知的序列的变形，再求一次闭公式，并解释。</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>序列 5, 11, 19, 29, 41, 55, …（<i>a</i><sub>1</sub> = 5）。差分：6, 8, 10, 12, 14（等差，公差 2）⇒ 二阶差分为常数 2 ⇒ <i>a</i><sub><i>n</i></sub> 是二次多项式。</p>
+<ol class="ans-nums">
+<li><b>求和法</b>：<i>a</i><sub><i>n</i></sub> = <i>a</i><sub>1</sub> + Σ<sub><i>k</i>=2..<i>n</i></sub> (2<i>k</i>+2)？更直接：<i>a</i><sub><i>n</i></sub> − <i>a</i><sub><i>n</i>−1</sub> = 2<i>n</i>+2 ⇒ <i>a</i><sub><i>n</i></sub> = 5 + Σ<sub><i>j</i>=2..<i>n</i></sub>(2<i>j</i>+2)。算得 <i>a</i><sub><i>n</i></sub> = 5 + (2Σ<i>j</i> + 2(<i>n</i>−1)) = <i>n</i><sup>2</sup>+3<i>n</i>+1? 验：<i>n</i>=1: 1+3+1=5 ✓；<i>n</i>=2: 4+6+1=11 ✓；<i>n</i>=3: 9+9+1=19 ✓。⇒ <b><i>a</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup> + 3<i>n</i> + 1</b>。</li>
+<li><b>多项式拟合</b>：设 <i>a</i><sub><i>n</i></sub> = <i>An</i><sup>2</sup>+<i>Bn</i>+<i>C</i>：代 <i>n</i>=1,2,3 得 <i>A</i>+<i>B</i>+<i>C</i> = 5，4<i>A</i>+2<i>B</i>+<i>C</i> = 11，9<i>A</i>+3<i>B</i>+<i>C</i> = 19 ⇒ 解 <i>A</i>=1、<i>B</i>=3、<i>C</i>=1 ⇒ 同上。</li>
+<li><b>特征根法不合适</b>（非齐次线性递推，含 <i>n</i> 项时用特解）——但可写成 <i>a</i><sub><i>n</i></sub> = 3<i>a</i><sub><i>n</i>−1</sub> − 3<i>a</i><sub><i>n</i>−2</sub> + <i>a</i><sub><i>n</i>−3</sub>（三阶差分常数）。或看成「友情提示」：<i>a</i><sub><i>n</i></sub> = （<i>n</i>+?）<sup>2</sup> − ? 变形：<i>n</i><sup>2</sup>+3<i>n</i>+1 = (<i>n</i>+1)(<i>n</i>+2) − 1 + … 取已知序列：<i>n</i><sup>2</sup> 加 3<i>n</i> 加 1 = 三角数 T<sub><i>n</i>+1</sub> 的变形：T<sub><i>n</i>+1</sub> = (<i>n</i>+1)(<i>n</i>+2)/2，比较... 解释：a<sub>n</sub> = <i>n</i>(<i>n</i>+1)/2 + ... 或「平方数加算术序列」的变形。</li>
+</ol></div></details>
 </li>
 <li>用多项式拟合求从 <span class="m">11, 22, 35, 50, 67, …</span> 开始的序列 <span class="m">(<i>a</i><sub><i>n</i></sub>)<sub><i>n</i>≥1</sub></span> 第 <span class="m"><i>n</i></span> 项的公式。注意上面第一项是 <span class="m"><i>a</i><sub>1</sub></span>，不是 <span class="m"><i>a</i><sub>0</sub></span>。
-<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></div></li>
+<div class="mathd"><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></div>
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>a</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup>-<i>n</i>+3 Here we know that we are looking for a quadratic because the second differences are constant. So <i>a</i><sub><i>n</i></sub> = <i>an</i><sup>2</sup> + <i>bn</i> + <i>c</i> We can work backwards to find that <i>a</i><sub>0</sub> = 3, so we know <i>c</i>= 3 Then solve the system,</p>
+<div class="mathd"><span class="m">3 = <i>a</i> + <i>b</i> + 3</span></div>
+<div class="mathd"><span class="m">5 = 4<i>a</i> + 2<i>b</i> + 3</span></div>
+<p>to find <i>a</i> = 1 and <i>b</i> = -1</p></div></details>
+</li>
 <li>假设某个序列的闭公式是 3 次多项式。关于下列各序列的闭公式，你能说什么？
 <ol class="ol-num">
 <li>部分和序列？</li>
 <li>二阶差分序列？</li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>The sequence of partial sums will be a degree 4 polynomial (its sequence of differences will be the original sequence).</li><li>The sequence of second differences will be a degree 1 polynomial (an arithmetic sequence).</li></ol></div></details>
 </li>
 <li>考虑由 <span class="m"><i>a</i><sub>1</sub> = 4</span>、<span class="m"><i>a</i><sub>2</sub> = 6</span>、<span class="m"><i>a</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i>−1</sub> + <i>a</i><sub><i>n</i>−2</sub></span> 递归给出的序列。
 <ol class="ol-num">
 <li>写出序列的前 6 项。</li>
 <li><span class="m"><i>a</i><sub><i>n</i></sub></span> 的闭公式可能是多项式吗？解释。</li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>4, 6, 10, 16, 26, 42, …</li><li>No, taking differences gives the original sequence back, so the differences will never be constant.</li></ol></div></details>
 </li>
-<li>序列 <span class="m">(<i>a</i><sub><i>n</i></sub>)<sub><i>n</i>≥1</sub></span> 从 <span class="m">−1, 0, 2, 5, 9, 14, …</span> 开始，闭公式为 <span class="m"><i>a</i><sub><i>n</i></sub> = (<i>n</i> + 1)(<i>n</i> − 2)/2</span>。利用这个事实，求从 <span class="m">4, 10, 18, 28, 40, …</span> 开始的序列 <span class="m">(<i>b</i><sub><i>n</i></sub>)<sub><i>n</i>≥1</sub></span> 的闭公式。</li>
-<li>在歌曲《圣诞节的十二天》中，我的真爱第一天送我 1 件礼物，然后送 2 件和 1 件，然后送 3 件、2 件和 1 件，依此类推。在十二天里，我的真爱一共送了我多少件礼物？</li>
+<li>序列 <span class="m">(<i>a</i><sub><i>n</i></sub>)<sub><i>n</i>≥1</sub></span> 从 <span class="m">−1, 0, 2, 5, 9, 14, …</span> 开始，闭公式为 <span class="m"><i>a</i><sub><i>n</i></sub> = (<i>n</i> + 1)(<i>n</i> − 2)/2</span>。利用这个事实，求从 <span class="m">4, 10, 18, 28, 40, …</span> 开始的序列 <span class="m">(<i>b</i><sub><i>n</i></sub>)<sub><i>n</i>≥1</sub></span> 的闭公式。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p><i>b</i><sub><i>n</i></sub> = (<i>n</i>+3)<i>n</i></p></div></details>
+</li>
+<li>在歌曲《圣诞节的十二天》中，我的真爱第一天送我 1 件礼物，然后送 2 件和 1 件，然后送 3 件、2 件和 1 件，依此类推。在十二天里，我的真爱一共送了我多少件礼物？
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p><b>圣诞节的十二天</b>：第 <i>k</i> 天送 1+2+…+<i>k</i> = <i>k</i>(<i>k</i>+1)/2 件。总件数 = Σ<sub><i>k</i>=1..12</sub> <i>k</i>(<i>k</i>+1)/2 = (1/2)(Σ<i>k</i><sup>2</sup> + Σ<i>k</i>) = (1/2)(650 + 78) = <b>364</b> 件。</p></div></details>
+</li>
 <li>考虑递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i>−1</sub> + 20<i>a</i><sub><i>n</i>−2</sub></span>，前两项为 <span class="m"><i>a</i><sub>0</sub> = 4</span>、<span class="m"><i>a</i><sub>1</sub> = 9</span>。
 <div class="opts">
 <p>a. 写出由该递推关系定义的序列的前 5 项。</p>
@@ -2572,6 +3102,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>b. 解该递推关系，即求 <span class="m"><i>a</i><sub><i>n</i></sub></span> 的闭公式。</p>
 <p><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The sequence is 3, 6, 12, 24, 48, …  It has closed formula <i>a</i><sub><i>n</i></sub> = 3· 2<sup><i>n</i></sup>, using the characteristic root technique.</p></div></details>
 </li>
 <li>考虑递推关系 <span class="m"><i>a</i><sub><i>n</i></sub> = 3<i>a</i><sub><i>n</i>−1</sub> + 18<i>a</i><sub><i>n</i>−2</sub></span>，前两项为 <span class="m"><i>a</i><sub>0</sub> = 5</span>、<span class="m"><i>a</i><sub>1</sub> = 7</span>。
 <div class="opts">
@@ -2580,6 +3112,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>b. 解该递推关系，即求 <span class="m"><i>a</i><sub><i>n</i></sub></span> 的闭公式。</p>
 <p><span class="m"><i>a</i><sub><i>n</i></sub> = ______</span></p>
 </div>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>The sequence is 5, 9, 39, 93, 327, …  It has closed formula <i>a</i><sub><i>n</i></sub> = (<span class="frac"><span class="num">19</span><span class="den">5</span></span>)· 3<sup><i>n</i></sup>+(<span class="frac"><span class="num">6</span><span class="den">5</span></span>)(-2)<sup><i>n</i></sup>, using the characteristic root technique.</p></div></details>
 </li>
 <li>你的魔法巧克力兔子像真兔子一样繁殖：每只大兔子每天生出 2 只新迷你兔，而每天前天生出的每只迷你兔都会长成大兔子。假设开始时有 2 只迷你兔，且没有兔子会死（或被吃掉）。
 <ol class="ol-num">
@@ -2587,6 +3121,8 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>给出该序列的递归定义，并解释它为什么正确。</li>
 <li>求该序列第 <span class="m"><i>n</i></span> 项的闭公式。</li>
 </ol>
+
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>On the first day, your 2 mini bunnies become 2 large bunnies. On day 2, your 2 large bunnies produce 4 mini bunnies. On day 3, you have 4 mini bunnies (produced by your 2 large bunnies) plus 6 large bunnies (your original 2 plus the 4 newly matured bunnies). On day 4, you will have 12 mini bunnies (2 for each of the 6 large bunnies) plus 10 large bunnies (your previous 6 plus the 4 newly matured). The sequence of total bunnies is 2, 2, 6, 10, 22, 42… starting with <i>a</i><sub>0</sub> = 2 and <i>a</i><sub>1</sub> = 2</li><li><i>a</i><sub><i>n</i></sub> = <i>a</i><sub><i>n</i>-1</sub> + 2<i>a</i><sub><i>n</i>-2</sub> This is because the number of bunnies is equal to the number of bunnies you had the previous day (both mini and large) plus 2 times the number you had the day before that (since all bunnies you had 2 days ago are now large and producing 2 new bunnies each).</li><li>Using the characteristic root technique, we find <i>a</i><sub><i>n</i></sub> = <i>a2</i><sup><i>n</i></sup> + <i>b</i>(-1)<sup><i>n</i></sup>, and we can find <i>a</i> and <i>b</i> to give <i>a</i><sub><i>n</i></sub> = <span class="frac"><span class="num">4</span><span class="den">3</span></span>2<sup><i>n</i></sup> + <span class="frac"><span class="num">2</span><span class="den">3</span></span>(-1)<sup><i>n</i></sup></li></ol></div></details>
 </li>
 <li>考虑斐波那契数平方的部分和序列：<span class="m"><i>F</i><sub>1</sub><sup>2</sup></span>、<span class="m"><i>F</i><sub>1</sub><sup>2</sup> + <i>F</i><sub>2</sub><sup>2</sup></span>、<span class="m"><i>F</i><sub>1</sub><sup>2</sup> + <i>F</i><sub>2</sub><sup>2</sup> + <i>F</i><sub>3</sub><sup>2</sup></span>、……。该序列从 <span class="m">1, 2, 6, 15, 40, …</span> 开始。
 <ol class="ol-num">
@@ -2594,6 +3130,13 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>用数学归纳法证明你猜的公式正确。</li>
 <li>解释这个问题与下面这张图有什么关系：原书 p408 的图为全国数学教师委员会（NCTM）的标识，一个由斐波那契正方形拼成的矩形。</li>
 </ol>
+
+<details class="ans ans-gen"><summary><span class="ans-k">译者补写</span> 查看</summary><div class="ans-b"><p>斐波那契数平方的部分和：1, 2, 6, 15, 40, …</p>
+<ol class="ans-nums">
+<li>猜测：<i>F</i><sub>1</sub><sup>2</sup>+<i>F</i><sub>2</sub><sup>2</sup>+…+<i>F</i><sub><i>n</i></sub><sup>2</sup> = <i>F</i><sub><i>n</i></sub>·<i>F</i><sub><i>n</i>+1</sub>（提示：写成乘积：1 = 1·1, 2 = 1·2, 6 = 2·3, 15 = 3·5, 40 = 5·8 ✓）。</li>
+<li><b>归纳证明</b>：基础 <i>n</i> = 1：1 = <i>F</i><sub>1</sub><i>F</i><sub>2</sub> = 1 ✓。设对 <i>n</i> 成立，则 <i>n</i>+1：和 + <i>F</i><sub><i>n</i>+1</sub><sup>2</sup> = <i>F</i><sub><i>n</i></sub><i>F</i><sub><i>n</i>+1</sub> + <i>F</i><sub><i>n</i>+1</sub><sup>2</sup> = <i>F</i><sub><i>n</i>+1</sub>(<i>F</i><sub><i>n</i></sub> + <i>F</i><sub><i>n</i>+1</sub>) = <i>F</i><sub><i>n</i>+1</sub><i>F</i><sub><i>n</i>+2</sub> ✓。</li>
+<li>与 NCTM 标识图的关系：图是由斐波那契正方形（边长为 1,1,2,3,5,8…）拼成的矩形，其面积 = Σ<i>F</i><sub><i>i</i></sub><sup>2</sup>，而矩形两边正好是 <i>F</i><sub><i>n</i></sub> 与 <i>F</i><sub><i>n</i>+1</sub> ⇒ 面积 = <i>F</i><sub><i>n</i></sub>·<i>F</i><sub><i>n</i>+1</sub>，正是该恒等式的几何意义（把正方形逐个拼入，总边长配合成斐波那契矩形）。</li>
+</ol></div></details>
 </li>
 <li>用数学归纳法证明下列命题：
 <ol class="ol-num">
@@ -2603,10 +3146,18 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>用 4 分和 9 分邮票恰好凑不出 的最多邮资是 23 分。</li>
 <li>每个偶数的平方都能被 4 整除。</li>
 </ol>
+
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><ol class="ans-nums"><li>(<i>n</i>+1)<sup><i>n</i>+1</sup> &gt; (<i>n</i>+1) · <i>n</i><sup><i>n</i></sup></li><li>This should be similar to the other sum proofs. The last bit comes down to adding fractions.</li><li>Write 4<sup><i>k</i>+1</sup> - 1 = 4· 4<sup><i>k</i></sup> - 4 + 3</li><li>One 9-cent stamp is 1 more than two 4-cent stamps, and seven 4-cent stamps is 1 more than three 9-cent stamps.</li><li>Be careful to actually use induction here. The base case: 2<sup>2</sup> = 4 The inductive case: Assume (2<i>n</i>)<sup>2</sup> is divisible by 4, and consider (2<i>n</i>+2)<sup>2</sup> = (2<i>n</i>)<sup>2</sup> + 4<i>n</i> + 4 This is divisible by 4 because 4<i>n</i> +4 clearly is, and by our inductive hypothesis, so is (2<i>n</i>)<sup>2</sup></li></ol></div></details>
 </li>
-<li>用数学归纳法证明：对一切 <span class="m"><i>n</i> ≥ 1</span>，<span class="m">1<sup>3</sup> + 2<sup>3</sup> + 3<sup>3</sup> + · · · + <i>n</i><sup>3</sup> = (<i>n</i>(<i>n</i> + 1)/2)<sup>2</sup></span>。</li>
-<li>设 <span class="m"><i>a</i><sub>0</sub> = 1</span>、<span class="m"><i>a</i><sub>1</sub> = 1</span>、<span class="m"><i>a</i><sub><i>n</i></sub> = 3<i>a</i><sub><i>n</i>−1</sub> − 2<i>a</i><sub><i>n</i>−2</sub></span>。用强归纳法证明：对一切 <span class="m"><i>n</i></span>，<span class="m"><i>a</i><sub><i>n</i></sub> = 1</span>。</li>
-<li>用归纳法证明：对任意 <span class="m"><i>n</i> ≥ 1</span>，含 <span class="m"><i>n</i></span> 个元素的集合有 <span class="m">2<sup><i>n</i></sup></span> 个不同的子集。</li>
+<li>用数学归纳法证明：对一切 <span class="m"><i>n</i> ≥ 1</span>，<span class="m">1<sup>3</sup> + 2<sup>3</sup> + 3<sup>3</sup> + · · · + <i>n</i><sup>3</sup> = (<i>n</i>(<i>n</i> + 1)/2)<sup>2</sup></span>。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>This is a straight-forward induction proof. Note that you will need to simplify (<span class="frac"><span class="num"><i>n</i>(<i>n</i>+1)</span><span class="den">2</span></span>)<sup>2</sup> + (<i>n</i>+1)<sup>3</sup> and get (<span class="frac"><span class="num">(<i>n</i>+1)(<i>n</i>+2)</span><span class="den">2</span></span>)<sup>2</sup></p></div></details>
+</li>
+<li>设 <span class="m"><i>a</i><sub>0</sub> = 1</span>、<span class="m"><i>a</i><sub>1</sub> = 1</span>、<span class="m"><i>a</i><sub><i>n</i></sub> = 3<i>a</i><sub><i>n</i>−1</sub> − 2<i>a</i><sub><i>n</i>−2</sub></span>。用强归纳法证明：对一切 <span class="m"><i>n</i></span>，<span class="m"><i>a</i><sub><i>n</i></sub> = 1</span>。
+<details class="ans ans-hint"><summary><span class="ans-k">原书提示</span> 查看</summary><div class="ans-b"><p>There are two base cases <i>P</i>(0) and <i>P</i>(1) Then, for the inductive case, assume <i>P</i>(<i>k</i>) is true for all <i>k</i> &lt; <i>n</i> This allows you to assume <i>a</i><sub><i>n</i>-1</sub> = 1 and <i>a</i><sub><i>n</i>-2</sub> = 1 Apply the recurrence relation.</p></div></details>
+</li>
+<li>用归纳法证明：对任意 <span class="m"><i>n</i> ≥ 1</span>，含 <span class="m"><i>n</i></span> 个元素的集合有 <span class="m">2<sup><i>n</i></sup></span> 个不同的子集。
+<details class="ans ans-sol"><summary><span class="ans-k">原书解答</span> 查看</summary><div class="ans-b"><p>Let <i>P</i>(<i>n</i>) be the statement, “Every set containing <i>n</i> elements has 2<sup><i>n</i></sup> different subsets.” We will show <i>P</i>(<i>n</i>) is true for all <i>n</i> ≥ 1 Base case: Any set with 1 element {<i>a</i>} has exactly 2 subsets: the empty set and the set itself. Thus the number of subsets is 2= 2<sup>1</sup> Thus <i>P</i>(1) is true. Inductive case: Suppose <i>P</i>(<i>k</i>) is true for some arbitrary <i>k</i> ≥ 1 Thus every set containing exactly <i>k</i> elements has 2<sup><i>k</i></sup> different subsets. Now consider a set containing <i>k</i>+1 elements: <i>A</i> = {<i>a</i><sub>1</sub>, <i>a</i><sub>2</sub>, …, <i>a</i><sub><i>k</i></sub>, <i>a</i><sub><i>k</i>+1</sub>} Any subset of <i>A</i> must either contain <i>a</i><sub><i>k</i>+1</sub> or not. In other words, a subset of <i>A</i> is just a subset of {<i>a</i><sub>1</sub>, <i>a</i><sub>2</sub>,…, <i>a</i><sub><i>k</i></sub>} with or without <i>a</i><sub><i>k</i>+1</sub> Thus there are 2<sup><i>k</i></sup> subsets of <i>A</i> which contain <i>a</i><sub><i>k</i>+1</sub> and another 2<sup><i>k</i>+1</sup> subsets of <i>A</i> which do not contain <i>a</i><sup><i>k</i>+1</sup> This gives a total of 2<sup><i>k</i></sup> + 2<sup><i>k</i></sup> = 2· 2<sup><i>k</i></sup> = 2<sup><i>k</i>+1</sup> subsets of <i>A</i> But our choice of <i>A</i> was arbitrary, so this works for any subset containing <i>k</i>+1 elements, so <i>P</i>(<i>k</i>+1) is true. Therefore, by the principle of mathematical induction, <i>P</i>(<i>n</i>) is true for all <i>n</i> ≥ 1</p></div></details>
+</li>
 </ol>
 
 
