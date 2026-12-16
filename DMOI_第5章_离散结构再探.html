@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 5 章 离散结构再探 · DMOI 中文译本</title>
+<!--
+  双栏文档站主题模板（2026-11-10 用户指定，后续生成 HTML 优先套用）
+  用法：复制本文件 → 改 <title>、brand、nav 章节、右侧内容 → 保持 CSS 与末尾 JS 不动。
+  组件齐全：章节锚点+滚动高亮 / 数据卡 / 条目卡 / 路径代码块 / 表格 / 折叠区 / 命令块 / 提示块 / 回到顶部。
+  若需要「勾选条目 → 批量生成含备份的命令」，参考成品 注册表失效项扫描清单.html 的 JS。
+  配色/排版不要改：冷调低饱和、全无衬线、单主色、细边框、无渐变无阴影。
+-->
+<style>
+:root{
+  --bg:#F7F9FA; --paper:#FFFFFF; --ink:#22272B; --ink2:#66727B; --ink3:#94A0A8;
+  --line:#E2E7EB; --line2:#EDF0F3; --code:#F5F7F9;
+  --accent:#3B5A6A; --accent-soft:#EAF0F3; --accent-line:#C9D6DE;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.72;-webkit-font-smoothing:antialiased}
+.layout{display:flex;align-items:flex-start;max-width:1320px;margin:0 auto;min-height:100vh}
+
+.sidebar{position:sticky;top:0;flex:0 0 238px;width:238px;height:100vh;overflow-y:auto;background:var(--paper);border-right:1px solid var(--line);padding:26px 18px 22px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:26px}
+.brand .sq{width:22px;height:22px;border-radius:5px;background:var(--accent);flex:0 0 auto}
+.brand .t{font-size:13px;font-weight:600;letter-spacing:-.01em}
+.brand .s{font-size:11px;color:var(--ink3)}
+.nav-label{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink3);margin:0 0 9px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--ink2);font-size:12.5px;padding:7px 9px;border-radius:5px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.nav a span{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.nav a:hover{background:var(--accent-soft);color:var(--accent)}
+.nav a.on{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.nav a.on span{color:var(--accent)}
+.side-rule{height:1px;background:var(--line);margin:22px 0 18px}
+.side-block{margin-bottom:20px}
+.side-block .k{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink3);margin-bottom:8px}
+.side-block .row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);padding:3px 0}
+.side-block .row b{font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.side-status{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:9px 11px;font-size:11.5px;color:var(--accent);line-height:1.6;margin-bottom:18px}
+.side-foot{margin-top:auto;font-size:11px;color:var(--ink3);line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+
+.content{flex:1;min-width:0;max-width:960px;padding:38px 40px 76px}
+.masthead{padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--accent);margin-bottom:11px}
+h1{font-family:var(--sans);font-size:29px;font-weight:600;letter-spacing:-.025em;line-height:1.3;margin:0 0 9px}
+.masthead .meta{color:var(--ink2);font-size:12.5px;margin:0}
+
+.notice{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:14px 17px;margin-bottom:24px;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.notice b{color:var(--accent);font-weight:600}
+
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:26px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 15px 15px}
+.stat .n{font-family:var(--sans);font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-.035em;color:var(--ink)}
+.stat .l{color:var(--ink2);font-size:11.5px;margin-top:4px}
+
+.toolbar{position:sticky;top:12px;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-bottom:26px}
+.toolbar .lead{font-size:12.5px;color:var(--ink2)}
+.toolbar .lead b{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--accent);margin:0 3px}
+.toolbar .spacer{flex:1}
+
+.sec{scroll-margin-top:76px;margin:36px 0 14px;display:flex;align-items:center;gap:11px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.sec .num{font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.08em;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.sec h2{font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:-.015em;margin:0}
+.tag{font-size:11px;padding:2px 9px;border:1px solid var(--line);border-radius:5px;margin-left:auto;color:var(--ink2);background:var(--paper);white-space:nowrap}
+
+.item{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 19px 17px;margin-bottom:10px;transition:background .15s,border-color .15s}
+.item.picked{background:#F8FAFB;border-color:var(--accent-line)}
+.item h3{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0 0 9px}
+.item h3 .idx{font-size:11px;font-weight:600;color:var(--ink3);margin-right:10px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.item.picked h3 .idx{color:var(--accent)}
+.note{color:var(--ink3);font-size:11.5px;font-weight:400}
+.path{display:block;font-family:var(--mono);font-size:11.5px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-radius:5px;padding:6px 10px;margin:7px 0;word-break:break-all;color:#4B555C}
+.why{color:var(--ink2);font-size:12.5px;margin:9px 0 12px}
+code{font-family:var(--mono);font-size:11.5px;background:var(--code);padding:1px 5px;border-radius:3px;color:#4B555C}
+.cmdrow{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding-top:11px;border-top:1px solid var(--line2)}
+.pick{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);cursor:pointer;user-select:none;margin-right:auto}
+.pick input{accent-color:var(--accent);width:14px;height:14px;cursor:pointer}
+button{font:inherit;font-size:11.5px;letter-spacing:.01em;padding:5px 12px;border:1px solid var(--line);background:transparent;border-radius:5px;cursor:pointer;color:var(--ink2);transition:all .15s}
+button:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{border-color:var(--accent);color:var(--accent)}
+button.primary:hover:not(:disabled){background:var(--accent);color:#fff}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--ink2);background:#F7F9FA}
+tr:last-child td{border-bottom:none}
+td b{font-weight:600;color:var(--ink)}
+
+details{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:0 18px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;font-size:13px;font-weight:500;padding:13px 0;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:17px;font-family:var(--mono);color:var(--ink3);font-size:14px}
+details[open] summary::before{content:"−"}
+details[open] summary{border-bottom:1px solid var(--line2)}
+details ul{margin:12px 0 14px;padding-left:22px;color:var(--ink2);font-size:12.5px}
+details li{margin-bottom:6px}
+
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:15px 17px;overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:#4B555C;margin:0 0 14px}
+.callout{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 17px;font-size:12.5px;color:var(--ink2)}
+.callout b{color:var(--accent)}
+
+.foot{margin-top:42px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink3);font-size:11.5px;line-height:1.8}
+.foot code{font-size:11px}
+
+.to-top{position:fixed;right:26px;bottom:26px;z-index:20;display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--accent);font-size:11.5px;letter-spacing:.01em;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s,border-color .15s,background .15s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{border-color:var(--accent);background:var(--accent-soft)}
+.to-top svg{width:12px;height:12px;display:block;flex:0 0 auto}
+.to-top:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){.to-top{right:14px;bottom:14px}}
+
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  .sidebar{position:static;width:100%;height:auto;flex:none;border-right:none;border-bottom:1px solid var(--line);padding:16px 18px}
+  .brand{margin-bottom:14px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px}
+  .nav a{border-left:none;border-bottom:2px solid transparent;border-radius:4px}
+  .nav a.on{border-left:none;border-bottom-color:var(--accent)}
+  .side-rule,.side-block,.side-status,.side-foot{display:none}
+  .content{padding:26px 18px 60px;max-width:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .sec{scroll-margin-top:70px}
+  h1{font-size:25px}
+}
+@media print{
+  body{background:#fff}.sidebar{display:none}.content{padding:0;max-width:none}
+  .toolbar,button,.pick{display:none!important}
+  .item,details,.stat,.table-wrap{break-inside:avoid}
+}
+
+/* ============================================================
+   DMOI 中文译本原书风覆盖层
+   目标：贴近原版 PDF（LaTeX/Computer Modern 书页）——纯黑白、衬线、
+   窄版心、行内粗体标签、两栏习题、章节首页、首字下沉、页眉页脚。
+   注入位置在模板样式块结束标签之前，故同名规则后置覆盖；模板 CSS/JS 不动。
+   ============================================================ */
+:root{
+  --bg:#FFFFFF; --paper:#FFFFFF; --ink:#111111; --ink2:#333333; --ink3:#666666;
+  --line:#999999; --line2:#CCCCCC; --code:#FFFFFF;
+  --accent:#111111; --accent-soft:#F2F2F2; --accent-line:#999999;
+  --sans:"Times New Roman","SimSun","Songti SC","Noto Serif CJK SC",Georgia,serif;
+  --serif:"Times New Roman","SimSun","Songti SC","Noto Serif CJK SC",Georgia,serif;
+  --math:"Cambria Math","STIX Two Math","Segoe UI Symbol","Times New Roman",serif;
+  --mono:"Cambria Math","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.layout{display:flex;align-items:flex-start;max-width:1120px;margin:0 auto;min-height:100vh;background:#fff}
+
+/* ---- 侧栏：素净黑白，像书前附页 ---- */
+.sidebar{position:sticky;top:0;flex:0 0 214px;width:214px;height:100vh;overflow-y:auto;background:#fff;border-right:1px solid var(--line2);padding:30px 16px 22px;display:flex;flex-direction:column;font-family:var(--serif)}
+.brand{display:block;gap:0;margin-bottom:22px}
+.brand .sq{display:none}
+.brand .t{font-size:14px;font-weight:700;letter-spacing:0}
+.brand .s{font-size:11px;color:var(--ink3);font-style:italic;margin-top:3px}
+.nav-label{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--ink3);margin:0 0 8px;text-transform:uppercase}
+.nav{display:flex;flex-direction:column;gap:0}
+.nav a{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--ink2);font-size:12.5px;padding:5px 4px;border-radius:0;border-left:2px solid transparent;transition:none}
+.nav a span{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;letter-spacing:0}
+.nav a:hover{background:none;color:#000;text-decoration:underline}
+.nav a.on{background:none;color:#000;border-left-color:#111;font-weight:700}
+.nav a.on span{color:#111}
+.side-rule{height:1px;background:var(--line2);margin:20px 0 16px}
+.side-block{margin-bottom:18px}
+.side-block .k{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--ink3);margin-bottom:6px}
+.side-block .row{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink2);padding:2px 0}
+.side-block .row b{font-weight:700;color:#111;font-variant-numeric:tabular-nums}
+.side-status{background:none;border:0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);border-radius:0;padding:8px 0;font-size:11px;color:var(--ink2);line-height:1.65;margin-bottom:16px}
+.side-status b{color:#111}
+.side-foot{margin-top:auto;font-size:10.5px;color:var(--ink3);line-height:1.7;border-top:1px solid var(--line2);padding-top:12px;font-style:italic}
+
+/* ---- 正文区：窄版心、书页感 ---- */
+.content{flex:1;min-width:0;max-width:none;padding:36px 30px 80px;background:#fff}
+.content::before{content:"0. Introduction and Preliminaries";display:block;max-width:625px;margin:0 auto 24px;padding-bottom:6px;border-bottom:1px solid var(--line2);font-style:italic;font-size:11.5px;color:var(--ink3);letter-spacing:.02em}
+
+/* 章节首页：右上 CHAPTER 1 + 横线 + 居中章名 + 横线 */
+.masthead{padding:0;margin:0 0 26px;border-bottom:0;text-align:center}
+.masthead .eyebrow{font-size:0;letter-spacing:.2em;color:#111;margin:0 0 0;font-weight:700;text-align:right;border-bottom:1px solid #111;padding-bottom:5px}
+.masthead .eyebrow::after{content:"CHAPTER 0";font-size:15px;letter-spacing:.2em;font-weight:700}
+.masthead h1{font-family:var(--serif);font-size:25px;font-weight:700;letter-spacing:0;line-height:1.3;margin:0 0 14px;border-bottom:1px solid #111;padding:16px 0 12px}
+.masthead .meta{color:var(--ink2);font-size:12px;font-style:italic;margin:0 0 4px}
+.notice{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;margin:0 0 22px;font-size:11.5px;color:var(--ink2);line-height:1.75}
+.notice b{color:#111;font-weight:700}
+.stats{display:none}
+
+/* 小节标题（原版：左对齐粗体、无横线）；习题标题（带 style）上加横线 */
+.sec{scroll-margin-top:24px;margin:30px 0 14px;display:block;padding:0;border-bottom:0}
+.sec::after{content:"";display:block;clear:both}
+.sec .num{display:none}
+.sec h2{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:0;margin:0;display:inline}
+.tag{font-size:11px;padding:0;border:0;border-radius:0;margin:2px 0 0;color:var(--ink3);background:none;white-space:nowrap;float:right;font-style:italic;font-weight:400}
+.sec[style]{border-top:1px solid #111;padding-top:9px}
+
+/* 正文段落：首行缩进；分组标题 A./B./C./D. 不缩进 */
+.content > p{text-indent:1.6em;margin:0 0 10px}
+.content > p:has(> b:first-child){text-indent:0;font-size:14.5px;margin:14px 0 6px}
+.content > p:has(> b:first-child) b{font-weight:700}
+p.sub{font-size:12px;color:var(--ink2);font-style:italic;text-indent:0;margin:-2px 0 16px}
+#sec1 + p{text-indent:0}
+#sec1 + p::first-letter{float:left;font-family:var(--serif);font-size:48px;line-height:.86;font-weight:700;color:#111;padding:3px 7px 0 0}
+b,strong{font-weight:700}
+i,em{font-style:italic}
+
+/* 定义 / 事实 / 例：原版为行内粗体标签，无框无底色 */
+.box{background:none;border:0;border-radius:0;padding:0;margin:14px 0}
+.box .k{display:inline;font-size:inherit;font-weight:700;letter-spacing:0;color:#111;margin:0}
+.box .k::after{content:"　"}
+.box > p:first-of-type{display:inline}
+.box p{font-size:15px;color:#111}
+.box .mathd{margin:10px 0}
+.box p:last-child{margin-bottom:0}
+
+/* 数学式：居中显示式 / 行内式，用数学字体（本机字体，不外链） */
+.m{font-family:var(--math);font-size:14.5px;letter-spacing:0;color:#111;white-space:nowrap;font-style:normal}
+.mathd{text-align:center;margin:14px 0;padding:2px 0;font-size:15px;color:#111;overflow-x:auto;font-family:var(--math)}
+.mathd .m{font-size:15px}
+code{font-family:var(--math);font-size:13.5px;background:none;padding:0;border-radius:0;color:#111}
+
+/* 习题：原版为两栏、数字加句点、无分隔线；例内列表仍单栏 */
+.lst{counter-reset:q;list-style:none;padding:0;margin:0 0 12px}
+.lst li{position:relative;padding:3px 0 3px 26px;border-bottom:0;font-size:14px;color:#111;line-height:1.55;break-inside:avoid}
+.lst li::before{counter-increment:q;content:counter(q) ".";position:absolute;left:0;top:3px;font-size:13.5px;color:#111;font-variant-numeric:tabular-nums;font-family:var(--serif)}
+.lst li .m{font-size:14px}
+.content > ol.lst{columns:2;column-gap:34px;margin:0 0 16px}
+.content > ol.lst li{font-size:13.5px;padding:3px 0 3px 24px}
+
+/* 图注：居中「图 1.1. …」，无虚线框 */
+.fig{border:0;border-radius:0;padding:6px 0 10px;text-align:center;color:var(--ink2);font-size:12.5px;line-height:1.7;margin:12px 0 16px}
+.fig b{color:#111;font-weight:700;font-size:13px}
+.fig::before{content:"";display:block;width:64px;height:1px;background:var(--line2);margin:0 auto 8px}
+
+/* 表格 / 提示框：细线、无圆角无底色 */
+.table-wrap{overflow-x:auto;border:0;border-radius:0;background:none}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:0}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:12px;font-weight:700;letter-spacing:0;color:#111;background:none;border-bottom:1px solid #111}
+tr:last-child td{border-bottom:none}
+td b{font-weight:700;color:#111}
+.callout{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0;font-size:12.5px;color:var(--ink2);line-height:1.75}
+.callout b{color:#111}
+.alert{background:none;border:0;border-top:1px solid #111;border-bottom:1px solid #111;border-radius:0;padding:10px 0;margin-bottom:20px;font-size:13px;color:var(--ink2);line-height:1.8}
+.alert b{color:#111;font-weight:700}
+
+/* 页脚小字 */
+.foot{margin-top:40px;padding-top:10px;border-top:1px solid var(--line2);color:var(--ink3);font-size:11px;line-height:1.8;font-style:italic}
+.foot code{font-size:11px}
+.foot i{font-style:italic}
+
+/* 回顶按钮：素净 */
+.to-top{border:1px solid var(--line);border-radius:0;background:#fff;color:#111;font-family:var(--serif);font-size:11.5px}
+.to-top:hover{border-color:#111;background:#f2f2f2}
+.to-top:focus-visible{outline:2px solid #111;outline-offset:2px}
+
+/* 版心居中：用 !important 压过 `.content > p` 等更高特异性的 margin 简写 */
+.content > *{max-width:625px;margin-left:auto !important;margin-right:auto !important}
+
+/* ---- 窄屏：沿用模板的横向导航，但保持书版字体 ---- */
+@media (max-width:900px){
+  .layout{flex-direction:column;max-width:100%}
+  .sidebar{position:static;width:100%;height:auto;flex:none;border-right:none;border-bottom:1px solid var(--line2);padding:14px 16px}
+  .brand{margin-bottom:10px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:2px}
+  .nav a{border-left:none;border-bottom:2px solid transparent;border-radius:0}
+  .nav a.on{border-left:none;border-bottom-color:#111}
+  .side-rule,.side-block,.side-status,.side-foot{display:none}
+  .content{padding:24px 18px 60px;max-width:none}
+  .content::before{margin-bottom:18px}
+  .content > *{max-width:100%}
+  .content > ol.lst{columns:1}
+  .masthead h1{font-size:22px}
+  .stats{display:none}
+  .sec{scroll-margin-top:16px}
+}
+
+/* ---- 打印：隐藏侧栏，纸页化 ---- */
+@media print{
+  @page{margin:20mm 18mm}
+  body{background:#fff;font-size:10.5pt;line-height:1.6}
+  .sidebar,.to-top,.to-top.show{display:none!important}
+  .layout{display:block;max-width:none}
+  .content{padding:0;max-width:none}
+  .content > *{max-width:none}
+  .content::before{border-bottom:1px solid #999;margin-bottom:14px}
+  .masthead h1{font-size:18pt}
+  .sec,.box,.lst li,.fig,.table-wrap{break-inside:avoid}
+  .content > ol.lst{columns:2}
+  .toolbar,button,.pick{display:none!important}
+}
+
+
+/* ============================================================
+   DMOI 专属体例（探究式教材）
+   ============================================================ */
+/* 探究活动 / Try it / By the way：细线上下框，行内粗体标签 */
+.act{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0 14px;margin:16px 0 20px}
+.act > .k{display:block;font-weight:700;font-size:14px;letter-spacing:0;margin:0 0 6px}
+.act > .k::after{content:""}
+.act p{text-indent:0;margin:6px 0;font-size:14.5px}
+.act .lead{font-size:12.5px;font-style:italic;color:var(--ink2);margin:0 0 10px}
+.act ol.lst{columns:1;counter-reset:q;margin:0}
+.act ol.lst li{padding-left:26px;font-size:14px;line-height:1.7}
+.act ol.lst li::before{content:counter(q) "."}
+.aside{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:9px 0;margin:14px 0;font-size:14px}
+.aside b{font-weight:700}
+.aside p{text-indent:0;margin:4px 0}
+/* 小节 / 子节标题 */
+.sec h2{font-size:17px}
+.subsec{font-family:var(--serif);font-size:15px;font-weight:700;margin:24px 0 8px;max-width:625px;text-indent:0}
+.subsec .n{font-variant-numeric:tabular-nums;margin-right:10px}
+/* 节目标 Objectives */
+.obj{counter-reset:q;margin:0 0 18px}
+.obj .k{font-weight:700;font-size:14.5px;text-indent:0;margin:0 0 6px}
+.obj ol.lst{columns:1}
+.obj ol.lst li{font-size:14px;line-height:1.7}
+/* 例 / 定义：行内粗体标签 */
+.box{margin:16px 0}
+.box .k::after{content:"　"}
+.box > p:first-of-type{display:inline}
+/* 阅读问题 / 习题：编号列表 */
+.qh{font-weight:700;font-size:14.5px;text-indent:0;margin:20px 0 8px}
+.ol-num{counter-reset:q;list-style:none;padding:0;margin:0 0 14px}
+.ol-num li{position:relative;padding:3px 0 3px 26px;font-size:14px;line-height:1.7}
+.ol-num li::before{counter-increment:q;content:counter(q) ".";position:absolute;left:0;top:3px;font-size:13.5px;font-variant-numeric:tabular-nums}
+/* 脚注 */
+.fn{border-top:1px solid var(--line2);margin-top:26px;padding-top:8px;font-size:12px;color:var(--ink2)}
+.fn p{text-indent:0;margin:4px 0}
+.fn .n{font-weight:700;color:#111}
+/* 图形替代：文字描述 + 页码 */
+.fig{text-align:left;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:9px 0;margin:12px 0}
+.fig::before{display:none}
+.fig b{font-size:13px}
+/* 表格：数列项表 */
+table.tbl-seq{width:auto;min-width:0;font-size:14px;margin:12px 0}
+table.tbl-seq th,table.tbl-seq td{border:1px solid var(--line2);padding:4px 14px;text-align:center;font-family:var(--math)}
+/* 术语表 */
+table.tbl-term{font-size:13.5px}
+table.tbl-term td:first-child{width:38%;font-family:var(--math);font-style:italic}
+table.tbl-term td:nth-child(2){width:30%}
+
+
+/* ---- 1.1 节新增体例 ---- */
+.center-quote{text-align:center;font-style:italic;margin:12px auto;max-width:560px;text-indent:0}
+.opts{margin:6px 0 10px 26px}
+.opts p{text-indent:0;margin:3px 0;font-size:13.8px;line-height:1.62}
+.truths{display:flex;flex-wrap:wrap;gap:12px 18px;justify-content:center;margin:14px 0 8px}
+.truths table{width:auto;min-width:0;border-collapse:collapse;font-size:13px}
+.truths th,.truths td{border:1px solid var(--line2);padding:3px 10px;text-align:center;font-family:var(--math)}
+.truths th{background:none;border-bottom:1px solid #111;font-weight:700}
+.fnmark{font-size:.72em;vertical-align:super;line-height:0;color:#111}
+table.tbl-match td:first-child{width:50%;font-family:var(--math)}
+table.tbl-grid{width:auto;min-width:0;margin:12px 0;border-collapse:collapse}
+table.tbl-grid th,table.tbl-grid td{border:1px solid var(--line2);padding:4px 14px;text-align:center;font-family:var(--math);font-weight:400}
+table.tbl-grid th{background:none;border-bottom:1px solid #111;font-weight:700}
+
+
+/* ---- 1.4 节新增体例 ---- */
+.qed{display:block;text-align:right;font-size:13px;line-height:1;margin:-6px 0 10px;color:#111}
+.box .qed{margin:-2px 0 2px}
+table.tbl-style{width:auto;min-width:0;margin:14px 0;border-collapse:collapse;font-size:13.8px}
+table.tbl-style th,table.tbl-style td{border:1px solid var(--line2);padding:6px 16px;text-align:left;vertical-align:top}
+table.tbl-style th{background:none;border-bottom:1px solid #111;font-weight:700}
+table.tbl-style td:first-child{font-weight:700;white-space:nowrap}
+
+
+/* ============================================================
+   2026-12-15 分册版：页眉章号 / 分册导航 / 翻页 / 总目录
+   ============================================================ */
+body[data-ch="index"] .masthead .eyebrow::after{content:"CONTENTS"}
+body[data-ch="all"]   .masthead .eyebrow::after{content:"FULL TEXT"}
+body[data-ch="0"]     .masthead .eyebrow::after{content:"CHAPTER 0"}
+body[data-ch="1"]     .masthead .eyebrow::after{content:"CHAPTER 1"}
+body[data-ch="2"]     .masthead .eyebrow::after{content:"CHAPTER 2"}
+body[data-ch="3"]     .masthead .eyebrow::after{content:"CHAPTER 3"}
+body[data-ch="4"]     .masthead .eyebrow::after{content:"CHAPTER 4"}
+body[data-ch="5"]     .masthead .eyebrow::after{content:"CHAPTER 5"}
+body[data-ch="apx"]   .masthead .eyebrow::after{content:"APPENDIX"}
+
+/* 版心页眉随分册切换（原为第 0 章硬编码） */
+body[data-ch="0"]     .content::before{content:"0. Introduction and Preliminaries"}
+body[data-ch="1"]     .content::before{content:"1. Logic and Proofs"}
+body[data-ch="2"]     .content::before{content:"2. Graph Theory"}
+body[data-ch="3"]     .content::before{content:"3. Counting"}
+body[data-ch="4"]     .content::before{content:"4. Sequences"}
+body[data-ch="5"]     .content::before{content:"5. Discrete Structures Revisited"}
+body[data-ch="apx"]   .content::before{content:"Appendix"}
+body[data-ch="index"] .content::before{content:"Contents  ·  全书目录"}
+
+.notice a{color:#111;text-decoration:underline;text-underline-offset:2px}
+.nav a.home{font-weight:700;color:#111;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px}
+.nav a.cur{font-weight:700;color:#111;text-decoration:underline;text-underline-offset:3px}
+.nav a.cur span{color:#111}
+
+.pager{display:flex;align-items:center;gap:14px;margin:38px 0 8px;padding:11px 0;border-top:1px solid #111;border-bottom:1px solid var(--line2);font-family:var(--serif);font-size:12.5px}
+.pager a{flex:1;text-decoration:none;color:var(--ink2)}
+.pager a:hover{color:#111;text-decoration:underline}
+.pager .prev{text-align:left}
+.pager .mid{flex:0 0 auto;text-align:center;color:#111;font-weight:700}
+.pager .next{text-align:right}
+
+.toc-grp{margin:0 0 20px}
+.toc-h{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #111;padding:0 0 5px;margin:0 0 6px;font-family:var(--serif);font-size:15px;font-weight:700}
+.toc-h a{text-decoration:none;color:#111}
+.toc-h a:hover{text-decoration:underline}
+.toc-h span{font-size:10.5px;font-weight:400;font-style:italic;color:var(--ink3)}
+.toc-list{display:flex;flex-direction:column}
+.toc-list a{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#111;font-size:13.5px;padding:4px 0;border-bottom:1px solid var(--line2)}
+.toc-list a:last-child{border-bottom:0}
+.toc-list a:hover{text-decoration:underline}
+.toc-list .n{flex:0 0 34px;font-family:var(--serif);font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.toc-list .t{flex:1}
+.toc-list .p{flex:0 0 auto;font-size:11.5px;font-style:italic;color:var(--ink3);font-variant-numeric:tabular-nums}
+.toc-list.files a{font-size:12.5px;gap:8px}
+.toc-list.files .t{flex:0 0 168px;font-family:var(--math)}
+.toc-list.files .d{flex:1;font-size:12px;color:var(--ink2)}
+.toc-list.files .p{font-style:normal;font-size:11.5px}
+@media (max-width:900px){
+  .toc-list.files .t{flex:0 0 auto}
+  .toc-list.files .d{display:none}
+  .pager{flex-wrap:wrap;font-size:11.5px}
+}
+@media print{.pager{display:none!important}}
+/* ============================================================
+   2026-12-15 排版调整层
+/* ============================================================
+   2026-12-15 排版调整层（restyle.py 注入，位于 dmoi.css 之后）
+   字体 / 段落 / 可视化：黑白书页风 + 轻量语义色
+   ============================================================ */
+:root{
+  /* 字体栈：CJK 优先清晰衬线；拉丁与数学用经典字体，全部本机可用 */
+  /* 2026-12-15 改为全无衬线阅读栈：正文/标题/界面统一 Noto Sans SC，数学保留数学字体 */
+  --serif:"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB","Segoe UI",Arial,sans-serif;
+  --sans:"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --math:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;
+  --ui:"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --ink:#161616; --ink2:#2F2F2F; --ink3:#666;
+  --rule:#B5B5B5; --tint:#F4F4F2; --tint2:#EAEAE7;
+}
+html{font-size:16px;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+body{background:#FFF;color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.95;word-break:normal;letter-spacing:.012em;font-feature-settings:"kern" 1,"liga" 1;-webkit-text-size-adjust:100%}
+.content{max-width:none;padding-top:42px}
+
+/* ---------- 正文段落 ---------- */
+/* 固定中文书页排版：首行缩进 2em + 段间不留空（不再提供切换按钮）。
+   仅段首/标题后/盒子后/列表后的第一段不缩进。 */
+.content > p{font-size:16px;line-height:1.98;margin:0 0 2px;text-indent:2em;letter-spacing:.012em}
+.content > p + p{margin-top:0}
+.content > p:has(> b:first-child){margin-top:16px;font-size:16px;line-height:1.98}
+.content p b{font-weight:700}
+.content > p:first-child,
+.sec + p,
+.subsec + p,
+.box + p,
+.act + p,
+.aside + p,
+.table-wrap + p,
+.mathd + p,
+ol + p,
+ul + p{text-indent:0}
+.content > p:has(> b:first-child){text-indent:0;margin-top:14px}
+.content > p:has(> b:first-child) + p{text-indent:2em}
+
+/* ---------- 标题层级 ---------- */
+.sec h2{font-size:19px;font-weight:700;letter-spacing:.02em;border-bottom:1px solid var(--ink);padding-bottom:6px;display:block;margin-top:34px}
+.sec{margin:26px 0 16px;display:block}
+.sec .tag{float:right;font-size:11px;color:var(--ink3);font-style:italic;margin-top:8px}
+.subsec{font-size:15.5px;font-weight:700;letter-spacing:.02em;margin:26px 0 10px;border-left:3px solid var(--ink);padding-left:10px;line-height:1.5}
+.subsec .n{font-family:var(--math);font-size:.92em;margin-right:4px}
+.masthead h1{font-size:28px;letter-spacing:.04em}
+.masthead .eyebrow::after{font-size:13px;letter-spacing:.28em}
+
+/* ---------- 探究活动 / 动手试一试：左侧竖线 + 小标签 ---------- */
+.act{border:0;border-left:3px solid var(--ink);padding:2px 0 2px 18px;margin:20px 0 22px}
+.act > .k{font-size:13px;letter-spacing:.06em;margin:0 0 8px;text-transform:none}
+.act p{font-size:15.6px;line-height:1.9;margin:6px 0}
+.act .lead{font-size:12.5px;padding:6px 10px;border-left:2px solid var(--rule);background:var(--tint);margin:8px 0}
+
+/* ---------- 定义 / 事实 / 例：轻底色 + 左竖线，行内标签保留 ---------- */
+.box{background:var(--tint);border-left:3px solid var(--ink);padding:12px 16px 12px 16px;margin:16px 0;border-radius:0}
+.box .k{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;margin:0 0 4px;float:none}
+.box .k::after{content:""}
+.box > p:first-of-type{display:block;margin-top:0}
+.box p{font-size:15.4px;line-height:1.88;margin:5px 0;text-indent:0}
+.box p + p{text-indent:2em}
+.box p:has(> b:first-child){text-indent:0}
+
+/* ---------- 顺便一说 / 提醒 ---------- */
+.aside{border:0;border-left:2px solid var(--rule);background:none;padding:8px 0 8px 14px;margin:14px 0;font-size:14.6px;color:var(--ink2)}
+.aside b:first-child{font-size:13px;color:var(--ink)}
+.callout,.alert{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:9px 0;font-size:14px;color:var(--ink2);line-height:1.85}
+
+/* ---------- 清单 / 编号列表 ---------- */
+.ol-num li, .content ol li, .content ul li{line-height:1.85;margin-bottom:5px;font-size:15.2px}
+.ol-num{counter-reset:n;list-style:none;margin:0 0 12px;padding-left:0}
+.ol-num li{position:relative;padding-left:26px}
+.ol-num li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:0;width:18px;text-align:center;font-family:var(--math);font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums;line-height:1.9}
+.content > ol.lst{columns:2;column-gap:32px;font-size:14.6px}
+
+/* ---------- 数学式：上标不撑行高，行内更顺 ---------- */
+.m{font-size:.96em;line-height:1.5}
+.m sub,.m sup{line-height:0}
+sub,.sup{font-size:.72em;line-height:1;position:relative;vertical-align:baseline}
+sub{bottom:-.26em}
+sup{top:-.46em}
+.mathd{margin:16px 0;font-size:16.5px;line-height:1.5;color:#111}
+.mathd .m{font-size:1em;white-space:normal}
+
+/* 帕斯卡三角形表：每行居中排布，等宽数字 */
+table.tbl-tri{width:100%;border-collapse:collapse;font-size:12.6px;line-height:1.5;font-variant-numeric:tabular-nums}
+table.tbl-tri td{text-align:center;padding:4px 5px;border:none;background:none}
+table.tbl-tri th.rowhd{text-align:right;padding:4px 8px 4px 2px;border:none;font-size:11px;color:var(--ink3);font-weight:400;font-variant-numeric:tabular-nums}
+table.tbl-tri tr:nth-child(even) td{background:none}
+@media (max-width:600px){table.tbl-tri{font-size:10.5px;line-height:1.4}table.tbl-tri td{padding:2px 2px}}
+
+/* 组合数二项式系数：上下堆叠 + 左右圆括号（如 C(n,k) 的 n 在上 k 在下） */
+.binom{display:inline-flex;align-items:center;vertical-align:middle;line-height:1;margin:0 .12em;font-size:.94em}
+.binom::before{content:"(";font-size:1.9em;font-weight:300;line-height:1;transform:scaleX(.72);margin-right:-.05em}
+.binom::after{content:")";font-size:1.9em;font-weight:300;line-height:1;transform:scaleX(.72);margin-left:-.05em}
+.binom > span{display:flex;flex-direction:column;align-items:center;line-height:1.12}
+.binom > span > b{font-weight:400;font-size:.84em;padding:0 .18em}
+.two{display:inline-flex;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .12em;font-size:.92em}
+.two::before{content:"(";font-size:1.9em;font-weight:300;line-height:1;transform:scaleX(.62);margin-right:-.08em}
+.two::after{content:")";font-size:1.9em;font-weight:300;line-height:1;transform:scaleX(.62);margin-left:-.08em}
+.two > span{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.two > span > b{font-weight:400;font-size:.84em;padding:0 .18em;white-space:nowrap}
+
+/* ---------- 表格：可读性 ---------- */
+table{font-size:14.4px;line-height:1.75;border-collapse:collapse}
+th{font-size:12.5px;letter-spacing:.04em;padding:8px 12px;border-bottom:1px solid var(--ink)}
+td{padding:7px 12px;border-bottom:1px solid var(--tint2);vertical-align:top}
+tr:nth-child(even) td{background:#FCFCFB}
+.table-wrap{border:1px solid var(--tint2);padding:2px 0;margin:14px 0}
+table.tbl-style,table.tbl-grid,table.tbl-seq{font-size:14.2px}
+table.tbl-style td:first-child{padding-left:12px}
+
+/* ---------- 图注 / 脚注 / 证明结束符 ---------- */
+.fig{font-size:13.6px;line-height:1.85;color:var(--ink2);padding:10px 0;border-top:1px solid var(--tint2);border-bottom:1px solid var(--tint2)}
+.fig b{font-size:13px}
+.fn{font-size:12.6px;line-height:1.85}
+.fnmark{font-size:.68em;vertical-align:super;line-height:0;margin:0 1px}
+.qed{font-size:12px;color:var(--ink3);letter-spacing:-.08em}
+
+/* ---------- 可视化增强 1：阅读问题 → 交互清单 ---------- */
+.rq{list-style:none;counter-reset:rq;margin:14px 0 18px;padding:0}
+.rq > li{position:relative;padding:10px 14px 10px 44px;border:1px solid var(--tint2);border-radius:0;margin:8px 0;background:#fff;line-height:1.85;font-size:15px;cursor:pointer;transition:background .15s,border-color .15s}
+.rq > li::before{counter-increment:rq;content:counter(rq);position:absolute;left:12px;top:10px;width:22px;height:22px;border:1px solid var(--ink);border-radius:50%;text-align:center;font-family:var(--math);font-size:12px;line-height:20px;color:var(--ink);background:#fff}
+.rq > li::after{content:"";position:absolute;left:15px;top:14px;width:14px;height:8px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg);opacity:0;transition:opacity .15s}
+.rq > li:hover{border-color:var(--rule);background:var(--tint)}
+.rq > li.done{color:var(--ink3)}
+.rq > li.done::before{background:var(--ink)}
+.rq > li.done::after{opacity:1}
+.rq > li.done{background:var(--tint)}
+.rq > li.done .rq-x{text-decoration:line-through;text-decoration-color:var(--rule);text-decoration-thickness:1px}
+.rq-hint{font-size:12px;color:var(--ink3);font-style:italic;margin:-6px 0 10px}
+
+/* ---------- 可视化增强 2：定义/定理/例 标签徽记色（单色体系，仅深浅区分） ---------- */
+.box .k{display:inline-block;padding:0 6px 0 0}
+.box:has(.k:contains("定义")){border-left-color:#111}
+.box:has(.k:contains("定理")){border-left-color:#333}
+.box:has(.k:contains("例")){border-left-color:#555;background:#FAFAF8}
+.box:has(.k:contains("事实")){border-left-color:#777}
+.box:has(.k:contains("注")){border-left-color:#999;background:none}
+
+/* ---------- 可视化增强 3：探究式页面 small caps / 侧栏 ---------- */
+.brand .t{font-size:15px;letter-spacing:.06em}
+.nav a{font-size:13px;padding:6px 4px}
+.nav a.on{font-weight:700}
+.side-block .row{font-size:12px}
+@media (max-width:900px){
+  .content{padding:22px 16px 76px}
+  .content > p{font-size:15.4px}
+  .sec h2{font-size:18px}
+  .content > ol.lst{columns:1}
+}
+@media print{
+  body{font-size:10.6pt;line-height:1.62}
+  .content > p{text-indent:2em;margin:0 0 3px}
+  .box{background:#fff;border-left:2px solid #000;padding-left:10px}
+  .act{border-left:2px solid #000}
+  .rq > li{cursor:default}
+}
+
+
+/* ============================================================
+   2026-12-15 布局优化：版心自适应 / 侧栏可折叠 / 紧凑留白
+   ============================================================ */
+/* 尺寸变量：全部由视口推导，任意分辨率下都不出现固定版心 */
+:root{
+  --shell:min(96vw,1400px);        /* 外壳最大宽度 */
+  --measure:clamp(680px,62vw,880px); /* 阅读宽度：随视口流动，680–880px 之间 */
+  --side-w:clamp(188px,15vw,232px); /* 侧栏宽度随视口 188–232px 流动 */
+  --side-w-collapsed:52px;
+}
+.layout{max-width:var(--shell);width:100%;margin:0 auto}
+.sidebar{flex:0 0 var(--side-w);width:var(--side-w)}
+.content{padding:clamp(16px,2.4vw,32px) clamp(16px,2.8vw,48px) 76px}
+.content > *{max-width:var(--measure);margin-left:0 !important;margin-right:auto !important}
+.content::before{max-width:var(--measure);margin:0 0 16px}
+.masthead{margin:0 0 18px}
+.masthead h1{font-size:clamp(21px,2.1vw,27px);padding:12px 0 10px;margin:0 0 10px}
+.notice{padding:8px 0;margin:0 0 16px;font-size:11.5px}
+.sec{margin:22px 0 12px}
+.sec h2{margin-top:24px;padding-bottom:5px}
+.subsec{margin:20px 0 8px}
+.box{margin:14px 0;padding:11px clamp(12px,1.4vw,17px)}
+.act{margin:16px 0 18px;padding:2px 0 2px 16px}
+
+/* 侧栏可折叠：默认展开；点击按钮收起为窄轨，只留图标竖条 */
+.sidebar{transition:width .18s ease,padding .18s ease,flex-basis .18s ease;overflow-x:hidden}
+.side-toggle{display:flex;align-items:center;gap:6px;width:100%;margin:0 0 10px;padding:5px 8px;border:1px solid var(--line2);
+  background:#fff;color:var(--ink2);font:inherit;font-size:11.5px;cursor:pointer;text-align:left;border-radius:0}
+.side-toggle:hover{border-color:var(--ink);color:#111;background:var(--tint)}
+.side-toggle .ic{display:inline-block;width:10px;height:10px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .18s;flex:0 0 auto}
+body.side-collapsed .side-toggle .ic{transform:rotate(-135deg)}
+body.side-collapsed .sidebar{flex:0 0 var(--side-w-collapsed);width:var(--side-w-collapsed);padding:16px 8px}
+body.side-collapsed .sidebar .brand,
+body.side-collapsed .sidebar .nav-label,
+body.side-collapsed .sidebar .nav,
+body.side-collapsed .sidebar .side-rule,
+body.side-collapsed .sidebar .side-block,
+body.side-collapsed .sidebar .side-status,
+body.side-collapsed .sidebar .side-foot{display:none}
+body.side-collapsed .sidebar{display:flex;flex-direction:column;justify-content:flex-start}
+body.side-collapsed .side-toggle{width:36px;height:32px;padding:0;justify-content:center;margin-bottom:12px}
+body.side-collapsed .side-toggle .lbl{display:none}
+body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px;letter-spacing:.12em;color:var(--ink3);
+  writing-mode:vertical-rl;margin:6px auto 0;font-weight:700}
+/* ---- 自适应断点：大屏 / 中屏 / 平板 / 手机 ---- */
+/* 超宽屏：内容仍左贴侧栏，右侧留白自然增长，不强行拉满 */
+@media (min-width:1600px){
+  :root{--measure:880px}
+  .content{padding-left:clamp(32px,3vw,64px)}
+}
+/* 中屏：侧栏与版心同步收窄 */
+@media (max-width:1240px){
+  :root{--measure:clamp(640px,68vw,760px);--side-w:200px}
+}
+/* 平板竖屏 / 小笔记本：侧栏转顶部横向 */
+@media (max-width:900px){
+  :root{--measure:100%;--side-w:100%}
+  .layout{max-width:100%}
+  .content{padding:20px clamp(14px,3.4vw,26px) 76px}
+  .content > *{max-width:100%}
+  .content::before{max-width:none}
+  .side-toggle{display:none}
+  body.side-collapsed .sidebar{width:100%;flex:none;padding:14px 16px}
+  body.side-collapsed .sidebar .brand,
+  body.side-collapsed .sidebar .nav-label,
+  body.side-collapsed .sidebar .nav{display:block}
+  body.side-collapsed .sidebar::before{display:none}
+}
+/* 手机：进一步压缩字号与间距 */
+@media (max-width:600px){
+  body{font-size:15.5px}
+  .content{padding:16px clamp(12px,4vw,20px) 64px}
+  .masthead h1{font-size:20px;padding:10px 0 8px}
+  .sec h2{font-size:17px;margin-top:20px}
+  .box{padding:10px 12px;margin:12px 0}
+  .act{padding-left:12px}
+  .content > ol.lst{columns:1}
+}
+/* 打印 */
+@media print{.side-toggle{display:none!important}}
+
+/* 译本说明：从「一大段」拆成小段 + 编号条目，便于扫读 */
+.intro p{margin:0 0 10px;font-size:15.4px;line-height:1.9;text-indent:0}
+.intro p.lead-b{margin:18px 0 8px;font-weight:700;font-size:15px;border-left:3px solid var(--ink);padding-left:10px}
+.intro ol{margin:8px 0 14px;padding:0 0 0 4px;list-style:none;counter-reset:ic}
+.intro ol li{position:relative;padding:5px 0 5px 30px;font-size:15px;line-height:1.85;counter-increment:ic}
+.intro ol li::before{content:counter(ic);position:absolute;left:0;top:7px;width:20px;height:20px;border:1px solid var(--ink);border-radius:50%;
+  text-align:center;font-size:11px;line-height:18px;font-family:var(--sans);color:var(--ink);background:#fff}
+.intro .scope{display:grid;grid-template-columns:1fr;gap:0;margin:10px 0 14px;border-top:1px solid var(--ink)}
+.intro .scope .row{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--tint2);padding:7px 0;font-size:14.6px;line-height:1.8}
+.intro .scope .ch{flex:0 0 176px;font-weight:700}
+.intro .scope .ch small{display:block;font-weight:400;font-size:11px;color:var(--ink3)}
+.intro .scope .sec{flex:1;color:var(--ink2)}
+.intro .scope .pg{flex:0 0 auto;font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:900px){.intro .scope .row{flex-wrap:wrap}.intro .scope .ch{flex:0 0 100%}}
+
+
+</style>
+</head>
+<body data-ch="5">
+<div class="layout">
+
+<aside class="sidebar">
+<button type="button" class="side-toggle" id="sideToggle" aria-label="折叠目录" title="折叠 / 展开目录"><i class="ic"></i><span class="lbl">目录</span></button>
+<div class="brand"><div class="sq"></div><div><div class="t">离散数学开放导论</div><div class="s">中文译本 · 第 4 版</div></div></div>
+<div class="nav-label">站点</div>
+<nav class="nav">
+<a href="index.html" class="home">总目录 · 全书</a>
+<a href="#sec51" class="on"><span>5.1</span>集合</a>
+<a href="#sec52"><span>5.2</span>函数</a>
+</nav>
+<div class="nav-label" style="margin-top:14px">全书分册</div>
+<nav class="nav">
+<a href="DMOI_第0章_导论与预备.html"><span>0</span>第 0 章 导论与预备</a>
+<a href="DMOI_第1章_逻辑与证明.html"><span>1</span>第 1 章 逻辑与证明</a>
+<a href="DMOI_第2章_图论.html"><span>2</span>第 2 章 图论</a>
+<a href="DMOI_第3章_计数.html"><span>3</span>第 3 章 计数</a>
+<a href="DMOI_第4章_序列.html"><span>4</span>第 4 章 序列</a>
+<a href="DMOI_第5章_离散结构再探.html" class="cur"><span>5</span>第 5 章 离散结构再探</a>
+<a href="DMOI_附录_术语与许可.html"><span>附</span>附录 术语、实测与许可</a>
+<a href="DMOI_合订本_全文.html"><span>合</span>合订本（全文）</a>
+</nav>
+<div class="side-rule"></div>
+<div class="side-block">
+<div class="k">概况</div>
+<div class="row"><span>原书</span><b>第 4 版</b></div>
+<div class="row"><span>作者</span><b>O. Levin</b></div>
+<div class="row"><span>已译页</span><b>420</b></div>
+<div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
+<div class="row"><span>状态</span><b>阶段 3 · 第 5 章</b></div>
+</div>
+<div class="side-status">阶段 3：第 0–4 章已全部译完；第 5 章「离散结构再探」集合与函数两节译完（累计 420 页）。</div>
+<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–408、p389–420<br>非官方译本 · 按章分册 · 零外链</div>
+</aside>
+
+<main class="content">
+
+<header class="masthead">
+<div class="eyebrow"></div>
+<h1>第 5 章　离散结构再探</h1>
+<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　原书 p389–420</p>
+</header>
+
+<div class="notice"><b>非官方中文译本。</b>本译本依据 Oscar Levin《Discrete Mathematics: An Open Introduction》第 4 版（CC BY-NC-SA 4.0）译出，非官方版本，仅供学习与非商业使用；译本以 CC BY-NC-SA 4.0 发布。详见<a href="DMOI_附录_术语与许可.html#license">许可说明</a>。</div>
+<div class="sec" id="sec51"><span class="num">5.1</span><h2>集合</h2><span class="tag">原书 p389–402</span></div>
+
+<div class="aside"><b>第 5 章「离散结构再探」开篇。</b>在前几章中，我们已经见过许多离散结构的例子，以及它们的性质与用途。本章各节是对我们所探讨的每一种主要结构的<b>自成一体</b>的概述：既可以先学这些内容，再读本书的其他材料，也可以日后把它们当作复习与参考。</div>
+
+<p>注意：本节包含许多关于「对集合能说些什么」的细节。如果你从未接触过并集或韦恩图，那么值得仔细读一读这一节。</p>
+
+<p>我们在学习中将要使用的最基本的对象（其实在整个数学中也是如此）是集合。下面的内容大多可能是复习，但把集合论的语言用流利是非常要紧的。下文所用的记号大多是标准的，尽管有些可能与你以前见到的略有不同。</p>
+
+<p>对我们来说，集合就是由若干对象组成的无序的汇集。举两个例子：可以取在《神秘博士》中演过「博士」的所有演员构成的集合，或者取 1 到 10 之间（含两端）全部自然数构成的集合。在前一个例子里，汤姆·贝克是集合的一个<b>元素</b>（或<b>成员</b>），而伊德里斯·艾尔巴（还有许多其他人）不是该集合的元素。另外，这两个例子属于不同的集合。两个集合相等，当且仅当它们含有完全相同的元素。例如，由《独立宣言》中所有元音构成的集合，与由单词「questionably」中的元音构成的集合是同一个集合（即全部元音）；我们并不关心顺序或重复，只关心某个元素在不在集合里。</p>
+
+<div class="subsec"><span class="n">5.1.1</span>记号</div>
+
+<p>要方便地谈论集合，就需要一些记号。考虑</p>
+
+<div class="mathd"><span class="m"><i>A</i> = {1, 2, 3}</span></div>
+
+<p>这读作「<span class="m"><i>A</i></span> 是含有元素 1、2、3 的集合」。我们用花括号「{ , }」把集合的元素括起来。再看一些记号：</p>
+
+<div class="mathd"><span class="m"><i>a</i> ∈ {<i>a</i>, <i>b</i>, <i>c</i>}</span></div>
+
+<p>符号「<span class="m">∈</span>」读作「在……中」或「是……的元素」。因此上式表示 <span class="m"><i>a</i></span> 是含有字母 <span class="m"><i>a</i></span>、<span class="m"><i>b</i></span>、<span class="m"><i>c</i></span> 的集合的元素。注意这是一个真命题。说 <span class="m"><i>d</i></span> 不在该集合中同样为真：</p>
+
+<div class="mathd"><span class="m"><i>d</i> ∉ {<i>a</i>, <i>b</i>, <i>c</i>}</span></div>
+
+<p>提个醒：当我们想表达集合 <span class="m"><i>A</i></span> 的元素之一是 <span class="m"><i>x</i></span> 时，就写作「<span class="m"><i>x</i> ∈ <i>A</i></span>」。例如，考虑集合</p>
+
+<div class="mathd"><span class="m"><i>A</i> = {1, <i>b</i>, {<i>x</i>, <i>y</i>, <i>z</i>}, ∅}</span></div>
+
+<p>这无疑是个奇怪的集合。它含有四个元素：数 1、字母 <i>b</i>、集合 <span class="m">{<i>x</i>, <i>y</i>, <i>z</i>}</span>，以及空集 <span class="m">∅ = {}</span>——不含任何元素的集合。<span class="m"><i>x</i></span> 在 <span class="m"><i>A</i></span> 中吗？答案是不在。<span class="m"><i>A</i></span> 的四个元素中没有一个是字母 <span class="m"><i>x</i></span>，所以只能断定 <span class="m"><i>x</i> ∉ <i>A</i></span>。类似地，考虑集合 <span class="m"><i>B</i> = {1, <i>b</i>}</span>。尽管 <span class="m"><i>B</i></span> 的元素都是 <span class="m"><i>A</i></span> 的元素，我们却不能说出集合 <span class="m"><i>B</i></span> 是 <span class="m"><i>A</i></span> 的元素之一。因此 <span class="m"><i>B</i> ∉ <i>A</i></span>。（很快我们会看到 <span class="m"><i>B</i></span> 是 <span class="m"><i>A</i></span> 的<b>子集</b>，但这与「是 <span class="m"><i>A</i></span> 的元素」不同。）</p>
+
+<p>上面这些集合都是通过列出其元素来描述的大。有时这很难做，尤其是集合含有大量元素（也许是无穷多个）的时候。例如，若想让 <span class="m"><i>A</i></span> 是所有偶自然数的集合，可以写成</p>
+
+<div class="mathd"><span class="m"><i>A</i> = {0, 2, 4, 6, …}</span></div>
+
+<p>但这有点不精确。更好的写法是</p>
+
+<div class="mathd"><span class="m"><i>A</i> = {<i>x</i> ∈ ℕ : 存在 <i>n</i> ∈ ℕ 使得 <i>x</i> = 2<i>n</i>}</span></div>
+
+<p>仔细看看这个式子。首先，有些新符号要消化：「<span class="m">ℕ</span>」通常用来表示自然数，我们把它取作集合 <span class="m">{0, 1, 2, 3, …}</span>。其次，冒号「:」读作「使得」；它把集合中的元素与这些元素必须满足的条件分隔开。把这一切合起来，这个集合读作：「所有这样的 <span class="m"><i>x</i></span> 构成的集合——<span class="m"><i>x</i></span> 是自然数，并且存在自然数 <span class="m"><i>n</i></span> 使 <span class="m"><i>x</i></span> 是 <span class="m"><i>n</i></span> 的两倍。」换句话说，所有偶自然数的集合。同一个集合还可以这样写：</p>
+
+<div class="mathd"><span class="m"><i>A</i> = {<i>x</i> ∈ ℕ : <i>x</i> 是偶数}</span></div>
+
+<p>注意：有时数学家会用「<span class="m">|</span>」或「<span class="m">϶</span>」代替冒号来表示「使得」。另外，对于 0 是不是自然数的元素，数学家之间意见也大致各半，所以这里要小心。</p>
+
+<p>这种记号通常称为<b>集合描述式</b>（set builder notation）。它告诉我们如何<b>构建</b>一个集合，办法是精确地说明元素必须满足什么条件才能进入集合（条件就是「:」符号后面的逻辑语句）。读懂并理解这样写出的集合需要练习。再看几个例子：</p>
+
+<div class="box"><div class="k">例 5.1.1</div>
+<p>用文字描述下列各个集合，并列出足够多的元素以看出规律。</p>
+<ol class="ol-num">
+<li><span class="m">{<i>x</i> : <i>x</i> + 3 ∈ ℕ}</span>。</li>
+<li><span class="m">{<i>x</i> ∈ ℕ : <i>x</i> + 3 ∈ ℕ}</span>。</li>
+<li><span class="m">{<i>x</i> : <i>x</i> ∈ ℕ 或 −<i>x</i> ∈ ℕ}</span>。</li>
+<li><span class="m">{<i>x</i> : <i>x</i> ∈ ℕ 且 −<i>x</i> ∈ ℕ}</span>。</li>
+</ol>
+<p><b>解。</b></p>
+<ol class="ol-num">
+<li>这是所有「比某个自然数小 3」的数构成的集合（也就是说，给它们加上 3 就得到自然数）。该集合也可以写成 <span class="m">{−3, −2, −1, 0, 1, 2, …}</span>（注意 0 是自然数，所以 −3 在这个集合里，因为 −3 + 3 = 0）。</li>
+<li>这是所有「比某个自然数小 3」的自然数构成的集合。所以这里只有 <span class="m">{0, 1, 2, 3, …}</span>。</li>
+<li>这是所有整数（正负整数，记作 <span class="m">ℤ</span>）构成的集合。换句话说，<span class="m">{…, −2, −1, 0, 1, 2, …}</span>。</li>
+<li>这里要求所有使 <span class="m"><i>x</i></span> 与 <span class="m">−<i>x</i></span> 都为自然数的数 <span class="m"><i>x</i></span>。这样的数只有一个：0。所以得到集合 <span class="m">{0}</span>。</li>
+</ol>
+</div>
+
+<p>集合描述式还有一种微妙的变化。条件通常写在「使得」之后，但有时它隐藏在式子前面那部分里。看一个例子。</p>
+
+<div class="box"><div class="k">例 5.1.2</div>
+<p>列出下面集合中的几个元素，并用文字描述它们。集合 <span class="m">ℤ</span> 是整数集，即正整数与负整数。</p>
+<ol class="ol-num">
+<li><span class="m"><i>A</i> = {<i>x</i> ∈ ℤ : <i>x</i><sup>2</sup> ∈ ℕ}</span></li>
+<li><span class="m"><i>B</i> = {<i>x</i><sup>2</sup> : <i>x</i> ∈ ℕ}</span></li>
+</ol>
+<p><b>解。</b></p>
+<ol class="ol-num">
+<li>这是满足「其平方是自然数」这一条件的整数构成的集合。嗯，任何整数平方之后都得到非负整数，也就是自然数。因此 <span class="m"><i>A</i> = ℤ = {…, −2, −1, 0, 1, 2, 3, …}</span>。</li>
+<li>这里要找的是所有形如 <span class="m"><i>x</i><sup>2</sup></span>（其中 <span class="m"><i>x</i></span> 是自然数）的数构成的集合。所以这个集合就是完全平方数集：<span class="m"><i>B</i> = {0, 1, 4, 9, 16, …}</span>。若用更严格的集合描述式，也可写成 <span class="m"><i>B</i> = {<i>x</i> ∈ ℕ : 存在 <i>n</i> ∈ ℕ 使 <i>x</i> = <i>n</i><sup>2</sup>}</span>。</li>
+</ol>
+</div>
+
+<p>记号已经很多了，后面还有更多。下面是一张方便查用的符号表；其中一些会在后文更详细地讨论。</p>
+
+<div class="box"><div class="k">特殊集合</div>
+<ul>
+<li><span class="m">∅</span>　空集：不含任何元素的集合。</li>
+<li><span class="m">ℕ</span>　自然数集。即 <span class="m">ℕ = {0, 1, 2, 3, …}</span>。</li>
+<li><span class="m">ℤ</span>　整数集。即 <span class="m">ℤ = {…, −2, −1, 0, 1, 2, 3, …}</span>。</li>
+<li><span class="m">ℚ</span>　有理数集。</li>
+<li><span class="m">ℝ</span>　实数集。</li>
+<li><span class="m">𝒫(<i>A</i>)</span>　任何集合 <span class="m"><i>A</i></span> 的<b>幂集</b>：<span class="m"><i>A</i></span> 的全部子集构成的集合。</li>
+</ul>
+</div>
+
+<div class="box"><div class="k">集合论记号</div>
+<ul>
+<li><span class="m">{ , }</span>　用花括号把集合的元素括起来。因此 <span class="m">{1, 2, 3}</span> 是含 1、2、3 的集合。</li>
+<li><span class="m">:</span>　<span class="m">{<i>x</i> : <i>x</i> &gt; 2}</span> 是所有满足 <span class="m"><i>x</i></span> 大于 2 的 <span class="m"><i>x</i></span> 构成的集合。</li>
+<li><span class="m">∈</span>　<span class="m">2 ∈ {1, 2, 3}</span> 断言 2 是集合 <span class="m">{1, 2, 3}</span> 的元素。</li>
+<li><span class="m">∉</span>　<span class="m">4 ∉ {1, 2, 3}</span>，因为 4 不是集合 <span class="m">{1, 2, 3}</span> 的元素。</li>
+<li><span class="m">⊆</span>　<span class="m"><i>A</i> ⊆ <i>B</i></span> 断言 <span class="m"><i>A</i></span> 是 <span class="m"><i>B</i></span> 的子集：<span class="m"><i>A</i></span> 的每个元素也是 <span class="m"><i>B</i></span> 的元素。</li>
+<li><span class="m">⊂</span>　<span class="m"><i>A</i> ⊂ <i>B</i></span> 断言 <span class="m"><i>A</i></span> 是 <span class="m"><i>B</i></span> 的真子集：<span class="m"><i>A</i></span> 的每个元素也是 <span class="m"><i>B</i></span> 的元素，但 <span class="m"><i>A</i> ≠ <i>B</i></span>。</li>
+<li><span class="m">∩</span>　<span class="m"><i>A</i> ∩ <i>B</i></span> 是 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的交集：由同时属于 <span class="m"><i>A</i></span> 和 <span class="m"><i>B</i></span> 的所有元素构成的集合。</li>
+<li><span class="m">∪</span>　<span class="m"><i>A</i> ∪ <i>B</i></span> 是 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的并集：由属于 <span class="m"><i>A</i></span> 或属于 <span class="m"><i>B</i></span>（或两者都属）的所有元素构成的集合。</li>
+<li><span class="m">×</span>　<span class="m"><i>A</i> × <i>B</i></span> 是 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的笛卡尔积：所有有序对 <span class="m">(<i>a</i>, <i>b</i>)</span>（其中 <span class="m"><i>a</i> ∈ <i>A</i></span> 且 <span class="m"><i>b</i> ∈ <i>B</i></span>）构成的集合。</li>
+<li><span class="m">\</span>　<span class="m"><i>A</i> \ <i>B</i></span> 是 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的差集：由属于 <span class="m"><i>A</i></span> 但不属于 <span class="m"><i>B</i></span> 的所有元素构成的集合。</li>
+<li><span class="m"><i>Ā</i></span>　<span class="m"><i>A</i></span> 的补集：所有不属于 <span class="m"><i>A</i></span> 的元素构成的集合。</li>
+<li><span class="m">|<i>A</i>|</span>　<span class="m"><i>A</i></span> 的基数（或大小）：<span class="m"><i>A</i></span> 中元素的个数。</li>
+</ul>
+</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<ol class="ol-num">
+<li>求下列各集合的基数。
+<div class="opts">
+<p>(a) <span class="m"><i>A</i> = {3, 4, …, 15}</span>。</p>
+<p>(b) <span class="m"><i>B</i> = {<i>n</i> ∈ ℕ : 2 &lt; <i>n</i> ≤ 200}</span>。</p>
+<p>(c) <span class="m"><i>C</i> = {<i>n</i> ≤ 100 : <i>n</i> ∈ ℕ 且存在 <i>m</i> ∈ ℕ 使 <i>n</i> = 2<i>m</i> + 1}</span>。</p>
+</div>
+</li>
+<li>找出两个集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，满足 <span class="m">|<i>A</i>| = 5</span>、<span class="m">|<i>B</i>| = 6</span> 且 <span class="m">|<i>A</i> ∪ <i>B</i>| = 9</span>。<span class="m">|<i>A</i> ∩ <i>B</i>|</span> 是多少？</li>
+<li>找出集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，满足 <span class="m">|<i>A</i>| = |<i>B</i>|</span>、<span class="m">|<i>A</i> ∪ <i>B</i>| = 7</span> 且 <span class="m">|<i>A</i> ∩ <i>B</i>| = 3</span>。<span class="m">|<i>A</i>|</span> 是多少？</li>
+<li>设 <span class="m"><i>A</i> = {1, 2, …, 10}</span>。定义 <span class="m">ℬ<sub>2</sub> = {<i>B</i> ⊆ <i>A</i> : |<i>B</i>| = 2}</span>。求 <span class="m">|ℬ<sub>2</sub>|</span>。</li>
+<li>对任意集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，定义 <span class="m"><i>AB</i> = {<i>ab</i> : <i>a</i> ∈ <i>A</i> 且 <i>b</i> ∈ <i>B</i>}</span>。若 <span class="m"><i>A</i> = {1, 2}</span>、<span class="m"><i>B</i> = {2, 3, 4}</span>，则 <span class="m">|<i>AB</i>|</span> 是多少？<span class="m">|<i>A</i> × <i>B</i>|</span> 又是多少？</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">5.1.2</span>集合之间的关系</div>
+
+<p>我们已经说过两个集合相等意味着什么：它们有完全相同的元素。于是，例如</p>
+
+<div class="mathd"><span class="m">{1, 2, 3} = {2, 1, 3}</span></div>
+
+<p>（记住，元素写下来的顺序无关紧要。）同样，</p>
+
+<div class="mathd"><span class="m">{1, 2, 3} = {1, 1 + 1, 1 + 1 + 1} = {Ⅰ, Ⅱ, Ⅲ} = {1, 2, 3, 1 + 2}</span></div>
+
+<p>因为这些都是写出「含前三个正整数」的集合的不同方式（怎么写不重要，重要的是它们是什么）。</p>
+
+<p>那集合 <span class="m"><i>A</i> = {1, 2, 3}</span> 与 <span class="m"><i>B</i> = {1, 2, 3, 4}</span> 呢？显然 <span class="m"><i>A</i> ≠ <i>B</i></span>，但注意 <span class="m"><i>A</i></span> 的每个元素也是 <span class="m"><i>B</i></span> 的元素。因此我们说 <span class="m"><i>A</i></span> 是 <span class="m"><i>B</i></span> 的<b>子集</b>，记作 <span class="m"><i>A</i> ⊂ <i>B</i></span> 或 <span class="m"><i>A</i> ⊆ <i>B</i></span>。两个符号都读作「是……的子集」。区别在于：有时我们想说的是「<span class="m"><i>A</i></span> 等于 <span class="m"><i>B</i></span>，或是 <span class="m"><i>B</i></span> 的子集」，这时用 <span class="m">⊆</span>。这类似于 <span class="m">&lt;</span> 与 <span class="m">≤</span> 的区别。</p>
+
+<div class="box"><div class="k">例 5.1.4</div>
+<p>设 <span class="m"><i>A</i> = {1, 2, 3, 4, 5, 6}</span>，<span class="m"><i>B</i> = {2, 4, 6}</span>，<span class="m"><i>C</i> = {1, 2, 3}</span>，<span class="m"><i>D</i> = {7, 8, 9}</span>。判断下列各式中哪些为真、哪些为假、哪些没有意义。</p>
+<ol class="ol-num">
+<li><span class="m"><i>A</i> ⊂ <i>B</i></span>。</li>
+<li><span class="m"><i>B</i> ⊂ <i>A</i></span>。</li>
+<li><span class="m"><i>B</i> ∈ <i>C</i></span>。</li>
+<li><span class="m">∅ ∈ <i>A</i></span>。</li>
+<li><span class="m">∅ ⊂ <i>A</i></span>。</li>
+<li><span class="m"><i>A</i> &lt; <i>D</i></span>。</li>
+<li><span class="m">3 ∈ <i>C</i></span>。</li>
+<li><span class="m">3 ⊂ <i>C</i></span>。</li>
+<li><span class="m">{3} ⊂ <i>C</i></span>。</li>
+</ol>
+<p><b>解。</b></p>
+<ol class="ol-num">
+<li>假。例如 <span class="m">1 ∈ <i>A</i></span>，但 <span class="m">1 ∉ <i>B</i></span>。</li>
+<li>真。<span class="m"><i>B</i></span> 中的每个元素都是 <span class="m"><i>A</i></span> 中的元素。</li>
+<li>假。<span class="m"><i>C</i></span> 的元素是 1、2、3。集合 <span class="m"><i>B</i></span> 不等于 1、2 或 3。</li>
+<li>假。<span class="m"><i>A</i></span> 恰有 6 个元素，其中没有一个是空集。</li>
+<li>真。空集里的一切（什么也没有）也是 <span class="m"><i>A</i></span> 的元素。注意空集是任何集合的子集。</li>
+<li>没有意义。集合不能比另一个集合「小」。</li>
+<li>真。3 是集合 <span class="m"><i>C</i></span> 的元素之一。</li>
+<li>没有意义。3 不是集合，所以它不能是另一个集合的子集。</li>
+<li>真。3 是集合 <span class="m">{3}</span> 的唯一元素，并且是 <span class="m"><i>C</i></span> 的元素，所以 <span class="m">{3}</span> 中的每个元素都是 <span class="m"><i>C</i></span> 的元素。</li>
+</ol>
+</div>
+
+<p>在上面的例子里，<span class="m"><i>B</i></span> 是 <span class="m"><i>A</i></span> 的一个子集。你可能会问：还有哪些集合是 <span class="m"><i>A</i></span> 的子集？若把 <span class="m"><i>A</i></span> 的这一切子集收集成一个新集合，就得到一个「由集合组成的集合」。我们把 <span class="m"><i>A</i></span> 的全部子集构成的集合称为 <span class="m"><i>A</i></span> 的<b>幂集</b>，记作 <span class="m">𝒫(<i>A</i>)</span>。</p>
+
+<div class="box"><div class="k">例 5.1.5</div>
+<p>设 <span class="m"><i>A</i> = {1, 2, 3}</span>。求 <span class="m">𝒫(<i>A</i>)</span>。</p>
+<p><b>解。</b><span class="m">𝒫(<i>A</i>)</span> 是一个由集合组成的集合，其中的集合全是 <span class="m"><i>A</i></span> 的子集。所以</p>
+<div class="mathd"><span class="m">𝒫(<i>A</i>) = {∅, {1}, {2}, {3}, {1, 2}, {1, 3}, {2, 3}, {1, 2, 3}}</span></div>
+<p>注意：虽然 <span class="m">2 ∈ <i>A</i></span>，写成 <span class="m">2 ∈ 𝒫(<i>A</i>)</span> 却是错的，因为 <span class="m">𝒫(<i>A</i>)</span> 的元素中没有数！另一方面，确实有 <span class="m">{2} ∈ 𝒫(<i>A</i>)</span>，因为 <span class="m">{2} ⊆ <i>A</i></span>。</p>
+<p><span class="m">𝒫(<i>A</i>)</span> 的子集长什么样？注意 <span class="m">{2} ⊈ 𝒫(<i>A</i>)</span>，因为 <span class="m">{2}</span> 中的 2 不在 <span class="m">𝒫(<i>A</i>)</span> 里。但我们确实有 <span class="m">{{2}} ⊆ 𝒫(<i>A</i>)</span>：<span class="m">{{2}}</span> 的唯一元素是集合 <span class="m">{2}</span>，而它也是 <span class="m">𝒫(<i>A</i>)</span> 的元素。我们还可以把 <span class="m">𝒫(<i>A</i>)</span> 的全部子集收集起来，称为 <span class="m">𝒫(𝒫(<i>A</i>))</span>；甚至再取这个「由集合组成的集合的集合」的幂集。</p>
+</div>
+
+<p>比较集合的另一种方式是看它们的大小。注意在上面的例子里，<span class="m"><i>A</i></span> 有 6 个元素，而 <span class="m"><i>B</i></span>、<span class="m"><i>C</i></span>、<span class="m"><i>D</i></span> 各有 3 个元素。集合的大小称为集合的<b>基数</b>，记作 <span class="m">|<i>A</i>| = 6</span>、<span class="m">|<i>B</i>| = 3</span>，等等。对于元素个数有限的集合，其基数就是集合中元素的个数。注意 <span class="m">{1, 2, 3, 2, 1}</span> 的基数是 3：重复的元素不重复计数（事实上，<span class="m">{1, 2, 3, 2, 1}</span> 与 <span class="m">{1, 2, 3}</span> 完全是同一个集合）。也有基数为无穷的集合，例如 <span class="m">ℕ</span>、有理数集（记作 <span class="m">ℚ</span>）、偶自然数集以及实数集 <span class="m">ℝ</span>。不同的无穷基数是可以区分的，不过这超出了本书的范围。对我们来说，集合要么是无限的，要么是有限的；若有限，数一数元素就能确定其基数。</p>
+
+<div class="box"><div class="k">例 5.1.6</div>
+<ol class="ol-num">
+<li>求 <span class="m"><i>A</i> = {23, 24, …, 37, 38}</span> 的基数。</li>
+<li>求 <span class="m"><i>B</i> = {1, {2, 3, 4}, ∅}</span> 的基数。</li>
+<li>若 <span class="m"><i>C</i> = {1, 2, 3}</span>，<span class="m">𝒫(<i>C</i>)</span> 的基数是多少？</li>
+</ol>
+<p><b>解。</b></p>
+<ol class="ol-num">
+<li>因为 <span class="m">38 − 23 = 15</span>，所以该集合的基数为 <span class="m">|<i>A</i>| = 16</span>（要加 1，因为 23 也包含在内）。</li>
+<li>这里 <span class="m">|<i>B</i>| = 3</span>。三个元素是数 1、集合 <span class="m">{2, 3, 4}</span> 以及空集。</li>
+<li>上面已把幂集 <span class="m">𝒫(<i>C</i>)</span> 的元素写了出来，共有 8 个元素（每个都是集合）。所以 <span class="m">|𝒫(<i>C</i>)| = 8</span>。（你可能会问：对一切集合 <span class="m"><i>A</i></span>，<span class="m">|<i>A</i>|</span> 与 <span class="m">|𝒫(<i>A</i>)|</span> 之间是否有什么关系？这是个好问题，我们会在第 3 章探讨。）</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">5.1.3</span>集合上的运算</div>
+
+<p>能把两个集合「相加」吗？其实不能，但有类似的东西。若想把两个集合合并成一个由「属于其中任一集合的对象」构成的汇集，就可以取两个集合的<b>并集</b>。符号地写作</p>
+
+<div class="mathd"><span class="m"><i>C</i> = <i>A</i> ∪ <i>B</i></span></div>
+
+<p>读作「<span class="m"><i>C</i></span> 是 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的并集」，意思是 <span class="m"><i>C</i></span> 的元素恰好是那些属于 <span class="m"><i>A</i></span> 或属于 <span class="m"><i>B</i></span>（或同时属于两者）的元素。例如，若 <span class="m"><i>A</i> = {1, 2, 3}</span>、<span class="m"><i>B</i> = {2, 3, 4}</span>，则 <span class="m"><i>A</i> ∪ <i>B</i> = {1, 2, 3, 4}</span>。</p>
+
+<p>另一种常见的集合运算是<b>交集</b>。我们写作</p>
+
+<div class="mathd"><span class="m"><i>C</i> = <i>A</i> ∩ <i>B</i></span></div>
+
+<p>并说「<span class="m"><i>C</i></span> 是 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的交集」，此时 <span class="m"><i>C</i></span> 中的元素恰好是既在 <span class="m"><i>A</i></span> 中又在 <span class="m"><i>B</i></span> 中的那些元素。所以若 <span class="m"><i>A</i> = {1, 2, 3}</span>、<span class="m"><i>B</i> = {2, 3, 4}</span>，则 <span class="m"><i>A</i> ∩ <i>B</i> = {2, 3}</span>。</p>
+
+<p>处理集合时，常常对「一切」的范围有所了解。也许我们只关心自然数，那就会说我们的<b>全集</b>是 <span class="m">ℕ</span>。有时用 <span class="m">𝒰</span> 表示全集。在这样的上下文中，我们可能想谈论所有不在某个集合中的元素。我们说 <span class="m"><i>B</i></span> 是 <span class="m"><i>A</i></span> 的<b>补集</b>，写作</p>
+
+<div class="mathd"><span class="m"><i>B</i> = <i>Ā</i></span></div>
+
+<p>此时 <span class="m"><i>B</i></span> 含有所有不在 <span class="m"><i>A</i></span> 中的元素。因此，若全集为 <span class="m">{1, 2, …, 9, 10}</span> 且 <span class="m"><i>A</i> = {2, 3, 5, 7}</span>，则 <span class="m"><i>Ā</i> = {1, 4, 6, 8, 9, 10}</span>。</p>
+
+<p>当然可以一次做多个运算。例如考虑</p>
+
+<div class="mathd"><span class="m"><i>Ā</i> ∩ <i>B</i></span></div>
+
+<p>这是所有既属于 <span class="m"><i>A</i></span> 又不属于 <span class="m"><i>B</i></span> 的元素构成的集合。我们做了什么？从 <span class="m"><i>A</i></span> 出发，删掉所有属于 <span class="m"><i>B</i></span> 的元素。这也可以写成差集：</p>
+
+<div class="mathd"><span class="m"><i>Ā</i> ∩ <i>B</i> = <i>A</i> \ <i>B</i></span></div>
+
+<p>重要的是记住：这些运算（并、交、补、差）会产生<b>其他集合</b>。别把它们与上一节的符号（属于与包含于）混淆：<span class="m"><i>A</i> ∩ <i>B</i></span> 是一个集合，而 <span class="m"><i>A</i> ⊆ <i>B</i></span> 或真或假。这正如 3 + 2（是一个数）与 3 ≤ 2（是假的）之间的区别。</p>
+
+<div class="box"><div class="k">例 5.1.7</div>
+<p>设 <span class="m"><i>A</i> = {1, 2, 3, 4, 5, 6}</span>，<span class="m"><i>B</i> = {2, 4, 6}</span>，<span class="m"><i>C</i> = {1, 2, 3}</span>，<span class="m"><i>D</i> = {7, 8, 9}</span>。若全集为 <span class="m">𝒰 = {1, 2, …, 10}</span>，求：</p>
+<ol class="ol-num">
+<li><span class="m"><i>A</i> ∪ <i>B</i></span>。</li>
+<li><span class="m"><i>A</i> ∩ <i>B</i></span>。</li>
+<li><span class="m"><i>B</i> ∩ <i>C</i></span>。</li>
+<li><span class="m"><i>A</i> ∩ <i>D</i></span>。</li>
+<li><span class="m">(<i>B</i> ∪ <i>C</i>)</span> 的补集。</li>
+<li><span class="m"><i>A</i> \ <i>B</i></span>。</li>
+<li><span class="m">(<i>D</i> ∩ <i>C̄</i>) ∪ (<i>Ā</i> ∩ <i>B</i>)</span>。</li>
+<li><span class="m">∅ ∪ <i>C</i></span>。</li>
+<li><span class="m">∅ ∩ <i>C</i></span>。</li>
+</ol>
+<p><b>解。</b></p>
+<ol class="ol-num">
+<li><span class="m"><i>A</i> ∪ <i>B</i> = {1, 2, 3, 4, 5, 6} = <i>A</i></span>，因为 <span class="m"><i>B</i></span> 里的一切都已在 <span class="m"><i>A</i></span> 中。</li>
+<li><span class="m"><i>A</i> ∩ <i>B</i> = {2, 4, 6} = <i>B</i></span>，因为 <span class="m"><i>B</i></span> 里的一切都在 <span class="m"><i>A</i></span> 中。</li>
+<li><span class="m"><i>B</i> ∩ <i>C</i> = {2}</span>，因为同时属于 <span class="m"><i>B</i></span> 与 <span class="m"><i>C</i></span> 的唯一元素是 2。</li>
+<li><span class="m"><i>A</i> ∩ <i>D</i> = ∅</span>，因为 <span class="m"><i>A</i></span> 与 <span class="m"><i>D</i></span> 没有公共元素。</li>
+<li><span class="m">(<i>B</i> ∪ <i>C</i>)</span> 的补集是 <span class="m">{5, 7, 8, 9, 10}</span>。先求出 <span class="m"><i>B</i> ∪ <i>C</i> = {1, 2, 3, 4, 6}</span>，再取不在这个集合里的一切。</li>
+<li><span class="m"><i>A</i> \ <i>B</i> = {1, 3, 5}</span>，因为 1、3、5 在 <span class="m"><i>A</i></span> 中但不在 <span class="m"><i>B</i></span> 中。这与 <span class="m"><i>Ā</i> ∩ <i>B̄</i></span> 相同。</li>
+<li><span class="m">(<i>D</i> ∩ <i>C̄</i>) ∪ (<i>Ā</i> ∩ <i>B</i>) = {1, 3, 5, 7, 8, 9, 10}</span>。这个集合包含所有「属于 <span class="m"><i>D</i></span> 但不属于 <span class="m"><i>C</i></span>」（即 <span class="m">{7, 8, 9}</span>）或「不同时属于 <span class="m"><i>A</i></span> 和 <span class="m"><i>B</i></span>」（即 <span class="m">{1, 3, 5, 7, 8, 9, 10}</span>）的元素。</li>
+<li><span class="m">∅ ∪ <i>C</i> = <i>C</i></span>，因为空集不添加任何东西。</li>
+<li><span class="m">∅ ∩ <i>C</i> = ∅</span>，因为不可能有元素既在一个集合里又在空集里。</li>
+</ol>
+</div>
+
+<p>有这样的记号很好用。我们常常想往集合里添加或删去元素，而记号让我们能精确地做到。</p>
+
+<div class="box"><div class="k"> 5.1.8</div>
+<p>若 <span class="m"><i>A</i> = {1, 2, 3}</span>，那么「往 <span class="m"><i>A</i></span> 里加入数字 4 所得到的集合」可以描述为 <span class="m"><i>A</i> ∪ {4}</span>。若想表达「从 <span class="m"><i>A</i></span> 中删去数字 2 所得到的集合」，可以写成 <span class="m"><i>A</i> \ {2}</span>。</p>
+<p>不过要小心：往集合里加一个元素，得到的是一个<b>新集合</b>！所以你会得到 <span class="m"><i>B</i> = <i>A</i> ∪ {4}</span>，然后正确地说 <span class="m"><i>B</i></span> 含有 4，而 <span class="m"><i>A</i></span> 不含。</p>
+</div>
+
+<p>还有一种组合集合的方式对我们很有用：<b>笛卡尔积</b> <span class="m"><i>A</i> × <i>B</i></span>。这听起来花哨，其实没什么你没见过的。在微积分里画函数图像时，就是在笛卡尔平面上画的；笛卡尔平面是所有有序实数对 <span class="m">(<i>x</i>, <i>y</i>)</span> 构成的集合。我们可以对任意两个集合做这件事，而不只是实数与自身。</p>
+
+<p>换个说法，<span class="m"><i>A</i> × <i>B</i> = {(<i>a</i>, <i>b</i>) : <i>a</i> ∈ <i>A</i> 且 <i>b</i> ∈ <i>B</i>}</span>。第一个坐标来自第一个集合，第二个坐标来自第二个集合。有时我们想取一个集合与它自身的笛卡尔积，这没问题：<span class="m"><i>A</i> × <i>A</i> = {(<i>a</i>, <i>b</i>) : <i>a</i>, <i>b</i> ∈ <i>A</i>}</span>（这个集合也可以写作 <span class="m"><i>A</i><sup>2</sup></span>）。注意在 <span class="m"><i>A</i> × <i>A</i></span> 中我们仍要所有有序对，而不只是第一、第二个坐标相同的那些。我们也可以取 3 个乃至更多集合的积，得到有序三元组、四元组等。</p>
+
+<div class="box"><div class="k">例 5.1.9</div>
+<p>设 <span class="m"><i>A</i> = {1, 2}</span>，<span class="m"><i>B</i> = {3, 4, 5}</span>。求 <span class="m"><i>A</i> × <i>B</i></span> 与 <span class="m"><i>A</i> × <i>A</i></span>。你预计 <span class="m"><i>B</i> × <i>B</i></span> 中有多少个元素？</p>
+<p><b>解。</b></p>
+<div class="mathd"><span class="m"><i>A</i> × <i>B</i> = {(1, 3), (1, 4), (1, 5), (2, 3), (2, 4), (2, 5)}</span></div>
+<div class="mathd"><span class="m"><i>A</i> × <i>A</i> = <i>A</i><sup>2</sup> = {(1, 1), (1, 2), (2, 1), (2, 2)}</span></div>
+<p><span class="m">|<i>B</i> × <i>B</i>| = 9</span>。第一坐标为 3 的有三对，第一坐标为 4 的又有三对，最后第一坐标为 5 的还有三对。</p>
+</div>
+
+<div class="subsec"><span class="n">5.1.4</span>韦恩图</div>
+
+<p>有一个非常漂亮的视觉工具可以用来表示集合上的运算：<b>韦恩图</b>。韦恩图把集合画成相交的圆，做运算时把所谈论的区域涂上阴影。我们还可以把某个集合的基数写在相应区域里。</p>
+
+<div class="fig"><b>图 5.1.10　韦恩图的两种形式</b>（原书 p398）：左图为两个相交的圆 <span class="m"><i>A</i></span>、<span class="m"><i>B</i></span> 放在一个矩形内；右图为三个两两相交的圆 <span class="m"><i>A</i></span>、<span class="m"><i>B</i></span>、<span class="m"><i>C</i></span>。原书插图按约定以文字描述替代，不复制原图。</div>
+
+<p>每个圆代表一个集合，包围这些圆的矩形代表全集。要表示这些集合的组合，就把相应区域涂上阴影。例如，<span class="m"><i>A</i> ∩ <i>B</i></span> 可画成两个圆的重叠部分（原书 p398 图）。下面是 <span class="m"><i>Ā</i> ∩ <i>B</i></span>（即 <span class="m"><i>A</i> \ <i>B</i></span>）的表示：只涂 <span class="m"><i>B</i></span> 中位于 <span class="m"><i>A</i></span> 之外的那一块（原书 p398 图）。</p>
+
+<p>再看一个更复杂的例子：<span class="m">(<i>B</i> ∩ <i>C</i>) ∪ (<i>C</i> ∩ <i>A</i>)</span>，如原书 p398 的三圆韦恩图所示（涂了 <span class="m"><i>A</i></span> 与 <span class="m"><i>C</i></span> 的重叠部分，以及 <span class="m"><i>B</i></span> 与 <span class="m"><i>C</i></span> 的重叠部分）。注意上面涂阴影的区域也可以用另一种方式得到：从整个 <span class="m"><i>C</i></span> 出发，再挖去 <span class="m"><i>C</i></span> 与 <span class="m"><i>A</i></span> 在 <span class="m"><i>B</i></span> 之外重叠的那一块。那块区域是 <span class="m">(<i>A</i> ∩ <i>C</i>) ∩ <i>B̄</i></span>。所以上面这张韦恩图也表示 <span class="m"><i>C</i> ∩ ((<i>A</i> ∩ <i>C</i>) ∩ <i>B̄</i>)</span>。于是仅凭图，我们就确定了</p>
+
+<div class="mathd"><span class="m">(<i>B</i> ∩ <i>C</i>) ∪ (<i>C</i> ∩ <i>A</i>) = <i>C</i> ∩ ((<i>A</i> ∩ <i>C</i>) ∩ <i>B̄</i>)</span></div>
+
+<div class="subsec"><span class="n">5.1.5</span>练习题</div>
+
+<ol class="ol-num">
+<li><span class="m"><i>A</i> = {2, 4, 5, 6, 7}</span>，<span class="m"><i>B</i> = {2, 4, 5, 6, 8}</span>。求下列各集合。你的答案应包含花括号。
+<div class="opts">
+<p>a. <span class="m"><i>A</i> ∪ <i>B</i></span>。</p>
+<p>b. <span class="m"><i>A</i> ∩ <i>B</i></span>。</p>
+<p>c. <span class="m"><i>A</i> \ <i>B</i></span>。</p>
+<p>d. <span class="m"><i>B</i> \ <i>A</i></span>。</p>
+</div>
+</li>
+<li>求下列各集合的最小元素（如果存在）。
+<div class="opts">
+<p>a. <span class="m">{<i>n</i> ∈ ℕ : <i>n</i><sup>2</sup> − 3 ≥ 4}</span></p>
+<p>b. <span class="m">{<i>n</i> ∈ ℕ : <i>n</i><sup>2</sup> − 7 ∈ ℕ}</span></p>
+<p>c. <span class="m">{<i>n</i><sup>2</sup> + 4 : <i>n</i> ∈ ℕ}</span></p>
+<p>d. <span class="m">{<i>n</i> ∈ ℕ : 存在 <i>k</i> ∈ ℕ 使 <i>n</i> = <i>k</i><sup>2</sup> + 4}</span></p>
+</div>
+</li>
+<li>求下列各基数。
+<div class="opts">
+<p>a. <span class="m">|<i>A</i>|</span>，其中 <span class="m"><i>A</i> = {4, 5, 6, 7, …, 33}</span>。</p>
+<p>b. <span class="m">|<i>A</i>|</span>，其中 <span class="m"><i>A</i> = {<i>x</i> ∈ ℤ : −7 ≤ <i>x</i> ≤ 91}</span>。</p>
+<p>c. <span class="m">|<i>A</i> ∩ <i>B</i>|</span>，其中 <span class="m"><i>A</i> = {<i>x</i> ∈ ℕ : <i>x</i> ≤ 27}</span> 且 <span class="m"><i>B</i> = {<i>x</i> ∈ ℕ : <i>x</i> 是素数}</span>。</p>
+</div>
+</li>
+<li>设 <span class="m"><i>A</i> = {8, 10, 11, 12, 13}</span>，<span class="m"><i>B</i> = {8, 16, 17, 24, 32}</span>。求一个元素尽可能多的、同时是 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的子集的集合。</li>
+<li>求一个元素尽可能少的、以 <span class="m">{4, 6, 7, 9}</span> 与 <span class="m">{5, 6, 7, 9, 10}</span> 为子集的集合。</li>
+<li>设 <span class="m"><i>A</i> = {<i>n</i> ∈ ℕ : 39 ≤ <i>n</i> &lt; 55}</span>，<span class="m"><i>B</i> = {<i>n</i> ∈ ℕ : 16 &lt; <i>n</i> ≤ 44}</span>。假设 <span class="m"><i>C</i></span> 是满足 <span class="m"><i>C</i> ⊆ <i>A</i></span> 且 <span class="m"><i>C</i> ⊆ <i>B</i></span> 的集合。<span class="m"><i>C</i></span> 的基数最大可能是多少？</li>
+<li>设 <span class="m"><i>A</i> = {1, 4, 7, 12, 14}</span>，<span class="m"><i>B</i> = {1, 4, 14}</span>。有多少个集合 <span class="m"><i>C</i></span> 满足 <span class="m"><i>C</i> ⊆ <i>A</i></span> 且 <span class="m"><i>B</i> ⊆ <i>C</i></span>？</li>
+<li>设 <span class="m"><i>A</i> = {2, 3, 4, 5, 6}</span>，<span class="m"><i>B</i> = {4, 5, 6, 7, 8}</span>，<span class="m"><i>C</i> = {3, 6, 8}</span>。
+<div class="opts">
+<p>a. 求 <span class="m"><i>A</i> ∩ <i>B</i></span>。</p>
+<p>b. 求 <span class="m"><i>A</i> ∪ <i>B</i></span>。</p>
+<p>c. 求 <span class="m"><i>A</i> \ <i>B</i></span>。</p>
+<p>d. 求 <span class="m"><i>A</i> ∩ (<i>B</i> ∪ <i>C</i>)</span>。</p>
+</div>
+</li>
+<li>设 <span class="m"><i>A</i> = {<i>x</i> ∈ ℕ : 2 ≤ <i>x</i> &lt; 14}</span>，<span class="m"><i>B</i> = {<i>x</i> ∈ ℕ : <i>x</i> 是偶数}</span>。
+<div class="opts">
+<p>a. 求 <span class="m"><i>A</i> ∩ <i>B</i></span>。</p>
+<p>b. 求 <span class="m"><i>A</i> \ <i>B</i></span>。</p>
+</div>
+</li>
+<li>设 <span class="m"><i>A</i> = {<i>x</i> ∈ ℕ : 3 ≤ <i>x</i> ≤ 13}</span>，<span class="m"><i>B</i> = {<i>x</i> ∈ ℕ : <i>x</i> 是偶数}</span>，<span class="m"><i>C</i> = {<i>x</i> ∈ ℕ : <i>x</i> 是奇数}</span>。
+<ol class="ol-num">
+<li>求 <span class="m"><i>A</i> ∩ <i>B</i></span>。</li>
+<li>求 <span class="m"><i>A</i> ∪ <i>B</i></span>。</li>
+<li>求 <span class="m"><i>B</i> ∩ <i>C</i></span>。</li>
+<li>求 <span class="m"><i>B</i> ∪ <i>C</i></span>。</li>
+</ol>
+</li>
+<li>举例说明存在集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 满足 <span class="m"><i>A</i> ∩ <i>B</i> = {3, 5}</span> 且 <span class="m"><i>A</i> ∪ <i>B</i> = {2, 3, 5, 7, 8}</span>。</li>
+<li>举例说明存在集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 满足 <span class="m"><i>A</i> ⊆ <i>B</i></span> 且 <span class="m"><i>A</i> ∈ <i>B</i></span>。</li>
+<li>回顾 <span class="m">ℤ = {…, −2, −1, 0, 1, 2, …}</span>（整数）。令 <span class="m">ℤ<sup>+</sup> = {1, 2, 3, …}</span> 为正整数集，<span class="m">2ℤ</span> 为偶数集，<span class="m">3ℤ</span> 为 3 的倍数集，依此类推。
+<ol class="ol-num">
+<li><span class="m">ℤ<sup>+</sup> ⊆ 2ℤ</span> 吗？说明理由。</li>
+<li><span class="m">2ℤ ⊆ ℤ<sup>+</sup></span> 吗？说明理由。</li>
+<li>求 <span class="m">2ℤ ∩ 3ℤ</span>。用文字描述这个集合，并用集合记号表示。</li>
+<li>把 <span class="m">{<i>x</i> ∈ ℤ : ∃<i>y</i> ∈ ℤ (<i>x</i> = 2<i>y</i> ∨ <i>x</i> = 3<i>y</i>)}</span> 表示为本题中已经描述过的两个集合的并或交。</li>
+</ol>
+</li>
+<li>令 <span class="m"><i>A</i><sub>2</sub></span> 为除 2 以外的所有 2 的倍数构成的集合；令 <span class="m"><i>A</i><sub>3</sub></span> 为除 3 以外的所有 3 的倍数构成的集合；依此类推，对任意 <span class="m"><i>n</i> ≥ 2</span>，<span class="m"><i>A</i><sub><i>n</i></sub></span> 是除 <span class="m"><i>n</i></span> 以外的所有 <span class="m"><i>n</i></span> 的倍数构成的集合。用文字描述集合 <span class="m"><i>A</i><sub>2</sub> ∪ <i>A</i><sub>3</sub> ∪ <i>A</i><sub>4</sub> ∪ …</span>。</li>
+<li>画韦恩图表示下列各式：
+<ol class="ol-num">
+<li><span class="m"><i>A</i> ∪ <i>B</i></span></li>
+<li><span class="m">(<i>A</i> ∪ <i>B</i>) 的补集</span></li>
+<li><span class="m"><i>A</i> ∩ (<i>B</i> ∪ <i>C</i>)</span></li>
+<li><span class="m">(<i>A</i> ∩ <i>B</i>) ∪ <i>C</i></span></li>
+<li><span class="m"><i>A</i> ∩ <i>B</i> ∩ <i>C</i></span></li>
+<li><span class="m">(<i>A</i> ∪ <i>B</i>) \ <i>C</i></span></li>
+</ol>
+</li>
+<li>用集合记号、借助 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 描述一个集合，使它的韦恩图如下：原书 p401 的图为一个矩形内的两个相交圆 <span class="m"><i>A</i></span>、<span class="m"><i>B</i></span>，只涂了 <span class="m"><i>A</i></span> 中位于 <span class="m"><i>B</i></span> 之外的那一块。</li>
+<li>设 <span class="m"><i>A</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}</span>。求 <span class="m">𝒫(<i>A</i>)</span>。</li>
+<li>设 <span class="m"><i>A</i> = {1, 2, …, 9}</span>。<span class="m"><i>A</i></span> 有多少个恰含一个元素的子集（即有多少个单元素子集）？有多少个双元素子集？</li>
+<li>设 <span class="m"><i>A</i> = {1, 2, 3, 4, 5, 6}</span>。求所有满足 <span class="m">{2, 3, 5} ⊆ <i>B</i></span> 的 <span class="m"><i>B</i> ∈ 𝒫(<i>A</i>)</span>。</li>
+<li>举例说明存在集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 满足 <span class="m">|<i>A</i>| = 4</span>、<span class="m">|<i>B</i>| = 5</span> 且 <span class="m">|<i>A</i> ∪ <i>B</i>| = 9</span>。</li>
+<li>举例说明存在集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 满足 <span class="m">|<i>A</i>| = 3</span>、<span class="m">|<i>B</i>| = 4</span> 且 <span class="m">|<i>A</i> ∪ <i>B</i>| = 5</span>。</li>
+<li>存在集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 满足 <span class="m">|<i>A</i>| = |<i>B</i>|</span>、<span class="m">|<i>A</i> ∪ <i>B</i>| = 10</span> 且 <span class="m">|<i>A</i> ∩ <i>B</i>| = 5</span> 吗？说明理由。</li>
+<li>设 <span class="m"><i>A</i> = {2, 4, 6, 8}</span>。假设 <span class="m"><i>B</i></span> 是满足 <span class="m">|<i>B</i>| = 5</span> 的集合。
+<div class="opts">
+<p>a. <span class="m">|<i>A</i> ∪ <i>B</i>|</span> 的最小可能值与最大可能值各是多少？说明理由。</p>
+<p>b. <span class="m">|<i>A</i> ∩ <i>B</i>|</span> 的最小可能值与最大可能值各是多少？说明理由。</p>
+<p>c. <span class="m">|<i>A</i> × <i>B</i>|</span> 的最小可能值与最大可能值各是多少？说明理由。</p>
+</div>
+</li>
+<li>设 <span class="m"><i>X</i> = {<i>n</i> ∈ ℕ : 10 ≤ <i>n</i> &lt; 20}</span>。举例说明具有下列性质的集合，并简要说明你的例子为什么成立。
+<ol class="ol-num">
+<li>一个集合 <span class="m"><i>A</i> ⊆ ℕ</span>，<span class="m">|<i>A</i>| = 10</span>，且 <span class="m"><i>X</i> \ <i>A</i> = {10, 12, 14}</span>。</li>
+<li>一个集合 <span class="m"><i>B</i> ∈ 𝒫(<i>X</i>)</span>，<span class="m">|<i>B</i>| = 5</span>。</li>
+<li>一个集合 <span class="m"><i>C</i> ⊆ 𝒫(<i>X</i>)</span>，<span class="m">|<i>C</i>| = 5</span>。</li>
+<li>一个集合 <span class="m"><i>D</i> ⊆ <i>X</i> × <i>X</i></span>，<span class="m">|<i>D</i>| = 5</span>。</li>
+<li>一个集合 <span class="m"><i>E</i> ⊆ <i>X</i></span>，使 <span class="m">|<i>E</i>| ∈ <i>E</i></span>。</li>
+</ol>
+</li>
+<li>设 <span class="m"><i>A</i></span>、<span class="m"><i>B</i></span>、<span class="m"><i>C</i></span> 为集合。
+<ol class="ol-num">
+<li>假设 <span class="m"><i>A</i> ⊆ <i>B</i></span> 且 <span class="m"><i>B</i> ⊆ <i>C</i></span>。这是否意味着 <span class="m"><i>A</i> ⊆ <i>C</i></span>？证明你的答案。提示：要证明 <span class="m"><i>A</i> ⊆ <i>C</i></span>，必须证明蕴涵「对一切 <span class="m"><i>x</i></span>，若 <span class="m"><i>x</i> ∈ <i>A</i></span>，则 <span class="m"><i>x</i> ∈ <i>C</i></span>」。</li>
+<li>假设 <span class="m"><i>A</i> ∈ <i>B</i></span> 且 <span class="m"><i>B</i> ∈ <i>C</i></span>。这是否意味着 <span class="m"><i>A</i> ∈ <i>C</i></span>？给出一个例子证明这<b>不</b>总是成立（并说明你的例子为什么成立）。你应该能举出一个 <span class="m">|<i>A</i>| = |<i>B</i>| = |<i>C</i>| = 2</span> 的例子。</li>
+</ol>
+</li>
+<li>一副标准的扑克牌中有 26 张红牌和 12 张花牌。利用集合与你所学的基数知识，解释为什么「是红牌或是花牌」的牌恰好只有 32 张。</li>
+<li>举例说明一个集合 <span class="m"><i>A</i></span>，<span class="m">|<i>A</i>| = 3</span>，其中只含其他集合，并具有如下性质：对所有 <span class="m"><i>B</i> ∈ <i>A</i></span>，也有 <span class="m"><i>B</i> ⊆ <i>A</i></span>。说明你的例子为什么成立。（附注：具有这种性质的集合称为<b>传递的</b>。）</li>
+<li>考虑集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，其中 <span class="m"><i>A</i> = {3, |<i>B</i>|}</span>，<span class="m"><i>B</i> = {1, |<i>A</i>|, |<i>B</i>|}</span>。这些集合是什么？</li>
+<li>解释为什么不存在满足 <span class="m"><i>A</i> = {2, |<i>A</i>|}</span> 的集合 <span class="m"><i>A</i></span>。</li>
+<li>求出所有满足下列条件的集合 <span class="m"><i>A</i></span>、<span class="m"><i>B</i></span>、<span class="m"><i>C</i></span>：
+<div class="mathd"><span class="m"><i>A</i> = {1, |<i>B</i>|, |<i>C</i>|}</span></div>
+<div class="mathd"><span class="m"><i>B</i> = {2, |<i>A</i>|, |<i>C</i>|}</span></div>
+<div class="mathd"><span class="m"><i>C</i> = {1, 2, |<i>A</i>|, |<i>B</i>|}</span></div>
+</li>
+</ol>
+
+<div class="sec" id="sec52"><span class="num">5.2</span><h2>函数</h2><span class="tag">原书 p403–420</span></div>
+
+<p>本节包含许多关于函数的细节，其中大部分在非离散数学的语境中应该是熟悉的。阅读时请想一想：我们在这里谈论函数的方式，与你从数学其他领域学到的可能有什么不同。</p>
+
+<p>函数是一条规则，它把每个输入恰好分配给一个输出。我们把输出称为输入的<b>像</b>。一个函数的全部输入构成的集合称为<b>定义域</b>；所有允许的输出构成的集合称为<b>陪域</b>。我们写作 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 来描述一个名为 <span class="m"><i>f</i></span>、定义域为 <span class="m"><i>X</i></span>、陪域为 <span class="m"><i>Y</i></span> 的函数。这并没有告诉我们 <span class="m"><i>f</i></span> 是哪个函数。要定义一个函数，必须描述这条规则。这通常通过给出一个对任意输入计算输出的公式来完成（虽然这绝不是描述规则的唯一方式）。</p>
+
+<p>例如，考虑由 <span class="m"><i>f</i>(<i>x</i>) = <i>x</i><sup>2</sup> + 3</span> 定义的函数 <span class="m"><i>f</i>: ℕ → ℕ</span>。这里定义域与陪域是同一个集合（自然数）。规则是：取你的输入，乘以它自己，再加 3。这之所以行得通，是因为我们可以把这条规则用于每个自然数（定义域的每个元素），而结果总是自然数（陪域的元素）。不过注意，并非每个自然数都真的是输出（无法得到 0、1、2、5 等）。是输出的那些自然数构成的集合称为函数的<b>值域</b>（在这个例子里，值域是 <span class="m">{3, 4, 7, 12, 19, 28, …}</span>，即所有比完全平方数大 3 的自然数）。</p>
+
+<p>使一条规则成为函数的关键在于：每个输入恰好有一个输出。也就是说，重要的是这条规则要是一条「好规则」。我们给输入 7 分配什么输出？对任何特定的函数，答案只能有一个。</p>
+
+<div class="box"><div class="k">例 5.2.1</div>
+<p>下面都是函数的例子：</p>
+<ol class="ol-num">
+<li><span class="m"><i>f</i>: ℤ → ℤ</span>，由 <span class="m"><i>f</i>(<i>n</i>) = 3<i>n</i></span> 定义。定义域与陪域都是整数集。然而，值域只是 3 的整数倍数构成的集合。</li>
+<li><span class="m"><i>g</i>: {1, 2, 3} → {<i>a</i>, <i>b</i>, <i>c</i>}</span>，由 <span class="m"><i>g</i>(1) = <i>c</i></span>、<span class="m"><i>g</i>(2) = <i>a</i></span> 且 <span class="m"><i>g</i>(3) = <i>a</i></span> 定义。定义域是集合 <span class="m">{1, 2, 3}</span>，陪域是集合 <span class="m">{<i>a</i>, <i>b</i>, <i>c</i>}</span>，值域是集合 <span class="m">{<i>a</i>, <i>c</i>}</span>。注意 <span class="m"><i>g</i>(2)</span> 与 <span class="m"><i>g</i>(3)</span> 是陪域中的同一个元素。这没问题，因为定义域中的每个元素仍然只有一个输出。</li>
+<li><span class="m"><i>h</i>: {1, 2, 3, 4} → ℕ</span>，由下表定义：
+<div class="table-wrap">
+<table class="tbl-grid">
+<tr><th><span class="m"><i>x</i></span></th><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><th><span class="m"><i>h</i>(<i>x</i>)</span></th><td>3</td><td>6</td><td>9</td><td>12</td></tr>
+</table>
+</div>
+这里定义域是有限集 <span class="m">{1, 2, 3, 4}</span>，陪域是自然数集 <span class="m">ℕ</span>。一开始你可能会以为这个函数与上面定义的 <span class="m"><i>f</i></span> 是同一个。绝不是。尽管规则相同，定义域与陪域却不同，所以这是两个不同的函数。</li>
+</ol>
+</div>
+
+<div class="box"><div class="k">例 5.2.2</div>
+<p>仅仅因为你能像写函数那样描述一条规则，并不意味着这条规则就是函数。下列都<b>不是</b>函数。</p>
+<ol class="ol-num">
+<li><span class="m"><i>f</i>: ℕ → ℕ</span>，由 <span class="m"><i>f</i>(<i>n</i>) = <i>n</i>/2</span> 定义。这不是函数，因为并非每个输入都有输出。<span class="m"><i>f</i></span> 把 3 送到哪里？规则说 <span class="m"><i>f</i>(3) = 3/2</span>，但 3/2 不是陪域的元素。</li>
+<li>考虑把每个人对应到其电话号码的规则。若把人的集合看作定义域、电话号码的集合看作陪域，这就不是函数，因为有些人有两个电话号码。把定义域与陪域交换也没用，因为有些电话号码属于多个人（假设你读到这里时，某些家庭还装着固定电话）。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">5.2.1</span>描述函数</div>
+
+<p>有必要把函数与对它的描述区分开来。函数是抽象的数学对象，无论有没有人谈论它，它都以某种方式存在。但当我们确实想谈论它时，就需要一种描述它的方式。同一个函数可以用多种方式描述。</p>
+
+<p>有些微积分教科书讲「四则表示法」（Rule of Four）：每个函数都可以用四种方式描述——代数地（公式）、数值地（表格）、图形地，或用文字。在离散数学中，我们仍然可以用这些方式中的任何一种来描述函数，但由于我们主要关心的是定义域为 <span class="m">ℕ</span> 或 <span class="m">ℕ</span> 的有限子集的函数，我们还可以更具体。</p>
+
+<p>用图形描述函数，通常意味着画出函数的图像：在平面上描点。我们可以这样做，对函数 <span class="m"><i>f</i>: {1, 2, 3} → {1, 2, 3}</span> 可能得到下面这样的图（原书 p404）：平面上三个孤立点 <span class="m">(1, 2)</span>、<span class="m">(2, 1)</span>、<span class="m">(3, 3)</span>。</p>
+
+<p>把这些点连起来、或试图用某条曲线拟合它们，是绝对<b>错误</b>的。定义域只有三个元素。若画成曲线，就意味着定义域含有一段完整的实数区间。</p>
+
+<p>表示同一个函数的另一种方式如下：原书 p405 用箭头图把定义域一边的 1、2、3 连到陪域一边的 2、1、3（1 指向 2，2 指向 1，3 指向 3）。这表示函数 <span class="m"><i>f</i></span> 把 1 送到 2、2 送到 1、3 送到 3：顺着箭头看就行。</p>
+
+<p>上面用来定义函数的箭头图在可视化函数时很有帮助。我们常常要处理有限定义域的函数，所以这类图往往比传统的函数图像更有用。</p>
+
+<p>注意，对有限定义域，找一个对任意输入给出输出的代数公式常常是不可能的。当然，我们可以用分段定义的函数，例如</p>
+
+<div class="mathd"><span class="m"><i>f</i>(<i>x</i>) = <i>x</i> + 1（若 <i>x</i> = 1）；<i>x</i> − 1（若 <i>x</i> = 2）；<i>x</i>（若 <i>x</i> = 3）</span></div>
+
+<p>它描述的与上面完全是同一个函数，但大家都同意这样写很荒唐。</p>
+
+<p>由于我们常常使用定义域与陪域都很小的函数，不妨采用一种记号来描述它们。我们只需要某种清晰的方式来表示定义域中每个元素的像。其实，列一张数值表就完全够用：</p>
+
+<div class="table-wrap">
+<table class="tbl-grid">
+<tr><th><span class="m"><i>x</i></span></th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><th><span class="m"><i>f</i>(<i>x</i>)</span></th><td>3</td><td>3</td><td>2</td><td>4</td><td>1</td></tr>
+</table>
+</div>
+
+<p>我们可以进一步简化，把它写成一个「矩阵」，让每个输入正好位于其输出上方：</p>
+
+<div class="mathd"><span class="m"><i>f</i> = <span class="binom"><span><b>0　1　2　3　4</b><b>3　3　2　4　1</b></span></span></span></div>
+
+<p>注意这只是一种记号，并不是线性代数课上那种矩阵（例如，对这些「矩阵」做运算或行化简是没有意义的）。</p>
+
+<p><b>双行记号</b>相对于箭头图的一个优点是：用双行记号不容易不小心定义出一条不是函数的规则。</p>
+
+<div class="box"><div class="k">例 5.2.3</div>
+<p>下列各图是否表示函数？设 <span class="m"><i>X</i> = {1, 2, 3, 4}</span>，<span class="m"><i>Y</i> = {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}</span>。</p>
+<p>（原书 p406 给出三张箭头图：）</p>
+<ul>
+<li><span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span>　1 → <i>d</i>，2 → <i>a</i>，3 → <i>c</i>，4 → <i>b</i>。</li>
+<li><span class="m"><i>g</i>: <i>X</i> → <i>Y</i></span>　1 → <i>d</i>，2 → <i>a</i>，3 → <i>a</i>，4 → <i>b</i>。</li>
+<li><span class="m"><i>h</i>: <i>X</i> → <i>Y</i></span>　1 无箭头，2 → <i>a</i> 且 2 → <i>c</i>，3 → <i>d</i>，4 → <i>b</i>。</li>
+</ul>
+<p><b>解。</b><span class="m"><i>f</i></span> 是函数，<span class="m"><i>g</i></span> 也是。陪域中的元素不是任何输入的像，这没有问题；陪域中的 <span class="m"><i>a</i></span> 同时是定义域中 2 与 3 的像，这也没有问题。用双行记号可以写成</p>
+<div class="mathd"><span class="m"><i>f</i> = <span class="two"><span><b>1　2　3　4</b><b><i>d</i>　<i>a</i>　<i>c</i>　<i>b</i></b></span></span></span>　　<span class="m"><i>g</i> = <span class="two"><span><b>1　2　3　4</b><b><i>d</i>　<i>a</i>　<i>a</i>　<i>b</i></b></span></span></span></div>
+<p>然而 <span class="m"><i>h</i></span> <b>不是</b>函数。事实上它有两处不合格。第一，定义域中的元素 1 没有被映射到陪域的任何一个元素。第二，定义域中的元素 2 被映射到陪域的多个元素（<span class="m"><i>a</i></span> 与 <span class="m"><i>c</i></span>）。注意这两处毛病中的任何一处就足以让一条规则不是函数。一般地，下列两种映射都不是函数：定义域中有元素没有箭头出去；定义域中有元素发出两条或更多箭头。</p>
+<p>想一想 <span class="m"><i>h</i></span> 的双行记号会怎么写，也许会有帮助。我们大概会写成 <span class="m"><i>h</i> = <span class="two"><span><b>1　2　3　4</b><b>—　<i>a</i>, <i>c</i>?　<i>d</i>　<i>b</i></b></span></span></span>。1 下面什么也没有（糟糕），2 下面得放不止一个东西（非常糟糕）。若规则确实是函数，双行记号总会「运转正常」。</p>
+</div>
+
+<p>我们也会关心定义域为 <span class="m">ℕ</span> 的函数。这时双行记号不好用，但用代数方式描述函数常常是可能的。连表也有点别扭，因为表不能完全描述函数。例如，考虑由下表给出的函数 <span class="m"><i>f</i>: ℕ → ℕ</span>：</p>
+
+<div class="table-wrap">
+<table class="tbl-grid">
+<tr><th><span class="m"><i>x</i></span></th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>…</td></tr>
+<tr><th><span class="m"><i>f</i>(<i>x</i>)</span></th><td>0</td><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td><td>…</td></tr>
+</table>
+</div>
+
+<p>我给出的条目足以让你确定 <span class="m"><i>f</i>(6)</span> 吗？你也许猜 <span class="m"><i>f</i>(6) = 36</span>，但你无法确定。也许我在耍坏，故意让 <span class="m"><i>f</i>(6) = 42</span>。事实上，对每个自然数 <span class="m"><i>n</i></span>，都存在一个与上表相符、但 <span class="m"><i>f</i>(6) = <i>n</i></span> 的函数。</p>
+
+<p>好吧，假设我确实是说 <span class="m"><i>f</i>(6) = 36</span>，而且你以为支配这个函数的规则就是真正的规则。那我就该说明这条规则究竟是什么：<span class="m"><i>f</i>(<i>n</i>) = <i>n</i><sup>2</sup></span>。这样就不会再有混淆。</p>
+
+<p>给出一个能计算定义域中任意元素的像的显式公式，是描述函数的好办法。我们把这类显式规则称为函数的<b>闭公式</b>。</p>
+
+<p>还有另一种非常有用的方式来描述定义域为 <span class="m">ℕ</span> 的函数，它特别依赖自然数的结构：我们可以<b>递归地</b>定义函数！</p>
+
+<div class="box"><div class="k">例 5.2.4</div>
+<p>考虑由 <span class="m"><i>f</i>(0) = 0</span> 与 <span class="m"><i>f</i>(<i>n</i> + 1) = <i>f</i>(<i>n</i>) + 2<i>n</i> + 1</span> 给出的函数 <span class="m"><i>f</i>: ℕ → ℕ</span>。求 <span class="m"><i>f</i>(6)</span>。</p>
+<p><b>解。</b>规则说 <span class="m"><i>f</i>(6) = <i>f</i>(5) + 11</span>（这里用 <span class="m">6 = <i>n</i> + 1</span>，所以 <span class="m"><i>n</i> = 5</span>）。可我们不知道 <span class="m"><i>f</i>(5)</span> 是多少。嗯，我们知道 <span class="m"><i>f</i>(5) = <i>f</i>(4) + 9</span>。于是需要算 <span class="m"><i>f</i>(4)</span>，这又需要知道 <span class="m"><i>f</i>(3)</span>，而它又需要 <span class="m"><i>f</i>(2)</span>……会没完没了地下去吗？</p>
+<p>不会！这个过程总会结束，因为定义域是 <span class="m">ℕ</span>，它有最小元素。而且我们显式地给出了 <span class="m"><i>f</i>(0)</span> 的值，所以没问题。我们可以反过来，从 <span class="m"><i>f</i>(0)</span> 往上算到 <span class="m"><i>f</i>(6)</span>：</p>
+<div class="mathd"><span class="m"><i>f</i>(1) = <i>f</i>(0) + 1 = 0 + 1 = 1</span><br>
+<span class="m"><i>f</i>(2) = <i>f</i>(1) + 3 = 1 + 3 = 4</span><br>
+<span class="m"><i>f</i>(3) = <i>f</i>(2) + 5 = 4 + 5 = 9</span><br>
+<span class="m"><i>f</i>(4) = <i>f</i>(3) + 7 = 9 + 7 = 16</span><br>
+<span class="m"><i>f</i>(5) = <i>f</i>(4) + 9 = 16 + 9 = 25</span><br>
+<span class="m"><i>f</i>(6) = <i>f</i>(5) + 11 = 25 + 11 = 36</span></div>
+<p>看起来这个递归定义的函数与显式定义的函数 <span class="m"><i>f</i>(<i>n</i>) = <i>n</i><sup>2</sup></span> 是同一个。是吗？以后再证明。</p>
+</div>
+
+<p>递归定义的函数往往更容易从「现实世界」的问题中构造出来，因为它们描述的是函数值如何变化。不过这也有代价：计算单个输入的像更难，因为你得知道定义域中其他（先前）元素的像。</p>
+
+<div class="box"><div class="k">递归定义的函数</div>
+<p>对函数 <span class="m"><i>f</i>: ℕ → ℕ</span>，递归定义由<b>初始条件</b>与一条<b>递推关系</b>组成。初始条件是 <span class="m"><i>f</i>(0)</span> 的显式给定值；递推关系是用 <span class="m"><i>f</i>(<i>n</i>)</span>（可能还有 <span class="m"><i>n</i></span> 本身）表示 <span class="m"><i>f</i>(<i>n</i> + 1)</span> 的公式。</p>
+</div>
+
+<div class="box"><div class="k">例 5.2.5</div>
+<p>为下面描述的函数给出递归定义。</p>
+<ol class="ol-num">
+<li><span class="m"><i>f</i>: ℕ → ℕ</span> 给出建成生态箱后第 <span class="m"><i>n</i></span> 年你箱里蜗牛的只数，假设开始时有 3 只蜗牛、只数每年翻倍。</li>
+<li><span class="m"><i>g</i>: ℕ → ℕ</span> 给出开始俯卧撑挑战后第 <span class="m"><i>n</i></span> 天你能做的俯卧撑个数，假设第 0 天能做 7 个，此后每天能多做 2 个。</li>
+<li><span class="m"><i>h</i>: ℕ → ℕ</span>，由 <span class="m"><i>h</i>(<i>n</i>) = <i>n</i>!</span> 定义。回忆 <span class="m"><i>n</i>! = 1 · 2 · 3 · … · (<i>n</i> − 1) · <i>n</i></span> 是从 1 到 <span class="m"><i>n</i></span> 的所有数的乘积。我们还定义 <span class="m">0! = 1</span>。</li>
+</ol>
+<p><b>解。</b></p>
+<ol class="ol-num">
+<li>初始条件为 <span class="m"><i>f</i>(0) = 3</span>。要得到 <span class="m"><i>f</i>(<i>n</i> + 1)</span>，把前一年箱里的蜗牛只数翻倍，前一年只数由 <span class="m"><i>f</i>(<i>n</i>)</span> 给出。因此 <span class="m"><i>f</i>(<i>n</i> + 1) = 2<i>f</i>(<i>n</i>)</span>。完整的递归定义含这两项，写作 <span class="m"><i>f</i>(0) = 3；<i>f</i>(<i>n</i> + 1) = 2<i>f</i>(<i>n</i>)</span>。</li>
+<li>已知第 0 天能做 7 个俯卧撑，所以 <span class="m"><i>g</i>(0) = 7</span>。第 <span class="m"><i>n</i> + 1</span> 天能做的个数比第 <span class="m"><i>n</i></span> 天的多 2，第 <span class="m"><i>n</i></span> 天的由 <span class="m"><i>g</i>(<i>n</i>)</span> 给出。因此 <span class="m"><i>g</i>(0) = 7；<i>g</i>(<i>n</i> + 1) = <i>g</i>(<i>n</i>) + 2</span>。</li>
+<li>这里 <span class="m"><i>h</i>(0) = 1</span>。要写出递推关系，想一想怎样从 <span class="m"><i>h</i>(<i>n</i>) = <i>n</i>!</span> 得到 <span class="m"><i>h</i>(<i>n</i> + 1) = (<i>n</i> + 1)!</span>。把两者都展开成乘积就看出来：<span class="m">(<i>n</i> + 1)!</span> 与 <span class="m"><i>n</i>!</span> 只差一个因子，即多乘一个 <span class="m"><i>n</i> + 1</span>。因此 <span class="m"><i>h</i>(0) = 1；<i>h</i>(<i>n</i> + 1) = (<i>n</i> + 1) · <i>h</i>(<i>n</i>)</span>。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">5.2.2</span>满射、单射与双射</div>
+
+<p>现在我们来考察函数可能具有或不具有的一些特殊性质。在上面的例子里，你可能注意到陪域中有时有些元素不在值域里。当这种情况不发生（即陪域里的一切都在值域里）时，我们说这个函数是<b>满射的</b>，或者说函数把定义域映满到陪域上。这个术语应该讲得通：函数把定义域（整个地）盖在陪域上。满射函数的正式数学名称是 <b>surjection</b>（满射），我们说满射函数是 <b>surjective</b> 的。用图来说：原书 p409 给出两幅图：满射时陪域每个元素都至少接收一个箭头；不满射时陪域中有一个元素没接收任何箭头。</p>
+
+<div class="box"><div class="k">例 5.2.6</div>
+<p>哪些函数是满射的（即 onto）？</p>
+<ol class="ol-num">
+<li><span class="m"><i>f</i>: ℤ → ℤ</span>，由 <span class="m"><i>f</i>(<i>n</i>) = 3<i>n</i></span> 定义。</li>
+<li><span class="m"><i>g</i>: {1, 2, 3} → {<i>a</i>, <i>b</i>, <i>c</i>}</span>，由 <span class="m"><i>g</i> = <span class="two"><span><b>1　2　3</b><b><i>c</i>　<i>a</i>　<i>a</i></b></span></span></span> 定义。</li>
+<li><span class="m"><i>h</i>: {1, 2, 3} → {1, 2, 3}</span>，按下面的箭头图定义：1 → 2，2 → 1，3 → 3。</li>
+</ol>
+<p><b>解。</b></p>
+<ol class="ol-num">
+<li><span class="m"><i>f</i></span> 不是满射。陪域中有元素不在值域里。例如，没有任何 <span class="m"><i>n</i> ∈ ℤ</span> 被映到数 1（规则会说 1/3 被送到 1，但 1/3 不在定义域里）。事实上这个函数的值域是 <span class="m">3ℤ</span>（3 的整数倍数），它不等于 <span class="m">ℤ</span>。</li>
+<li><span class="m"><i>g</i></span> 不是满射。不存在 <span class="m"><i>x</i> ∈ {1, 2, 3}</span>（定义域）使 <span class="m"><i>g</i>(<i>x</i>) = <i>b</i></span>，所以陪域中的 <span class="m"><i>b</i></span> 不在值域里。注意矩阵的下一行「缺」了陪域中的一个元素。</li>
+<li><span class="m"><i>h</i></span> 是满射。陪域的每个元素都在值域里，陪域中什么也没漏掉。</li>
+</ol>
+</div>
+
+<p>要成为函数，一条规则不能把定义域中的单个元素分配给陪域中两个或更多不同的元素。不过我们已经看到，反过来是允许的：函数可以把陪域中的同一个元素分配给定义域中两个或更多不同的元素。当这种情况不发生（即陪域的每个元素至多是定义域中一个元素的像）时，我们说这个函数是<b>单射的</b>（one-to-one）。这个术语同样讲得通：我们至多把定义域中的一个元素送到陪域中的一个元素。一个输入对一个输出。单射函数的正式数学名称是 <b>injection</b>（单射）。</p>
+
+<p>用图来说：原书 p410 给出两幅图——单射时陪域每个元素至多接收一个箭头；不单射时陪域中有一个元素接收了两个箭头。</p>
+
+<div class="box"><div class="k">例 5.2.7</div>
+<p>哪些函数是单射的（即 one-to-one）？</p>
+<ol class="ol-num">
+<li><span class="m"><i>f</i>: ℤ → ℤ</span>，由 <span class="m"><i>f</i>(<i>n</i>) = 3<i>n</i></span> 定义。</li>
+<li><span class="m"><i>g</i>: {1, 2, 3} → {<i>a</i>, <i>b</i>, <i>c</i>}</span>，由 <span class="m"><i>g</i> = <span class="two"><span><b>1　2　3</b><b><i>c</i>　<i>a</i>　<i>a</i></b></span></span></span> 定义。</li>
+<li><span class="m"><i>h</i>: {1, 2, 3} → {1, 2, 3}</span>，按 1 → 2，2 → 1，3 → 3 定义。</li>
+</ol>
+<p><b>解。</b></p>
+<ol class="ol-num">
+<li><span class="m"><i>f</i></span> 是单射。陪域中的每个元素至多被分配给定义域中的一个元素。若 <span class="m"><i>x</i></span> 是 3 的倍数，只有 <span class="m"><i>x</i>/3</span> 被映到 <span class="m"><i>x</i></span>；若 <span class="m"><i>x</i></span> 不是 3 的倍数，则没有输入对应输出 <span class="m"><i>x</i></span>。</li>
+<li><span class="m"><i>g</i></span> 不是单射。输入 2 与 3 都被分配给输出 <span class="m"><i>a</i></span>。注意矩阵下一行中有一个陪域元素出现了不止一次。</li>
+<li><span class="m"><i>h</i></span> 是单射。每个输出都只出现一次。</li>
+</ol>
+</div>
+
+<p>要小心：「满射」与「单射」<b>不是</b>对立面。从上面两个例子可以看出，存在满射但不单射的函数，也有单射但不满射的，有两者兼具的，也有两者都不的。当函数既单射又满射（既是单射又是满射）时，我们说它是<b>双射</b>，或者说它是双射函数。</p>
+
+<p>为了说明这两个性质之间的对比，下面并排给出它们更正式的定义。</p>
+
+<div class="box"><div class="k">单射与满射</div>
+<p><b>单射</b>：若陪域的每个元素至多是定义域中一个元素的像，则函数是单射的。</p>
+<p><b>满射</b>：若陪域的每个元素至少是定义域中一个元素的像，则函数是满射的。</p>
+</div>
+
+<p>注意这两个性质都由陪域的元素发生了什么来决定：它们可能被重复当作像，也可能被「漏掉」（不是任何像）。单射函数没有重复，但可能漏元素也可能不漏；满射函数不漏元素，但可能有重复也可能没有。双射函数则是既没有重复又不漏元素的那些。</p>
+
+<div class="subsec"><span class="n">5.2.3</span>像与逆像</div>
+
+<p>谈论函数时，我们有记号来说定义域中的元素（比如 <span class="m"><i>x</i></span>）及其对应的陪域元素（写作 <span class="m"><i>f</i>(<i>x</i>)</span>，即 <span class="m"><i>x</i></span> 的像）。有时我们想谈论定义域的某个子集中所有元素的像。同样，从陪域的某个元素（比如 <span class="m"><i>y</i></span>）出发，谈论它是定义域中哪个或哪些元素（如果有）的像也很有用。我们可以写「那些使 <span class="m"><i>f</i>(<i>x</i>) = <i>y</i></span> 的定义域中的 <span class="m"><i>x</i></span>」，但这样写太啰嗦。下面一些记号让日子好过些。</p>
+
+<p>针对第一种情况，我们要的是一种描述「定义域某个子集中元素的像构成的集合」的方式。设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i> ⊆ <i>X</i></span> 是定义域的某个子集（可能是全部）。我们用记号 <span class="m"><i>f</i>(<i>A</i>)</span> 表示 <span class="m"><i>A</i></span> 在 <span class="m"><i>f</i></span> 下的<b>像</b>，即 <span class="m"><i>Y</i></span> 中那些是 <span class="m"><i>A</i></span> 中元素的像的元素构成的集合。也就是说，<span class="m"><i>f</i>(<i>A</i>) = {<i>f</i>(<i>a</i>) ∈ <i>Y</i> : <i>a</i> ∈ <i>A</i>}</span>。</p>
+
+<p>反方向也可以做。我们可能问：定义域中哪些元素被映射到陪域的某个特定集合？设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>B</i> ⊆ <i>Y</i></span> 是陪域的某个子集。我们用 <span class="m"><i>f</i><sup>−1</sup>(<i>B</i>)</span> 表示 <span class="m"><i>B</i></span> 在 <span class="m"><i>f</i></span> 下的<b>逆像</b>，即 <span class="m"><i>X</i></span> 中那些像属于 <span class="m"><i>B</i></span> 的元素构成的集合。换句话说，<span class="m"><i>f</i><sup>−1</sup>(<i>B</i>) = {<i>x</i> ∈ <i>X</i> : <i>f</i>(<i>x</i>) ∈ <i>B</i>}</span>。</p>
+
+<p>我们常常关心像是陪域中某个特定元素 <span class="m"><i>y</i></span> 的那些元素。上面的记号仍然适用：<span class="m"><i>f</i><sup>−1</sup>({<i>y</i>})</span> 是定义域中所有被 <span class="m"><i>f</i></span> 送到 <span class="m"><i>y</i></span> 的元素构成的集合。把它想成一个集合是合理的：可能没有任何东西被送到 <span class="m"><i>y</i></span>（若 <span class="m"><i>y</i></span> 不在值域里），此时 <span class="m"><i>f</i><sup>−1</sup>({<i>y</i>}) = ∅</span>；也可能 <span class="m"><i>f</i></span> 把多个元素送到 <span class="m"><i>y</i></span>（若 <span class="m"><i>f</i></span> 不是单射）。作为记号上的便利，我们通常省掉 <span class="m"><i>y</i></span> 外面的集合花括号，直接写 <span class="m"><i>f</i><sup>−1</sup>(<i>y</i>)</span> 来表示这个集合。</p>
+
+<p><b>警告</b>：<span class="m"><i>f</i><sup>−1</sup>(<i>y</i>)</span> 不是反函数！反函数只对双射存在，而 <span class="m"><i>f</i><sup>−1</sup>(<i>y</i>)</span> 对任何函数 <span class="m"><i>f</i></span> 都有定义。要点是：<span class="m"><i>f</i><sup>−1</sup>(<i>y</i>)</span> 是一个集合，不是定义域的元素。它只是 <span class="m"><i>f</i><sup>−1</sup>({<i>y</i>})</span> 这种不严谨的写法。为帮助区分，我们把 <span class="m"><i>f</i><sup>−1</sup>(<i>y</i>)</span> 称为 <span class="m"><i>y</i></span> 在 <span class="m"><i>f</i></span> 下的<b>完全逆像</b>。它不是 <span class="m"><i>y</i></span> 在 <span class="m"><i>f</i><sup>−1</sup></span> 下的像（函数 <span class="m"><i>f</i><sup>−1</sup></span> 可能根本不存在）。</p>
+
+<div class="box"><div class="k">例 5.2.8</div>
+<p>考虑由</p>
+<div class="mathd"><span class="m"><i>f</i> = <span class="two"><span><b>1　2　3　4　5　6</b><b><i>a</i>　<i>a</i>　<i>b</i>　<i>b</i>　<i>b</i>　<i>c</i></b></span></span></span></div>
+<p>给出的函数 <span class="m"><i>f</i>: {1, 2, 3, 4, 5, 6} → {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}</span>。求 <span class="m"><i>f</i>({1, 2, 3})</span>、<span class="m"><i>f</i><sup>−1</sup>({<i>a</i>, <i>b</i>})</span> 与 <span class="m"><i>f</i><sup>−1</sup>(<i>d</i>)</span>。</p>
+<p><b>解。</b><span class="m"><i>f</i>({1, 2, 3}) = {<i>a</i>, <i>b</i>}</span>，因为 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 是 <span class="m"><i>f</i></span> 把 1、2、3 送到的陪域元素。</p>
+<p><span class="m"><i>f</i><sup>−1</sup>({<i>a</i>, <i>b</i>}) = {1, 2, 3, 4, 5}</span>，因为这些正是 <span class="m"><i>f</i></span> 送到 <span class="m"><i>a</i></span> 与 <span class="m"><i>b</i></span> 的元素。</p>
+<p><span class="m"><i>f</i><sup>−1</sup>(<i>d</i>) = ∅</span>，因为 <span class="m"><i>d</i></span> 不在 <span class="m"><i>f</i></span> 的值域里。</p>
+</div>
+
+<div class="box"><div class="k">例 5.2.9</div>
+<p>考虑由 <span class="m"><i>g</i>(<i>n</i>) = <i>n</i><sup>2</sup> + 1</span> 定义的函数 <span class="m"><i>g</i>: ℤ → ℤ</span>。求 <span class="m"><i>g</i>(1)</span> 与 <span class="m"><i>g</i>({1})</span>，再求 <span class="m"><i>g</i><sup>−1</sup>(1)</span>、<span class="m"><i>g</i><sup>−1</sup>(2)</span> 与 <span class="m"><i>g</i><sup>−1</sup>(3)</span>。</p>
+<p><b>解。</b>注意 <span class="m"><i>g</i>(1) ≠ <i>g</i>({1})</span>。前者是一个元素：<span class="m"><i>g</i>(1) = 2</span>；后者是一个集合：<span class="m"><i>g</i>({1}) = {2}</span>。</p>
+<p>求 <span class="m"><i>g</i><sup>−1</sup>(1)</span>，需要找出所有满足 <span class="m"><i>n</i><sup>2</sup> + 1 = 1</span> 的整数 <span class="m"><i>n</i></span>。显然只有 0 符合，所以 <span class="m"><i>g</i><sup>−1</sup>(1) = {0}</span>（注意即使只有一个元素，我们仍把它写成含一个元素的集合）。</p>
+<p>求 <span class="m"><i>g</i><sup>−1</sup>(2)</span>，需要找出所有满足 <span class="m"><i>n</i><sup>2</sup> + 1 = 2</span> 的 <span class="m"><i>n</i></span>。可得 <span class="m"><i>g</i><sup>−1</sup>(2) = {−1, 1}</span>。</p>
+<p>最后，若 <span class="m"><i>n</i><sup>2</sup> + 1 = 3</span>，就是要找使 <span class="m"><i>n</i><sup>2</sup> = 2</span> 的 <span class="m"><i>n</i></span>。没有这样的整数，所以 <span class="m"><i>g</i><sup>−1</sup>(3) = ∅</span>。</p>
+</div>
+
+<p>由于 <span class="m"><i>f</i><sup>−1</sup>(<i>y</i>)</span> 是一个集合，问 <span class="m">|<i>f</i><sup>−1</sup>(<i>y</i>)|</span>（即定义域中映到 <span class="m"><i>y</i></span> 的元素个数）就是有意义的。</p>
+
+<div class="box"><div class="k">例 5.2.10</div>
+<p>求一个函数 <span class="m"><i>f</i>: {1, 2, 3, 4, 5} → ℕ</span>，使 <span class="m">|<i>f</i><sup>−1</sup>(7)| = 5</span>。</p>
+<p><b>解。</b>这样的函数只有一个。我们需要定义域的五个元素都映到数 <span class="m">7 ∈ ℕ</span>。由于定义域中只有五个元素，它们全都要映到 7。所以</p>
+<div class="mathd"><span class="m"><i>f</i> = <span class="two"><span><b>1　2　3　4　5</b><b>7　7　7　7　7</b></span></span></span></div>
+</div>
+
+<div class="box"><div class="k">函数定义汇总</div>
+<p>下面总结了我们在处理函数时用到的主要概念与定义。</p>
+<ul>
+<li>函数是一条规则，它把一个集合（称为定义域）的每个元素分配给第二个集合（称为陪域）中恰好一个元素。</li>
+<li>记号：<span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 表示函数名为 <span class="m"><i>f</i></span>，定义域是集合 <span class="m"><i>X</i></span>，陪域是集合 <span class="m"><i>Y</i></span>。</li>
+<li>要为定义域很小的函数指定规则，就用双行记号：写一个矩阵，让每个输出正好位于其对应输入的下方，如 <span class="m"><i>f</i> = <span class="two"><span><b>1　2　3　4</b><b>2　1　3　1</b></span></span></span>。</li>
+<li><span class="m"><i>f</i>(<i>x</i>) = <i>y</i></span> 表示定义域的元素 <span class="m"><i>x</i></span>（输入）被分配给陪域的元素 <span class="m"><i>y</i></span>。我们称 <span class="m"><i>y</i></span> 是一个输出；也可以称 <span class="m"><i>y</i></span> 是 <span class="m"><i>x</i></span> 在 <span class="m"><i>f</i></span> 下的像。</li>
+<li>值域是陪域的子集，是至少被分配给定义域中一个元素的所有元素构成的集合。也就是说，值域是所有输出的集合。</li>
+<li>若陪域的每个元素至多是定义域中一个元素的像，则函数是单射的（injection 或 one-to-one）。</li>
+<li>若陪域的每个元素至少是定义域中一个元素的像，则函数是满射的（surjection 或 onto）。</li>
+<li>双射既是单射又是满射；换句话说，陪域的每个元素恰是定义域中一个元素的像。</li>
+<li>定义域中元素 <span class="m"><i>x</i></span> 的像是陪域中 <span class="m"><i>x</i></span> 被映到的元素 <span class="m"><i>y</i></span>，即 <span class="m"><i>x</i></span> 在 <span class="m"><i>f</i></span> 下的像是 <span class="m"><i>f</i>(<i>x</i>)</span>。</li>
+<li>陪域中元素 <span class="m"><i>y</i></span> 的完全逆像（写作 <span class="m"><i>f</i><sup>−1</sup>(<i>y</i>)</span>）是定义域中所有被函数分配给 <span class="m"><i>y</i></span> 的元素构成的集合。</li>
+<li>定义域的子集 <span class="m"><i>A</i></span> 的像是集合 <span class="m"><i>f</i>(<i>A</i>) = {<i>f</i>(<i>a</i>) ∈ <i>Y</i> : <i>a</i> ∈ <i>A</i>}</span>。</li>
+<li>陪域的子集 <span class="m"><i>B</i></span> 的逆像是集合 <span class="m"><i>f</i><sup>−1</sup>(<i>B</i>) = {<i>x</i> ∈ <i>X</i> : <i>f</i>(<i>x</i>) ∈ <i>B</i>}</span>。</li>
+</ul>
+</div>
+
+<div class="subsec"><span class="n">5.2.4</span>阅读问题</div>
+
+<ol class="rq">
+<li>用你自己的话解释函数的陪域与值域之间的关系。</li>
+<li>若一个函数的定义域与陪域大小相等，这个函数必须是满射吗？必须是单射吗？可能只是其中之一吗？简要说明你的思考。</li>
+<li>你有什么问题？至少写一个关于本节内容、你或同学读完后可能会好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">5.2.5</span>练习题</div>
+
+<ol class="ol-num">
+<li>考虑由
+<div class="mathd"><span class="m"><i>f</i> = <span class="two"><span><b>1　2　3　4　5</b><b>1　1　4　2　5</b></span></span></span></div>
+给出的函数 <span class="m"><i>f</i>: {1, 2, 3, 4, 5} → {1, 2, 3, 4, 5}</span>。
+<div class="opts">
+<p>a. 求 <span class="m"><i>f</i>(4)</span>。</p>
+<p>b. 求定义域中的一个 <span class="m"><i>n</i></span>，使 <span class="m"><i>f</i>(<i>n</i>) = 4</span>。</p>
+<p>c. 求定义域中的一个元素 <span class="m"><i>n</i></span>，使 <span class="m"><i>f</i>(<i>n</i>) = <i>n</i></span>。</p>
+<p>d. 求陪域中一个不在值域里的元素。</p>
+</div>
+</li>
+<li>下列函数都以 <span class="m">{1, 2, 3, 4, 5}</span> 为定义域和陪域。判断每个函数是（仅）单射、（仅）满射、双射，还是既不单射也不满射。
+<ol class="ol-num">
+<li><span class="m"><i>f</i> = <span class="two"><span><b>1　2　3　4　5</b><b>1　2　3　4　1</b></span></span></span></li>
+<li><span class="m"><i>f</i>(<i>x</i>) = <i>x</i></span>（若 <span class="m"><i>x</i> &lt; 3</span>）；<span class="m"><i>x</i> − 2</span>（若 <span class="m"><i>x</i> ≥ 3</span>）。</li>
+<li><span class="m"><i>f</i> = <span class="two"><span><b>1　2　3　4　5</b><b>1　3　2　5　4</b></span></span></span></li>
+<li><span class="m"><i>f</i>(<i>x</i>) = 3 − <i>x</i></span>（若 <span class="m"><i>x</i> &lt; 3</span>）；<span class="m"><i>x</i></span>（若 <span class="m"><i>x</i> ≥ 3</span>）。</li>
+</ol>
+</li>
+<li>考虑下列函数 <span class="m"><i>f</i>: {1, 2, 3, 4, 5} → {1, 2, 3}</span>。判断每个函数是（仅）单射、（仅）满射、双射，还是既不单射也不满射。
+<ol class="ol-num">
+<li><span class="m"><i>f</i> = <span class="two"><span><b>1　2　3　4　5</b><b>3　3　2　1　1</b></span></span></span></li>
+<li><span class="m"><i>f</i>(<i>x</i>) = <i>x</i></span>（若 <span class="m"><i>x</i> &lt; 4</span>）；<span class="m">6 − <i>x</i></span>（若 <span class="m"><i>x</i> ≥ 4</span>）。</li>
+<li><span class="m"><i>f</i> = <span class="two"><span><b>1　2　3　4　5</b><b>2　3　2　3　1</b></span></span></span></li>
+</ol>
+</li>
+<li>考虑下列函数 <span class="m"><i>f</i>: {1, 2, 3, 4} → {1, 2, 3, 4, 5}</span>。判断每个函数是（仅）单射、（仅）满射、双射，还是既不单射也不满射。
+<ol class="ol-num">
+<li><span class="m"><i>f</i>(<i>x</i>) = 6 − <i>x</i></span></li>
+<li><span class="m"><i>f</i> = <span class="two"><span><b>1　2　3　4</b><b>1　2　3　4</b></span></span></span></li>
+<li><span class="m"><i>f</i> = <span class="two"><span><b>1　2　3　4</b><b>1　3　2　5</b></span></span></span></li>
+</ol>
+</li>
+<li>写出所有函数 <span class="m"><i>f</i>: {1, 2, 3, 4} → {<i>a</i>, <i>b</i>}</span>（用双行记号）。共有多少个函数？其中有多少个是满射？有多少个是单射？有多少个是双射？</li>
+<li>写出所有函数 <span class="m"><i>f</i>: {1, 2} → {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}</span>（用双行记号）。共有多少个函数？其中有多少个是满射？有多少个是单射？有多少个是双射？</li>
+<li>考虑由下表给出的函数 <span class="m"><i>f</i>: {1, 2, 3, 4, 5} → {1, 2, 3, 4}</span>：
+<div class="table-wrap">
+<table class="tbl-grid">
+<tr><th><span class="m"><i>x</i></span></th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><th><span class="m"><i>f</i>(<i>x</i>)</span></th><td>3</td><td>2</td><td>4</td><td>1</td><td>2</td></tr>
+</table>
+</div>
+<ol class="ol-num">
+<li><span class="m"><i>f</i></span> 是单射吗？说明理由。</li>
+<li><span class="m"><i>f</i></span> 是满射吗？说明理由。</li>
+<li>用双行记号写出这个函数。</li>
+</ol>
+</li>
+
+<li>考虑由下图给出的函数 <span class="m"><i>f</i>: {1, 2, 3, 4} → {1, 2, 3, 4}</span>（原书 p416 的平面直角坐标图：横轴为 <span class="m"><i>x</i></span>，纵轴为 <span class="m"><i>f</i>(<i>x</i>)</span>，图上有四个点 <span class="m">(1, 3)</span>、<span class="m">(2, 4)</span>、<span class="m">(3, 1)</span>、<span class="m">(4, 3)</span>）：
+<ol class="ol-num">
+<li><span class="m"><i>f</i></span> 是单射吗？说明理由。</li>
+<li><span class="m"><i>f</i></span> 是满射吗？说明理由。</li>
+<li>用双行记号写出这个函数。</li>
+</ol>
+</li>
+<li>考虑由 <span class="m"><i>f</i>(0) = 1</span> 与 <span class="m"><i>f</i>(<i>n</i> + 1) = 3 · <i>f</i>(<i>n</i>)</span> 递归给出的函数 <span class="m"><i>f</i>: ℕ → ℕ</span>。求 <span class="m"><i>f</i>(12)</span>。</li>
+<li>假设 <span class="m"><i>f</i>: ℕ → ℕ</span> 满足递推 <span class="m"><i>f</i>(<i>n</i> + 1) = <i>f</i>(<i>n</i>) + 6</span>。注意，仅凭这条递推不足以定义函数，因为我们没有初始条件。对下面每个初始条件，求 <span class="m"><i>f</i>(7)</span> 的值。
+<div class="opts">
+<p>a. 若 <span class="m"><i>f</i>(0) = 1</span>。</p>
+<p>b. <span class="m"><i>f</i>(0) = 7</span>。</p>
+<p>c. <span class="m"><i>f</i>(0) = 17</span>。</p>
+<p>d. <span class="m"><i>f</i>(0) = 155</span>。</p>
+</div>
+</li>
+<li>假设 <span class="m"><i>f</i>: ℕ → ℕ</span> 满足递推关系
+<div class="mathd"><span class="m"><i>f</i>(<i>n</i> + 1) = <i>f</i>(<i>n</i>)/2</span>（若 <span class="m"><i>f</i>(<i>n</i>)</span> 为偶数）；<span class="m">3<i>f</i>(<i>n</i>) + 1</span>（若 <span class="m"><i>f</i>(<i>n</i>)</span> 为奇数）。</div>
+注意，在初始条件 <span class="m"><i>f</i>(0) = 1</span> 下，函数值为 <span class="m"><i>f</i>(1) = 4</span>、<span class="m"><i>f</i>(2) = 2</span>、<span class="m"><i>f</i>(3) = 1</span>、<span class="m"><i>f</i>(4) = 4</span>，如此下去，像在三个数之间循环。因此 <span class="m"><i>f</i></span> <b>不是</b>单射（当然也不是满射）。在别的初始条件下会怎样呢？<sup class="fnmark">1</sup>
+<ol class="ol-num">
+<li>若 <span class="m"><i>f</i></span> 满足初始条件 <span class="m"><i>f</i>(0) = 5</span>，<span class="m"><i>f</i></span> 是单射吗？说明理由，或给出定义域中两个具有相同像的元素的具体例子。</li>
+<li>若 <span class="m"><i>f</i></span> 满足初始条件 <span class="m"><i>f</i>(0) = 3</span>，<span class="m"><i>f</i></span> 是单射吗？说明理由，或给出具体例子。</li>
+<li>若 <span class="m"><i>f</i></span> 满足初始条件 <span class="m"><i>f</i>(0) = 27</span>，那么结果是 <span class="m"><i>f</i>(105) = 10</span>，且小于 105 的数中没有两个具有相同的像。<span class="m"><i>f</i></span> 可能是单射吗？说明理由。</li>
+<li>证明：无论选择什么初始条件，这个函数都不可能是满射。</li>
+</ol>
+</li>
+<li>对下列每个函数，判断它是否是单射、是否是满射。
+<ol class="ol-num">
+<li><span class="m"><i>f</i>: ℕ → ℕ</span>，由 <span class="m"><i>f</i>(<i>n</i>) = <i>n</i> + 4</span> 给出。</li>
+<li><span class="m"><i>f</i>: ℤ → ℤ</span>，由 <span class="m"><i>f</i>(<i>n</i>) = <i>n</i> + 4</span> 给出。</li>
+<li><span class="m"><i>f</i>: ℤ → ℤ</span>，由 <span class="m"><i>f</i>(<i>n</i>) = 5<i>n</i> − 8</span> 给出。</li>
+<li><span class="m"><i>f</i>: ℤ → ℤ</span>，由 <span class="m"><i>f</i>(<i>n</i>) = <i>n</i>/2</span>（若 <span class="m"><i>n</i></span> 为偶数）或 <span class="m">(<i>n</i> + 1)/2</span>（若 <span class="m"><i>n</i></span> 为奇数）给出。</li>
+</ol>
+</li>
+<li>设 <span class="m"><i>A</i> = {1, 2, 3, …, 10}</span>。考虑由 <span class="m"><i>f</i>(<i>B</i>) = |<i>B</i>|</span> 给出的函数 <span class="m"><i>f</i>: 𝒫(<i>A</i>) → ℕ</span>。也就是说，<span class="m"><i>f</i></span> 以 <span class="m"><i>A</i></span> 的子集为输入，输出该集合的基数。
+<ol class="ol-num">
+<li><span class="m"><i>f</i></span> 是单射吗？证明你的答案。</li>
+<li><span class="m"><i>f</i></span> 是满射吗？证明你的答案。</li>
+<li>求 <span class="m"><i>f</i><sup>−1</sup>(1)</span>。</li>
+<li>求 <span class="m"><i>f</i><sup>−1</sup>(0)</span>。</li>
+<li>求 <span class="m"><i>f</i><sup>−1</sup>(12)</span>。</li>
+</ol>
+</li>
+<li>设 <span class="m"><i>X</i> = {<i>n</i> ∈ ℕ : 0 ≤ <i>n</i> ≤ 999}</span> 为所有不超过三位数的数构成的集合。定义函数 <span class="m"><i>f</i>: <i>X</i> → ℕ</span> 为 <span class="m"><i>f</i>(<i>abc</i>) = <i>a</i> + <i>b</i> + <i>c</i></span>，其中 <span class="m"><i>a</i></span>、<span class="m"><i>b</i></span>、<span class="m"><i>c</i></span> 是 <span class="m"><i>X</i></span> 中数的各位数字（小于 100 的数在前面补 0，凑成三位）。换句话说，<span class="m"><i>f</i></span> 返回输入的各位数字之和。例如 <span class="m"><i>f</i>(253) = 2 + 5 + 3 = 10</span>。
+<div class="opts">
+<p>(a) 设 <span class="m"><i>A</i> = {<i>n</i> ∈ <i>X</i> : 306 ≤ <i>x</i> ≤ 323}</span>。求 <span class="m"><i>f</i>(<i>A</i>)</span>。</p>
+<p>(b) 求 <span class="m"><i>f</i><sup>−1</sup>({1, 3})</span>。</p>
+<p>(c) 求 <span class="m"><i>f</i><sup>−1</sup>(2)</span>。</p>
+<p>(d) 求 <span class="m"><i>f</i><sup>−1</sup>(139)</span>。</p>
+</div>
+</li>
+<li>考虑集合 <span class="m">ℕ<sup>2</sup> = ℕ × ℕ</span>，即所有有序对 <span class="m">(<i>a</i>, <i>b</i>)</span>（其中 <span class="m"><i>a</i></span>、<span class="m"><i>b</i></span> 是自然数）构成的集合。考虑由 <span class="m"><i>f</i>((<i>a</i>, <i>b</i>)) = <i>a</i> + <i>b</i></span> 给出的函数 <span class="m"><i>f</i>: ℕ<sup>2</sup> → ℕ</span>。
+<ol class="ol-num">
+<li>设 <span class="m"><i>A</i> = {(<i>a</i>, <i>b</i>) ∈ ℕ<sup>2</sup> : <i>a</i>, <i>b</i> ≤ 10}</span>。求 <span class="m"><i>f</i>(<i>A</i>)</span>。</li>
+<li>求 <span class="m"><i>f</i><sup>−1</sup>(3)</span> 与 <span class="m"><i>f</i><sup>−1</sup>({0, 1, 2, 3})</span>。</li>
+<li>对任意 <span class="m"><i>n</i> ≥ 1</span>，给出 <span class="m"><i>f</i><sup>−1</sup>(<i>n</i>)</span> 与 <span class="m"><i>f</i><sup>−1</sup>({0, 1, …, <i>n</i>})</span> 的几何描述。</li>
+<li>求 <span class="m">|<i>f</i><sup>−1</sup>(8)|</span> 与 <span class="m">|<i>f</i><sup>−1</sup>({0, 1, …, 8})|</span>。</li>
+</ol>
+</li>
+<li>设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 是某个函数。假设 <span class="m">3 ∈ <i>Y</i></span>。若已知下列条件，你能对 <span class="m"><i>f</i><sup>−1</sup>(3)</span> 说些什么？
+<ol class="ol-num">
+<li><span class="m"><i>f</i></span> 是单射？说明理由。</li>
+<li><span class="m"><i>f</i></span> 是满射？说明理由。</li>
+<li><span class="m"><i>f</i></span> 是双射？说明理由。</li>
+</ol>
+</li>
+<li>找出一个集合 <span class="m"><i>X</i></span> 和一个函数 <span class="m"><i>f</i>: <i>X</i> → ℕ</span>，使 <span class="m"><i>f</i><sup>−1</sup>(0) ∪ <i>f</i><sup>−1</sup>(1) = <i>X</i></span>。</li>
+<li>若已知下列条件，你能对集合 <span class="m"><i>X</i></span> 与 <span class="m"><i>Y</i></span> 推出什么？
+<ol class="ol-num">
+<li>存在单射函数 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span>？说明理由。</li>
+<li>存在满射函数 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span>？说明理由。</li>
+<li>存在双射函数 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span>？说明理由。</li>
+</ol>
+</li>
+<li>假设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 是函数。下列哪些是可能的？说明理由。
+<ol class="ol-num">
+<li><span class="m"><i>f</i></span> 是单射但不是满射。</li>
+<li><span class="m"><i>f</i></span> 是满射但不是单射。</li>
+<li><span class="m">|<i>X</i>| = |<i>Y</i>|</span>，且 <span class="m"><i>f</i></span> 是单射但不是满射。</li>
+<li><span class="m">|<i>X</i>| = |<i>Y</i>|</span>，且 <span class="m"><i>f</i></span> 是满射但不是单射。</li>
+<li><span class="m">|<i>X</i>| = |<i>Y</i>|</span>，<span class="m"><i>X</i></span> 与 <span class="m"><i>Y</i></span> 有限，且 <span class="m"><i>f</i></span> 是单射但不是满射。</li>
+<li><span class="m">|<i>X</i>| = |<i>Y</i>|</span>，<span class="m"><i>X</i></span> 与 <span class="m"><i>Y</i></span> 有限，且 <span class="m"><i>f</i></span> 是满射但不是单射。</li>
+</ol>
+</li>
+<li>设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 与 <span class="m"><i>g</i>: <i>Y</i> → <i>Z</i></span> 是函数。我们可以定义 <span class="m"><i>f</i></span> 与 <span class="m"><i>g</i></span> 的<b>复合</b>为函数 <span class="m"><i>g</i> ∘ <i>f</i>: <i>X</i> → <i>Z</i></span>，其中每个 <span class="m"><i>x</i> ∈ <i>X</i></span> 的像是 <span class="m"><i>g</i>(<i>f</i>(<i>x</i>))</span>。也就是说，先把 <span class="m"><i>x</i></span> 代入 <span class="m"><i>f</i></span>，再把结果代入 <span class="m"><i>g</i></span>（就像代数与微积分里的复合）。
+<ol class="ol-num">
+<li>若 <span class="m"><i>f</i></span> 与 <span class="m"><i>g</i></span> 都是单射，<span class="m"><i>g</i> ∘ <i>f</i></span> 必须是单射吗？说明理由。</li>
+<li>若 <span class="m"><i>f</i></span> 与 <span class="m"><i>g</i></span> 都是满射，<span class="m"><i>g</i> ∘ <i>f</i></span> 必须是满射吗？说明理由。</li>
+<li>假设 <span class="m"><i>g</i> ∘ <i>f</i></span> 是单射。关于 <span class="m"><i>f</i></span> 与 <span class="m"><i>g</i></span>，你能说些什么（如果有的话）？说明理由。</li>
+<li>假设 <span class="m"><i>g</i> ∘ <i>f</i></span> 是满射。关于 <span class="m"><i>f</i></span> 与 <span class="m"><i>g</i></span>，你能说些什么？说明理由。</li>
+</ol>
+</li>
+<li>考虑由 <span class="m"><i>f</i>(<i>n</i>) = <i>n</i> + 1</span>（若 <span class="m"><i>n</i></span> 为偶数）；<span class="m"><i>n</i> − 3</span>（若 <span class="m"><i>n</i></span> 为奇数）给出的函数 <span class="m"><i>f</i>: ℤ → ℤ</span>。
+<ol class="ol-num">
+<li><span class="m"><i>f</i></span> 是单射吗？证明你的答案。</li>
+<li><span class="m"><i>f</i></span> 是满射吗？证明你的答案。</li>
+</ol>
+</li>
+<li>学期末，一位教师给她的每个学生评定字母等级。这是一个函数吗？若是，定义域与陪域分别由什么集合构成？函数是单射、满射、双射，还是都不是？</li>
+<li>在红心大战游戏中，四名玩家各从 52 张牌中分得 13 张。这是一个函数吗？若是，定义域与陪域由什么集合构成？函数是单射、满射、双射，还是都不是？</li>
+<li>七名玩家在玩 5 张牌梭哈。每名玩家从 52 张牌中初始得到 5 张牌。这是一个函数吗？若是，定义域与陪域由什么集合构成？函数是单射、满射、双射，还是都不是？</li>
+<li>考虑函数 <span class="m"><i>f</i>: ℕ → ℕ</span>，它给出一个房间里 <span class="m"><i>n</i></span> 个人两两握手时发生的握手次数（假设每个人都与其他人握手）。为这个函数给出递归定义。</li>
+<li>设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i> ⊆ <i>X</i></span> 是定义域的有限子集。关于 <span class="m">|<i>A</i>|</span> 与 <span class="m">|<i>f</i>(<i>A</i>)|</span> 之间的关系，你能说些什么？既考虑一般情形，也考虑已知 <span class="m"><i>f</i></span> 是单射、满射或双射时的情形。</li>
+<li>设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>B</i> ⊆ <i>Y</i></span> 是陪域的有限子集。关于 <span class="m">|<i>B</i>|</span> 与 <span class="m">|<i>f</i><sup>−1</sup>(<i>B</i>)|</span> 之间的关系，你能说些什么？既考虑一般情形，也考虑已知 <span class="m"><i>f</i></span> 是单射、满射或双射时的情形。</li>
+<li>设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i> ⊆ <i>X</i></span>，<span class="m"><i>B</i> ⊆ <i>Y</i></span>。
+<ol class="ol-num">
+<li><span class="m"><i>f</i><sup>−1</sup>(<i>f</i>(<i>A</i>)) = <i>A</i></span> 吗？总是、有时还是从不？说明理由。</li>
+<li><span class="m"><i>f</i>(<i>f</i><sup>−1</sup>(<i>B</i>)) = <i>B</i></span> 吗？总是、有时还是从不？说明理由。</li>
+<li>如果上面一两个等式不总是成立，你还能说些别的吗？对特定类型的函数等式会总成立吗？是否存在某种「不是相等」的关系却总成立？探索一下。</li>
+</ol>
+</li>
+<li>设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i>, <i>B</i> ⊆ <i>X</i></span> 是定义域的子集。
+<ol class="ol-num">
+<li><span class="m"><i>f</i>(<i>A</i> ∪ <i>B</i>) = <i>f</i>(<i>A</i>) ∪ <i>f</i>(<i>B</i>)</span> 吗？总是、有时还是从不？说明理由。</li>
+<li><span class="m"><i>f</i>(<i>A</i> ∩ <i>B</i>) = <i>f</i>(<i>A</i>) ∩ <i>f</i>(<i>B</i>)</span> 吗？总是、有时还是从不？说明理由。</li>
+</ol>
+</li>
+<li>设 <span class="m"><i>f</i>: <i>X</i> → <i>Y</i></span> 是函数，<span class="m"><i>A</i>, <i>B</i> ⊆ <i>Y</i></span> 是陪域的子集。
+<ol class="ol-num">
+<li><span class="m"><i>f</i><sup>−1</sup>(<i>A</i> ∪ <i>B</i>) = <i>f</i><sup>−1</sup>(<i>A</i>) ∪ <i>f</i><sup>−1</sup>(<i>B</i>)</span> 吗？总是、有时还是从不？说明理由。</li>
+<li><span class="m"><i>f</i><sup>−1</sup>(<i>A</i> ∩ <i>B</i>) = <i>f</i><sup>−1</sup>(<i>A</i>) ∩ <i>f</i><sup>−1</sup>(<i>B</i>)</span> 吗？总是、有时还是从不？说明理由。</li>
+</ol>
+</li>
+</ol>
+
+<div class="fn"><span class="fnmark">1</span> 结果表明，这个问题一般很难回答。<b>考拉兹猜想</b>说的是：无论初始条件是什么，这个函数最终都会输出 1。这是数学中的一个未解问题：没有人知道答案。</div>
+
+
+<div class="pager">
+<a class="prev" href="DMOI_第4章_序列.html">← 上一册　第 4 章 序列</a>
+<a class="mid" href="index.html">总目录</a>
+<a class="next" href="DMOI_附录_术语与许可.html">下一册　附录 术语、实测与许可 →</a>
+</div>
+
+<div class="foot">本册范围：第 5 章 离散结构再探 5.1 集合（p389–402）＋ 5.2 函数（p403–420）；原书 p421 为第 6 章开头　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　按章分册 HTML，零外部依赖</div>
+
+</main>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部" onclick="goTop()">
+<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 10V2M6 2L2.5 5.5M6 2L9.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>回到顶部</span>
+</button>
+
+<script>
+function goTop(){
+  window.scrollTo({top:0,behavior:'smooth'});
+  var links=document.querySelectorAll('.nav a[href^="#"]');
+  links.forEach(function(a){a.classList.remove('on');});
+  if(links.length){links[0].classList.add('on');}
+}
+function initTop(){
+  var btn=document.getElementById('toTop');
+  function sync(){ if(window.scrollY>380){btn.classList.add('show');}else{btn.classList.remove('show');} }
+  window.addEventListener('scroll',sync,{passive:true});
+  sync();
+}
+function initNav(){
+  var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var secs=[].slice.call(document.querySelectorAll('.sec[id]'));
+  if(!('IntersectionObserver' in window))return;
+  var ob=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);}); }
+    });
+  },{rootMargin:'-2% 0px -84% 0px',threshold:0});
+  secs.forEach(function(s){ob.observe(s);});
+}
+initNav();
+initTop();
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var secs=[].slice.call(document.querySelectorAll('.sec[id]'));
+  var t=null;
+  function fix(){
+    var best=null,bd=1e9;
+    secs.forEach(function(s){
+      var d=Math.abs(s.getBoundingClientRect().top-30);
+      if(bd>d){bd=d;best=s;}
+    });
+    if(best){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+best.id);});}
+  }
+  window.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(fix,180);},{passive:true});
+})();
+function initRq(){
+  document.querySelectorAll('.rq > li').forEach(function(li){
+    li.setAttribute('role','checkbox');
+    li.setAttribute('tabindex','0');
+    li.setAttribute('aria-checked','false');
+    function t(){
+      var on=li.classList.toggle('done');
+      li.setAttribute('aria-checked',on?'true':'false');
+      var x=li.querySelector('.rq-x');
+      if(!x){
+        x=document.createElement('span'); x.className='rq-x';
+        while(li.firstChild){x.appendChild(li.firstChild);}
+        li.appendChild(x);
+      }
+    }
+    li.addEventListener('click',t);
+    li.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();t();}});
+  });
+}
+initRq();
+function initSideToggle(){
+  var b=document.getElementById('sideToggle');
+  if(!b){return;}
+  var KEY='dmoi-side';
+  var saved=null;
+  try{saved=localStorage.getItem(KEY);}catch(e){}
+  if(saved==='1'){
+    document.body.classList.add('side-collapsed');
+    b.setAttribute('aria-label','展开目录');
+    b.setAttribute('title','展开目录');
+  }
+  b.addEventListener('click',function(){
+    var c=document.body.classList.toggle('side-collapsed');
+    b.setAttribute('aria-label',c?'展开目录':'折叠目录');
+    b.setAttribute('title',c?'展开目录':'折叠目录');
+    try{localStorage.setItem(KEY,c?'1':'0');}catch(e){}
+    try{window.dispatchEvent(new Event('resize'));}catch(e){}
+  });
+}
+initSideToggle();
+</script>
+</body>
+</html>

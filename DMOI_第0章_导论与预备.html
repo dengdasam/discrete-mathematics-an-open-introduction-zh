@@ -380,6 +380,7 @@ body[data-ch="1"]     .masthead .eyebrow::after{content:"CHAPTER 1"}
 body[data-ch="2"]     .masthead .eyebrow::after{content:"CHAPTER 2"}
 body[data-ch="3"]     .masthead .eyebrow::after{content:"CHAPTER 3"}
 body[data-ch="4"]     .masthead .eyebrow::after{content:"CHAPTER 4"}
+body[data-ch="5"]     .masthead .eyebrow::after{content:"CHAPTER 5"}
 body[data-ch="apx"]   .masthead .eyebrow::after{content:"APPENDIX"}
 
 /* 版心页眉随分册切换（原为第 0 章硬编码） */
@@ -388,6 +389,7 @@ body[data-ch="1"]     .content::before{content:"1. Logic and Proofs"}
 body[data-ch="2"]     .content::before{content:"2. Graph Theory"}
 body[data-ch="3"]     .content::before{content:"3. Counting"}
 body[data-ch="4"]     .content::before{content:"4. Sequences"}
+body[data-ch="5"]     .content::before{content:"5. Discrete Structures Revisited"}
 body[data-ch="apx"]   .content::before{content:"Appendix"}
 body[data-ch="index"] .content::before{content:"Contents  ·  全书目录"}
 
@@ -523,6 +525,11 @@ table.tbl-tri tr:nth-child(even) td{background:none}
 .binom::after{content:")";font-size:1.9em;font-weight:300;line-height:1;transform:scaleX(.72);margin-left:-.05em}
 .binom > span{display:flex;flex-direction:column;align-items:center;line-height:1.12}
 .binom > span > b{font-weight:400;font-size:.84em;padding:0 .18em}
+.two{display:inline-flex;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .12em;font-size:.92em}
+.two::before{content:"(";font-size:1.9em;font-weight:300;line-height:1;transform:scaleX(.62);margin-right:-.08em}
+.two::after{content:")";font-size:1.9em;font-weight:300;line-height:1;transform:scaleX(.62);margin-left:-.08em}
+.two > span{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.two > span > b{font-weight:400;font-size:.84em;padding:0 .18em;white-space:nowrap}
 
 /* ---------- 表格：可读性 ---------- */
 table{font-size:14.4px;line-height:1.75;border-collapse:collapse}
@@ -699,6 +706,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <a href="DMOI_第2章_图论.html"><span>2</span>第 2 章 图论</a>
 <a href="DMOI_第3章_计数.html"><span>3</span>第 3 章 计数</a>
 <a href="DMOI_第4章_序列.html"><span>4</span>第 4 章 序列</a>
+<a href="DMOI_第5章_离散结构再探.html"><span>5</span>第 5 章 离散结构再探</a>
 <a href="DMOI_附录_术语与许可.html"><span>附</span>附录 术语、实测与许可</a>
 <a href="DMOI_合订本_全文.html"><span>合</span>合订本（全文）</a>
 </nav>
@@ -707,12 +715,12 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="k">概况</div>
 <div class="row"><span>原书</span><b>第 4 版</b></div>
 <div class="row"><span>作者</span><b>O. Levin</b></div>
-<div class="row"><span>已译页</span><b>408</b></div>
+<div class="row"><span>已译页</span><b>420</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
-<div class="row"><span>状态</span><b>阶段 3 · 第 4 章</b></div>
+<div class="row"><span>状态</span><b>阶段 3 · 第 5 章</b></div>
 </div>
-<div class="side-status">阶段 3：第 1、2、3、4 章已全部译完（408 页）；第 5 章「离散结构再探」待译。</div>
-<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–408<br>非官方译本 · 按章分册 · 零外链</div>
+<div class="side-status">阶段 3：第 0–4 章已全部译完；第 5 章「离散结构再探」集合与函数两节译完（累计 420 页）。</div>
+<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–408、p389–420<br>非官方译本 · 按章分册 · 零外链</div>
 </aside>
 
 <main class="content">

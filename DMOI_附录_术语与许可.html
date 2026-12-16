@@ -380,6 +380,7 @@ body[data-ch="1"]     .masthead .eyebrow::after{content:"CHAPTER 1"}
 body[data-ch="2"]     .masthead .eyebrow::after{content:"CHAPTER 2"}
 body[data-ch="3"]     .masthead .eyebrow::after{content:"CHAPTER 3"}
 body[data-ch="4"]     .masthead .eyebrow::after{content:"CHAPTER 4"}
+body[data-ch="5"]     .masthead .eyebrow::after{content:"CHAPTER 5"}
 body[data-ch="apx"]   .masthead .eyebrow::after{content:"APPENDIX"}
 
 /* 版心页眉随分册切换（原为第 0 章硬编码） */
@@ -388,6 +389,7 @@ body[data-ch="1"]     .content::before{content:"1. Logic and Proofs"}
 body[data-ch="2"]     .content::before{content:"2. Graph Theory"}
 body[data-ch="3"]     .content::before{content:"3. Counting"}
 body[data-ch="4"]     .content::before{content:"4. Sequences"}
+body[data-ch="5"]     .content::before{content:"5. Discrete Structures Revisited"}
 body[data-ch="apx"]   .content::before{content:"Appendix"}
 body[data-ch="index"] .content::before{content:"Contents  ·  全书目录"}
 
@@ -523,6 +525,11 @@ table.tbl-tri tr:nth-child(even) td{background:none}
 .binom::after{content:")";font-size:1.9em;font-weight:300;line-height:1;transform:scaleX(.72);margin-left:-.05em}
 .binom > span{display:flex;flex-direction:column;align-items:center;line-height:1.12}
 .binom > span > b{font-weight:400;font-size:.84em;padding:0 .18em}
+.two{display:inline-flex;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .12em;font-size:.92em}
+.two::before{content:"(";font-size:1.9em;font-weight:300;line-height:1;transform:scaleX(.62);margin-right:-.08em}
+.two::after{content:")";font-size:1.9em;font-weight:300;line-height:1;transform:scaleX(.62);margin-left:-.08em}
+.two > span{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.two > span > b{font-weight:400;font-size:.84em;padding:0 .18em;white-space:nowrap}
 
 /* ---------- 表格：可读性 ---------- */
 table{font-size:14.4px;line-height:1.75;border-collapse:collapse}
@@ -700,6 +707,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <a href="DMOI_第2章_图论.html"><span>2</span>第 2 章 图论</a>
 <a href="DMOI_第3章_计数.html"><span>3</span>第 3 章 计数</a>
 <a href="DMOI_第4章_序列.html"><span>4</span>第 4 章 序列</a>
+<a href="DMOI_第5章_离散结构再探.html"><span>5</span>第 5 章 离散结构再探</a>
 <a href="DMOI_附录_术语与许可.html" class="cur"><span>附</span>附录 术语、实测与许可</a>
 <a href="DMOI_合订本_全文.html"><span>合</span>合订本（全文）</a>
 </nav>
@@ -708,12 +716,12 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="k">概况</div>
 <div class="row"><span>原书</span><b>第 4 版</b></div>
 <div class="row"><span>作者</span><b>O. Levin</b></div>
-<div class="row"><span>已译页</span><b>408</b></div>
+<div class="row"><span>已译页</span><b>420</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
-<div class="row"><span>状态</span><b>阶段 3 · 第 4 章</b></div>
+<div class="row"><span>状态</span><b>阶段 3 · 第 5 章</b></div>
 </div>
-<div class="side-status">阶段 3：第 1、2、3、4 章已全部译完（408 页）；第 5 章「离散结构再探」待译。</div>
-<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–408<br>非官方译本 · 按章分册 · 零外链</div>
+<div class="side-status">阶段 3：第 0–4 章已全部译完；第 5 章「离散结构再探」集合与函数两节译完（累计 420 页）。</div>
+<div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–408、p389–420<br>非官方译本 · 按章分册 · 零外链</div>
 </aside>
 
 <main class="content">
@@ -832,7 +840,6 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>logical equivalence</td><td>逻辑等价</td><td><span class="m"><i>P</i> ≡ <i>Q</i></span>，任意指派下同真值</td></tr>
 <tr><td>theorem</td><td>定理</td><td>已证明的陈述</td></tr>
 <tr><td>De Morgan's laws</td><td>德摩根律</td><td><span class="m">¬(<i>P</i>∧<i>Q</i>) ≡ ¬<i>P</i>∨¬<i>Q</i></span> 等</td></tr>
-<tr><td>Boolean algebra</td><td>布尔代数</td><td>1.3 节提及的陈述「代数」</td></tr>
 <tr><td>double negation</td><td>双重否定</td><td><span class="m">¬¬<i>P</i> ≡ <i>P</i></span></td></tr>
 <tr><td>quantifier negation</td><td>量词否定</td><td><span class="m">¬∀ ≡ ∃¬</span>、<span class="m">¬∃ ≡ ∀¬</span></td></tr>
 <tr><td>law of logic / logically valid</td><td>逻辑定律／逻辑有效</td><td>谓词逻辑中必然为真的陈述</td></tr>
@@ -855,7 +862,6 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>QED / tombstone</td><td>证明结束符 ■</td><td>原书证明末尾的实心方块</td></tr>
 <tr><td>subset / superset</td><td>子集／超集</td><td><span class="m"><i>A</i> ⊆ <i>B</i></span>，定义 1.5.2</td></tr>
 <tr><td>proper subset</td><td>真子集</td><td><span class="m"><i>A</i> ⊂ <i>B</i></span></td></tr>
-<tr><td>union / intersection</td><td>并集／交集</td><td><span class="m"><i>A</i> ∪ <i>B</i></span>、<span class="m"><i>A</i> ∩ <i>B</i></span></td></tr>
 <tr><td>set difference / empty set</td><td>差集／空集</td><td><span class="m"><i>A</i> \ <i>B</i></span>、∅</td></tr>
 <tr><td>element chasing</td><td>元素追踪</td><td>证子集关系时追踪元素从子集到超集</td></tr>
 <tr><td>injective / one-to-one</td><td>单射／一一映射</td><td>定义 1.5.6</td></tr>
@@ -917,7 +923,6 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>Hamilton path / Hamilton cycle</td><td>哈密顿路径／哈密顿圈</td><td>恰好经过每个顶点一次的路径／圈</td></tr>
 <tr><td>NP-complete</td><td>NP 完全</td><td>判断哈密顿路径属此类问题</td></tr>
 <tr><td>vertex coloring / proper</td><td>顶点着色／正常的</td><td>相邻顶点颜色不同，2.5.1</td></tr>
-<tr><td>chromatic number</td><td>色数</td><td><span class="m">χ(<i>G</i>)</span>，正常顶点着色的最少颜色数</td></tr>
 <tr><td>Four Color Theorem</td><td>四色定理</td><td>定理 2.5.4：可平面图色数 ≤ 4</td></tr>
 <tr><td>reducible configuration</td><td>可约构型</td><td>四色定理证明中的 633 个构型</td></tr>
 <tr><td>clique / clique number</td><td>团／团数</td><td>两两相邻的顶点集；定理 2.5.6 给下界</td></tr>
@@ -929,16 +934,11 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>Vizing's Theorem</td><td>Vizing 定理</td><td>定理 2.5.9：<span class="m">χ′(<i>G</i>)</span> 为 Δ 或 Δ+1</td></tr>
 <tr><td>class 1 / class 2</td><td>第一类／第二类</td><td>按色指数是否等于 Δ 分类</td></tr>
 <tr><td>Ramsey theory</td><td>拉姆齐理论</td><td>给边染两色、强制出现单色子图</td></tr>
-<tr><td>binary relation</td><td>二元关系</td><td>有序对之集，定义 2.6.3</td></tr>
 <tr><td>Cartesian product</td><td>笛卡尔积</td><td><span class="m"><i>A</i> × <i>B</i></span>，有序对之集</td></tr>
 <tr><td>directed multigraph / loop</td><td>有向多重图／环</td><td>关系可用有向多重图表示</td></tr>
 <tr><td>inverse relation</td><td>逆关系</td><td><span class="m"><i>R</i><sup>−1</sup></span>，定义 2.6.6</td></tr>
 <tr><td>composition of relations</td><td>关系的复合</td><td><span class="m"><i>S</i> ∘ <i>R</i></span>，定义 2.6.7</td></tr>
 <tr><td>infix notation</td><td>中缀记号</td><td>把关系符号写在两个对象之间</td></tr>
-<tr><td>reflexive / irreflexive</td><td>自反的／反自反的</td><td>定义 2.6.10 与 2.6.3 节</td></tr>
-<tr><td>symmetric / antisymmetric</td><td>对称的／反对称的</td><td>定义 2.6.10 与 2.6.3 节</td></tr>
-<tr><td>transitive</td><td>传递的</td><td>定义 2.6.10</td></tr>
-<tr><td>equivalence relation</td><td>等价关系</td><td>自反、对称且传递，定义 2.6.14</td></tr>
 <tr><td>partial order / PoSet</td><td>偏序／偏序集</td><td>自反、反对称、传递；注 2.6.15</td></tr>
 <tr><td>relation class / equivalence class</td><td>关系类／等价类</td><td><span class="m">[<i>a</i>]</span>，定义 2.6.18</td></tr>
 <tr><td>partition / part / block</td><td>划分／部分／块</td><td>定义 2.6.21；定理 2.6.24 联系等价类</td></tr>
@@ -960,12 +960,10 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>length</td><td>长度</td><td>位串中位的个数</td></tr>
 <tr><td>weight</td><td>权</td><td>位串中 1 的个数</td></tr>
 <tr><td>n-bit string</td><td><i>n</i> 位串</td><td>长度为 <i>n</i> 的位串</td></tr>
-<tr><td>subset</td><td>子集</td><td>见第 0 章条目</td></tr>
 <tr><td>empty set</td><td>空集</td><td><span class="m">∅</span>，不含任何元素</td></tr>
 <tr><td>bijection</td><td>双射</td><td>一一对应；见注 3.1.7</td></tr>
 <tr><td>binomial theorem</td><td>二项式定理</td><td>定理 3.1.10</td></tr>
 <tr><td>anagram</td><td>字母排列</td><td>词中字母的重排</td></tr>
-<tr><td>combinatorics</td><td>组合学</td><td>关于计数与组合的数学分支</td></tr>
 <tr><td>outcomes</td><td>结果</td><td>计数问题中被数的对象</td></tr>
 <tr><td>set of outcomes</td><td>结果集合</td><td>事件所有可能结果构成的集合</td></tr>
 <tr><td>sum principle</td><td>和原理</td><td>原理 3.2.3：互不相交的两事件，<b>或</b>有 <i>m</i> + <i>n</i> 种结果</td></tr>
@@ -982,14 +980,11 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>vowel</td><td>元音</td><td>A、E、I、O、U</td></tr>
 <tr><td>hexadecimal</td><td>十六进制</td><td>基数为 16 的记数法，数字 0–9 与 A–F</td></tr>
 <tr><td>vending machine code</td><td>全自动售货机编码（位串编码）</td><td>用 1/0 表示某物是否包含</td></tr>
-<tr><td>function</td><td>函数</td><td>定义域每个元素恰对应陪域一个元素</td></tr>
-<tr><td>domain / codomain</td><td>定义域／陪域</td><td>函数的输入与输出所在集合</td></tr>
 <tr><td>tree (of outcomes)</td><td>结果树</td><td>以层级表示积原理的树状图</td></tr>
 <tr><td>union</td><td>并集</td><td><span class="m">∪</span></td></tr>
 <tr><td>intersection</td><td>交集</td><td><span class="m">∩</span></td></tr>
 <tr><td>subset notation</td><td>子集记号</td><td><span class="m">⊆</span>；本译本统一用 <span class="m">⊆</span></td></tr>
 <tr><td>set difference</td><td>集合差</td><td><span class="m">|<i>A</i> − <i>B</i>|</span>：属于 <span class="m"><i>A</i></span> 不属于 <span class="m"><i>B</i></span></td></tr>
-<tr><td>cardinality</td><td>基数</td><td>集合的大小，记作 <span class="m">|<i>X</i>|</span></td></tr>
 <tr><td>Venn diagram</td><td>Venn 图</td><td>用圆的重叠表示集合关系的图</td></tr>
 <tr><td>disjoint sets</td><td>互不相交集合</td><td>交集为空集 <span class="m">∅</span></td></tr>
 <tr><td>Principle of Inclusion/Exclusion (PIE)</td><td>容斥原理</td><td>先加后减再加的并集计数公式；定理 3.3.5、3.3.7</td></tr>
@@ -1005,7 +1000,6 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>Gridtown USA</td><td>美国的 Gridtown</td><td>练习题 3.3.6 第 9 题的虚构城市</td></tr>
 <tr><td>traffic / blocks</td><td>街区</td><td>题中以「街区」计路程</td></tr>
 <tr><td>to serve PIE</td><td>「上派」</td><td>谐音双关：serve PIE＝用到容斥原理</td></tr>
-<tr><td>permutation</td><td>排列</td><td>对象的重新排布；第 3.4 节正式引入</td></tr>
 <tr><td>k-permutation of n elements</td><td><i>n</i> 个元素的 <i>k</i> 排列</td><td>记作 <span class="m"><i>P</i>(<i>n</i>, <i>k</i>)</span>，定理 3.4.7</td></tr>
 <tr><td>factorial</td><td>阶乘</td><td><span class="m"><i>n</i>!</span> = 1·2···<i>n</i>；约定 <span class="m">0! = 1</span></td></tr>
 <tr><td>combination</td><td>组合</td><td>从 <i>n</i> 个元素中选 <i>k</i> 个的集合；<span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span></span>，亦记作 <span class="m"><i>C</i>(<i>n</i>, <i>k</i>)</span></td></tr>
@@ -1013,7 +1007,6 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>injective / injection</td><td>单射</td><td>不同输入有不同输出</td></tr>
 <tr><td>bĳective / bĳection</td><td>双射</td><td>既是单射又是满射</td></tr>
 <tr><td>surjection / onto</td><td>满射</td><td>陪域每个元素都是某个元素的像</td></tr>
-<tr><td>two-line notation</td><td>双行记号</td><td>上行定义域、下行像，用来写有限集上的函数</td></tr>
 <tr><td>quotient principle</td><td>商原理</td><td>除以等价类大小来数等价类，例 3.4.13</td></tr>
 <tr><td>equivalence relation / class</td><td>等价关系／等价类</td><td>见 2.6 节；商原理的严格解释</td></tr>
 <tr><td>magic wand</td><td>魔法棒</td><td>例 3.4.13 的装饰对象</td></tr>
@@ -1023,19 +1016,15 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>point guard / shooting guard / small forward / power forward / center</td><td>控球后卫／得分后卫／小前锋／大前锋／中锋</td><td>例 3.4.9 的五个位置</td></tr>
 <tr><td>foursome</td><td>四人组</td><td>练习题 3.4.6 第 8 题</td></tr>
 <tr><td>Board member</td><td>董事会成员</td><td>练习题 3.4.6 第 8 题</td></tr>
-<tr><td>anagram</td><td>字母排列</td><td>词中字母的重排；练习题 3.4.6 第 5–7 题</td></tr>
 <tr><td>degenerate triangle</td><td>退化三角形</td><td>三个顶点共线的三角形，补充习题 3.4.7 第 1 题</td></tr>
 <tr><td>poker chip</td><td>扑克筹码</td><td>3.4.1 节预览活动</td></tr>
-<tr><td>multiset</td><td>多重集</td><td>无序、元素可重复的汇集；定义 3.5.2</td></tr>
 <tr><td>multiplicity</td><td>重数</td><td>元素在多重集中出现的次数</td></tr>
 <tr><td>sticks and stones / stars and bars</td><td>棍与石／星与杠</td><td>把多重集编码为位串的方法；亦称球与箱</td></tr>
 <tr><td>distinguished arrangements</td><td>区分排列</td><td>3.5.1 节分类表的行标题</td></tr>
 <tr><td>Section Preview</td><td>节前预览</td><td>每节开头的 Investigate! 与预览活动</td></tr>
 <tr><td>combinatorial proof</td><td>组合证明</td><td>用两种方法数同一问题，3.6 节</td></tr>
 <tr><td>binomial identity</td><td>二项式恒等式</td><td>涉及二项式系数的恒等式</td></tr>
-<tr><td>Pascal's triangle</td><td>帕斯卡三角形</td><td>又称杨辉三角；3.1 节</td></tr>
 <tr><td>combinatorial argument</td><td>组合论证</td><td>3.6.3 节三步法</td></tr>
-<tr><td>lattice path</td><td>格路径</td><td>例 3.6.8 的证明对象</td></tr>
 <tr><td>bit string of weight k</td><td>权为 k 的位串</td><td>含 k 个 1 的 0/1 串</td></tr>
 <tr><td>ternary digit string</td><td>三进制数字串</td><td>各位为 0、1、2 的串；练习题 3.6.11</td></tr>
 <tr><td>escape room</td><td>密室逃脱</td><td>练习题 3.6.8 的计数情景</td></tr>
@@ -1046,20 +1035,16 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>sundae / topping</td><td>圣代／配料</td><td>练习题 3.6.2 选项 A</td></tr>
 <tr><td>best of 7 tournament</td><td>七局四胜系列赛</td><td>练习题 3.6.15</td></tr>
 <tr><td>rearrange</td><td>重新排列</td><td>练习题 3.6.12 的单词</td></tr>
-<tr><td>probability</td><td>概率</td><td>事件发生的可能性度量；定义 3.7.4</td></tr>
 <tr><td>random experiment</td><td>随机试验</td><td>可以赋予概率的事物</td></tr>
 <tr><td>sample space</td><td>样本空间</td><td>随机试验所有可能结果的有限集合，记作 <span class="m"><i>S</i></span></td></tr>
 <tr><td>uniform probability distribution</td><td>均匀概率分布</td><td>假定样本空间中每个结果等可能</td></tr>
 <tr><td>event / complement</td><td>事件／补</td><td>事件是样本空间的子集；补事件记作 <span class="m"><i>E</i><sup>c</sup></span></td></tr>
-<tr><td>independent events</td><td>独立事件</td><td><span class="m"><i>P</i>(<i>A</i> ∩ <i>B</i>) = <i>P</i>(<i>A</i>)<i>P</i>(<i>B</i>)</span>；定义 3.7.13</td></tr>
 <tr><td>conditional probability</td><td>条件概率</td><td><span class="m"><i>P</i>(<i>A</i> | <i>B</i>) = <i>P</i>(<i>A</i> ∩ <i>B</i>) / <i>P</i>(<i>B</i>)</span></td></tr>
 <tr><td>Monty Hall problem</td><td>蒙提·霍尔问题</td><td>三门换不换的经典概率谜题</td></tr>
 <tr><td>Chevalier de Mere</td><td>德·梅雷骑士</td><td>17 世纪向帕斯卡提出赌骰问题的贵族</td></tr>
 <tr><td>birthday problem</td><td>生日问题</td><td>预览活动与补充习题 3.7.5</td></tr>
-<tr><td>face card</td><td>人头牌（花牌）</td><td>J、Q、K；例 3.7.17</td></tr>
 <tr><td>4-of-a-kind</td><td>四条</td><td>例 3.7.6</td></tr>
 <tr><td>derangement</td><td>错排</td><td>没有元素保持不动的排列；3.8.3 节</td></tr>
-<tr><td>Principle of Inclusion/Exclusion (PIE)</td><td>容斥原理</td><td>求未必不相交集合并集的基数</td></tr>
 <tr><td>surjective / surjection</td><td>满射</td><td>陪域每个元素都在值域中；3.8.4 节</td></tr>
 <tr><td>full house</td><td>葫芦</td><td>三张同点数加两张另一点数；补充习题 3.7.1</td></tr>
 <tr><td>shell game</td><td>猜球游戏</td><td>三只杯子两色球；补充习题 3.7.8</td></tr>
@@ -1102,9 +1087,20 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>chocolate bar</td><td>巧克力</td><td>4.6 节 Investigate! 的掰巧克力谜题</td></tr>
 <tr><td>double induction</td><td>双重归纳</td><td>对两个变量同时归纳；补充习题 4.6.7</td></tr>
 <tr><td>hockey stick theorem</td><td>曲棍球棒定理</td><td><span class="m"><span class="binom"><span><b>4</b><b>0</b></span></span> + <span class="binom"><span><b>5</b><b>1</b></span></span> + · · · = <span class="binom"><span><b>5 + <i>n</i></b><b><i>n</i></b></span></span></span>；补充习题 4.5.21</td></tr>
+<tr><td>power set</td><td>幂集</td><td>全部子集构成的集合 <span class="m">𝒫(<i>A</i>)</span>；5.1.2 节</td></tr>
+<tr><td>set builder notation</td><td>集合描述式</td><td><span class="m">{<i>x</i> ∈ ℕ : 条件}</span>；5.1.1 节</td></tr>
+<tr><td>complement</td><td>补集</td><td><span class="m"><i>Ā</i></span>；5.1.3 节</td></tr>
+<tr><td>universe</td><td>全集</td><td>常记作 <span class="m">𝒰</span>；5.1.3 节</td></tr>
+<tr><td>bijective / bijection</td><td>双射</td><td>既是单射又是满射；5.2.2 节</td></tr>
+<tr><td>one-to-one / onto</td><td>一对一 / 映满</td><td>单射与满射的别称；5.2.2 节</td></tr>
+<tr><td>inverse image</td><td>逆像</td><td><span class="m"><i>f</i><sup>−1</sup>(<i>B</i>)</span>；5.2.3 节</td></tr>
+<tr><td>complete inverse image</td><td>完全逆像</td><td><span class="m"><i>f</i><sup>−1</sup>(<i>y</i>)</span> 是集合，不是反函数；5.2.3 节</td></tr>
+<tr><td>composition</td><td>复合</td><td><span class="m"><i>g</i> ∘ <i>f</i></span>；练习题 5.2.20</td></tr>
+<tr><td>Collatz conjecture</td><td>考拉兹猜想</td><td>3<i>n</i>+1 型映射最终都到 1；练习题 5.2.11</td></tr>
+<tr><td>Chocolate bar (investigation)</td><td>掰巧克力（探究）</td><td>4.6 节 Investigate! 的巧克力谜题</td></tr>
 </table></div>
 
-<div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 3 验收数据 · 二十三批累计</span></div>
+<div class="sec" id="measure"><span class="num">附</span><h2>工作量实测</h2><span class="tag">阶段 3 验收数据 · 二十四批累计</span></div>
 
 <p>本页给出十四批的规模与验收数据，作为后续批次的估算基线。前六批为第 0 章与第 1 章（原书 p21–31、p33–49、p50–63、p64–81、p82–102、p103–118）；第 3 批前八批为第 2 章「图论」2.1–2.3 节（p119–160），本批五节为 2.4–2.8（p161–209，p210 为空白页）。统计口径：原文取官方第 4 版 PDF 相应页的 <span class="m">get_text</span> 结果；译文正文取 <span class="m">00_head</span> 至 <span class="m">04zz39_ch2review</span> 共 89 个分片，术语表、实测页、许可说明等附录页不计入。</p>
 
@@ -1362,7 +1358,27 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 
 <p>第 4 章「序列」七节全部译完：4.1 序列（汉诺塔、常见序列、部分和与差分、Python 演示）、4.2 算术与几何序列（点阵 Investigate!、高斯求和脚注）、4.3 多项式拟合（颠倒相加、Δᵏ-常数、SageMath 与 numpy 解方程组）、4.4 递推关系求解（1×15 铺砖、特征根法、重根）、4.5 数学归纳法（6ⁿ 个位、递归推理、形式化）、4.6 强归纳法（巧克力 Investigate!、分而治之）、4.7 本章小结（魔法咖啡豆 Investigate!、章末复习 17 题）。原文 27,891 词 → 译文 27,058 汉字。</p>
 
-<div class="callout"><b>翻译进度</b>：第 4 章「序列」4.1–4.7 全部译完（408 页）。下一阶段：第 5 章「离散结构再探」（原书 p409 起）。</div>
+<div class="qh">第 24 批（第 5 章 5.1、5.2 节，p389–420）</div>
+
+<div class="table-wrap">
+<table>
+<tr><th style="width:20%">指标</th><th style="width:26%">本批（5.1+5.2）</th><th style="width:26%">二十四批累计</th><th>口径说明</th></tr>
+<tr><td><b>原书页数</b></td><td>32 页</td><td><b>420 页</b></td><td>p21–31、p33–209、p211–330、p331–408、p389–420；p32、p210 为空白页</td></tr>
+<tr><td><b>原文规模</b></td><td>10,715 词</td><td><b>146,298 词</b></td><td>官方 PDF 相应页 <span class="m">get_text</span> 结果的词数</td></tr>
+<tr><td><b>译文正文</b></td><td>10,978 汉字</td><td><b>165,493 汉字</b></td><td>本批分片 12a–12h 共 8 个，附录页不计入</td></tr>
+<tr><td><b>平均每页</b></td><td>335 词 → 343 汉字</td><td><b>348 词 → 394 汉字</b></td><td>本批符号与双行记号密集，汉字数与词数相近</td></tr>
+<tr><td><b>数学片段</b></td><td>1,005 处</td><td><b>7,698 处</b></td><td>行内 <span class="m">.m</span>；另含双行记号 <span class="m">.two</span> 15 处、组合数 <span class="m">.binom</span> 1 处</td></tr>
+<tr><td><b>定义 / 定理 / 例 / 注</b></td><td>23 个框</td><td><b>304 个</b></td><td>例 5.1.1–5.1.9、例 5.2.1–5.2.10；汇总框「特殊集合」「集合论记号」「递归定义的函数」「单射与满射」「函数定义汇总」</td></tr>
+<tr><td><b>探究活动</b></td><td>1 个</td><td><b>28 个</b></td><td>5.1 节 Investigate!（集合运算 5 小题）</td></tr>
+<tr><td><b>大题总数</b></td><td>63 道</td><td><b>540 道</b></td><td>5.1 练习 30、5.2 练习 30、阅读问题 3</td></tr>
+<tr><td><b>术语 / 脚注</b></td><td>新增 11 条、1 条</td><td><b>403 条</b>术语、<b>29 条</b>脚注</td><td>新增幂集、集合描述式、考拉兹猜想等；并、交、补集、双射等术语前章已收录</td></tr>
+<tr><td><b>表格 / 分片</b></td><td>4 表、8 分片</td><td><b>223 表、182 分片</b></td><td>双行记号数值表与练习信息表</td></tr>
+</table>
+</div>
+
+<p>第 5 章「离散结构再探」两节全部译完：5.1 集合（记号、特殊集合、集合间关系、并交补差与笛卡尔积、韦恩图，练习题 30 道）、5.2 函数（描述函数、递推函数、单射/满射/双射、像与逆像、函数定义汇总，练习题 30 道）。原文 10,715 词 → 译文 10,978 汉字。</p>
+
+<div class="callout"><b>翻译进度</b>：第 5 章「离散结构再探」5.1–5.2 全部译完（420 页）。下一阶段：第 6 章「附加主题」（原书 p421 起）。</div>
 
 <div class="sec" id="license"><span class="num">附</span><h2>许可说明</h2><span class="tag">阶段 0 决策落地</span></div>
 
@@ -1380,7 +1396,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 
 
 <div class="pager">
-<a class="prev" href="DMOI_第4章_序列.html">← 上一册　第 4 章 序列</a>
+<a class="prev" href="DMOI_第5章_离散结构再探.html">← 上一册　第 5 章 离散结构再探</a>
 <a class="mid" href="index.html">总目录</a>
 <a class="next" href="DMOI_合订本_全文.html">合订本（全文）→</a>
 </div>
