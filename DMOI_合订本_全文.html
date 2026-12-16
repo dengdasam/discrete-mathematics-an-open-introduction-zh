@@ -7823,6 +7823,286 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>你在玩一个三只杯子的猜球游戏。一只杯子下面有两个绿球，另一只下面有两个红球，第三只下面是一个绿球和一个红球。你闭上眼睛，朋友重新摆放杯子。然后你睁眼随机选一只杯子，看到里面是一个绿球。这只杯子下面的另一个球也是绿球的概率是多少？用条件概率解释你的答案。</li>
 </ol>
 
+<div class="sec" id="sec38"><span class="num">3.8</span><h2>用容斥原理处理进阶计数</h2><span class="tag">原书 p310–324</span></div>
+
+<div class="obj">
+<div class="k">学习目标</div>
+<p>完成本节后，你应当能够：</p>
+<ol class="ol-num">
+<li>应用容斥原理解决重数有上界的多重集计数问题。</li>
+<li>应用容斥原理解决错排计数问题。</li>
+<li>应用容斥原理解决满射函数计数问题。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">3.8.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>你有 11 个一模一样的小青柠派要分给 4 个孩子。不过，你不想让任何孩子拿到超过 3 个派。一共有多少种分法？</p>
+</div>
+
+<p>棍与石让我们能数出把 10 块饼干分给 3 个孩子的方法数，以及 <span class="m"><i>x</i> + <i>y</i> + <i>z</i> = 10</span> 的自然数解个数，等等。一个相对简单的改动能让我们给这类问题加上下界限制：也许每个孩子必须拿到至少两块饼干，或者 <span class="m"><i>x</i>, <i>y</i>, <i>z</i> ≥ 2</span>。做法是先给每个孩子（或变量）2 块饼干（或单位），再用棍与石分配剩下的部分。</p>
+
+<p>如果我们要加上界限制呢？例如，我们可能坚持不让任何孩子拿到超过 4 块饼干，或者 <span class="m"><i>x</i>, <i>y</i>, <i>z</i> ≤ 4</span>。结果发现这要难得多。</p>
+
+<p>注意，如果考虑补事件，也就是孩子们确实拿到超过 4 块饼干的分法，那么我们又回到了带下界的棍与石问题。如果我们能数出这个，从总数中减去它，就应当得到想要的答案。然而问题在于，「没有孩子拿到超过 4 块饼干」的补是「至少有一个孩子拿到超过 4 块饼干」。我们知道如何处理「要求所有孩子都拿到至少 4 块」的情形，但如何处理「一个或多个孩子拿到至少 4 块」的情形呢？我们必须用容斥原理（PIE）。</p>
+
+<div class="act">
+<div class="k">预览活动</div>
+<p>首先，我们来复习一下 3.5 节学过的棍与石类问题。然后我们会修改它，并应用 3.3 节的容斥原理。</p>
+<ol class="ol-num">
+<li>假设我们有 10 块饼干要分给三个孩子 Albie、Bertie 和 Charlie。
+<div class="opts">
+<p>(a) 没有限制时，有多少种分法？</p>
+<p>(b) 如果每个孩子必须至少拿到两块饼干，有多少种分法？</p>
+<p>(c) 如果 Albie 至少拿到 3 块、Bertie 至少拿到 2 块（Charlie 不受限制），有多少种分法？</p>
+</div>
+<div class="lead">提示：先给每个孩子最少数量的饼干，剩下的饼干有多少种分法？</div>
+</li>
+<li>再来考虑我们要分给 Albie、Bertie、Charlie 的这 10 块饼干。这次加上一些上界限制。
+<div class="opts">
+<p>(a) 如果 Albie 确实拿到超过 3 块（即至少 4 块），有多少种分法？如果 Albie 没有拿到超过 3 块，有多少种分法？</p>
+<p>(b) 如果 Bertie 确实拿到超过 3 块，有多少种分法？</p>
+<p>(c) 如果 Albie 和 Bertie 都确实拿到超过 3 块，有多少种分法？</p>
+<p>(d) 用两个集合的容斥原理，至少 Albie 或 Bertie 之一拿到超过 3 块，有多少种分法？也就是 Albie 超过 3 块、或 Bertie 超过 3 块、或两人都超过 3 块。</p>
+<p>(e) 如果 Albie 和 Bertie 都没有拿到超过 3 块，有多少种分法？</p>
+</div>
+</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">3.8.2</span>多重集的容斥原理</div>
+
+<p>容斥原理（PIE）给出了求未必不相交的集合并集基数的方法。我们在 3.3 节看到了它对三个集合如何运作。要数属于集合 <span class="m"><i>A</i></span>、<span class="m"><i>B</i></span> 和 <span class="m"><i>C</i></span> 中一个或多个的元素的个数，只需把各集合的元素数相加。但若集合之间有重叠，那些元素就被重复数了。于是减去每两个集合交集中的元素。可这么做又把同时属于三个集合的元素多减了一次，所以要加回来。用集合的基数来说，有</p>
+<div class="mathd"><span class="m">|<i>A</i> ∪ <i>B</i> ∪ <i>C</i>| = |<i>A</i>| + |<i>B</i>| + |<i>C</i>| − |<i>A</i> ∩ <i>B</i>| − |<i>A</i> ∩ <i>C</i>| − |<i>B</i> ∩ <i>C</i>| + |<i>A</i> ∩ <i>B</i> ∩ <i>C</i>|。</span></div>
+
+<div class="box"><div class="k">例 3.8.2</div>
+<p>三个孩子 Alberto、Bernadette 和 Carlos 决定分享 11 块饼干。他们想知道，如果没有人拿到超过 4 块饼干（出于某种原因，他们能接受有人一块也拿不到），有多少种分法。</p>
+<p><b>解。</b> 没有「不超过 4 块」的限制时，答案是 <span class="m"><span class="binom"><span><b>13</b><b>2</b></span></span></span>，用 11 个石和 2 根棍（隔开三个孩子）。现在来数有一个或多个孩子违反条件（即拿到至少 5 块）的方法数。</p>
+<p>设 <span class="m"><i>A</i></span> 是 Alberto 拿到超过 4 块饼干的结果集合，<span class="m"><i>B</i></span> 是 Bernadette 拿到超过 4 块的集合，<span class="m"><i>C</i></span> 是 Carlos 拿到超过 4 块的集合。为了做减法，我们需要集合 <span class="m"><i>A</i> ∪ <i>B</i> ∪ <i>C</i></span> 的大小。用容斥原理，必须先找出 <span class="m">|<i>A</i>|</span>、<span class="m">|<i>B</i>|</span>、<span class="m">|<i>C</i>|</span>、<span class="m">|<i>A</i> ∩ <i>B</i>|</span> 等等。结果如下：</p>
+<ul>
+<li><span class="m">|<i>A</i>| = <span class="binom"><span><b>8</b><b>2</b></span></span></span>。先给 Alberto 5 块，再把剩下的 6 块无限制地分给三个孩子，用 6 个石和 2 根棍。</li>
+<li><span class="m">|<i>B</i>| = <span class="binom"><span><b>8</b><b>2</b></span></span></span>。同上，只是先给 Bernadette 5 块。</li>
+<li><span class="m">|<i>C</i>| = <span class="binom"><span><b>8</b><b>2</b></span></span></span>。先给 Carlos 5 块。</li>
+<li><span class="m">|<i>A</i> ∩ <i>B</i>| = <span class="binom"><span><b>3</b><b>2</b></span></span></span>。先给 Alberto 和 Bernadette 各 5 块，剩下 1 个石分给三个孩子（2 根棍）。</li>
+<li><span class="m">|<i>A</i> ∩ <i>C</i>| = <span class="binom"><span><b>3</b><b>2</b></span></span></span>。先给 Alberto 和 Carlos 各 5 块。</li>
+<li><span class="m">|<i>B</i> ∩ <i>C</i>| = <span class="binom"><span><b>3</b><b>2</b></span></span></span>。先给 Bernadette 和 Carlos 各 5 块。</li>
+<li><span class="m">|<i>A</i> ∩ <i>B</i> ∩ <i>C</i>| = 0</span>。三个孩子都拿到 4 块或更多是不可能的。</li>
+</ul>
+<p>合并起来得到</p>
+<div class="mathd"><span class="m">|<i>A</i> ∪ <i>B</i> ∪ <i>C</i>| = <span class="binom"><span><b>8</b><b>2</b></span></span> + <span class="binom"><span><b>8</b><b>2</b></span></span> + <span class="binom"><span><b>8</b><b>2</b></span></span> − <span class="binom"><span><b>3</b><b>2</b></span></span> − <span class="binom"><span><b>3</b><b>2</b></span></span> − <span class="binom"><span><b>3</b><b>2</b></span></span> + 0 = 75。</span></div>
+<p>于是原问题的答案是 <span class="m"><span class="binom"><span><b>13</b><b>2</b></span></span> − 75 = 78 − 75 = 3</span>。看到这个结果就明白了：确保没有孩子拿到超过 4 块饼干的唯一办法，是给两个孩子各 4 块、一个孩子 3 块；那个孩子是谁有 3 种选法。我们本可以通过这个观察快得多地找到答案，但这个例子的要点是展示容斥原理确实管用！</p>
+</div>
+
+<p>对四个或更多集合，我们不写出容斥公式，只需思考原理：把所有单集合中的元素加起来，再减去被数了两次的元素（两个集合交集中的元素）；然后加回被减得过头的元素（三个集合并交集中的元素）；再拿走被加回过头的元素（四个集合交集中的元素）；再加回、再拿走、再加回，如此交替。要不是在这些问题中所有单集合的基数都相等，所有两两交集、三三交集……的基数也都相等，这将非常困难。因此我们可以把所有这些合并起来，乘以 1 个、2 个、3 个……集合的不同组合数。</p>
+
+<div class="box"><div class="k">例 3.8.3</div>
+<p>把 10 块饼干分给 4 个孩子，使没有孩子拿到超过 2 块，有多少种分法？</p>
+<p><b>解。</b> 把 10 块饼干分给 4 个孩子有 <span class="m"><span class="binom"><span><b>13</b><b>3</b></span></span></span> 种分法（10 个石和 3 根棍）。我们要减去有孩子拿到 3 块或更多饼干的所有结果。这样的结果有多少？我们可以在开始前先给孩子 A 三块饼干，强制他吃 3 块或更多。这样做就把问题化成了把 7 块饼干无任何限制地分给 4 个孩子的问题。此时有 7 个石（剩下的 7 块饼干）和 3 根棍（比孩子数少一），所以有 <span class="m"><span class="binom"><span><b>10</b><b>3</b></span></span></span> 种分法。当然，我们可以从 4 个孩子中任选一个给他太多饼干，于是似乎有 <span class="m"><span class="binom"><span><b>4</b><b>1</b></span></span><span class="binom"><span><b>10</b><b>3</b></span></span></span> 种方法给一个孩子太多饼干。但实际上我们数多了。</p>
+<p>我们必须去掉有两个孩子拿到太多饼干的结果。选 2 个孩子多给饼干有 <span class="m"><span class="binom"><span><b>4</b><b>2</b></span></span></span> 种方法。这要用 6 块饼干，只剩 4 块。于是有 4 个石和仍是 3 根棍，剩下的 4 块饼干可以有 <span class="m"><span class="binom"><span><b>7</b><b>3</b></span></span></span> 种分法（对每一种选 2 个孩子的 <span class="m"><span class="binom"><span><b>4</b><b>2</b></span></span></span> 种选法）。</p>
+<p>但现在我们减得太多。必须加回给三个孩子太多饼干的所有方法。这要用 9 块饼干，只剩 1 块用棍与石分给 4 个孩子，有 <span class="m"><span class="binom"><span><b>4</b><b>3</b></span></span></span> 种方法。对每一种给哪三个孩子太多的选法都要考虑这个结果，而选 3 个孩子的集合有 <span class="m"><span class="binom"><span><b>4</b><b>3</b></span></span></span> 种选法。</p>
+<p>接下来要减去给四个孩子都太多饼干的所有方法，但在这个情形下，那个数是 0。</p>
+<p>合起来，把 10 块饼干分给 4 个孩子且不给任何孩子超过 2 块的方法数是：</p>
+<div class="mathd"><span class="m"><span class="binom"><span><b>13</b><b>3</b></span></span> − [<span class="binom"><span><b>4</b><b>1</b></span></span><span class="binom"><span><b>10</b><b>3</b></span></span> − <span class="binom"><span><b>4</b><b>2</b></span></span><span class="binom"><span><b>7</b><b>3</b></span></span> + <span class="binom"><span><b>4</b><b>3</b></span></span><span class="binom"><span><b>4</b><b>3</b></span></span>]</span></div>
+<p>即 <span class="m">286 − [480 − 210 + 16] = 0</span>。</p>
+<p>这是说得通的：把 10 块饼干分给 4 个孩子并保证没人拿到超过 2 块，<b>没有</b>任何办法。有点让人吃惊的是 <span class="m"><span class="binom"><span><b>13</b><b>3</b></span></span> = [<span class="binom"><span><b>4</b><b>1</b></span></span><span class="binom"><span><b>10</b><b>3</b></span></span> − <span class="binom"><span><b>4</b><b>2</b></span></span><span class="binom"><span><b>7</b><b>3</b></span></span> + <span class="binom"><span><b>4</b><b>3</b></span></span><span class="binom"><span><b>4</b><b>3</b></span></span>]</span>，但既然容斥原理管用，这个等式必然成立。</p>
+</div>
+
+<p>为了不让你以为这些问题总有更简单的解法，看下面这个例子。</p>
+
+<div class="box"><div class="k">例 3.8.4</div>
+<p>前面（例 3.5.7）我们数过方程 <span class="m"><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> + <i>x</i><sub>4</sub> + <i>x</i><sub>5</sub> = 13</span> 的解的个数，其中每个 <span class="m"><i>x</i><sub><i>i</i></sub> ≥ 0</span>。这些解中满足每个 <span class="m">0 ≤ <i>x</i><sub><i>i</i></sub> ≤ 3</span> 的有多少个？</p>
+<p><b>解。</b> 我们必须减去有一个或多个变量的值大于 3 的解。这里需要用容斥原理，因为分别数出五个变量各自大于 3 的解的个数，会把某些解数多次。结果如下：</p>
+<ul>
+<li>总解数：<span class="m"><span class="binom"><span><b>17</b><b>4</b></span></span></span>。</li>
+<li><span class="m"><i>x</i><sub>1</sub> &gt; 3</span> 的解：<span class="m"><span class="binom"><span><b>13</b><b>4</b></span></span></span>。先给 <span class="m"><i>x</i><sub>1</sub></span> 4 个单位，再把剩下的 9 个单位分给 5 个变量。</li>
+<li><span class="m"><i>x</i><sub>1</sub> &gt; 3</span> 且 <span class="m"><i>x</i><sub>2</sub> &gt; 3</span> 的解：<span class="m"><span class="binom"><span><b>9</b><b>4</b></span></span></span>。给 <span class="m"><i>x</i><sub>1</sub></span> 4 个单位、再给 <span class="m"><i>x</i><sub>2</sub></span> 4 个单位后，只剩 5 个单位要分。</li>
+<li><span class="m"><i>x</i><sub>1</sub> &gt; 3</span>、<span class="m"><i>x</i><sub>2</sub> &gt; 3</span> 且 <span class="m"><i>x</i><sub>3</sub> &gt; 3</span> 的解：<span class="m"><span class="binom"><span><b>5</b><b>4</b></span></span></span>。</li>
+<li><span class="m"><i>x</i><sub>1</sub> &gt; 3</span>、<span class="m"><i>x</i><sub>2</sub> &gt; 3</span>、<span class="m"><i>x</i><sub>3</sub> &gt; 3</span> 且 <span class="m"><i>x</i><sub>4</sub> &gt; 3</span> 的解：0。</li>
+</ul>
+<p>我们还需要考虑可以选五个变量中的任意一个来代替上面的 <span class="m"><i>x</i><sub>1</sub></span>（所以有 <span class="m"><span class="binom"><span><b>5</b><b>1</b></span></span></span> 个这样的结果），选任意一对变量来代替 <span class="m"><i>x</i><sub>1</sub></span> 和 <span class="m"><i>x</i><sub>2</sub></span>（<span class="m"><span class="binom"><span><b>5</b><b>2</b></span></span></span> 个结果），等等。正是这一点造成了重复计数，所以需要用容斥原理。合起来，满足 <span class="m">0 ≤ <i>x</i><sub><i>i</i></sub> ≤ 3</span> 的解的个数为</p>
+<div class="mathd"><span class="m"><span class="binom"><span><b>17</b><b>4</b></span></span> − [<span class="binom"><span><b>5</b><b>1</b></span></span><span class="binom"><span><b>13</b><b>4</b></span></span> − <span class="binom"><span><b>5</b><b>2</b></span></span><span class="binom"><span><b>9</b><b>4</b></span></span> + <span class="binom"><span><b>5</b><b>3</b></span></span><span class="binom"><span><b>5</b><b>4</b></span></span>] = 15。</span></div>
+</div>
+
+<div class="subsec"><span class="n">3.8.3</span>错排的计数</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>为了你毕业班上的恶作剧，你决定把你最喜爱的 5 位教授门上的名牌互换。为了不让任何一位觉得自己被落下，你要确保所有名牌最后都挂错了门。一共有多少种做法？</p>
+</div>
+
+<p>容斥原理的进阶应用超越了棍与石。集合 <span class="m">{1, 2, 3, …, <i>n</i>}</span> 的 <b>错排</b>（derangement）是一个没有任何元素保持不动的排列。例如，三个元素 <span class="m">{1, 2, 3}</span> 有 6 个排列：</p>
+<div class="center-quote"><span class="m">123　132　213　231　312　321</span></div>
+<p>但其中大多数有一个或多个元素保持不动：123 的三个元素都不动，因为三个元素都在原位；132 的第一个元素不动（1 在最前面的原位）；等等。事实上，三个元素仅有的错排是</p>
+<div class="center-quote"><span class="m">231　和　312</span></div>
+
+<p>如果增加到 4 个元素，共有 24 个排列（第一个元素有 4 种选择，第二个有 3 种，第三个有 2 种，剩下最后一个只有 1 种）。其中有多少个是错排？如果你把 24 个排列全部列出，划掉那些不是错排的，最后会剩下 9 个错排。来看看如何用容斥原理得到这个数。</p>
+
+<div class="box"><div class="k">例 3.8.6</div>
+<p>4 个元素的错排有多少个？</p>
+<p><b>解。</b> 我们数出所有排列，再减去那些不是错排的。4 个元素的排列有 <span class="m">4! = 24</span> 个。一个排列不是错排，意味着 4 个元素中至少有一个不动。选定一个不动的元素有 <span class="m"><span class="binom"><span><b>4</b><b>1</b></span></span></span> 种选法。一旦它固定，就需要求其余三个元素的排列数，即 3 个元素上的 3! 个排列。</p>
+<p>但这样把非错排数多了，所以必须减去固定两个元素的那些排列。选定两个不动的元素有 <span class="m"><span class="binom"><span><b>4</b><b>2</b></span></span></span> 种选法，每一对对应其余元素的 2! 个排列。可这又减得太多，所以要加回固定 3 个元素的排列，共 <span class="m"><span class="binom"><span><b>4</b><b>3</b></span></span> 1!</span> 个。最后减去固定全部四个元素的 <span class="m"><span class="binom"><span><b>4</b><b>4</b></span></span> 0!</span> 个排列（回想 <span class="m">0! = 1</span>）。合起来，4 个元素的错排数为：</p>
+<div class="mathd"><span class="m">4! − [<span class="binom"><span><b>4</b><b>1</b></span></span>3! − <span class="binom"><span><b>4</b><b>2</b></span></span>2! + <span class="binom"><span><b>4</b><b>3</b></span></span>1! − <span class="binom"><span><b>4</b><b>4</b></span></span>0!] = 24 − 15 = 9。</span></div>
+</div>
+
+<p>当然，我们可以用类似的公式来数任意多个元素的错排。不过元素越多，公式就越长。再看一个例子：</p>
+
+<div class="box"><div class="k">例 3.8.7</div>
+<p>五位先生参加一个派对，把帽子寄存在门口。派对结束时，他们匆忙地拿帽子离开。有多少种不同的情况，使得没有一位先生拿走自己的帽子？</p>
+<p><b>解。</b> 我们数的是 5 个元素的错排。先生们按任意顺序拿帽子共有 <span class="m">5!</span> 种方式——但其中许多排列会有人拿到自己的帽子。所以我们减去有一个或多个先生拿到自己帽子的所有方式，也就是减去非错排。这需要容斥原理。于是答案是：</p>
+<div class="mathd"><span class="m">5! − [<span class="binom"><span><b>5</b><b>1</b></span></span>4! − <span class="binom"><span><b>5</b><b>2</b></span></span>3! + <span class="binom"><span><b>5</b><b>3</b></span></span>2! − <span class="binom"><span><b>5</b><b>4</b></span></span>1! + <span class="binom"><span><b>5</b><b>5</b></span></span>0!]。</span></div>
+</div>
+
+<div class="subsec"><span class="n">3.8.4</span>函数的计数</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<ol class="ol-num">
+<li>考虑所有函数 <span class="m"><i>f</i> : {1, 2, 3, 4, 5} → {1, 2, 3, 4, 5}</span>。总共有多少个函数？其中有多少个是单射的？记住，若每个输入都映到不同的输出，则函数是单射。</li>
+<li>考虑所有函数 <span class="m"><i>f</i> : {1, 2, 3, 4, 5} → {1, 2, 3, 4, 5}</span>。这些单射中有多少个满足：对任意 <span class="m"><i>x</i> ∈ {1, 2, 3, 4, 5}</span>，都有 <span class="m"><i>f</i>(<i>x</i>) ≠ <i>x</i></span>？</li>
+<li>你的朋友声称答案是 <span class="m">5! − [<span class="binom"><span><b>5</b><b>1</b></span></span>4! − <span class="binom"><span><b>5</b><b>2</b></span></span>3! + <span class="binom"><span><b>5</b><b>3</b></span></span>2! − <span class="binom"><span><b>5</b><b>4</b></span></span>1! + <span class="binom"><span><b>5</b><b>5</b></span></span>0!]</span>。解释为什么它是对的。</li>
+<li>回想，<b>满射</b>是陪域中每个元素都在值域中的函数。函数 <span class="m"><i>f</i> : {1, 2, 3, 4, 5} → {1, 2, 3, 4, 5}</span> 中有多少个是满射的？用容斥原理！</li>
+</ol>
+</div>
+
+<p>我们已在本章中看到，许多计数问题都可以改述为计数具有某些性质的函数的问题。这很合理，因为许多计数问题都可以看成是数把一个集合的元素指派给另一个集合的元素的方案数。</p>
+
+<div class="box"><div class="k">例 3.8.9</div>
+<p>你决定卖掉你的电子游戏收藏，好把更多时间花在学习高等数学上。在下列情形下，有多少种做法：</p>
+<ol class="ol-num">
+<li>把 3 款不同的 PS4 游戏分给 5 位朋友，使没有朋友拿到超过一款游戏？</li>
+<li>把 8 款不同的 3DS 游戏分给 5 位朋友？</li>
+<li>把 8 款不同的 SNES 游戏分给 5 位朋友，使每位朋友至少拿到一款游戏？</li>
+</ol>
+<p>在每种情形下，把计数问题建模为函数计数问题。</p>
+<p><b>解。</b></p>
+<ol class="ol-num">
+<li>必须用这三款游戏（记作 1, 2, 3）作为定义域，用 5 位朋友（a, b, c, d, e）作为陪域（否则当朋友没拿到游戏时，函数在整个定义域上就没有定义）。那么定义域为 <span class="m">{1, 2, 3}</span>、陪域为 <span class="m">{<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}</span> 的函数有多少个？答案是 <span class="m">5<sup>3</sup> = 125</span>，因为 1 的像可以指派 5 个元素中的任意一个，2 的像有 5 种，3 的像也有 5 种。</li>
+</ol>
+<p>但这不是我们计数问题的正确答案，因为这些函数中有一个是 <span class="m"><i>f</i> = (上排 1 2 3；下排 <i>a</i> <i>a</i> <i>a</i>)</span>：同一位朋友可能拿到多款游戏。真正需要数的是单射函数，得到 <span class="m"><i>P</i>(5, 3) = 60</span> 个函数，就是计数问题的答案。</p>
+<ol class="ol-num" start="2">
+<li>同样，需要用 8 款游戏作为定义域、5 位朋友作为陪域。我们数所有函数，所以分法数目是 <span class="m">5<sup>8</sup></span>。</li>
+<li>这个问题更难。用游戏作为定义域、朋友作为陪域（反过来就不能构成函数）。确保每位朋友至少拿到一款游戏，就是陪域中每个元素都在值域中。换句话说，我们要求满射函数。怎么数呢？</li>
+</ol>
+</div>
+
+<p>在例 3.2.14 中我们看到了如何数所有函数（用乘法原理），在例 3.4.8 中学到了如何数单射函数（用排列）。满射函数没那么容易数（除非定义域的大小比陪域小，此时一个也没有）。</p>
+
+<p>思路是数出非满射的函数，再从函数总数中减去。当陪域只有两个元素时，这非常管用：</p>
+
+<div class="box"><div class="k">例 3.8.10</div>
+<p>函数 <span class="m"><i>f</i> : {1, 2, 3, 4, 5} → {<i>a</i>, <i>b</i>}</span> 中有多少个是满射的？</p>
+<p><b>解。</b> 一共有 <span class="m">2<sup>5</sup></span> 个函数，定义域的 5 个元素各有两种去处。其中，非满射的函数必定把陪域中的一个或多个元素排除在值域之外。</p>
+<p>先考虑 <span class="m"><i>a</i></span> 不在值域中的函数。这只有一种可能：所有元素都映到 <span class="m"><i>b</i></span>。或者，也可以把 <span class="m"><i>b</i></span> 排除在值域之外，此时所有元素都映到 <span class="m"><i>a</i></span>，所以也只有一种这样的函数。这是函数非满射仅有的方式（没有函数能同时把 <span class="m"><i>a</i></span> 和 <span class="m"><i>b</i></span> 都排除在值域之外），所以恰有 <span class="m">2<sup>5</sup> − 2</span> 个满射函数。</p>
+</div>
+
+<p>当陪域有三个元素时，把一个元素排除在值域之外有三种选法。此外还可以选两个元素的组合排除在值域之外，并且必须确保不重复计数。轮到容斥原理了！</p>
+
+<div class="box"><div class="k">例 3.8.11</div>
+<p>函数 <span class="m"><i>f</i> : {1, 2, 3, 4, 5} → {<i>a</i>, <i>b</i>, <i>c</i>}</span> 中有多少个是满射的？</p>
+<p><b>解。</b> 仍从函数总数开始：<span class="m">3<sup>5</sup></span>（定义域的五个元素各自可以映到陪域的任意一个元素）。现在来数非满射的函数。</p>
+<p>先把 <span class="m"><i>a</i></span> 排除在值域之外。于是定义域的五个元素各有两种选择（<span class="m"><i>b</i></span> 或 <span class="m"><i>c</i></span>）。因此有 <span class="m">2<sup>5</sup></span> 个函数把 <span class="m"><i>a</i></span> 排除在值域之外。类似地，有 <span class="m">2<sup>5</sup></span> 个函数排除 <span class="m"><i>b</i></span>，另有 <span class="m">2<sup>5</sup></span> 个排除 <span class="m"><i>c</i></span>。现在所有非满射的函数都数到了吗？是的，但事实上有些被数了多次。例如，把所有元素映到 <span class="m"><i>c</i></span> 的函数，既在我们排除 <span class="m"><i>a</i></span> 时数到的 <span class="m">2<sup>5</sup></span> 个函数之中，也在排除 <span class="m"><i>b</i></span> 时数到的 <span class="m">2<sup>5</sup></span> 个函数之中。我们必须减去那些特别地把两个元素排除在值域之外的函数。排除 <span class="m"><i>a</i></span> 和 <span class="m"><i>b</i></span> 时有 1 个函数（所有元素都映到 <span class="m"><i>c</i></span>），排除 <span class="m"><i>a</i></span> 和 <span class="m"><i>c</i></span> 时有 1 个，排除 <span class="m"><i>b</i></span> 和 <span class="m"><i>c</i></span> 时有 1 个。</p>
+<p>我们在用容斥原理：为了数非满射的函数，先把分别排除 <span class="m"><i>a</i></span>、<span class="m"><i>b</i></span>、<span class="m"><i>c</i></span> 的函数加起来；再减去排除元素对的函数。接下来应当加回排除三个元素组的函数，只是不存在这样的函数。于是非满射函数的个数是 <span class="m">2<sup>5</sup> + 2<sup>5</sup> + 2<sup>5</sup> − 1 − 1 − 1 + 0</span>。</p>
+<p>也许更有描述性的写法是 <span class="m"><span class="binom"><span><b>3</b><b>1</b></span></span>2<sup>5</sup> − <span class="binom"><span><b>3</b><b>2</b></span></span>1<sup>5</sup> + <span class="binom"><span><b>3</b><b>3</b></span></span>0<sup>5</sup></span>，因为每个 <span class="m">2<sup>5</sup></span> 都是选陪域 3 个元素中的 1 个排除在值域之外的结果；三个 1 各是选 3 个元素中的 2 个排除的结果。把 1 写成 <span class="m">1<sup>5</sup></span> 也说得通：定义域的 5 个元素各有 1 种去处。</p>
+<p>现在终于可以数满射函数的个数了：</p>
+<div class="mathd"><span class="m">3<sup>5</sup> − [<span class="binom"><span><b>3</b><b>1</b></span></span>2<sup>5</sup> − <span class="binom"><span><b>3</b><b>2</b></span></span>1<sup>5</sup>] = 150。</span></div>
+</div>
+
+<p>你也许担心，陪域超过 3 个元素时数满射函数会太繁琐。我们要用容斥原理，但超过 3 个集合时公式很长。不过我们有运气：如上面的例子所示，把一个元素排除在值域之外的函数个数，不管排除哪个都相同；排除一对元素的函数个数，对每一对也相同。陪域更大时，排除 3 个、4 个乃至更多元素时也会出现同样的情形。所以不必逐个相加或相减，只要知道一共有多少组，就能一次性全部加上或减去。这和本节其他类型计数问题的做法一样，只不过现在各种集合组合的大小是某个数的幂，而不是二项式系数或阶乘。下面看看陪域有 4 个和 5 个元素时的情形。</p>
+
+<div class="box"><div class="k">例 3.8.12</div>
+<ol class="ol-num">
+<li>函数 <span class="m"><i>f</i> : {1, 2, 3, 4, 5} → {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}</span> 中有多少个是满射的？</li>
+<li>函数 <span class="m"><i>f</i> : {1, 2, 3, 4, 5} → {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}</span> 中有多少个是满射的？</li>
+</ol>
+<p><b>解。</b></p>
+<ol class="ol-num">
+<li>一共有 <span class="m">4<sup>5</sup></span> 个函数；我们要减去非满射的函数。可以排除陪域的四个元素中的任意一个，每排除一个就剩 <span class="m">3<sup>5</sup></span> 个函数。这数多了，所以要减去排除四个元素中两个的函数，每一对给出 <span class="m">2<sup>5</sup></span> 个函数。但这又排除了太多，所以要加回排除四个元素中三个的函数，每一组三个给出 <span class="m">1<sup>5</sup></span> 个函数。排除单个元素的函数组有 <span class="m"><span class="binom"><span><b>4</b><b>1</b></span></span></span> 组，排除一对元素的组有 <span class="m"><span class="binom"><span><b>4</b><b>2</b></span></span></span> 组，排除三个元素的组有 <span class="m"><span class="binom"><span><b>4</b><b>3</b></span></span></span> 组。这意味着非满射函数的个数为 <span class="m"><span class="binom"><span><b>4</b><b>1</b></span></span>3<sup>5</sup> − <span class="binom"><span><b>4</b><b>2</b></span></span>2<sup>5</sup> + <span class="binom"><span><b>4</b><b>3</b></span></span>1<sup>5</sup></span>。现在可以说满射函数的个数是 <span class="m">4<sup>5</sup> − [<span class="binom"><span><b>4</b><b>1</b></span></span>3<sup>5</sup> − <span class="binom"><span><b>4</b><b>2</b></span></span>2<sup>5</sup> + <span class="binom"><span><b>4</b><b>3</b></span></span>1<sup>5</sup>]</span>。</li>
+<li>满射函数的个数是 <span class="m">5<sup>5</sup> − [<span class="binom"><span><b>5</b><b>1</b></span></span>4<sup>5</sup> − <span class="binom"><span><b>5</b><b>2</b></span></span>3<sup>5</sup> + <span class="binom"><span><b>5</b><b>3</b></span></span>2<sup>5</sup> − <span class="binom"><span><b>5</b><b>4</b></span></span>1<sup>5</sup>]</span>。我们取函数总数 <span class="m">5<sup>5</sup></span>，减去所有非满射的。从陪域中选一个元素排除在值域之外有 <span class="m"><span class="binom"><span><b>5</b><b>1</b></span></span></span> 种选法，每种有 <span class="m">4<sup>5</sup></span> 个函数。但这重复计数了，所以用容斥原理减去排除两个元素的函数：排除哪两个元素有 <span class="m"><span class="binom"><span><b>5</b><b>2</b></span></span></span> 种选择，每一对有 <span class="m">3<sup>5</sup></span> 个函数。这又拿掉了太多，所以加回排除 3 个元素的函数：排除哪 3 个有 <span class="m"><span class="binom"><span><b>5</b><b>3</b></span></span></span> 种选择，每种选择有 <span class="m">2<sup>5</sup></span> 个函数。最后，对排除 4 个元素的每一种选择（共 <span class="m"><span class="binom"><span><b>5</b><b>4</b></span></span></span> 种），再拿走排除 4 个元素的那 1 个函数。</li>
+</ol>
+</div>
+
+<p>如果你精确地计算这个数，会得到 <b>120</b> 个满射。这恰好也是 <span class="m">5!</span> 的值。这可能看起来像是惊人的巧合，直到你意识到：对于有限的 <span class="m">|<i>X</i>| = |<i>Y</i>|</span>，每个满射函数 <span class="m"><i>f</i> : <i>X</i> → <i>Y</i></span> 必定是双射。此时双射的个数总是 <span class="m">|<i>X</i>|!</span>。我们这里得到的是下述恒等式的一个组合证明：</p>
+<div class="mathd"><span class="m"><i>n</i><sup><i>n</i></sup> − [<span class="binom"><span><b><i>n</i></b><b>1</b></span></span>(<i>n</i>−1)<sup><i>n</i></sup> − <span class="binom"><span><b><i>n</i></b><b>2</b></span></span>(<i>n</i>−2)<sup><i>n</i></sup> + · · · + <span class="binom"><span><b><i>n</i></b><b><i>n</i>−1</b></span></span>1<sup><i>n</i></sup>] = <i>n</i>!</span></div>
+
+<p>我们已经看到数满射函数是容斥原理进阶应用的又一个好例子。此外，数单射函数结果等价于排列，而数所有函数的解法则类似于那些顺序要紧但允许重复的计数问题（例如数用给定的字母集合能组成多少个词）。</p>
+
+<p>这些不只是我们本章所发展技术的几个新例子，恰恰相反：本章学到的一切都是函数计数的例子！</p>
+
+<div class="box"><div class="k">例 3.8.13</div>
+<p>用 a 到 h 这八个字母能组成多少个 5 字母单词？其中有多少个不含重复字母？</p>
+<p><b>解。</b> 到现在，共有 <span class="m">8<sup>5</sup></span> 个单词、<span class="m"><i>P</i>(8, 5)</span> 个不含重复字母的单词，应当不足为奇了。这里的新意在于，我们实际上是在数函数。第一个问题数的是从 <span class="m">{1, 2, …, 5}</span> 到 <span class="m">{<i>a</i>, <i>b</i>, …, <i>h</i>}</span> 的所有函数。定义域中的数字代表字母在单词中的位置；陪域代表可以指派给该位置的字母。如果要求不含重复字母，我们求的就是单射函数。</p>
+<p>如果 <span class="m"><i>A</i></span> 和 <span class="m"><i>B</i></span> 是任意满足 <span class="m">|<i>A</i>| = 5</span>、<span class="m">|<i>B</i>| = 8</span> 的集合，那么函数 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 的个数是 <span class="m">8<sup>5</sup></span>，单射的个数是 <span class="m"><i>P</i>(8, 5)</span>。所以，只要能把你的计数问题表示成函数计数问题，大部分工作就完成了。</p>
+</div>
+
+<div class="box"><div class="k">例 3.8.14</div>
+<p>集合 <span class="m">{1, 2, …, 9}</span> 有多少个子集？任意权的 9 位串有多少个？</p>
+<p><b>解。</b> 我们在 3.1 节看到，两个问题的答案都是 <span class="m">2<sup>9</sup></span>，因为对集合中的 9 个元素（位串中的位置）各有说「是」或「否」（或 0 或 1）两种选择。而 <span class="m">2<sup>9</sup></span> 也像是数函数得到的答案。事实上，若数所有 <span class="m">|<i>A</i>| = 9</span>、<span class="m">|<i>B</i>| = 2</span> 的函数 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span>，得到的正是这个数。</p>
+<p>这说得通！令 <span class="m"><i>A</i> = {1, 2, …, 9}</span>、<span class="m"><i>B</i> = {是, 否}</span>。我们在给集合的每个元素指派「是」或「否」。或者用位串的语言，取位串的 9 个位置作定义域、集合 <span class="m">{0, 1}</span> 作陪域。</p>
+</div>
+
+<p>到目前为止，我们还没有用函数作二项式系数（组合）的模型。想一想组合与排列的关系，具体说就是 <span class="m"><span class="binom"><span><b>9</b><b>3</b></span></span></span> 和 <span class="m"><i>P</i>(9, 3)</span>。我们对 <span class="m"><i>P</i>(9, 3)</span> 确实有函数模型：它是从大小为 3 的集合（比如 <span class="m">{1, 2, 3}</span>）到大小为 9 的集合（比如 <span class="m">{1, 2, …, 9}</span>）的单射函数个数，因为定义域的第一个元素有 9 种去处，第二个只有 8 种，第三个有 7 种。例如，函数可能形如 <span class="m"><i>f</i>(1) = 5, <i>f</i>(2) = 8, <i>f</i>(3) = 4</span>，这与 <span class="m"><i>f</i>(1) = 4, <i>f</i>(2) = 5, <i>f</i>(3) = 8</span> 是不同的函数。</p>
+
+<p>现在 <span class="m"><i>P</i>(9, 3)</span> 正确地把它俩算作不同结果，而 <span class="m"><span class="binom"><span><b>9</b><b>3</b></span></span></span> 把它们（连同其他一些）只算作一个结果。事实上，用函数的语言说，<span class="m"><span class="binom"><span><b>9</b><b>3</b></span></span></span> 只数了单射函数可能的值域个数。这不该令人意外，因为二项式系数数的是子集，而值域是陪域的一个可能子集。<sup>4</sup></p>
+
+<p>虽然可以把组合解释成函数，但也许更好的建议是：当函数不是解释计数问题的恰当方式时，还是改用组合（或棍与石）。</p>
+
+<div class="lead"><sup>4</sup> 对组合的一种数学上更精细的解释是：把两个具有相同值域的单射函数定义为等价的，然后按这种等价关系数等价类的个数。</div>
+
+<div class="subsec"><span class="n">3.8.5</span>练习题</div>
+
+<ol class="ol-num">
+<li>你最爱的免税快餐店的「一元菜单」有 7 样东西。你有 16 美元可花。如果花光所有的钱，你能买到多少种不同的套餐：
+<div class="opts">
+<p>a. 每样东西至少买一个。</p>
+<p>b. 可以跳过某些东西。</p>
+<p>c. 任何一样东西都不超过 2 个。</p>
+</div>
+</li>
+<li>深夜学习数学之后，你和朋友们决定去你们最爱的免税墨西哥快餐店 Burrito Chime。你们决定点「一元菜单」，上面有 6 样东西。你们一组有 17 美元要花（并且会花光）。<span class="lead">（原书选项编号如此；实际指下三个小问。）</span>
+<div class="opts">
+<p>a. 有多少种不同的点单方式？（点单的先后顺序无关紧要，只关心点了哪些东西、各点了几份。）</p>
+<p>b. 如果每样东西至少点一个，有多少种不同的点单方式？</p>
+<p>c. 如果任何一样东西都不想点超过 4 个，有多少种不同的点单方式？</p>
+</div>
+</li>
+<li>又上完一节体育课，你要把 14 个一模一样的躲避球放进 5 个筐里。这一次，每个筐最多只能装 6 个球。有多少种收拾方式？</li>
+<li>考虑方程 <span class="m"><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + <i>x</i><sub>3</sub> + <i>x</i><sub>4</sub> = 19</span>。满足对每个 <span class="m"><i>i</i> ∈ {1, 2, 3, 4}</span> 都有 <span class="m">1 ≤ <i>x</i><sub><i>i</i></sub> ≤ 6</span> 的解有多少个？</li>
+<li>假设你打算给班里 12 位「明星学生」中的几位发 7 颗金星。每位学生最多能得到一颗星。有多少种做法？
+<div class="opts">
+<p>a. 用帕斯卡三角形求数值答案。</p>
+<p>a. 用容斥原理。　<span class="lead">（原书两小问均标为 a。）</span></p>
+</div>
+</li>
+<li>集合 <span class="m">{1, 2, 3, 4}</span> 的排列中，恰好有 1 个元素保持不动的有多少个？</li>
+<li>12 位「某年龄段的女士」把她们的红帽子寄存在一家博物馆的寄存处。离开时，寄存处服务员随机地把帽子还回去。恰好有 8 位女士拿到自己的帽子（其余 4 位没有）有多少种情况？</li>
+<li>格林奇（Grinch）溜进一个房间，那里有 8 份给 8 个不同人的圣诞礼物。他动手把这些礼物上的姓名标签互换。在下列条件下，他有多少种做法：
+<div class="opts">
+<p>a. 不允许任何礼物保留原来的标签？解释你答案中每一项代表什么。</p>
+<p>b. 恰好 4 份礼物保留原来的标签？解释理由。</p>
+<p>c. 恰好 7 份礼物保留原来的标签？解释理由。</p>
+</div>
+</li>
+<li>考虑函数 <span class="m"><i>f</i> : {1, 2, 3, 4, 5, 6, 7, 8} → {<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>}</span>。满足 <span class="m"><i>f</i>(1) ≠ <i>c</i></span> 或 <span class="m"><i>f</i>(2) ≠ <i>f</i></span>（或两者兼有）的函数有多少个？</li>
+<li>考虑满足 <span class="m">|<i>A</i>| = 8</span>、<span class="m">|<i>B</i>| = 5</span> 的集合 <span class="m"><i>A</i></span> 和 <span class="m"><i>B</i></span>。函数 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 中有多少个是满射的？</li>
+<li>设 <span class="m"><i>A</i> = {1, 2, 3, 4, 5, 6, 7}</span>。单射函数 <span class="m"><i>f</i> : <i>A</i> → <i>A</i></span> 中，满足对每个 <span class="m"><i>x</i> ∈ <i>A</i></span> 都有 <span class="m"><i>f</i>(<i>x</i>) ≠ <i>x</i></span> 的有多少个？</li>
+</ol>
+
+<div class="subsec"><span class="n">3.8.6</span>补充习题</div>
+
+<ol class="ol-num">
+<li>根据上一节的问题，为恒等式 <span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span> = <span class="binom"><span><b><i>n</i> + <i>k</i> − 1</b><b><i>k</i></b></span></span> − Σ<sup><i>n</i></sup><sub><i>j</i>=1</sub> (−1)<sup><i>j</i>+1</sup><span class="binom"><span><b><i>n</i></b><b><i>j</i></b></span></span><span class="binom"><span><b><i>n</i> + <i>k</i> − (2<i>j</i> + 1)</b><b><i>k</i> − 2<i>j</i></b></span></span></span> 给出一个组合证明。</li>
+<li>写出 <span class="m">{1, 2, 3, 4}</span> 的所有排列，然后划掉那些不是错排的，以展示错排计数的运作方式。用容斥原理记录你划掉超过一次的排列。</li>
+<li>设 <span class="m"><i>d</i><sub><i>n</i></sub></span> 是 <span class="m"><i>n</i></span> 个对象的错排数。例如，用本节的方法可得
+<div class="mathd"><span class="m"><i>d</i><sub>3</sub> = 3! − [<span class="binom"><span><b>3</b><b>1</b></span></span>2! − <span class="binom"><span><b>3</b><b>2</b></span></span>1! + <span class="binom"><span><b>3</b><b>3</b></span></span>0!]。</span></div>
+我们可以用 <span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span></span> 的公式把这一切写成阶乘的形式。化简之后，对 <span class="m"><i>d</i><sub>3</sub></span> 会得到
+<div class="mathd"><span class="m"><i>d</i><sub>3</sub> = 3![1 − 1/1 + 1/2 − 1/6]。</span></div>
+把它推广，为 <span class="m"><i>d</i><sub><i>n</i></sub></span> 找一个更漂亮的公式。
+<div class="lead">加分题：当 <span class="m"><i>n</i></span> 很大时，所有排列中大约有多大比例是错排？用你从微积分中学到的泰勒级数知识。</div>
+</li>
+</ol>
+
 <div class="foot">离散数学开放导论 · 中文译本（非官方）　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　本文件范围：第 0 章 导论与预备（p21–31）＋ 1.1 数学命题（p33–49）＋ 1.2 蕴涵（p50–63）＋ 1.3 逻辑规则（p64–81）＋ 1.4 证明（p82–102）＋ 1.5 离散结构证明（p103–115）＋ 1.6 本章小结（p116–118）＋ 2.1 问题与定义（p119–136）＋ 2.2 树（p137–148）＋ 2.3 平面图（p149–160）＋ 2.4 欧拉迹与回路（p161–169）＋ 2.5 着色（p170–182）＋ 2.6 关系与图（p183–200）＋ 2.7 二部图匹配（p201–205）＋ 2.8 本章小结（p206–209）　|　单文件 HTML，零外部依赖</div>
 
 </main>
