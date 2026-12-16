@@ -5242,6 +5242,26 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <tr><td>function</td><td>函数</td><td>定义域每个元素恰对应陪域一个元素</td></tr>
 <tr><td>domain / codomain</td><td>定义域／陪域</td><td>函数的输入与输出所在集合</td></tr>
 <tr><td>tree (of outcomes)</td><td>结果树</td><td>以层级表示积原理的树状图</td></tr>
+<tr><td>union</td><td>并集</td><td><span class="m">∪</span></td></tr>
+<tr><td>intersection</td><td>交集</td><td><span class="m">∩</span></td></tr>
+<tr><td>subset notation</td><td>子集记号</td><td><span class="m">⊆</span>；本译本统一用 <span class="m">⊆</span></td></tr>
+<tr><td>set difference</td><td>集合差</td><td><span class="m">|<i>A</i> − <i>B</i>|</span>：属于 <span class="m"><i>A</i></span> 不属于 <span class="m"><i>B</i></span></td></tr>
+<tr><td>cardinality</td><td>基数</td><td>集合的大小，记作 <span class="m">|<i>X</i>|</span></td></tr>
+<tr><td>Venn diagram</td><td>Venn 图</td><td>用圆的重叠表示集合关系的图</td></tr>
+<tr><td>disjoint sets</td><td>互不相交集合</td><td>交集为空集 <span class="m">∅</span></td></tr>
+<tr><td>Principle of Inclusion/Exclusion (PIE)</td><td>容斥原理</td><td>先加后减再加的并集计数公式；定理 3.3.5、3.3.7</td></tr>
+<tr><td>inclusion-exclusion (2 sets)</td><td>并集的基数（两个集合）</td><td><span class="m">|<i>A</i> ∪ <i>B</i>| = |<i>A</i>| + |<i>B</i>| − |<i>A</i> ∩ <i>B</i>|</span></td></tr>
+<tr><td>inclusion-exclusion (3 sets)</td><td>并集的基数（三个集合）</td><td>定理 3.3.7</td></tr>
+<tr><td>independent events</td><td>相互独立的事件</td><td>一个事件的结果不影响另一个</td></tr>
+<tr><td>dependent events</td><td>相关事件</td><td>相互独立之反</td></tr>
+<tr><td>repeats allowed / not allowed</td><td>允许重复／不允许重复</td><td>例 3.3.9、3.3.10</td></tr>
+<tr><td>permutation</td><td>排列（预提）</td><td>第 3.4 节引入；此处先出现</td></tr>
+<tr><td>word / sub-word</td><td>单词／子词</td><td>字母串；子词即其中一个连续片段</td></tr>
+<tr><td>potato (mashed / French-fried / twice-baked)</td><td>土豆（土豆泥／炸薯条／二次烘烤）</td><td>练习题 3.3.6 第 4 题</td></tr>
+<tr><td>pothole</td><td>坑洞</td><td>练习题 3.3.6 第 9 题</td></tr>
+<tr><td>Gridtown USA</td><td>美国的 Gridtown</td><td>练习题 3.3.6 第 9 题的虚构城市</td></tr>
+<tr><td>traffic / blocks</td><td>街区</td><td>题中以「街区」计路程</td></tr>
+<tr><td>to serve PIE</td><td>「上派」</td><td>谐音双关：serve PIE＝用到容斥原理</td></tr>
 </table>
 </div>
 
@@ -5358,6 +5378,27 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <p>第 3 章 3.2 节「组合结果」讲组合结果集合（和原理）与组合集合内结果（积原理）两种操作，是第 3 章后续排列组合、容斥原理的基础。本批包含 15 个原理／例框，以及例 3.2.14「数函数」把积原理上升到函数计数的一般解释。原文 5,262 词 → 译文 6,255 汉字，每页汉字略高于全书基线。</p>
 
 <div class="callout"><b>翻译进度</b>：第 3 章「计数」共 9 节（3.1–3.9，p211–330），3.1、3.2 已完成；3.3–3.9 及章末小结（Chapter Summary）待译。</div>
+
+<div class="qh">第 17 批（第 3 章 3.3 节，p238–249）</div>
+
+<div class="table-wrap">
+<table>
+<tr><th style="width:20%">指标</th><th style="width:26%">本批（3.3）</th><th style="width:26%">十七批累计</th><th>口径说明</th></tr>
+<tr><td><b>原书页数</b></td><td>12 页</td><td><b>227 页</b></td><td>p21–31、p33–209、p211–249</td></tr>
+<tr><td><b>原文规模</b></td><td>4,277 词</td><td><b>79,120 词</b></td><td>官方 PDF 相应页 <span class="m">get_text</span> 结果的词数</td></tr>
+<tr><td><b>译文正文</b></td><td>4,835 汉字</td><td><b>93,808 汉字</b></td><td>本批分片 08n–08t，附录页不计入</td></tr>
+<tr><td><b>平均每页</b></td><td>356 词 → 403 汉字</td><td><b>349 词 → 413 汉字</b></td><td>与全书基线（345 → 415）基本持平</td></tr>
+<tr><td><b>数学片段</b></td><td>190 处</td><td><b>3,700 处</b></td><td>行内 <span class="m">.m</span>；另含组合数 <span class="m">.binom</span> 7 处</td></tr>
+<tr><td><b>定义 / 定理 / 例 / 注</b></td><td>9 个框</td><td><b>187 个</b></td><td>原理 3.3.2；定理 3.3.5／3.3.7；例 3.3.3／3.3.4／3.3.6／3.3.8／3.3.9／3.3.10</td></tr>
+<tr><td><b>大题总数</b></td><td>14 道</td><td><b>292 道</b></td><td>阅读问题 3、练习题 9、补充习题 2</td></tr>
+<tr><td><b>术语 / 脚注</b></td><td>新增 20 条、0 注</td><td><b>273 条</b>术语、<b>24 条</b>脚注</td><td>新增并集、交集、集合差、基数、Venn 图、容斥原理（PIE）等</td></tr>
+<tr><td><b>表格 / 分片</b></td><td>2 表、7 分片</td><td><b>209 表、108 分片</b></td><td>调查结果表与三科挂科表；Venn 图以文字说明替代</td></tr>
+</table>
+</div>
+
+<p>第 3 章 3.3 节「非互不相交的结果」以 Venn 图和容斥原理（PIE）处理结果集合不互不相交时的计数。本节是第 3 章公式最密集的一批：两个集合、三个集合、四个集合的并集公式依次展开，例题从扑克牌式的位串计数延伸到三科挂科人数与 1–50 的倍数计数。原文 4,277 词 → 译文 4,835 汉字，与全书基线基本持平。</p>
+
+<div class="callout"><b>翻译进度</b>：第 3 章「计数」共 9 节（3.1–3.9，p211–330），3.1–3.3 已完成；3.4–3.9 及章末小结（Chapter Summary）待译。</div>
 
 <div class="sec" id="license"><span class="num">附</span><h2>许可说明</h2><span class="tag">阶段 0 决策落地</span></div>
 
@@ -6012,6 +6053,267 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 </div>
 </li>
 <li>数 735000 分解为 <span class="m">2<sup>3</sup> · 3 · 5<sup>4</sup> · 7<sup>2</sup></span>。它有多少个正因数？请用乘法原理（积原理）解释你的答案。</li>
+</ol>
+
+<div class="sec" id="sec33"><span class="num">3.3</span><h2>非互不相交的结果</h2><span class="tag">原书 p238–249</span></div>
+
+<div class="obj">
+<div class="k">学习目标</div>
+<p>完成本节后，你应当能够：</p>
+<ol class="ol-num">
+<li>用 Venn 图数出非互不相交集合之并中的元素个数。</li>
+<li>对两个、三个集合应用容斥原理。</li>
+<li>解释容斥原理为什么成立。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">3.3.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>「The Pie Hole」最近做了一次病毒式营销，调查顾客对派的口味偏好。调查的问题是：是否喜欢（A）苹果派、（B）蓝莓派或（C）樱桃派（被调查者对每种派回答「是」或「否」，可以对不止一种派回答「是」）。下表是调查结果：</p>
+<div class="table-wrap"><table>
+<tr><th>喜欢的派</th><td>A</td><td>B</td><td>C</td><td>AB</td><td>AC</td><td>BC</td><td>ABC</td></tr>
+<tr><th>人数</th><td>20</td><td>13</td><td>26</td><td>9</td><td>15</td><td>7</td><td>5</td></tr>
+</table></div>
+<p>被调查者中至少喜欢一种派的有多少人？另外，解释为什么答案不是 95。</p>
+</div>
+
+<p>第 3.2 节里，我们把和原理当作「把两个（或更多个）互不相交的结果集合组合起来」的方式。如果结果<b>不</b>互不相交，会发生什么？那就得用点别的办法。例如，数「要么是人头牌、要么是红牌」的扑克牌时，我们不能用和原理断言共有 <span class="m">12 + 26 = 38</span> 张。问题恰恰在于：有 6 张牌既是人头牌又是红牌。本节会介绍处理这种情况的几种不同方式。</p>
+
+<div class="act">
+<div class="k">预览活动</div>
+<ol class="ol-num">
+<li>位串计数。考虑全部八个长度为 3 的位串。我们来求「以 1 开头或权为 2（即恰好含两个 1）」的串有多少个。
+<div class="opts">
+<p>(a) 列出所有以 1 开头的 3 位串。</p>
+<p>(b) 列出所有权为 2 的 3 位串。</p>
+<p>(c) 现在列出所有以 1 开头或权为 2 的 3 位串。但要偷懒：不要从头列，用上面两道题得到的列表来凑。</p>
+<p>(d) 各列表里有多少个串？</p>
+<p>· 以 1 开头的串：</p>
+<p>· 权为 2 的串：</p>
+<p>· 以 1 开头或权为 2 的串：</p>
+<p>· 既以 1 开头、权又为 2 的串：</p>
+</div>
+</li>
+<li>合并列表。你是怎样把上面两个列表合并起来的？说说你的做法。然后想一种本来也可以用的别的办法，并说明它会有什么不同。</li>
+<li>数喜欢的数学家。Xiang 和 Omari 在讨论他们各自最喜欢的历史上的数学家。Xiang 的名单上有 7 位，Omari 的名单上有 5 位。他们发现两人有 3 位共同的数学家。把两份名单合起来，一共有多少位数学家？</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">3.3.2</span>用 Venn 图计数</div>
+
+<p>要理解如何处理「结果集合不互不相交」时的组合，借用一点集合论的记号会很有帮助，这里先简短回顾一下。</p>
+
+<p>设 <span class="m"><i>A</i></span> 是第一个事件的结果集合，<span class="m"><i>B</i></span> 是第二个事件的结果集合。当我们问「两个事件中任意一个可以发生的方式有多少种」时，新的结果集合由所有属于 <span class="m"><i>A</i></span>、或属于 <span class="m"><i>B</i></span>、或同时属于两者的结果组成。这无非就是集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的<b>并集</b>，记作 <span class="m"><i>A</i> ∪ <i>B</i></span>。</p>
+
+<p>和原理只在没有任何结果同时属于两个事件时才能用。集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 共有的元素组成它们的<b>交集</b>，记作 <span class="m"><i>A</i> ∩ <i>B</i></span>。两个集合的交集本身也是一个集合。如果集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 互不相交，那么交集里没有元素，所以交集是<b>空集</b>，记作 <span class="m">∅</span>。</p>
+
+<p>我们数的是结果的个数，所以真正关心的是集合的大小（或基数）。集合 <span class="m"><i>X</i></span> 的大小记作 <span class="m">|<i>X</i>|</span>。</p>
+
+<p>有了这些记号，就可以把和原理重新表述如下。</p>
+
+<div class="box"><div class="k">原理 3.3.2　和原理（集合版）</div>
+<p>给定两个集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，若 <span class="m"><i>A</i> ∩ <i>B</i> = ∅</span>，则</p>
+<div class="mathd"><span class="m">|<i>A</i> ∪ <i>B</i>| = |<i>A</i>| + |<i>B</i>|</span></div>
+</div>
+
+<p>现在考虑当集合<b>不</b>互不相交时，和原理会变成什么样。假设我们要求 <span class="m">|<i>A</i> ∪ <i>B</i>|</span>，已知 <span class="m">|<i>A</i>| = 10</span>、<span class="m">|<i>B</i>| = 8</span>。如果知道两个集合互不相交，那么 <span class="m">|<i>A</i> ∪ <i>B</i>|</span> 就是 18。但若并不知道它们互不相交，就需要更多信息：我们得知道 <span class="m"><i>B</i></span> 的 8 个元素中有几个也属于 <span class="m"><i>A</i></span>。再假设还知道 <span class="m">|<i>A</i> ∩ <i>B</i>| = 6</span>。这下就能确切说出 <span class="m"><i>A</i></span> 里有多少元素，其中又有多少属于 <span class="m"><i>B</i></span>、多少不属于（10 个元素中有 6 个属于 <span class="m"><i>B</i></span>，所以有 4 个属于 <span class="m"><i>A</i></span> 但不属于 <span class="m"><i>B</i></span>）。我们可以这样填写 Venn 图（原书 p240 给出图示）：</p>
+
+<p>两个相互重叠的圆 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 中，重叠部分标 6，<span class="m"><i>A</i></span> 独有部分标 4，<span class="m"><i>B</i></span> 独有部分标 2。</p>
+
+<p>这说明 <span class="m"><i>A</i> ∩ <i>B</i></span> 里有 6 个元素，属于 <span class="m"><i>A</i></span> 但不属于 <span class="m"><i>B</i></span> 的有 4 个（可写成 <span class="m">|<i>A</i> − <i>B</i>| = 4</span>），属于 <span class="m"><i>B</i></span> 但不属于 <span class="m"><i>A</i></span> 的有 2 个（写作 <span class="m">|<i>B</i> − <i>A</i>| = 2</span>）。现在这三个集合互不相交，所以可以用和原理求出 <span class="m"><i>A</i> ∪ <i>B</i></span> 的元素个数：<span class="m">6 + 4 + 2 = 12</span>。</p>
+
+<div class="box"><div class="k">例 3.3.3</div>
+<p>有多少个权为 4 的 7 位串，以 11 开头或（以 00 结尾），或两者皆是？</p>
+<p><b>解：</b>设 <span class="m"><i>A</i></span> 是权为 4 且以 11 开头的 7 位串的集合，则 <span class="m">|<i>A</i>| = <span class="binom"><span><b>5</b><b>2</b></span></span> = 10</span>。设 <span class="m"><i>B</i></span> 是权为 4 且以 00 结尾的 7 位串的集合，则 <span class="m">|<i>B</i>| = <span class="binom"><span><b>5</b><b>4</b></span></span> = 5</span>。</p>
+<p>但 <span class="m">|<i>A</i> ∪ <i>B</i>| = 10 + 5 = 15</span> 并不成立，因为像 1101100 这样的串既以 11 开头又以 00 结尾。它既被算在以 11 开头的 10 个串里，又被算在以 00 结尾的 5 个串里。我们必须算出同时属于 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的串有多少个：</p>
+<div class="mathd"><span class="m">|<i>A</i> ∩ <i>B</i>| = <span class="binom"><span><b>3</b><b>2</b></span></span> = 3</span></div>
+<p>（确实，交集中的三个串是 1111000、1110100 和 1101100。）</p>
+<p>现在可以填写 Venn 图：重叠部分为 3，<span class="m"><i>A</i></span> 独有部分为 7，<span class="m"><i>B</i></span> 独有部分为 2。</p>
+<p><span class="m"><i>A</i></span> 的圆里共有 10 个元素：3 个也属于 <span class="m"><i>B</i></span>，另有 7 个只属于 <span class="m"><i>A</i></span>。<span class="m"><i>B</i></span> 的圆里共有 5 个元素：3 个也属于 <span class="m"><i>A</i></span>，另有 2 个只属于 <span class="m"><i>B</i></span>。<span class="m"><i>A</i> ∪ <i>B</i></span> 的元素个数就是各区域里元素个数之和：</p>
+<div class="mathd"><span class="m">|<i>A</i> ∪ <i>B</i>| = 7 + 3 + 2 = 12</span></div>
+</div>
+
+<p>对三个集合也可以做类似的事。</p>
+
+<div class="box"><div class="k">例 3.3.4</div>
+<p>代数、生物、化学三科考试共有 41 名学生参加。下表显示了各单科及各种组合的挂科人数：</p>
+<div class="table-wrap"><table>
+<tr><th>科目</th><td>A</td><td>B</td><td>C</td><td>AB</td><td>AC</td><td>BC</td><td>ABC</td></tr>
+<tr><th>挂科人数</th><td>12</td><td>5</td><td>8</td><td>2</td><td>6</td><td>3</td><td>1</td></tr>
+</table></div>
+<p>至少挂了一科的学生有多少人？</p>
+<p><b>解：</b>答案不是 37，尽管表里各数之和是 37。比如，12 名学生代数挂科，其中有 2 名同时生物挂科、6 名同时化学挂科，而其中的 1 名三科都挂了。事实上，那位三科全挂的学生在 37 里总共被数了 7 次。为了理清头绪，把代数挂科的学生看作集合 <span class="m"><i>A</i></span> 的元素，集合 <span class="m"><i>B</i></span>、<span class="m"><i>C</i></span> 同理。那位三科全挂的学生就是集合 <span class="m"><i>A</i> ∩ <i>B</i> ∩ <i>C</i></span> 里唯一的元素。用 Venn 图（原书 p241–242 给出图示）：三个圆重叠的最中央区域先填 1。</p>
+<p>再把其他交集填上。<span class="m"><i>A</i> ∩ <i>B</i></span> 含 2 个元素，但已有 1 个被数过了，所以应在「<span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 相交但不在 <span class="m"><i>C</i></span> 中」的区域里填 1。同样，可以算出 <span class="m">(<i>A</i> ∩ <i>C</i>) − <i>B</i></span> 和 <span class="m">(<i>B</i> ∩ <i>C</i>) − <i>A</i></span> 的基数：分别为 5 和 2。</p>
+<p>接下来确定其余区域（包括三个圆之外）该填的数。最后一个数是三科全过的学生人数：</p>
+<p>「只属于 <span class="m"><i>A</i></span>」区域应填 5，因为 <span class="m"><i>A</i></span> 整个圆总共要有 12 个元素，而已有 7 个被占了。同样算得「只属于 <span class="m"><i>B</i></span>」区域只有 1 名学生，「只属于 <span class="m"><i>C</i></span>」区域没有学生。三个圆之外填 26。</p>
+<p>因此，至少挂了一科的学生有 15 人（八个互不相交区域里的数之和）。三科全过的学生有 26 人：总人数 41，减去至少挂一科的 15 人。</p>
+<p>注意，我们还能回答别的问题。例如，只挂了化学的有多少人？没有人。代数及格但生物、化学都挂科的有多少人？这对应于既在 <span class="m"><i>B</i></span> 内又在 <span class="m"><i>C</i></span> 内、但在 <span class="m"><i>A</i></span> 外的区域，有 2 名学生。</p>
+</div>
+
+<p>下面是一个有趣的数学事实：</p>
+
+<div class="center-quote"><span class="m">12 + 5 + 8 − 2 − 6 − 3 + 1 = 15</span></div>
+
+<p>用这种方式把上例中各科挂科人数组合起来，得到的数恰好与至少挂一科的人数相同，这是巧合吗？这提示我们：也许存在更简单的办法来求非互不相交集合并集的基数。</p>
+
+<div class="subsec"><span class="n">3.3.3</span>容斥原理</div>
+
+<p>如果能写出一个代数公式，把前面几个例子里的做法概括起来就好了。更好的话，这个公式还能成为「集合互不相交」情形的推广。</p>
+
+<p>再来看 <span class="m">|<i>A</i>| = 10</span>、<span class="m">|<i>B</i>| = 8</span>、<span class="m">|<i>A</i> ∩ <i>B</i>| = 6</span> 这个例子。我们说 <span class="m">|<i>A</i> ∪ <i>B</i>| = 12</span>，是用 <span class="m">4 + 6 + 2</span> 加出来的。</p>
+
+<p>如果 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 互不相交，那么 <span class="m">|<i>A</i> ∪ <i>B</i>|</span> 就会是 <span class="m">|<i>A</i>| + |<i>B</i>| = 10 + 8 = 18</span>。我们看到它恰好多了 6，而这 6 正好就是 <span class="m">|<i>A</i> ∩ <i>B</i>|</span>。于是不妨猜：</p>
+
+<div class="mathd"><span class="m">|<i>A</i> ∪ <i>B</i>| = |<i>A</i>| + |<i>B</i>| − |<i>A</i> ∩ <i>B</i>|</span></div>
+
+<p>这说得通！把 <span class="m"><i>A</i></span> 的元素个数加到 <span class="m"><i>B</i></span> 的元素个数上时，那些同时属于两个集合的 6 个元素被恰好数了两次。把它们减掉，它们就恰好被数了一次。</p>
+
+<p>换句话说，有：</p>
+
+<div class="box"><div class="k">定理 3.3.5　并集的基数（两个集合）</div>
+<p>对任意有限集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span>，</p>
+<div class="mathd"><span class="m">|<i>A</i> ∪ <i>B</i>| = |<i>A</i>| + |<i>B</i>| − |<i>A</i> ∩ <i>B</i>|</span></div>
+</div>
+
+<div class="box"><div class="k">例 3.3.6</div>
+<p>有多少个权为 4 的 7 位串，以 11 开头或（以 00 结尾），或两者皆是？用定理 3.3.5 求解，并与例 3.3.3 比较。</p>
+<p><b>解：</b>有 <span class="m">|<i>A</i>| = <span class="binom"><span><b>5</b><b>2</b></span></span> = 10</span>、<span class="m">|<i>B</i>| = <span class="binom"><span><b>5</b><b>4</b></span></span> = 5</span>、<span class="m">|<i>A</i> ∩ <i>B</i>| = <span class="binom"><span><b>3</b><b>2</b></span></span> = 3</span>。因此</p>
+<div class="mathd"><span class="m">|<i>A</i> ∪ <i>B</i>| = 10 + 5 − 3 = 12</span></div>
+<p>这是合理的：那 3 个既以 11 开头又以 00 结尾的位串，在以 11 开头的 10 个串里被数了一次，又在以 00 结尾的 5 个串里被数了一次，所以减掉之前它们恰好被多算了一次。</p>
+</div>
+
+<p>对三个集合，也可以仔细去掉被重复计数的元素，来数并集里的元素。由于集合之间重叠的方式更多，公式也更复杂。</p>
+
+<div class="box"><div class="k">定理 3.3.7　并集的基数（三个集合）</div>
+<p>对任意有限集合 <span class="m"><i>A</i></span>、<span class="m"><i>B</i></span>、<span class="m"><i>C</i></span>，</p>
+<div class="mathd"><span class="m">|<i>A</i> ∪ <i>B</i> ∪ <i>C</i>| = |<i>A</i>| + |<i>B</i>| + |<i>C</i>| − |<i>A</i> ∩ <i>B</i>| − |<i>A</i> ∩ <i>C</i>| − |<i>B</i> ∩ <i>C</i>| + |<i>A</i> ∩ <i>B</i> ∩ <i>C</i>|</span></div>
+</div>
+
+<p>要确定属于 <span class="m"><i>A</i></span>、<span class="m"><i>B</i></span>、<span class="m"><i>C</i></span> 中至少一个的元素有多少个，我们先把这三个集合的元素全都加起来。可是这样做时，任何同时属于 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的元素都被数了两次；同时属于 <span class="m"><i>A</i></span> 与 <span class="m"><i>C</i></span> 的元素、同时属于 <span class="m"><i>B</i></span> 与 <span class="m"><i>C</i></span> 的元素也都各被数了两次，所以我们把每一类从总和里去掉一次。但那些同时属于 <span class="m"><i>A</i> ∩ <i>B</i> ∩ <i>C</i></span>（三个集合都在）的元素呢？它们被加了三次，又被减了三次，还没有被数到。所以最后要把它们再加回来。</p>
+
+<div class="box"><div class="k">例 3.3.8</div>
+<p><span class="m">{1, 2, …, 50}</span> 中有多少个数是 2、3 或 5 的倍数？</p>
+<p><b>解：</b>在 <span class="m">{1, 2, …, 50}</span> 中，设 <span class="m"><i>A</i></span> 是 2 的倍数的集合，<span class="m"><i>B</i></span> 是 3 的倍数的集合，<span class="m"><i>C</i></span> 是 5 的倍数的集合。有 <span class="m">|<i>A</i>| = 25</span>、<span class="m">|<i>B</i>| = 16</span>、<span class="m">|<i>C</i>| = 10</span>。（这些数可以相除得到；比如，由于三分之一的数是 3 的倍数，算 <span class="m">50/3 = 16.66</span>，可知集合里有 16 个 3 的倍数。）集合中有些数是 2 和 3 的公倍数，如 6、12、18、……，即所有 6 的倍数，这样的数有 <span class="m">|<i>A</i> ∩ <i>B</i>| = 8</span> 个。类似地，2 和 5 的公倍数（10 的倍数）有 <span class="m">|<i>A</i> ∩ <i>C</i>| = 5</span> 个，3 和 5 的公倍数（15 的倍数）有 <span class="m">|<i>B</i> ∩ <i>C</i>| = 3</span> 个。三个数共同的倍数有 <span class="m">|<i>A</i> ∩ <i>B</i> ∩ <i>C</i>| = 1</span> 个（只有 30）。</p>
+<p>用定理 3.3.7 得：</p>
+<div class="mathd"><span class="m">|<i>A</i> ∪ <i>B</i> ∪ <i>C</i>| = 25 + 16 + 10 − 8 − 5 − 3 + 1 = 36</span></div>
+</div>
+
+<p>借这个例子来更好地理解这个定理。考虑数 21。它在哪些集合里被数到？它在 <span class="m"><i>B</i></span> 里，但不在 <span class="m"><i>A</i></span> 或 <span class="m"><i>C</i></span> 里，所以在 16 个 3 的倍数中被数了一次，没有在任何其他集合里被数到，因此在完整的计数里恰好被包括一次。对 2、3、5 中只有一个的倍数的其他所有数，也都一样。</p>
+
+<p>数 18 在集合 <span class="m"><i>A</i></span> 和 <span class="m"><i>B</i></span> 里，因而也在 <span class="m"><i>A</i> ∩ <i>B</i></span> 里。它被数在 25 个 2 的倍数里、16 个 3 的倍数里，以及 8 个 6 的倍数里。所以它在总和里被加了两次、减了一次，也就是恰好被数了一次。对恰好属于两个单独集合的所有数，也是如此。</p>
+
+<p>那 30 呢？它属于所有集合。因此，当把 2、3、5 的倍数分别加进来时，它被加了三次；但它也被减了三次，每一对集合各减一次。于是它在总和里根本没被数到……直到最后一步把它加回来，这才恰好被数了一次。</p>
+
+<p>这种「先加进去、再减出去、再加回来，如此往复」的做法叫作<b>容斥原理</b>（Principle of Inclusion/Exclusion），简称 <b>PIE</b>。这个原理对任意多个集合都适用，但集合越多，公式就越复杂。比如，四个集合的 PIE 是这样的：</p>
+
+<div class="mathd"><span class="m">|<i>A</i> ∪ <i>B</i> ∪ <i>C</i> ∪ <i>D</i>| = |<i>A</i>| + |<i>B</i>| + |<i>C</i>| + |<i>D</i>| − |<i>A</i> ∩ <i>B</i>| − |<i>A</i> ∩ <i>C</i>| − |<i>A</i> ∩ <i>D</i>| − |<i>B</i> ∩ <i>C</i>| − |<i>B</i> ∩ <i>D</i>| − |<i>C</i> ∩ <i>D</i>| + |<i>A</i> ∩ <i>B</i> ∩ <i>C</i>| + |<i>A</i> ∩ <i>B</i> ∩ <i>D</i>| + |<i>A</i> ∩ <i>C</i> ∩ <i>D</i>| + |<i>B</i> ∩ <i>C</i> ∩ <i>D</i>| − |<i>A</i> ∩ <i>B</i> ∩ <i>C</i> ∩ <i>D</i>|</span></div>
+
+<p>呼！那五个集合的情况就是……开玩笑的。不过就算不写出来，希望大家也都明白该写些什么。实际上，三个集合以上的 PIE 只有在能简化计算时才会用，比如注意到所有的两两交集大小都相同。第 3.8 节会探讨一些这样的例子。</p>
+
+<div class="subsec"><span class="n">3.3.4</span>重叠与积原理</div>
+
+<p>本节到此为止讨论的都是：当结果集合不互不相交时，和原理如何适用。那么在使用积原理时，我们是否也需要同样操心「重叠」的问题呢？</p>
+
+<p>其实不必。</p>
+
+<p>积原理的用途之一是计算概率，在那种语境下，我们确实会区分事件是<b>独立</b>还是<b>相关</b>的。第 3.7 节会更多地探讨这一点。本质上，要求两个事件发生的概率，当且仅当这两个事件相互独立（一个事件的结果不影响另一个事件的结果）时，才可以把它们各自的概率相乘。</p>
+
+<p>虽然求概率与数结果密切相关，但积原理本身并不要求结果集合互不相交，也不区分事件是相关还是独立。真正要紧的是：第二个事件的结果数，不随第一个事件的结果是什么而改变。</p>
+
+<p>使用积原理时我们经常做的一个区分是：事件的结果能否「重复」。看下面的例子。</p>
+
+<div class="box"><div class="k">例 3.3.9</div>
+<p>在下列情况下，3 字母「单词」（三个字母的序列）各有多少个：</p>
+<ol class="ol-num">
+<li>允许重复？</li>
+<li>不允许重复？</li>
+</ol>
+<p><b>解：</b>小心地使用积原理：我们组合的是三个事件——<span class="m"><i>A</i></span> 是选第一个字母的事件，<span class="m"><i>B</i></span> 是选第二个字母的事件，<span class="m"><i>C</i></span> 是选第三个字母的事件。如果要数单词中字母可以重复的单词个数，那么每个事件都含 26 种结果，所以允许重复时 3 字母单词有 <span class="m">26<sup>3</sup> = 17,576</span> 个。</p>
+<p>不允许重复时，事件 <span class="m"><i>A</i></span> 的结果数仍为 26，但 <span class="m"><i>B</i></span> 的结果数只有 25，因为无论 <span class="m"><i>A</i></span> 的结果是什么，那个字母都不能被选来放在单词的第二位。同样，无论 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 的结果是什么，事件 <span class="m"><i>C</i></span> 的结果数总是 24：任何在前两个事件中没被选中的字母。因此，不含重复字母的 3 字母单词有 <span class="m">26 · 25 · 24 = 15,600</span> 个。</p>
+</div>
+
+<p>有点奇怪的是：对事件 <span class="m"><i>A</i></span> 的每一种可能结果，事件 <span class="m"><i>B</i></span> 的实际结果集合都不相同。不过这没关系，只要结果集合的大小不变就行。</p>
+
+<p>下一节 3.4 将更深入地探讨这类问题。在那之前，这里再举最后一个「积原理不灵」的例子。</p>
+
+<div class="box"><div class="k">例 3.3.10</div>
+<p>解释为什么积原理<b>不</b>适用于下面的计数问题：有多少个字母按字母表顺序排列的 3 字母单词？</p>
+<p><b>解：</b>首先可能想到的是让事件 <span class="m"><i>A</i></span> 选第一个字母、<span class="m"><i>B</i></span> 选第二个字母、<span class="m"><i>C</i></span> 选第三个字母。事件 <span class="m"><i>A</i></span> 有 26 种结果。事件 <span class="m"><i>B</i></span> 有多少种结果？如果第一个字母选的是 <span class="m"><i>w</i></span>，那么第二个字母可以从集合 <span class="m">{<i>w</i>, <i>x</i>, <i>y</i>, <i>z</i>}</span> 里选，所以事件 <span class="m"><i>B</i></span> 似乎有 4 种结果。可是，如果第一个字母选的是 <span class="m"><i>a</i></span>，那么第二个字母可以是任何字母，事件 <span class="m"><i>B</i></span> 就有 26 种结果。糟了！</p>
+<p>问题在于：单词中第二个（以及第三个）字母的结果数，随前一个事件的结果而变。事件不独立；更糟的是，它们的<b>大小</b>也不独立，所以积原理不适用。</p>
+</div>
+
+<p>上面这个计数问题在允许字母重复时的答案，将在第 3.5 节见到。如果进一步限制字母互不相同（且按字母顺序排列），其实我们已经知道怎么算了：因为对任意一组三个字母，恰好有一个 3 字母单词把这三个字母按字母顺序排列，所以只需数三个字母的集合有多少个，这个数是 <span class="m"><span class="binom"><span><b>26</b><b>3</b></span></span></span>。然后查帕斯卡三角形求值就行……糟糕，我们的三角形没排到那么下面。看来得想个办法在不用三角形的情况下算这个值。继续读下去吧！</p>
+
+<div class="subsec"><span class="n">3.3.5</span>阅读问题</div>
+
+<ol class="rq">
+<li>下列哪一项最准确地描述了容斥原理的用途？
+<div class="opts">
+<p>A. 数两个或更多个不必互不相交的集合并集的基数。</p>
+<p>B. 数两个或更多个集合的并集的基数，只要它们互不相交。</p>
+<p>C. 数两个或更多个相互独立的结果集合的交集的基数。</p>
+<p>D. 求相互相关的结果集合的交集的基数。</p>
+</div>
+</li>
+<li>容斥原理为什么要加上三个集合之交的基数，而不是减去？用你自己的话解释。</li>
+<li>读完本节后你有什么问题？至少写一个关于本节内容、让你好奇的问题。</li>
+</ol>
+
+<div class="subsec"><span class="n">3.3.6</span>练习题</div>
+
+<ol class="ol-num">
+<li>设集合 <span class="m"><i>A</i></span> 与 <span class="m"><i>B</i></span> 满足 <span class="m">|<i>A</i>| = 9</span>、<span class="m">|<i>B</i>| = 19</span>。
+<div class="opts">
+<p>(a) <span class="m">|<i>A</i> ∩ <i>B</i>|</span> 最大可能是多少？</p>
+<p>(b) <span class="m">|<i>A</i> ∩ <i>B</i>|</span> 最小可能是多少？</p>
+<p>(c) <span class="m">|<i>A</i> ∪ <i>B</i>|</span> 可能取哪些值？</p>
+</div>
+</li>
+<li>若 <span class="m">|<i>A</i>| = 5</span>、<span class="m">|<i>B</i>| = 2</span>，那么 <span class="m">|<i>A</i> ∪ <i>B</i>| + |<i>A</i> ∩ <i>B</i>|</span> 是多少？</li>
+<li>一组大学生被问及看电视的习惯。被调查者中，30 人看《行尸走肉》，24 人看《黑名单》，28 人看《权力的游戏》。另外，18 人既看《行尸走肉》又看《黑名单》，10 人既看《行尸走肉》又看《权力的游戏》，12 人既看《黑名单》又看《权力的游戏》。有 7 名学生三部剧都看。被调查者中至少看其中一部剧的有多少人？</li>
+<li>在一次调查中，100 名学生报告了自己喜欢土豆泥、炸薯条还是二次烘烤土豆。54 人喜欢土豆泥，39 人喜欢炸薯条，51 人喜欢二次烘烤土豆。另外，18 人既喜欢土豆泥又喜欢炸薯条，28 人既喜欢炸薯条又喜欢二次烘烤土豆，29 人既喜欢土豆泥又喜欢烘烤土豆，11 人三种做法都喜欢。有多少学生讨厌土豆？解释你的答案为什么正确。</li>
+<li>长度为 13 的位串中，满足下列条件的有多少个：
+<div class="opts">
+<p>a. 以子串 011 开头？</p>
+<p>b. 权为 8（即恰好含 8 个 1）且以子串 011 开头？</p>
+<p>c. 以 011 开头或以 01 结尾（或两者皆是）？</p>
+<p>d. 权为 8，且以 011 开头或以 01 结尾（或两者皆是）？</p>
+</div>
+</li>
+<li>对多少个 <span class="m"><i>n</i> ∈ {1, 2, …, 715}</span>，<span class="m"><i>n</i></span> 是 4、3 或 5 中一个或多个的倍数？</li>
+<li>小于 1400 的正整数中，是 4、7 或 9 的倍数的有多少个？请使用容斥原理。</li>
+<li>我们要用字母表中前 <span class="m"><i>n</i> = 12</span> 个字母来构造 13 字母「单词」。例如，若 <span class="m"><i>n</i> = 5</span>，可以用前 5 个字母 <span class="m">{<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>}</span>。（回忆一下，单词只是字母串，不必是真正的英文单词。）
+<div class="opts">
+<p>a. 这些单词一共有多少个？</p>
+<p>b. 这些单词中有多少个不含重复字母？</p>
+<p>c. 这些单词中有多少个以子词「ade」开头？</p>
+<p>d. 这些单词中有多少个以「ade」开头或以「be」结尾（或两者皆是）？</p>
+<p>e. 不含重复字母的单词中，有多少个也不含子词「bed」？</p>
+</div>
+</li>
+<li>美国的 Gridtown 除了有极好的甜甜圈店，还以布局精确的街道和大道闻名。街道东西走向，大道南北走向，贯穿全城，从不弯曲，也从不被公园或学校之类的打断。
+<p>假设你住在第 4 街与第 4 大道的街角，上班地点在第 19 街与第 19 大道的街角。因此，要尽可能快地到单位，你必须走 30 个街区。</p>
+<div class="opts">
+<p>a. 假设你想尽快到达，有多少条不同的上班路线？</p>
+<p>b. 现在假设你想在上班途中停下来，到位于第 18 大道与第 16 街街角的那家你最喜欢的甜甜圈店买个甜甜圈。经过这家甜甜圈店的上班路线有多少条（同样要求路线尽可能短）？</p>
+<p>c. 灾难降临 Gridtown：第 7 大道在第 6 街与第 7 街之间有一个坑洞。要避开那段难看（且危险）的路，有多少条上班路线？</p>
+<p>d. 坑洞修好了（呼！），第 7 大道与第 6 街的街角新开了一家甜甜圈店。经过这两家甜甜圈店中任意一家（或两家都经过）的上班路线有多少条？提示：甜甜圈店可是「上派」的（serve PIE，双关 PIE）。</p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">3.3.7</span>补充习题</div>
+
+<ol class="ol-num">
+<li>设 <span class="m"><i>A</i></span>、<span class="m"><i>B</i></span>、<span class="m"><i>C</i></span> 是集合。
+<div class="opts">
+<p>1. 已知 <span class="m">|<i>A</i>| = 50</span>、<span class="m">|<i>B</i>| = 45</span>、<span class="m">|<i>C</i>| = 40</span>、<span class="m">|<i>A</i> ∩ <i>B</i>| = 20</span>、<span class="m">|<i>A</i> ∩ <i>C</i>| = 15</span>、<span class="m">|<i>B</i> ∩ <i>C</i>| = 23</span>、<span class="m">|<i>A</i> ∩ <i>B</i> ∩ <i>C</i>| = 12</span>，求 <span class="m">|(<i>A</i> ∪ <i>C</i>) − <i>B</i>|</span>。</p>
+<p>2. 用 <span class="m"><i>A</i></span>、<span class="m"><i>B</i></span>、<span class="m"><i>C</i></span> 描述一个基数为 26 的集合。</p>
+</div>
+</li>
+<li>有多少个三位数（100 到 999）的各位数字之和为偶数？（例如 343 的各位数字之和为偶数：<span class="m">3 + 4 + 3 = 10</span> 是偶数。）求出答案，并至少用两种不同的方法解释它为什么正确。</li>
 </ol>
 
 <div class="foot">离散数学开放导论 · 中文译本（非官方）　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　本文件范围：第 0 章 导论与预备（p21–31）＋ 1.1 数学命题（p33–49）＋ 1.2 蕴涵（p50–63）＋ 1.3 逻辑规则（p64–81）＋ 1.4 证明（p82–102）＋ 1.5 离散结构证明（p103–115）＋ 1.6 本章小结（p116–118）＋ 2.1 问题与定义（p119–136）＋ 2.2 树（p137–148）＋ 2.3 平面图（p149–160）＋ 2.4 欧拉迹与回路（p161–169）＋ 2.5 着色（p170–182）＋ 2.6 关系与图（p183–200）＋ 2.7 二部图匹配（p201–205）＋ 2.8 本章小结（p206–209）　|　单文件 HTML，零外部依赖</div>
