@@ -689,7 +689,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <a href="index.html" class="home">总目录 · 全书</a>
 <a href="#sec21" class="on"><span>2.1</span>问题与定义</a>
 <a href="#sec22"><span>2.2</span>树</a>
-<a href="#sec23"><span>2.3</span>平面图</a>
+<a href="#sec23"><span>2.3</span>可平面图</a>
 <a href="#sec24"><span>2.4</span>欧拉迹与欧拉回路</a>
 <a href="#sec25"><span>2.5</span>着色</a>
 <a href="#sec26"><span>2.6</span>关系与图</a>
@@ -1352,14 +1352,14 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <li>考虑那些<b>必须</b>出现在图的每一棵生成树中的边。每个图都必有这样的边吗？举一个恰有一条这种边的图的例子。</li>
 </ol>
 
-<div class="sec" id="sec23"><span class="num">2.3</span><h2>平面图</h2><span class="tag">原书 p149–160</span></div>
+<div class="sec" id="sec23"><span class="num">2.3</span><h2>可平面图</h2><span class="tag">原书 p149–160</span></div>
 
 <div class="subsec"><span class="n">2.3</span>学习目标</div>
 <div class="obj">
 <div class="k">完成本节后，你应当能够：</div>
 <ol class="ol-num">
-<li>区分平面图与非平面图。</li>
-<li>用欧拉公式证明某些图不可平面。</li>
+<li>区分可平面图与非可平面图。</li>
+<li>用欧拉公式证明某些图是<b>非可平面图</b>。</li>
 <li>把欧拉公式应用到多面体上。</li>
 </ol>
 </div>
@@ -1422,7 +1422,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 
 <p>上面勾勒的论证还不算完全严密，因为我们未经证明就假定了：所有图都能只用上述两种动作从 <span class="m"><i>P</i><sub>2</sub></span> 搭出来。为绕开这个问题，可以用最小反例论证。习题里会请你做，不过思路与这里本质相同：取一个不满足公式的<b>最小</b>连通可平面图，然后删去一条边、或一个顶点（连同它的边），得到一个满足公式的更小的连通可平面图。就像上面那些「加」的动作一样，删去一条边或一个顶点并不改变 <span class="m"><i>v</i> − <i>e</i> + <i>f</i></span> 这个量。</p>
 
-<div class="subsec"><span class="n">2.3.3</span>不可平面图</div>
+<div class="subsec"><span class="n">2.3.3</span>非可平面图</div>
 
 <div class="act">
 <div class="k">Investigate!</div>
@@ -1448,7 +1448,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <span class="qed">■</span>
 </div>
 
-<p>另一个最简单的不可平面图是 <span class="m"><i>K</i><sub>3,3</sub></span>（原书 p153 的点线图，按约定以文字描述替代，不复制原图）。证明 <span class="m"><i>K</i><sub>3,3</sub></span> 不可平面，就回答了经典的「三座房子与三种公用设施」谜题：不可能在不让线相交的前提下，把三座房子各自连到三种公用设施上。</p>
+<p>另一个最简单的非可平面图是 <span class="m"><i>K</i><sub>3,3</sub></span>（原书 p153 的点线图，按约定以文字描述替代，不复制原图）。证明 <span class="m"><i>K</i><sub>3,3</sub></span> 不可平面，就回答了经典的「三座房子与三种公用设施」谜题：不可能在不让线相交的前提下，把三座房子各自连到三种公用设施上。</p>
 
 <div class="box"><div class="k">定理 2.3.4</div>
 <p><span class="m"><i>K</i><sub>3,3</sub></span> 不可平面。</p>
