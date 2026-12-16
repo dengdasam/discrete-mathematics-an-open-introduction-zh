@@ -716,6 +716,13 @@ details.ans .ans-b hr{margin:10px 0;border:0;border-top:1px solid var(--line2)}
   details.ans{border-left:0;padding-left:0}
 }
 
+
+/* ---------- 代码块（原书的 Python / SageMath 代码示例） ---------- */
+pre.code{font-family:Consolas,"Cascadia Mono","SFMono-Regular",Menlo,monospace;font-size:13.2px;line-height:1.7;background:#F7F7F4;border:0;border-left:3px solid var(--line);border-radius:0;padding:10px 14px;margin:14px 0 18px;color:#1f2326;white-space:pre;overflow-x:auto;tab-size:4;counter-reset:cln;list-style:none}
+pre.code::before{content:"";display:none}
+pre.code{display:block}
+pre.code + p,pre.code + div{margin-top:0}
+
 </style>
 </head>
 <body data-ch="3">
@@ -3076,19 +3083,14 @@ details.ans .ans-b hr{margin:10px 0;border:0;border-top:1px solid var(--line2)}
 
 <p>下面这段 Python 脚本可以帮你对上面的问题有直观感受。把相应行注释掉或取消注释（以 # 开头的行是注释），就能在两个问题之间切换。看看你运气如何！</p>
 
-<div class="table-wrap">
-<table class="tbl-grid">
-<tr><th style="width:12%">行号</th><th>Python 代码</th></tr>
-<tr><td>1</td><td><span class="m">import random</span></td></tr>
-<tr><td>2</td><td><span class="m">for i in range (4):</span></td></tr>
-<tr><td>3</td><td>　　<span class="m">die = random.randint (1,6)</span></td></tr>
-<tr><td>4</td><td>　　<span class="m">print(f"You rolled a {die}")</span></td></tr>
-<tr><td>5</td><td><span class="m">#for i in range (24):</span></td></tr>
-<tr><td>6</td><td><span class="m">#    die1 = random.randint (1,6)</span></td></tr>
-<tr><td>7</td><td><span class="m">#    die2 = random.randint (1,6)</span></td></tr>
-<tr><td>8</td><td><span class="m">#    print(f"You rolled a {die1} and a {die2}")</span></td></tr>
-</table>
-</div>
+<pre class="code">1  import random
+2  for i in range (4):
+3      die = random.randint (1,6)
+4      print(f"You rolled a {die}")
+5  #for i in range (24):
+6  #    die1 = random.randint (1,6)
+7  #    die2 = random.randint (1,6)
+8  #    print(f"You rolled a {die1} and a {die2}")</pre>
 
 <p>如果你懂一点 Python，不妨把脚本改成运行 1000 次实验，看看其中有多少次「获胜」。</p>
 
