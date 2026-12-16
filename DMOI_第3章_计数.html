@@ -695,6 +695,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <a href="#sec36"><span>3.6</span>组合证明</a>
 <a href="#sec37"><span>3.7</span>概率的应用</a>
 <a href="#sec38"><span>3.8</span>用容斥原理处理进阶计数</a>
+<a href="#sec39"><span>3.9</span>本章小结</a>
 </nav>
 <div class="nav-label" style="margin-top:14px">全书分册</div>
 <nav class="nav">
@@ -710,11 +711,11 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="k">概况</div>
 <div class="row"><span>原书</span><b>第 4 版</b></div>
 <div class="row"><span>作者</span><b>O. Levin</b></div>
-<div class="row"><span>已译页</span><b>302</b></div>
+<div class="row"><span>已译页</span><b>308</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
 <div class="row"><span>状态</span><b>阶段 2 · 第 3 章</b></div>
 </div>
-<div class="side-status">阶段 2：第 1、2 章已全部译完；第 3 章「计数」翻译进行中（已译 3.1–3.8 节，累计 302 页）。</div>
+<div class="side-status">阶段 2：第 1、2、3 章已全部译完（308 页）；第 4 章「序列」待译。</div>
 <div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–209<br>非官方译本 · 按章分册 · 零外链</div>
 </aside>
 
@@ -723,7 +724,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <header class="masthead">
 <div class="eyebrow"></div>
 <h1>第 3 章　计数</h1>
-<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　原书 p211–330（翻译中）</p>
+<p class="meta">Discrete Mathematics: An Open Introduction, 4th edition　·　Oscar Levin　·　原书 p211–330</p>
 </header>
 
 <div class="notice"><b>非官方中文译本。</b>本译本依据 Oscar Levin《Discrete Mathematics: An Open Introduction》第 4 版（CC BY-NC-SA 4.0）译出，非官方版本，仅供学习与非商业使用；译本以 CC BY-NC-SA 4.0 发布。详见<a href="DMOI_附录_术语与许可.html#license">许可说明</a>。</div>
@@ -3313,6 +3314,151 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 </li>
 </ol>
 
+<div class="sec" id="sec39"><span class="num">3.9</span><h2>本章小结</h2><span class="tag">原书 p325–330</span></div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>假设你有一大盒动物饼干，其中 10 种不同动物每种都很多。对下面的计数问题，仔细检查它们的异同，然后给出答案。所有答案都<br>是下列之一：</p>
+<div class="mathd"><span class="m"><i>P</i>(10, 6)，　<span class="binom"><span><b>10</b><b>6</b></span></span>，　10<sup>6</sup>，　<span class="binom"><span><b>15</b><b>9</b></span></span>。</span></div>
+<ol class="ol-num">
+<li>能排出多少种含 6 块饼干的动物游行？</li>
+<li>能排出多少种含 6 块饼干的动物游行，使动物按字母顺序出现？</li>
+<li>把 6 种不同的动物按字母顺序排列，有多少种排法？</li>
+<li>把 6 种不同的动物排列，如果它们可以按任意顺序出现，有多少种排法？</li>
+<li>给 6 个孩子每人一块动物饼干，有多少种方式？</li>
+<li>给 6 个孩子每人一块动物饼干，使没有两个孩子拿到同种动物，有多少种方式？</li>
+<li>把 6 只长颈鹿分给 10 个孩子，有多少种方式？</li>
+<li>写一个关于给孩子们分动物饼干的问题，使答案是 <span class="m"><span class="binom"><span><b>10</b><b>6</b></span></span></span>。</li>
+</ol>
+</div>
+
+<p>掌握了上一章所有这些不同的计数技术之后，可能很难知道什么时候该用哪一种。确实，很容易搞混，在某个问题上用错计数方法。多练习就会变好。随着练习，你会开始注意到一些趋势，能帮你区分不同类型的计数问题。这里有一些建议，在决定如何着手一个计数问题以及检查你的解答是否正确时，可能会对你有帮助。</p>
+
+<ul>
+<li>记住你数的是某个结果清单中的元素个数。把这个清单写下一部分，写出清单中间的一个元素——你怎么判断你的元素确实在清单里？用你提出的答案，这个元素可能被数到不止一次吗？</li>
+<li>如果生成清单中的元素涉及选择某样东西（例如选一个字母，或选一个放字母的位置等），所选的这些东西能重复吗？记住，排列和组合是从集合中选取对象，不允许重复。</li>
+<li>顺序要紧吗？这里要小心，并确保你知道自己的答案真正意味着什么。我们通常说，当同样的对象以不同顺序被选取会得到不同结果时，顺序就是要紧的。顺序不要紧时，用组合和「棍与石」。</li>
+<li>关于顺序和重复，有四种可能。顺序要紧且允许重复，答案形如 <span class="m"><i>n</i><sup><i>k</i></sup></span>；顺序要紧且不允许重复，是 <span class="m"><i>P</i>(<i>n</i>, <i>k</i>)</span>；顺序不要紧且允许重复，用棍与石；顺序不要紧且不允许重复，用 <span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span></span>。但要小心：这只适用于你是在选东西的情形，而且在判断属于哪种情况之前，要确保你确切知道自己选的是什么。</li>
+<li>想想如何用集合或函数来表示你的计数问题。我们知道如何数不同种类的集合和不同类型的函数。</li>
+<li>正如组合证明所示，你常常可以用不止一种方法解决一个计数问题。这样做，并比较你的数值答案。如果不一致，就有地方不对了。</li>
+</ul>
+
+<p>虽然我们已经涵盖了许多计数技术，但我们对「枚举组合学」这一大学科的了解确实只是皮毛。就在你读这段话的时候，还有数学家在从事这个领域的原创研究。计数真的可以很难。</p>
+
+<p>下一章，我们将从一个非常不同的方向来处理计数问题，并借此同时回答无穷多个计数问题。我们将构造一系列相关问题的答案序列。</p>
+
+<div class="subsec"><span class="n">3.9.1</span>章末复习</div>
+
+<ol class="ol-num">
+<li>你有 15 份礼物要分给 5 个孩子。在下列条件下，有多少种分法：
+<div class="opts">
+<p>a. 礼物完全相同，且每个孩子至少得到一份？</p>
+<p>b. 礼物完全相同，且有些孩子可能一份也得不到？</p>
+<p>c. 礼物各不相同，且有些孩子可能一份也得不到？</p>
+<p>d. 礼物各不相同，且每个孩子至少得到一份？</p>
+</div>
+</li>
+<li>对下面每个计数问题，说出答案是 <span class="m"><span class="binom"><span><b>10</b><b>4</b></span></span></span>、<span class="m"><i>P</i>(10, 4)</span>，还是两者都不是。如果你的答案是「两者都不是」，说出答案应该是什么。
+<div class="opts">
+<p>1. 从 (0, 0) 到 (10, 4) 有多少条最短格路径？</p>
+<p>2. 如果你有 10 条领结，想从中选 4 条下周戴，有多少种选择？</p>
+<p>3. 假设你有 10 条领结，接下来 4 天每天戴不同的领结，有多少种选择？</p>
+<p>4. 如果你想在下周（周一到周日）戴 10 条领结中的 4 条，有多少种做法？</p>
+<p>5. 从 10 位同学中，把你最好的 4 位朋友排个名次，有多少种方式？</p>
+<p>6. 如果 10 位学生来到教授办公室，但一次只能容纳 4 位，有多少种不同的 4 人组合可以先见到教授？</p>
+<p>7. 用字母表的前 10 个字母能组成多少个 4 字母单词？</p>
+<p>8. 用字母表的前 10 个字母拼出单词 "cake" 有多少种方式？</p>
+<p>9. 把 10 个相同的苹果分给 4 个孩子有多少种方式？</p>
+<p>10. 如果你有 10 个孩子（而且住在一只鞋里）和 4 种麦片，你的孩子吃早餐有多少种方式？</p>
+<p>11. 在一个 10 位的二进制串中恰好安排 4 个 1，有多少种方式？</p>
+<p>12. 你想选 4 个不同的个位数字作为彩票号码，有多少种选择？</p>
+<p>13. 10 个孩子想吃冰淇淋。你有 4 种口味。让孩子们想吃多少就吃多少，有多少种分法？</p>
+<p>14. 从 <span class="m">{1, 2, …, 10}</span> 到 <span class="m">{<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}</span> 的 1-1 函数有多少个？</p>
+<p>15. 从 <span class="m">{1, 2, …, 10}</span> 到 <span class="m">{<i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>}</span> 的满射函数有多少个？</p>
+<p>16. 你的 10 条领结每条都配 4 副背带。你能搭配多少套服装？</p>
+<p>17. 派对结束后，10 个孩子每人从 4 种派对小礼物中选一种。有多少种结果？</p>
+<p>18. 集合 <span class="m">{1, 2, …, 10}</span> 有多少个 6 元子集？</p>
+<p>19. 把 11 个孩子分成 5 个有名字的队，有多少种方式？</p>
+<p>20. 方程 <span class="m"><i>x</i><sub>1</sub> + <i>x</i><sub>2</sub> + · · · + <i>x</i><sub>5</sub> = 6</span> 有多少个解，其中每个 <span class="m"><i>x</i><sub><i>i</i></sub></span> 都是非负整数？</p>
+<p>21. 你的乐队要去巡演。开车能到的城市有 10 个，但时间只够演 4 个。巡演城市有多少种选法？</p>
+<p>22. 你选中的 4 个城市可以按多少种不同顺序演出？</p>
+<p>23. 现成的 10 种早餐麦片中，你想吃 4 碗。有多少种吃法？</p>
+<p>24. 现有 10 种饼干。你想做一个 4 块饼干的堆叠。能做出多少种不同的堆叠？</p>
+<p>25. 从位于 (0, 0) 的家出发，你想去位于 (5, 4) 的甜甜圈店或位于 (3, 6) 的那家。你能走多少条路径？</p>
+<p>26. 有多少个 10 位数不包含 4 个重复数字构成的子串？</p>
+</div>
+</li>
+<li>回想你拥有 9 条普通领带和 5 条领结。你意识到，去小丑学院面试时戴超过两条领带也没问题。
+<div class="opts">
+<p>a. 你必须选一些领带来戴，从一条不戴到全戴都可以。有多少种选择？</p>
+<p>b. 如果你想至少戴一条普通领带和一条领结，但愿意最多把所有领带都戴上，有多少种选择？</p>
+<p>c. 如果你戴 9 条普通领带中的恰好 3 条和 5 条领结中的恰好 2 条，有多少种选择？</p>
+<p>d. 选好 3 条普通领带和 2 条领结后，假设必须有一条领结在最上面，有多少种佩戴顺序？</p>
+</div>
+</li>
+<li>给出一个答案为 <span class="m">8 · 3 · 3 · 5</span> 的计数问题。再给出一个答案为 <span class="m">8 + 3 + 3 + 5</span> 的问题。</li>
+<li>考虑形如 <span class="m"><i>α</i> = <i>a</i><sub>1</sub><i>a</i><sub>2</sub><i>a</i><sub>3</sub>…<i>a</i><sub><i>n</i></sub></span> 的 <span class="m"><i>n</i></span> 位数，每一位数字来自集合 <span class="m">{1, 2, 3, 4, 5, 6, 7, 8}</span>。例如，<span class="m"><i>n</i> = 4</span> 时，数 <span class="m"><i>α</i> = <i>a</i><sub>1</sub><i>a</i><sub>2</sub><i>a</i><sub>3</sub><i>a</i><sub>4</sub></span> 有 4 位数字，每位都在 <span class="m">{1, 2, 3, 4, 5, 6, 7, 8}</span> 中。令 <span class="m"><i>n</i> = 11</span>。
+<div class="opts">
+<p>a. 这样的数有多少个？</p>
+<p>b. 其中有偶数位之和为偶数的有多少个？</p>
+<p>c. 其中有偶数位比奇数位多的有多少个？</p>
+</div>
+</li>
+<li>最近一项针对航空公司乘客的小型调查中，27 人说去年坐过 American，20 人坐过 Jet Blue，29 人坐过 Continental。其中，13 人报告坐过 American 和 Jet Blue，10 人坐过 Jet Blue 和 Continental，11 人坐过 American 和 Continental。6 位乘客坐过全部三家航空公司。共有多少位乘客接受了调查？（假设上述结果就是整个调查。）</li>
+<li>回想，10 位串指的是长度为 10 的二进制数字串。
+<div class="opts">
+<p>a. 一共有多少个 10 位串？</p>
+<p>b. 有多少个 10 位串的权为 5？</p>
+<p>c. 集合 <span class="m">{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}</span> 有多少个恰含 5 个元素的子集？</p>
+</div>
+</li>
+<li>在 <span class="m">(<i>x</i> + 3)<sup>15</sup> + <i>x</i><sup>3</sup>(<i>x</i> + 5)<sup>21</sup></span> 的展开式中，<span class="m"><i>x</i><sup>10</sup></span> 的系数是多少？</li>
+<li>恰含 3 个元音字母的 10 字母单词有多少个？（例如，"aaioobtt" 是一个含 5 个元音的 8 字母单词；本题不把 "y" 当元音。）如果不允许字母重复呢？</li>
+<li>对下面每种情形，求从 (4, 4) 到 (10, 10) 的最短格路径中满足下列条件的条数：
+<div class="opts">
+<p>a. 经过点 (6, 5)。</p>
+<p>b. 不经过（避开）点 (9, 9)。</p>
+<p>c. 经过点 (6, 5) 或 (9, 9)（或两者都经过）。</p>
+</div>
+</li>
+<li>你住在「网格镇」第 2 街和第 4 街的拐角，工作在第 17 街和第 20 街拐角的一栋楼里。从家到工作地点再回家、但回程走另一条路的路线有多少条？</li>
+<li>以 101 开头或以 10 结尾（或两者兼有）的 11 位串有多少个？</li>
+<li>以 101 开头或以 10 结尾（或两者兼有）的权为 5 的 15 位串有多少个？</li>
+<li>我们用字母集合 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i>, …</span> 中的字母组成 5 字母单词，使用的恰好是前 5 个字母，且全部用上。
+<div class="opts">
+<p>a. 用这些字母组成不含连续子词 "bad" 的 5 字母单词，且字母不重复，有多少个？</p>
+<p>a. 有多少个单词不含「不一定连续（但按顺序）出现」的子词 "bad"？　<span class="lead">（原书两小问均标为 a。）</span></p>
+</div>
+</li>
+<li>用格路径解释为什么 <span class="m">Σ<sup><i>n</i></sup><sub><i>k</i>=0</sub> <span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span> = 2<sup><i>n</i></sup></span>。</li>
+<li>假设你有 16 张一元钞票，要作为奖品发给你最优秀的 6 位离散数学学生。在下列条件下有多少种做法：
+<div class="opts">
+<p>a. 6 位学生每人至少得到 1 美元？</p>
+<p>b. 有些学生可能什么也得不到？</p>
+<p>c. 每位学生至少得到 1 美元，但不超过 8 美元？</p>
+</div>
+</li>
+<li>函数 <span class="m"><i>f</i> : {1, 2, 3, 4} → {1, 2, 3, 4}</span> 中有多少个满足：
+<div class="opts">
+<p>a. <span class="m"><i>f</i>(1) = 1</span> 或 <span class="m"><i>f</i>(2) = 2</span>（或两者）？</p>
+<p>b. <span class="m"><i>f</i>(1) ≠ 1</span> 或 <span class="m"><i>f</i>(2) ≠ 2</span>（或两者）？</p>
+<p>c. <span class="m"><i>f</i>(1) ≠ 1</span> 且 <span class="m"><i>f</i>(2) ≠ 2</span>，并且 <span class="m"><i>f</i></span> 是单射？</p>
+<p>d. <span class="m"><i>f</i></span> 是满射，但对所有 <span class="m"><i>x</i> ∈ {1, 2, …, 4}</span> 都有 <span class="m"><i>f</i>(<i>x</i>) ≠ <i>x</i></span>？</p>
+</div>
+</li>
+<li>有多少个函数把 <span class="m">{1, 2, 3, 4, 5}</span> 映满 <span class="m">{1, 2, 3}</span>（即有多少个满射）？</li>
+<li>为了感谢数学教授整个学期如此出色的教学，你决定给教授烤饼干。你会做 13 种不同的饼干。
+<div class="opts">
+<p>a. 如果你想给教授 8 种不同的饼干，可以选出多少种饼干类型组合？解释你的答案。</p>
+<p>b. 为了不单调，你决定每种饼干的数目都不同。如果你仍想选 8 种饼干，有多少种方式选饼干类型，并决定哪种最多、哪种第二多，等等？解释你的答案。</p>
+<p>c. 你又改主意了。这次你决定总共做 23 块饼干。每块饼干可以是你会烤的 13 种中的任意一种（漏掉某些种类也没关系）。有多少种选择？解释。</p>
+<p>d. 你意识到前一个计划没有考虑到摆盘。这次你仍想做 23 块饼干，每块可以是 13 种中的任意一种。不过，现在你打算把饼干做成数字 1, 2, …, 23 的形状。把哪些饼干种类做成哪个数字，有多少种选择？解释。</p>
+<p>e. 上一个计划唯一的缺陷是教授可能尝不到全部 13 种饼干。在每种饼干至少出现一次的前提下，把哪些饼干种类做成哪些数字，有多少种选择？解释。</p>
+</div>
+</li>
+<li>上一题（练习 3.9.19）的哪些小问适合把计数问题解释为计数某类函数？说出定义域和陪域应该是什么，以及你数的是所有函数、单射、满射，还是别的什么。</li>
+</ol>
+
 
 <div class="pager">
 <a class="prev" href="DMOI_第2章_图论.html">← 上一册　第 2 章 图论</a>
@@ -3320,7 +3466,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <a class="next" href="DMOI_附录_术语与许可.html">下一册　附录 术语、实测与许可 →</a>
 </div>
 
-<div class="foot">本册范围：第 3 章 计数（p211–330），翻译进行中；标注「（待译）」的节尚未完成　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　按章分册 HTML，零外部依赖</div>
+<div class="foot">本册范围：第 3 章 计数 3.1–3.9 全部九节（p211–330）；p210 为空白页　|　原书第 4 版，Oscar Levin，CC BY-NC-SA 4.0　|　译本以 CC BY-NC-SA 4.0 发布　|　按章分册 HTML，零外部依赖</div>
 
 </main>
 </div>
