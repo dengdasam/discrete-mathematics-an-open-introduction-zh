@@ -690,6 +690,7 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <a href="#sec31" class="on"><span>3.1</span>帕斯卡算术三角形</a>
 <a href="#sec32"><span>3.2</span>组合结果</a>
 <a href="#sec33"><span>3.3</span>非互不相交的结果</a>
+<a href="#sec34"><span>3.4</span>组合与排列</a>
 </nav>
 <div class="nav-label" style="margin-top:14px">全书分册</div>
 <nav class="nav">
@@ -705,11 +706,11 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 <div class="k">概况</div>
 <div class="row"><span>原书</span><b>第 4 版</b></div>
 <div class="row"><span>作者</span><b>O. Levin</b></div>
-<div class="row"><span>已译页</span><b>227</b></div>
+<div class="row"><span>已译页</span><b>241</b></div>
 <div class="row"><span>原书许可</span><b>BY-NC-SA</b></div>
 <div class="row"><span>状态</span><b>阶段 2 · 第 3 章</b></div>
 </div>
-<div class="side-status">阶段 2：第 1、2 章已全部译完；第 3 章「计数」翻译进行中（已译 3.1–3.3 节，累计 227 页）。</div>
+<div class="side-status">阶段 2：第 1、2 章已全部译完；第 3 章「计数」翻译进行中（已译 3.1–3.4 节，累计 241 页）。</div>
 <div class="side-foot">来源：官方第 4 版 PDF p21–31、p33–209<br>非官方译本 · 按章分册 · 零外链</div>
 </aside>
 
@@ -1622,6 +1623,364 @@ body.side-collapsed .sidebar::before{content:"DMOI";display:block;font-size:10px
 </div>
 </li>
 <li>有多少个三位数（100 到 999）的各位数字之和为偶数？（例如 343 的各位数字之和为偶数：<span class="m">3 + 4 + 3 = 10</span> 是偶数。）求出答案，并至少用两种不同的方法解释它为什么正确。</li>
+</ol>
+
+<div class="sec" id="sec34"><span class="num">3.4</span><h2>组合与排列</h2><span class="tag">原书 p250–263</span></div>
+
+<div class="obj">
+<div class="k">学习目标</div>
+<p>完成本节后，你应当能够：</p>
+<ol class="ol-num">
+<li>在解计数问题时，正确判断该用组合还是排列。</li>
+<li>运用正确的组合或排列来解决计数问题。</li>
+<li>解释组合与排列的关系，以及它们的公式为什么正确。</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">3.4.1</span>节前预览</div>
+
+<div class="act">
+<div class="k">Investigate!</div>
+<p>你决定用不同颜色的胶带环来装饰你的魔法棒。你有 10 种不同的颜色可选，会用其中五种来做成五条不同颜色的条纹。能做出多少种不同的魔法棒设计？</p>
+</div>
+
+<p>当每个结果都是由较小的部件组合而成时，积原理给了我们数结果个数的办法。一个典型的例子是数三字母「单词」的个数：我们数的每个结果（单词）都由三个较小部件（字母）的组合构成。由于每个小部件有 26 种选择，可能的结果就有 <span class="m">26 · 26 · 26 = 26<sup>3</sup></span> 个。</p>
+
+<p>积原理并不要求被组合的每个部件都来自同样大小的集合。我们将利用这一观察，建立一种标准的方法来数这样的结果：部件从某个固定集合中选取，但不允许任何部件被用两次。例如，我们可以问：不重复字母的三字母单词有多少个？</p>
+
+<p>这类「排法」叫作<b>排列</b>（permutation）。我们还会考虑另一种计数技巧——数<b>组合</b>（combination），它与排列有关，但数的是别的东西。我们会探讨这两种计数技巧的关系，以及如何用它们来解决形形色色的计数问题。</p>
+
+<div class="act">
+<div class="k">预览活动</div>
+<p>你有一堆扑克筹码，共有五种不同颜色：红、蓝、绿、紫、黄。</p>
+<ol class="ol-num">
+<li>如果最下面的筹码必须是红色或蓝色，能摆出多少个两枚筹码的叠？
+<div class="opts">
+<p>(a) 列出所有可能的两枚筹码叠。例如，底部是红筹码、顶部是绿筹码的叠可记为「RG」。</p>
+<p>(b) 用加法原理，注意到有 ＿＿ 个叠底部是蓝色，另有 ＿＿ 个叠底部是红色，所以一共有 ＿＿ 个可能的叠。</p>
+<p>(c) 如果用乘法原理，那么底部筹码有 ＿＿ 种选择、顶部筹码有 ＿＿ 种选择，所以有 ＿＿ 个可能的叠。</p>
+</div>
+</li>
+<li>如果底部筹码必须是红色或蓝色、顶部筹码必须是绿色、紫色或黄色，能摆出多少个不同的三枚筹码叠？
+<p class="lead">提示：这道题与上一题有什么关系？能不能对这 10 个两枚筹码叠做点什么，把它们变成三枚筹码叠？</p>
+</li>
+<li>没有颜色重复的三枚筹码叠有多少个？
+<div class="opts">
+<p>(a) 首先，没有颜色重复、且蓝在底、绿在中的三枚筹码叠有多少个？蓝在底、黄在中的又有多少个？事实上，对于任何「蓝在底、中间是某种其他颜色」的叠，都有 ＿＿ 个可能的叠。</p>
+<p>(b) 如果坚持蓝色在底部，中间筹码的颜色有多少种选择？把这个答案与上一问的答案结合起来，没有颜色重复、蓝在底的三枚筹码叠有多少个？</p>
+<p>(c) 当然，我们并不非得从蓝色在底开始。底部筹码的颜色有多少种选择？那么没有颜色重复的三枚筹码叠共有多少个？</p>
+<p>(d) 没有颜色重复的四枚筹码叠有多少个？</p>
+</div>
+</li>
+<li>假设你想拿三枚颜色不同的筹码放进口袋。
+<div class="opts">
+<p>(a) 一种结果是拿了蓝、绿、紫三枚筹码。有多少个「颜色各不相同」的三枚筹码叠恰好对应这一口袋筹码？</p>
+<p class="lead">提示：就用这三种颜色，底部筹码有几种选择？中间呢？顶部呢？</p>
+<p>(b) 有多少个不同的筹码叠，会得到红、黄、绿三枚筹码这个结果？</p>
+<p>(c) 于是在这 ＿＿ 个可能的三枚筹码叠中，可以把筹码分成若干个大小为 ＿＿ 的组，每组对应同样的一口袋筹码。不同的口袋筹码共有多少种？</p>
+<p>(d) 如果拿四枚筹码，不同的口袋筹码又有多少种？</p>
+</div>
+</li>
+</ol>
+</div>
+
+<div class="subsec"><span class="n">3.4.2</span>数序列</div>
+
+<p><b>排列</b>是对象的（可能的）重新排布。例如，字母 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span> 有 6 种排列：</p>
+
+<div class="center-quote"><span class="m"><i>a</i><i>b</i><i>c</i></span>　<span class="m"><i>a</i><i>c</i><i>b</i></span>　<span class="m"><i>b</i><i>a</i><i>c</i></span>　<span class="m"><i>b</i><i>c</i><i>a</i></span>　<span class="m"><i>c</i><i>a</i><i>b</i></span>　<span class="m"><i>c</i><i>b</i><i>a</i></span></div>
+
+<p>用我们的离散结构的语言来说，每个排列其实就是一个固定长度的序列或元组。</p>
+
+<p>我们知道上面已经把它们全列出来了——第一位放哪个字母有 3 种选择，接着下一个字母有 2 种选择，最后只剩 1 种选择。乘法原理说，把 <span class="m">3 · 2 · 1</span> 乘起来。</p>
+
+<div class="box"><div class="k">例 3.4.2</div>
+<p>字母 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>, <i>e</i>, <i>f</i></span> 有多少个序列（排列）？</p>
+<p><b>解：</b>我们<b>不想</b>把这些字母的 6 位序列全列出来。假如真要列，我们就得先挑一个字母写下来，这个字母有 6 种选择。对第一个字母的每种选择，第二个字母有 5 种选择（第一个字母不能重复；我们是在重排字母，每种只有一个），对其中每一种，第三个有 4 种选择，第四个有 3 种，第五个有 2 种，最后只剩 1 种选择。所以这 6 个字母共有 <span class="m">6 · 5 · 4 · 3 · 2 · 1 = 720</span> 种排列。</p>
+</div>
+
+<p>这里有必要引入一个记号：<span class="m"><i>n</i>!</span>，读作「<span class="m"><i>n</i></span> 的阶乘」，是小于等于 <span class="m"><i>n</i></span> 的所有正整数的乘积（为了方便，我们也定义 <span class="m">0! = 1</span>）。所以在上一例中，6 个字母的排列数是 <span class="m">6! = 6 · 5 · 4 · 3 · 2 · 1</span>。一般地有：</p>
+
+<div class="box"><div class="k">定理 3.4.3　<span class="m"><i>n</i></span> 个元素的排列</div>
+<p><span class="m"><i>n</i></span> 个（互不相同的）元素的排列共有 <span class="m"><i>n</i>! = <i>n</i> · (<i>n</i> − 1) · (<i>n</i> − 2) · · · · · 2 · 1</span> 个。</p>
+</div>
+
+<div class="box"><div class="k">例 3.4.4　数双射函数</div>
+<p>从 <span class="m">{1, 2, …, 8}</span> 到 <span class="m">{1, 2, …, 8}</span> 的双射函数 <span class="m"><i>f</i></span> 有多少个？</p>
+<p><b>解：</b>回忆一下函数是双射是什么意思：陪域中的每个元素都必须是定义域中恰好一个元素的像。用两行记号，可以把其中一个双射写成</p>
+<div class="mathd"><span class="m"><i>f</i> = ( 上排 1 2 3 4 5 6 7 8 ；下排 3 1 5 8 7 6 2 4 )</span></div>
+<p>也就是：上排（定义域）是 1 2 3 4 5 6 7 8，下排（像）是 3 1 5 8 7 6 2 4。我们其实只是在重排陪域的元素，也就是在造一个 8 个元素的排列。事实上，「排列」也是用来描述从一个有限集合到自身的双射函数的另一个术语。</p>
+<p>如果你相信这一点，就会看出答案必定是 <span class="m">8! = 8 · 7 · · · · · 1 = 40320</span>。</p>
+<p>也可以直接看出这一点：对定义域中的每个元素，我们都必须选一个不同的陪域元素作为它的像。1 送到哪里，有 8 种选择；2 送到哪里，剩下 7 种选择；依此类推。用乘法原理乘起来。</p>
+</div>
+
+<p>有时我们并不想给所给的全部字母／数字／元素排顺序。</p>
+
+<div class="box"><div class="k">例 3.4.5</div>
+<p>用 <span class="m"><i>a</i></span> 到 <span class="m"><i>g</i></span> 的字母，不重复地能造出多少个四字母「单词」？</p>
+<p><b>解：</b>这就像给四个字母排顺序，只不过现在每个字母的可选范围更大。第一个字母有 7 种选择；对每一种，第二个字母有 6 种选择；然后第三个字母有 5 种选择，最后一个有 4 种选择。单词总数为 <span class="m">7 · 6 · 5 · 4 = 840</span>。</p>
+<p>这不是 <span class="m">7!</span>，因为我们从没乘过 3、2、1。不过可以写成用 <span class="m">7!</span> 的形式：把 3、2、1 约掉。于是答案可写成</p>
+<div class="mathd"><span class="m">7! / 3! = (7 · 6 · 5 · 4 · 3 · 2 · 1) / (3 · 2 · 1) = 7 · 6 · 5 · 4</span></div>
+</div>
+
+<p>一般地，我们可以问：从 <span class="m"><i>n</i></span> 个对象中选出 <span class="m"><i>k</i></span> 个，有多少种排列？（上例中 <span class="m"><i>k</i> = 4</span>、<span class="m"><i>n</i> = 7</span>。）这个数记作 <span class="m"><i>P</i>(<i>n</i>, <i>k</i>)</span>，有时叫作 <span class="m"><i>n</i></span> 个元素的 <span class="m"><i>k</i></span> 排列。从上例可见，要算 <span class="m"><i>P</i>(<i>n</i>, <i>k</i>)</span>，得对 <span class="m"><i>k</i></span> 个数用乘法原理：从 <span class="m"><i>n</i></span> 开始倒着数。例如</p>
+
+<div class="center-quote"><span class="m"><i>P</i>(10, 4) = 10 · 9 · 8 · 7</span></div>
+
+<p>注意 <span class="m"><i>P</i>(10, 4)</span> 开头像 <span class="m">10!</span>，但我们数到 7 就停了。可以用除法把不想要的那部分阶乘去掉，从形式上解释这个「停止」：</p>
+
+<div class="mathd"><span class="m"><i>P</i>(10, 4) = (10 · 9 · 8 · 7 · 6 · 5 · 4 · 3 · 2 · 1) / (6 · 5 · 4 · 3 · 2 · 1) = 10! / 6!</span></div>
+
+<p>小心：分母中的阶乘不是 <span class="m">4!</span>，而是 <span class="m">(10 − 4)!</span>。</p>
+
+<div class="box"><div class="k">定义 3.4.6　<span class="m"><i>n</i></span> 个元素的 <span class="m"><i>k</i></span> 排列</div>
+<p><span class="m"><i>P</i>(<i>n</i>, <i>k</i>)</span> 是 <span class="m"><i>n</i></span> 个元素的 <span class="m"><i>k</i></span> 排列的个数，即从 <span class="m"><i>n</i></span> 个互不相同的对象中选出 <span class="m"><i>k</i></span> 个来排布的排法数。</p>
+</div>
+
+<div class="box"><div class="k">定理 3.4.7</div>
+<p><span class="m"><i>n</i></span> 个元素的 <span class="m"><i>k</i></span> 排列的个数为</p>
+<div class="mathd"><span class="m"><i>P</i>(<i>n</i>, <i>k</i>) = <i>n</i>! / (<i>n</i> − <i>k</i>)! = <i>n</i>(<i>n</i> − 1)(<i>n</i> − 2) · · · (<i>n</i> − (<i>k</i> − 1))</span></div>
+</div>
+
+<p>注意当 <span class="m"><i>n</i> = <i>k</i></span> 时，<span class="m"><i>P</i>(<i>n</i>, <i>n</i>) = <i>n</i>! / (<i>n</i> − <i>n</i>)! = <i>n</i>!</span>（因为我们定义了 <span class="m">0! = 1</span>）。这是合理的——我们已经知道 <span class="m"><i>n</i>!</span> 给出全部 <span class="m"><i>n</i></span> 个对象的排列数。</p>
+
+<div class="box"><div class="k">例 3.4.8　数单射函数</div>
+<p>从 <span class="m">{1, 2, 3}</span> 到 <span class="m">{1, 2, 3, 4, 5, 6, 7, 8}</span> 的单射函数 <span class="m"><i>f</i></span> 有多少个？</p>
+<p><b>解：</b>注意这里问双射的个数是没有意义的，因为根本没有（陪域比定义域大，所以没有满射）。但函数要成为单射，只要不重复使用陪域中的元素就行。</p>
+<p>我们要从陪域中选一个元素当 1 的像，有 8 种选择；再从剩下的 7 个元素中选一个当 2 的像；最后从剩下的 6 个元素中选一个当 3 的像。所以函数总数为 <span class="m">8 · 7 · 6 = <i>P</i>(8, 3)</span>。</p>
+</div>
+
+<p>这里一般地说明了：当 <span class="m">|<i>A</i>| = <i>k</i></span>、<span class="m">|<i>B</i>| = <i>n</i></span> 时，单射 <span class="m"><i>f</i> : <i>A</i> → <i>B</i></span> 的个数是 <span class="m"><i>P</i>(<i>n</i>, <i>k</i>)</span>。</p>
+
+<div class="subsec"><span class="n">3.4.3</span>数集合</div>
+
+<p>再来看另一种数序列的办法：先数集合，再对它们排顺序。</p>
+
+<div class="box"><div class="k">例 3.4.9</div>
+<p>你的篮球队有 12 名球员。假设每个人都能打任何位置，选 5 名球员同时上场，有多少种选法？</p>
+<p><b>解：</b>这个问题其实太含糊了。我们是指选 5 名球员有多少种方式？还是指选 5 名球员填满 5 个位置有多少种方式？<sup>①</sup> 两个问题都来回答一下。</p>
+<p>首先，如果只想从 12 名球员里选出 5 名，这就好比从 12 种披萨配料里挑 5 种（虽然没那么好吃）。我们知道有 <span class="m"><span class="binom"><span><b>12</b><b>5</b></span></span></span> 种方式，从帕斯卡三角形查得是 792。</p>
+<p>另一方面，如果想选 5 名球员填 5 个不同的位置……好吧，可以先从 792 个不同的五人组合里挑一个，再把他们排列到 5 个位置上。在场上的 5 名球员中，选一个打控球后卫，再从剩下 4 个里选一个打得分后卫，依此类推。这给我们 <span class="m">5 · 4 · 3 · 2 · 1 = 5!</span> 种排法。所以选 5 名球员填 5 个位置的方式总数为</p>
+<div class="mathd"><span class="m"><span class="binom"><span><b>12</b><b>5</b></span></span> · 5! = 792 · 120 = 95,040</span></div>
+<p>等等。这个数可以直接算出来：不先选五人，而是控球后卫有 12 种选择，得分后卫有 11 种选择，依此类推。所以选 5 名球员填 5 个位置的方式总数就是排列</p>
+<div class="mathd"><span class="m"><i>P</i>(12, 5) = 12 · 11 · 10 · 9 · 8 = 95,040</span></div>
+<p>谢天谢地，答案一样！</p>
+</div>
+
+<p class="lead">① 我听说这五个位置叫控球后卫、得分后卫、小前锋、大前锋和中锋。谁知道呢？</p>
+
+<p>上面的例子说明了计算 <span class="m"><i>n</i></span> 个元素的 <span class="m"><i>k</i></span> 排列数的第二种办法：先选出哪些 <span class="m"><i>k</i></span> 个元素会出现在排列中，再数它们有多少种排法。一旦选定了这 <span class="m"><i>k</i></span> 个对象的集合，我们就知道有 <span class="m"><i>k</i>!</span> 种方式给它们排顺序。那么怎样从 <span class="m"><i>n</i></span> 个里选出 <span class="m"><i>k</i></span> 个？你有 <span class="m"><i>n</i></span> 个对象，要从中选 <span class="m"><i>k</i></span> 个，有 <span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span></span> 种方式。</p>
+
+<p>用乘法原理把两步合起来，就得到 <span class="m"><i>P</i>(<i>n</i>, <i>k</i>)</span> 的另一个公式：</p>
+
+<div class="mathd"><span class="m"><i>P</i>(<i>n</i>, <i>k</i>) = <span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span> · <i>k</i>!</span></div>
+
+<p>这太重要了！我们已经有了 <span class="m"><i>P</i>(<i>n</i>, <i>k</i>)</span> 的封闭公式，可以把它代进去：</p>
+
+<div class="mathd"><span class="m"><i>n</i>! / (<i>n</i> − <i>k</i>)! = <span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span> · <i>k</i>!</span></div>
+
+<p>两边再除以 <span class="m"><i>k</i>!</span>，就得到 <span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span></span> 的封闭公式。</p>
+
+<div class="box"><div class="k">定理 3.4.10　<span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span></span> 的封闭公式</div>
+<div class="mathd"><span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span> = <i>n</i>! / ((<i>n</i> − <i>k</i>)! <i>k</i>!) = <i>n</i>(<i>n</i> − 1)(<i>n</i> − 2) · · · (<i>n</i> − (<i>k</i> − 1)) / (<i>k</i>(<i>k</i> − 1)(<i>k</i> − 2) · · · 1)</span></div>
+</div>
+
+<p><span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span></span> 所数的那种事物集合的另一个名字是<b>组合</b>。我们说 <span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span></span> 数的是 <span class="m"><i>n</i></span> 个元素的 <span class="m"><i>k</i></span> 元组合的个数。有时我们也用记号 <span class="m"><i>C</i>(<i>n</i>, <i>k</i>)</span> 代替 <span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span></span>。</p>
+
+<p>显然组合与排列关系非常密切。数它们的公式也很相似；只不过 <span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span></span> 的分母里多了一个 <span class="m"><i>k</i>!</span>。这个多出来的 <span class="m"><i>k</i>!</span> 正说明了：<span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span></span> 不区分 <span class="m"><i>k</i></span> 个对象可能出现的不同次序。我们只是在选（或挑）这 <span class="m"><i>k</i></span> 个对象，而不是给它们排顺序。</p>
+
+<div class="box"><div class="k">例 3.4.11</div>
+<p>你决定办一场晚宴。虽然你人缘好得不得了，有 14 位不同的朋友，但你的椅子只够请其中 6 位。</p>
+<ol class="ol-num">
+<li>请哪 6 位朋友，有多少种选择？</li>
+<li>如果你不但要决定请哪些朋友，还要决定让他们沿长桌怎么坐，又有多少种选择？</li>
+</ol>
+<p><b>解：</b></p>
+<ol class="ol-num">
+<li>你只要从 14 人里选出 6 位，有 <span class="m"><span class="binom"><span><b>14</b><b>6</b></span></span></span> 种方式。这个数用帕斯卡三角形或封闭公式都能求出：<span class="m">14! / (8! · 6!) = 3003</span>。</li>
+<li>这里要数的是从 14 人中选出的 6 位朋友的所有排列方式。所以答案是 <span class="m"><i>P</i>(14, 6)</span>，可算得 <span class="m">14! / 8! = 2162160</span>。</li>
+</ol>
+<p>注意，我们也可以把这个计数问题看成关于数函数的问题：从你的 6 把椅子集合到 14 位朋友集合，有多少个单射函数（之所以是单射，是因为一把椅子不能对应两位朋友）。</p>
+</div>
+
+<p>这些数之间有什么关系？注意 <span class="m"><i>P</i>(14, 6)</span> 比 <span class="m"><span class="binom"><span><b>14</b><b>6</b></span></span></span> 大得多。这很合理：<span class="m"><span class="binom"><span><b>14</b><b>6</b></span></span></span> 选出 6 位朋友，而 <span class="m"><i>P</i>(14, 6)</span> 既选又排。事实上，我们能确切说出 <span class="m"><i>P</i>(14, 6)</span> 大了多少倍。两个计数问题都是从 14 位朋友中选 6 位。第一个数到 3003 种就停了；但在第二个计数问题里，这 3003 种选法中每一种都有恰好 <span class="m">6!</span> 种排法。于是有 <span class="m">3003 · 6!</span> 种选择，它恰好等于 2162160。</p>
+
+<p>换个角度再看第一个问题。我们要从 14 位朋友中选 6 位，但不在乎选出来的顺序。要从 14 位中选 6 位，也许可以试试：</p>
+
+<div class="center-quote"><span class="m">14 · 13 · 12 · 11 · 10 · 9</span></div>
+
+<p>这是一个合理的猜测，因为第一位客人有 14 种选择，第二位有 13 种，依此类推。但这个猜测是错的（事实上那个乘积恰好等于 2162160，即 <span class="m"><i>P</i>(14, 6)</span>）。它区分了邀请客人的不同次序。要修正它，可以除以 6 位客人的不同排布数（使这些排布都只算作一个结果）。给 6 位客人排顺序恰好有 <span class="m">6!</span> 种方式，所以第一问的正确答案是</p>
+
+<div class="mathd"><span class="m">(14 · 13 · 12 · 11 · 10 · 9) / 6!</span></div>
+
+<p>注意它还可以写成</p>
+
+<div class="mathd"><span class="m">14! / (8! · 6!)</span></div>
+
+<p>这正是我们最开始得到的。</p>
+
+<p>「组合」这个词也许有点误导人。我们不是指密码锁那种组合（那种情况下顺序肯定要紧）。更好的比喻也许是「风味的组合」——你只需要决定把哪些风味合在一起，而不是先放哪个后放哪个。</p>
+
+<p>那么，怎样判断该用组合还是排列？「顺序要紧吗？」——几乎所有讲组合与排列的资料都会给出下面这句话的某种变体：</p>
+
+<div class="center-quote">顺序要紧就用排列，顺序不要紧就用组合。</div>
+
+<p>这到底是什么意思？为什么用这种方式区分两种计数技巧非常糟糕？看个例子。</p>
+
+<p>假设你在提议一种新的彩票游戏。游戏中，5 个编号的球会从装有 1 到 50 号球的机器里随机滚出。如果玩家正确猜中滚出的五个号码，就中头奖。</p>
+
+<p>当然，我们想知道这种彩票游戏的中奖机会，这就需要知道共有多少个不同的结果。球是随机滚出的，所以一种结果可能是滚出</p>
+
+<div class="center-quote"><span class="m">26, 5, 42, 17, 33</span></div>
+
+<p>如果你手里拿着号码为 5, 17, 26, 33, 42 的彩票，你觉得中奖了吗？大多数彩票游戏会说你中了，因为号码相同，只是顺序不同。</p>
+
+<p>在这个意义上，号码的顺序不要紧。更准确的说法是：同样号码的任何顺序都被认为是同一个结果，只数一次。所以实际上我们是在数五个号码的<b>集合</b>，而不是五个号码的序列。每个结果都是一个组合，因此结果的个数应当是 <span class="m"><i>C</i>(50, 5) = <span class="binom"><span><b>50</b><b>5</b></span></span></span>。</p>
+
+<p>另一方面，如果我们必须按号码从机器里滚出的相同顺序来选，那我们实际上是在把一串号码与一串号码相匹配。序列的个数是 <span class="m"><i>P</i>(50, 5)</span>。这种情况下，我们会说顺序要紧。</p>
+
+<p>好，目前看来还不错。但下面这个例子呢？</p>
+
+<div class="box"><div class="k">例 3.4.12</div>
+<p>下列条件下各有多少个三字母「单词」：</p>
+<ol class="ol-num">
+<li>字母按字母表顺序出现？</li>
+<li>单词中的字母可以按任意顺序出现？</li>
+</ol>
+<p><b>解：</b>对第一问来说，「顺序要紧」吗？在某种意义上，绝对要紧！我们只想数字母处于正确顺序的单词。但从通常组合／排列的「顺序要紧」意义上说，顺序并不要紧。</p>
+<p>更好的做法是问自己：应该把每个结果表示成字母的集合，还是字母的序列？确实，单词是字母的序列，但我们是在数所有可能的序列吗？不是，每个字母集合只对应一个序列。啊，是的，字母集合。每个结果恰好对应一个三字母集合。我们数的是集合，所以数的是组合，结果是 <span class="m"><i>C</i>(26, 3) = <span class="binom"><span><b>26</b><b>3</b></span></span></span>。</p>
+<p>对于第二问，看起来顺序似乎不要紧。嗯，对吐出字母的机器来说不要紧，但如果我们是在匹配字母，那就要紧了。不，让我们这样想：我们是在数所有可能的字母序列吗？是的！所以这些是排列，结果的个数是 <span class="m"><i>P</i>(26, 3)</span>。</p>
+</div>
+
+<p>「顺序」的另一个迷惑性用法出现在数位串的时候。回忆一下，权为 <span class="m"><i>k</i></span> 的 <span class="m"><i>n</i></span> 位串是长度为 <span class="m"><i>n</i></span> 的 0/1 串，其中有 <span class="m"><i>k</i></span> 位是 1。例如权为 2 的 4 位串是</p>
+
+<div class="center-quote"><span class="m">1100, 1010, 1001, 0110, 0101, 0011</span></div>
+
+<p>对位串来说顺序要紧吗？当然要紧！它是最要紧的东西。上面所有串都含有完全同样多的 0 和 1；它们只能靠位的顺序来区分。</p>
+
+<p>然而，权为 <span class="m"><i>k</i></span> 的 <span class="m"><i>n</i></span> 位串的个数是 <span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span></span>，而不是排列。这是怎么回事？</p>
+
+<p>什么都没坏；只是我们没有去想「究竟在给哪些对象考虑顺序」。当我们为位串从 <span class="m"><i>n</i></span> 个位置中选 <span class="m"><i>k</i></span> 个时，我们选的是<b>位置</b>（比如要填 1 的位置）。选这些位置的先后次序无关紧要，要紧的只是我们选了哪些位置的集合。也就是说，位串 1001 是选了位置 1 和 4 来填 1 的结果。如果先选位置 4 再选位置 1，得到的还是同一个位串。</p>
+
+<p>总结一下：在决定用组合还是排列时，「顺序要紧吗」这个问题会把我们引入歧途。我们应当判断：所数的结果是集合还是序列。如果数的是集合，就想组合；如果数的是序列，就想排列。</p>
+
+<div class="subsec"><span class="n">3.4.4</span>商原理</div>
+
+<p>组合数与排列数之间的数值关系有两种写法。用积原理，有</p>
+
+<div class="mathd"><span class="m"><i>P</i>(<i>n</i>, <i>k</i>) = <span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span> · <i>k</i>!</span></div>
+
+<p>把它改写为</p>
+
+<div class="mathd"><span class="m"><span class="binom"><span><b><i>n</i></b><b><i>k</i></b></span></span> = <i>P</i>(<i>n</i>, <i>k</i>) / <i>k</i>!</span></div>
+
+<p>第二个公式提示我们：也许存在一个「商原理」可以解释它。</p>
+
+<p>想想除法是什么意思。比如 <span class="m">24 ÷ 6 = 4</span>，一种理解是：如果你有 24 样东西，把它们分成大小 6 的组，组数就是 4。<sup>②</sup></p>
+
+<p>现在来看 4 元集合的全部 3 排列：比如用字母 <span class="m"><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i></span> 造 3 字母单词的所有方式。我们知道这类单词的个数是 <span class="m"><i>P</i>(4, 3) = 4 · 3 · 2 = 24</span>。把它们实际列出来很有帮助。</p>
+
+<div class="center-quote"><span class="m"><i>a</i><i>b</i><i>c</i></span>　<span class="m"><i>a</i><i>c</i><i>b</i></span>　<span class="m"><i>b</i><i>a</i><i>c</i></span>　<span class="m"><i>b</i><i>c</i><i>a</i></span>　<span class="m"><i>c</i><i>a</i><i>b</i></span>　<span class="m"><i>c</i><i>b</i><i>a</i></span></div>
+<div class="center-quote"><span class="m"><i>a</i><i>b</i><i>d</i></span>　<span class="m"><i>a</i><i>d</i><i>b</i></span>　<span class="m"><i>b</i><i>a</i><i>d</i></span>　<span class="m"><i>b</i><i>d</i><i>a</i></span>　<span class="m"><i>d</i><i>a</i><i>b</i></span>　<span class="m"><i>d</i><i>b</i><i>a</i></span></div>
+<div class="center-quote"><span class="m"><i>a</i><i>c</i><i>d</i></span>　<span class="m"><i>a</i><i>d</i><i>c</i></span>　<span class="m"><i>c</i><i>a</i><i>d</i></span>　<span class="m"><i>c</i><i>d</i><i>a</i></span>　<span class="m"><i>d</i><i>a</i><i>c</i></span>　<span class="m"><i>d</i><i>c</i><i>a</i></span></div>
+<div class="center-quote"><span class="m"><i>b</i><i>c</i><i>d</i></span>　<span class="m"><i>b</i><i>d</i><i>c</i></span>　<span class="m"><i>c</i><i>b</i><i>d</i></span>　<span class="m"><i>c</i><i>d</i><i>b</i></span>　<span class="m"><i>d</i><i>b</i><i>c</i></span>　<span class="m"><i>d</i><i>c</i><i>b</i></span></div>
+
+<p class="lead">② 对这个式子的另一种理解是：如果把 24 样东西分成六组，每组大小就是 4；不过这种理解对我们接下来要做的事用处较小。</p>
+
+<p>看第一行。这些排列有什么共同点？这些恰好是使用字母 <span class="m"><i>a</i>, <i>b</i>, <i>c</i></span>、只是顺序不同的排列。其中有 6 个并不奇怪，因为三个元素的排法数是 <span class="m">3! = 6</span>。同样，第二行有 6 个排列，它们只是把 <span class="m"><i>a</i>, <i>b</i>, <i>d</i></span> 按不同顺序排列；依此类推。</p>
+
+<p>要点是：如果只想数这 4 个字母里任取 3 个的集合有多少个，每个集合恰好对应表中的一行。表里有 24 个元素，每行 6 个元素，所以必然有 <span class="m">24 ÷ 6 = 4</span> 行。当然我们并不惊讶，因为 <span class="m"><span class="binom"><span><b>4</b><b>3</b></span></span> = 4</span>。</p>
+
+<p>对这个现象更严格的一种解释，要用到 2.6 节的等价关系与划分的语言。我们从排列出发，定义排列上的一个等价关系：说两个排列等价，当且仅当它们包含完全相同的元素。由这个等价关系，我们得到排列集合的一个划分，分成若干等价类。我们想数的组合恰恰就是这些等价类。由于每个等价类大小相同，用排列的总数除以每个类的大小，就得到类的个数。</p>
+
+<p>这种商原理在解决「答案既不像排列也不像组合」的问题时同样有用。</p>
+
+<div class="box"><div class="k">例 3.4.13</div>
+<p>你决定用不同颜色的胶带环来装饰你的魔法棒。你有 10 种不同颜色可选，会用其中五种来做成五条不同颜色的条纹。能做出多少种不同的魔法棒设计？</p>
+<p><b>解：</b>第一次尝试时，也许会把每个要数的结果看成一个 10 种颜色的 5 排列。那会得到答案 <span class="m"><i>P</i>(10, 5) = 10 · 9 · 8 · 7 · 6 = 30,240</span>。那为什么不对呢？开始列出可能的结果：</p>
+<ol class="ol-num">
+<li>红、蓝、绿、黄、橙。</li>
+<li>红、蓝、绿、黄、紫。</li>
+<li>蓝、绿、红、黄、橙。</li>
+<li>橙、黄、绿、蓝、红。</li>
+<li>依此类推。</li>
+</ol>
+<p>刚开始列时，也许会问自己红、红、蓝、蓝、红该不该在列表里，马上意识到不该。另一件可能想到的事是：第 1 项和第 3 项真的不同吗？它们不同，因为一根魔法棒有红作为外侧颜色，另一根没有。</p>
+<p>但第 1 项和第 4 项呢？它们有相同的五种颜色，只是顺序不同。然而，如果你像魔术师常做的那样把魔法棒转一圈，就能从第 1 根魔法棒轻易得到第 4 根。啊哈！我们看出：在排列列表里，每根魔法棒都被恰好数了两次：如果两个排列只是彼此的反序，它们就是等价的。</p>
+<p>既然可以把排列分成大小为 2 的组，每组对应一根魔法棒，正确的答案就是</p>
+<div class="mathd"><span class="m"><i>P</i>(10, 5) / 2 = (10 · 9 · 8 · 7 · 6) / 2 = 15,120</span></div>
+<p>嗒哒！</p>
+</div>
+
+<div class="subsec"><span class="n">3.4.6</span>练习题</div>
+
+<ol class="ol-num">
+<li>一家披萨店提供 8 种配料。
+<div class="opts">
+<p>a. 他们能在菜单上列出多少种 2 种配料的披萨？假设不允许双份配料。</p>
+<p>b. 允许放 0 到 8 种配料（但不许双份），一共能做出多少种披萨？</p>
+<p>c. 披萨店会把 8 种配料列在菜单上两个等宽的栏目里。左边一栏的配料有多少种排法？</p>
+</div>
+</li>
+<li>一把密码锁由一个标有 41 个数字的转盘组成。开锁时，先把转盘向右转到第一个数字，再向左转到第二个数字，再向右转到第三个数字。这些数字必须互不相同。可能的组合有多少种？</li>
+<li>用数字 2 到 9，求满足下列条件的 7 位数的个数：
+<div class="opts">
+<p>a. 数字可以重复使用。</p>
+<p>b. 数字不能重复，但可以按任意顺序出现。</p>
+<p>c. 数字不能重复，且必须按递增顺序排列。</p>
+</div>
+</li>
+<li>为了收拾房间，你新买了一个壁挂搁板，用来放你堆在角落里的 30 本书中的一些。这些书作者各不相同。新搁板足够放下其中的 19 本。小心：回答下面两问之前，先想一下哪个答案应该更大。
+<div class="opts">
+<p>a. 从 30 本书中选出 19 本摆到搁板上，有多少种方式？注意这里允许书按任意顺序出现。</p>
+<p>b. 如果坚持这 19 本书必须按作者姓名的字母顺序排列，又有多少种方式？</p>
+</div>
+</li>
+<li>单词的字母排列（anagram）就是对其字母的重新排列。「ambidextrously」有多少种不同的字母排列？</li>
+<li>单词「seeded」有多少种以字母「s」开头的字母排列？</li>
+<li>「goggles」有多少种字母排列？</li>
+<li>在一次商务旅行中，你们公司 40 位男女职员一起去打高尔夫球。
+<div class="opts">
+<p>a. 你需要分成四人组（每组 4 人）：第一组、第二组，等等。有多少种分法？</p>
+<p>b. 辛苦了一阵之后，你意识到其实希望每组都包含 10 位董事会成员之一（他们本来就在这 40 位球手当中）。有多少种分法？</p>
+</div>
+</li>
+<li>亚瑟王和他的 13 位骑士围坐在圆桌旁，有多少种不同的座次安排？</li>
+<li>设 <span class="m">|<i>A</i>| = 13</span>、<span class="m">|<i>B</i>| = 22</span>。
+<div class="opts">
+<p>a. 从 <span class="m"><i>A</i></span> 到 <span class="m"><i>B</i></span> 的函数 <span class="m"><i>f</i></span> 有多少个？</p>
+<p>b. 从 <span class="m"><i>A</i></span> 到 <span class="m"><i>B</i></span> 的单射函数有多少个？</p>
+</div>
+</li>
+<li>考虑函数 <span class="m"><i>f</i> : {1, 2, 3, 4, 5} → {1, 2, 3, 4, 5, 6}</span>。
+<div class="opts">
+<p>a. 一共有多少个函数？</p>
+<p>b. 有多少个函数是单射？</p>
+<p>c. 单射函数中有多少个是递增的？递增是指：若 <span class="m"><i>a</i> &lt; <i>b</i></span> 则 <span class="m"><i>f</i>(<i>a</i>) &lt; <i>f</i>(<i>b</i>)</span>，换句话说，输出随输入增大而增大。</p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">3.4.7</span>补充习题</div>
+
+<ol class="ol-num">
+<li>以图中所示各点为顶点的三角形共有多少个？（原书 p263 给出点阵图，本译本按约定以文字说明替代。）注意我们不允许退化的三角形——三个顶点在同一条直线上的——但允许非直角三角形。解释你的答案为什么正确。</li>
+<li>我们已经见过 <span class="m"><i>P</i>(<i>n</i>, <i>k</i>)</span> 的公式是 <span class="m"><i>n</i>! / (<i>n</i> − <i>k</i>)!</span>。你这里的任务是解释它为什么是正确的公式。
+<div class="opts">
+<p>1. 假设你有 12 枚筹码，颜色各不相同。你能摆出多少个 5 枚筹码的叠？解释你的答案，以及它为什么与使用 <span class="m"><i>P</i>(12, 5)</span> 的公式结果相同。</p>
+<p>2. 仍用这 12 枚筹码的情形，<span class="m">12!</span> 数的是什么？<span class="m">7!</span> 数的是什么？解释一下。</p>
+<p>3. 解释为什么在计算 <span class="m"><i>P</i>(12, 5)</span> 时用 <span class="m">12!</span> 除以 <span class="m">7!</span> 是合理的（用筹码来说）。</p>
+<p>4. 你的解释对 12 和 5 以外的数也成立吗？用变量 <span class="m"><i>n</i></span> 和 <span class="m"><i>k</i></span> 解释公式 <span class="m"><i>P</i>(<i>n</i>, <i>k</i>) = <i>n</i>! / (<i>n</i> − <i>k</i>)!</span>。</p>
+</div>
+</li>
+</ol>
+
+<div class="subsec"><span class="n">3.4.5</span>阅读问题</div>
+
+<ol class="rq">
+<li>判断正误：从 0–9 中取两个不同数字所组成的序列个数，是从 0–9 中取两个不同数字所组成的集合个数的两倍。简要说明理由。</li>
+<li>判断正误：从 0–9 中取三个不同数字所组成的序列个数，是取三个不同数字所组成的集合个数的 3 倍。简要说明理由。</li>
+<li>读完本节后你有什么问题？至少写一个关于本节内容、让你好奇的问题。</li>
 </ol>
 
 
